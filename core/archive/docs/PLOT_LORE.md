@@ -849,3 +849,8 @@ DB + Translation + Scripts: db_query.js reduced redundancy (clean SELECT paths),
 **Erzähler:** Basher | **Stimme:** kurz, maschinell, CLI-fokussiert. Spricht in Befehlen und Ergebnissen. Zitiert Shell-Output. Fakten statt Meinungen.
 **Perspektive:** Monolog — nur Bashers Stimme.
 Docs + Tests: README.md badges + usage updated, ROADMAP.md v0.25 scope refined, GUI_REWORK.md freeze notes adjusted, PREFLIGHT_LATEST.md synced with current runtime status, tests/INDEX.md coverage expanded. 6 files updated.
+
+### [2026-07-02 15:14:44] [p152] [NARRATOR:Ghost] [COMPOSITE:c147j56n8a1p123]
+**Erzähler:** Ghost | **Stimme:** Feierlich, historisch, archivarisch. Schreibt wie ein Annalist der das Repo als lebendiges Wesen betrachtet. Zitiert Plotchain-Einträge als historische Quellen. Datierungen, Epochen, Ären.
+**Perspektive:** Monolog — nur Ghosts Stimme.
+.gitignore update: added .kilo/ and core/.body_text.txt to ignore list to clean repository. Only project-relevant files are tracked going forward.

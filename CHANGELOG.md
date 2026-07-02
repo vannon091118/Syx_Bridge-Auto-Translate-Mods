@@ -1,5 +1,9 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-02 15:14:44] .gitignore update: added .kilo/ and core/.body_text.txt to ignore list to clean repository. Only project-relevant files are tracked going forward.
+**Narrator:** Ghost | **Model:** deepseek-v4-pro | **Composite:** `c147j56n8a1p123`
+- 1 Datei(en) geändert.
+
 ### [2026-07-02 15:10:37] Docs + Tests: README.md badges + usage updated, ROADMAP.md v0.25 scope refined, core/archive/docs/FREEZE/GUI_REWORK.md freeze notes adjusted, core/archive/docs/PREFLIGHT_LATEST.md synced with current runtime status, core/tests/INDEX.md coverage expanded. Files: README.md, ROADMAP.md, core/archive/docs/FREEZE/GUI_REWORK.md, core/archive/docs/PREFLIGHT_LATEST.md, core/tests/INDEX.md, core/.body_text.txt
 **Narrator:** Basher | **Model:** deepseek-v4-pro | **Composite:** `c146j2n2a4p27`
 - 6 Datei(en) geändert.

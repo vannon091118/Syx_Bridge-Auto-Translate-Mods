@@ -54,6 +54,8 @@ core/data/current_score.json
 
 # Commit-Message Temporary (RULE 3)
 core/.commit_msg*.txt
+# Commit-Body Temporary (RULE 3)
+core/.body_text.txt
 
 # Root Docs (Proxy-Kopien, nicht auf GitHub)
 LLM-AGENTS-EntryPoint.md
@@ -74,3 +76,5 @@ core/archive/dbold_archive_*.tar.gz
 
 # Kiro spec files (nicht auf GitHub)
 .kiro/
+# Kilo spec files (nicht auf GitHub)
+.kilo/
