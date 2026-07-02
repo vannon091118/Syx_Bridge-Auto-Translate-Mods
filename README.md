@@ -201,8 +201,7 @@ start.bat
 
 | Version | Schwerpunkt | Status |
 |:---:|:---|:---:|
-| **v0.25** 🟣 | GUI-Rebuild, i18n, 287 Tests | ✅ AKTIV |
-| **v0.26** 🟡 | Last SoS Polish · DB-Härtung | 🟡 NÄCHSTE |
+| **v0.25** 🟣 | GUI, i18n, DB-Härtung, Visual Polish | 🟣 AKTIV |
 | **v0.27–v0.30a** 🎯 | RimWorld Implementierung | 🟡 GEPLANT |
 | **v1.0** 🔮 | Kenshi · Stardew Valley | 🔮 VISION |
 
@@ -470,8 +469,7 @@ start.bat
 
 | Version | Focus | Status |
 |:---:|:---|:---:|
-| **v0.25** 🟣 | GUI Rebuild, i18n, 287 Tests | ✅ ACTIVE |
-| **v0.26** 🟡 | Last SoS Polish · DB Hardening | 🟡 NEXT |
+| **v0.25** 🟣 | GUI, i18n, DB hardening, visual polish | 🟣 ACTIVE |
 | **v0.27–v0.30a** 🎯 | RimWorld Implementation | 🟡 PLANNED |
 | **v1.0** 🔮 | Kenshi · Stardew Valley | 🔮 VISION |
 

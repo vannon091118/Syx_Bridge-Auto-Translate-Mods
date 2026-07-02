@@ -1,5 +1,9 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-02 15:10:37] Docs + Tests: README.md badges + usage updated, ROADMAP.md v0.25 scope refined, core/archive/docs/FREEZE/GUI_REWORK.md freeze notes adjusted, core/archive/docs/PREFLIGHT_LATEST.md synced with current runtime status, core/tests/INDEX.md coverage expanded. Files: README.md, ROADMAP.md, core/archive/docs/FREEZE/GUI_REWORK.md, core/archive/docs/PREFLIGHT_LATEST.md, core/tests/INDEX.md, core/.body_text.txt
+**Narrator:** Basher | **Model:** deepseek-v4-pro | **Composite:** `c146j2n2a4p27`
+- 6 Datei(en) geändert.
+
 ### [2026-07-02 15:09:06] DB + Translation + Scripts: db_query.js reduced redundancy (clean SELECT paths), preflight.js env checks tightened, translation-db.js cache stats fixed, db_stats.js new statistics module added, vendor-drift + vendor-sync + vendor-utils patched for repository hygiene, release.js build pipeline hardened, .github/workflows/ci.yml workflow tightened. Files: core/DB/db_query.js, core/DB/preflight.js, core/Translation/translation-db.js, core/DB/db_stats.js, core/scripts/check_vendor_drift.js, core/scripts/release.js, core/scripts/vendor-sync.js, core/scripts/vendor-utils.js, .github/workflows/ci.yml
 **Narrator:** Spark | **Model:** deepseek-v4-pro | **Composite:** `c145j66n9a4p20`
 - 8 Datei(en) geändert.

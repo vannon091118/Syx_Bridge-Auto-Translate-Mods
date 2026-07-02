@@ -47,20 +47,25 @@ timeline
               : PREF-IGNORE 5 Routing-Bugs
               : GUI Modularisierung (5 Module)
               : Provider-Extraktion (chat-config, argos, gemini)
-    section 🖥️ GUI & i18n · Aktuelle Version
+    section 🖥️ v0.25 · GUI, i18n & SoS-Abschluss (AKTIV)
         v0.25 : GUI-Rebuild (3-Tab-Layout)
               : i18n-System (14 Sprachen)
               : ML-7 E2E Tests (166/166 PASS)
               : Grammar Context Files (14 Sprachen)
               : PROPER-NOUN Pluginisierung
               : FCM-Entfernung · Commit-Layer-Fix
-        v0.25.0-alpha : Aktueller Stand · 2026-07-02
-    section ✨ Final Polish · Songs of Syx Abschluss
-        v0.26 : DB-Härtung (P8-1 Transaktionen, P8-2 FK-Cascades)
-              : Vendor-Sync-Drift (BU-025 Release-Blocker)
-              : SQLITE_BUSY Retry + WAL-Checkpointing
-              : DB-Stats-GUI + SOS-RUNTIME Plugin
-              : Letzter SoS-Polish vor RimWorld
+              : Dispatch-Routing DB-Score + Verfügbarkeit
+              : Uptime-Tracking availability_pct
+              : Deep Polish Schwelle >100
+              : start.js Cross-Platform-Launcher
+              : DB-Härtung P8-1..P8-8 (Schema v10)
+              : BU-025 Vendor-Sync bidirektional
+              : P8-7 DB-Stats GUI-Sidebar
+              : WAL-Checkpointing · FK-Cascades
+        v0.25 WIP : GUI Visual Polish (in Arbeit)
+              : Performante visuelle Highlights
+              : Persistente Status-Darstellung
+              : Mehr Kontrast · Kontrollfeld-Highlights
     section 🎯 RimWorld · Implementierung
         v0.27 : RimWorld Adapter-Hooks (13 Methoden)
               : scanMod · parseMetadata · getLauncherSettings
@@ -97,8 +102,7 @@ timeline
 | **v0.22** | Crunch Time | Crash-Fixes, 11 Provider | 11 | 119 | 🟢 DONE |
 | **v0.23** | Polish Pass | Refactoring, RimWorld-Basis | 11 | 111 | 🟢 DONE |
 | **v0.24** | Hardening | ESLint, DAOs, PREF-IGNORE | 10* | 119 | 🟢 DONE |
-| **v0.25** | **GUI & i18n** | **3-Tab-Layout, 14 Sprachen, Player2+PREFLIGHT** | **9*** | **287** | 🟣 **AKTIV** |
-| **v0.26** | Last SoS Polish | DB-Härtung (Transaktionen, FK, Retry), Vendor-Sync | 9* | 287+ | 🟡 GEPLANT |
+| **v0.25** | **GUI, i18n & SoS** | **3-Tab-GUI, 14 Sprachen, DB-Härtung, Vendor-Sync, Visual Polish** | **9*** | **287** | 🟣 **AKTIV** |
 | **v0.27** | RW Adapter | 13 Adapter-Hooks | 9* | 287+ | 🟡 GEPLANT |
 | **v0.28** | RW Scanner | XML-Parser, Exporter | 9* | 287+ | 🟡 GEPLANT |
 | **v0.29** | RW Integration | E2E-Test, Workshop | 9* | 300+ | 🟡 GEPLANT |
@@ -106,6 +110,38 @@ timeline
 | **v1.0** | Multi-Game | Kenshi, Stardew Valley | TBD | TBD | 🔮 VISION |
 
 > \* FCM in v0.24 entfernt, Player2 in v0.25 entfernt. 11→10→9 Provider.
+>
+> **Version-Hinweis:** Release-Tag bleibt `v0.25.0-alpha`. Kein Bump auf v0.26 — DB-Härtung, Vendor-Sync und GUI-Arbeit gehören zum v0.25-Scope.
+
+---
+
+## 📦 v0.25 Deliverables
+
+### ✅ Erledigt (Code)
+
+| ID | Was | Dateien |
+|----|-----|---------|
+| GUI | 3-Tab-Layout, i18n (14 Sprachen), Modularisierung | `GUI/public/*`, `modules/*` |
+| P8-1 | Transaktionsgrenzen `saveTranslation()` | `translation-db.js` |
+| P8-2 | FK-Cascades (Schema v8) | `db.js` |
+| BU-025 | Bidirektionaler Vendor-Sync + Manifest | `vendor-sync.js`, `vendor-utils.js`, `release.js` |
+| P8-6 | `checkpointWal()` PASSIVE/TRUNCATE | `db.js`, `preflight.js`, `index.js` |
+| P8-7 | `/api/db/stats` + Sidebar-Diagnostik | `db_stats.js`, `server-routes.js`, `ui-core.js` |
+| P8-8 | `processed_files` Cascade-Trigger (Schema v10) | `db.js` |
+| START | `start.js` Cross-Platform-Launcher | `start.js`, `start.bat` |
+| DISP | Dispatch-Routing Score + Uptime-Tracking | `router.js`, `dispatcher.js`, `ui-core.js` |
+
+**npm:** `vendor:check` · `vendor:sync` · `vendor:sync:dry`
+
+### 🟡 In Arbeit — GUI Visual Polish
+
+| ID | Was | Ziel |
+|----|-----|------|
+| GUI-V1 | Performante visuelle Highlights | Pipeline/Status ohne FPS-Drop |
+| GUI-V2 | Persistente Status-Darstellung | Erfolg/Fehler/Running bleibt sichtbar |
+| GUI-V3 | Kontrast & Lesbarkeit | Kontrollfeld, Provider-Stats, Sidebar |
+*Details: Siehe [GUI_ENTERPRISE_CHECKLIST.md](GUI_ENTERPRISE_CHECKLIST.md)
+**Betroffen:** `core/GUI/public/index.html`, `modules/ui-core.js`, `modules/ui-sse.js`
 
 ---
 
@@ -116,10 +152,9 @@ timeline
 | 🏁 **CP-1** | v0.20 | ✅ | Plugin-Architektur, SQLite-Cache, erster Sync ohne Crash |
 | 🏁 **CP-2** | v0.22 | ✅ | 11 Provider, Vanilla-Texte nicht mehr zerstört |
 | 🏁 **CP-3** | v0.23 | ✅ | Code aufgeräumt, RimWorld Foundation, README professionell |
-| 🏁 **CP-4** | v0.25 | ✅ | GUI-Rebuild, i18n, 287 Tests, E2E-Multi-Language |
-| 🔄 **CP-5** | v0.26 | 🟡 | SoS-Finalisierung — DB-Härtung, Dead-Flag-Cleanup, Bugs geschlossen |
-| 🔄 **CP-6** | v0.30a | 🟡 | Erster RimWorld EN→DE Sync, Workshop-Upload |
-| 🔮 **CP-7** | v1.0 | 🔮 | Kenshi + Stardew Valley, Community-Glossare |
+| 🏁 **CP-4** | v0.25 | 🟣 | GUI-Rebuild, i18n, DB-Härtung, Vendor-Sync — Visual Polish offen |
+| 🔄 **CP-5** | v0.30a | 🟡 | Erster RimWorld EN→DE Sync, Workshop-Upload |
+| 🔮 **CP-6** | v1.0 | 🔮 | Kenshi + Stardew Valley, Community-Glossare |
 
 ---
 
@@ -127,24 +162,25 @@ timeline
 
 ```mermaid
 gantt
-    title SyxBridge — Entwicklungsplan (v0.26 → v1.0)
+    title SyxBridge — Entwicklungsplan (v0.25 → v1.0)
     dateFormat  YYYY-MM-DD
     axisFormat  %b %d
     
-    section 🟣 v0.25 · GUI & i18n
+    section 🟣 v0.25 · GUI, i18n & SoS (AKTIV)
         GUI-Rebuild 3-Tab-Layout       :done, gui1, 2026-06-29, 2d
         i18n-System 14 Sprachen         :done, i18n, 2026-06-30, 2d
         ML-7 E2E Tests                  :done, e2e, 2026-07-01, 1d
         FCM-Entfernung                  :done, fcm, 2026-07-02, 1d
         Commit-Layer-Fix                :done, clfix, 2026-07-02, 1d
-    
-    section 🟡 v0.26 · Last SoS Polish
-        DB-Transaktionsgrenzen (P8-1)   :p8a, 2026-07-03, 1d
-        FK-Cascades (P8-2)              :p8b, 2026-07-04, 2d
-        Vendor-Sync-Drift (BU-025)      :bu025, 2026-07-05, 1d
-        SQLITE_BUSY Retry (P8-4)        :p8c, 2026-07-06, 1d
-        SOS-RUNTIME Plugin (P4)         :p4, 2026-07-06, 1d
-        DB-Stats GUI + Rest (P8-7)      :p8d, 2026-07-07, 1d
+        Dispatch-Routing + Uptime       :done, disp, 2026-07-02, 1d
+        start.js Launcher               :done, startjs25, 2026-07-02, 1d
+        DB-Transaktionsgrenzen (P8-1)   :done, p8a, 2026-07-02, 1d
+        FK-Cascades (P8-2)              :done, p8b, 2026-07-02, 1d
+        Vendor-Sync-Drift (BU-025)      :done, bu025, 2026-07-02, 1d
+        WAL-Checkpointing (P8-6)        :done, p8c, 2026-07-02, 1d
+        DB-Stats GUI (P8-7)             :done, p8d, 2026-07-02, 1d
+        FK processed_files (P8-8)       :done, p8e, 2026-07-02, 1d
+        GUI Visual Polish               :active, guiv, 2026-07-02, 3d
     
     section 🎯 v0.27–v0.30a · RimWorld
         Adapter-Hooks (13 Methoden)     :rw1, 2026-07-09, 4d
@@ -172,3 +208,4 @@ gantt
 
 *Erstellt 2026-07-02 — Roadmap als zentrale Single Source of Truth.*
 *Versionen rückwirkend aus CHANGELOG.md abgeleitet.*
+*2026-07-02: v0.26 als Zwischenversion entfernt — alles unter v0.25.0-alpha konsolidiert.*

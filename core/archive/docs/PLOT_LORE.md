@@ -844,3 +844,8 @@ Core infrastructure: package.json scripts restructured (test:static, vendor:chec
 **Erzähler:** Spark | **Stimme:** Neugierig, fragend, überrascht. Stellt Fragen die Experten nicht mehr stellen. 'Moment — wieso eigentlich?' Naive Fragen die zum Kern führen. Laut denkend, entdeckend.
 **Perspektive:** Monolog — nur Sparks Stimme.
 DB + Translation + Scripts: db_query.js reduced redundancy (clean SELECT paths), preflight.js env checks tightened, translation-db.js cache stats fixed, db_stats.js new statistics module added, vendor-drift + vendor-sync + vendor-utils patched for repository hygiene, release.js build pipeline hardened, ci.yml workflow tightened. 9 files changed.
+
+### [2026-07-02 15:10:37] [p151] [NARRATOR:Basher] [COMPOSITE:c146j2n2a4p27]
+**Erzähler:** Basher | **Stimme:** kurz, maschinell, CLI-fokussiert. Spricht in Befehlen und Ergebnissen. Zitiert Shell-Output. Fakten statt Meinungen.
+**Perspektive:** Monolog — nur Bashers Stimme.
+Docs + Tests: README.md badges + usage updated, ROADMAP.md v0.25 scope refined, GUI_REWORK.md freeze notes adjusted, PREFLIGHT_LATEST.md synced with current runtime status, tests/INDEX.md coverage expanded. 6 files updated.

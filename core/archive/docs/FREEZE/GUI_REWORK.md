@@ -1,5 +1,5 @@
 # 🎯 GUI REWORK — Polish & Debug Plan
-> **Version:** v0.25.0-alpha → v0.26.0-alpha  
+> **Version:** v0.25.0-alpha  
 > **Erstellt:** 2026-07-02 00:30 | **Basis:** Vollständige Code-Analyse aller GUI-Dateien  
 > **Status:** ✅ ERLEDIGT
 

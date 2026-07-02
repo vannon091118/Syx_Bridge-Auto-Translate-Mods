@@ -9919,5 +9919,153 @@
       "ba3578f: Ghost verzeichnet: Security fixes: CWE-22 path traversal containment…",
       "af0e57f: Argos: 7 Dateien — Script-INDEX.md aktualisiert, …"
     ]
+  },
+  {
+    "p_id": "p151",
+    "id": "plot-2026-07-02T15:10:37",
+    "timestamp": "2026-07-02 15:10:37",
+    "summary": "Docs + Tests: README.md badges + usage updated, ROADMAP.md v0.25 scope refined, core/archive/docs/FREEZE/GUI_REWORK.md freeze notes adjusted, core/archive/docs/PREFLIGHT_LATEST.md synced with current runtime status, core/tests/INDEX.md coverage expanded. Files: README.md, ROADMAP.md, core/archive/docs/FREEZE/GUI_REWORK.md, core/archive/docs/PREFLIGHT_LATEST.md, core/tests/INDEX.md, core/.body_text.txt",
+    "narrator": "Basher",
+    "model_id": "deepseek-v4-pro",
+    "composite": "c146j2n2a4p27",
+    "ref_to": "plot-2026-07-02T15:09:06",
+    "prev_narrator": "Spark",
+    "data_changes": [
+      {
+        "file": "CHANGELOG.md",
+        "insertions": 4,
+        "deletions": 0
+      },
+      {
+        "file": "README.md",
+        "insertions": 2,
+        "deletions": 4
+      },
+      {
+        "file": "ROADMAP.md",
+        "insertions": 61,
+        "deletions": 24
+      },
+      {
+        "file": "core/.body_text.txt",
+        "insertions": 1,
+        "deletions": 1
+      },
+      {
+        "file": "core/archive/docs/FREEZE/GUI_REWORK.md",
+        "insertions": 1,
+        "deletions": 1
+      },
+      {
+        "file": "core/archive/docs/PREFLIGHT_LATEST.md",
+        "insertions": 22,
+        "deletions": 9
+      },
+      {
+        "file": "core/tests/INDEX.md",
+        "insertions": 63,
+        "deletions": 93
+      }
+    ],
+    "recent_commits": [
+      {
+        "hash": "b5e548c",
+        "subject": "Spark entdeckt: DB + Translation + Scripts: db_query.js reduced…",
+        "date": "2026-07-02 17:09:08 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          ".github/workflows/ci.yml",
+          "CHANGELOG.md",
+          "core/DB/db_query.js",
+          "core/DB/db_stats.js",
+          "core/DB/preflight.js",
+          "core/Translation/translation-db.js",
+          "core/archive/docs/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/scripts/check_vendor_drift.js",
+          "core/scripts/release.js",
+          "core/scripts/vendor-sync.js"
+        ]
+      },
+      {
+        "hash": "666c4c3",
+        "subject": "Squizzles Fall: Core infrastructure: package.json scripts…",
+        "date": "2026-07-02 17:07:55 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/GUI/gui-handlers.js",
+          "core/archive/docs/PLOT_LORE.md",
+          "core/commit-layer/author_system.js",
+          "core/commit-layer/commit_lore/character_sheets.json",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/commit-layer/commit_lore/story_generator.js",
+          "core/index.js",
+          "core/package.json",
+          "core/scripts/vendor-utils.js"
+        ]
+      },
+      {
+        "hash": "a593485",
+        "subject": "Sage lehrt: GUI Enterprise Phase 1+3: 3-Spalten-CSS-Grid…",
+        "date": "2026-07-02 17:06:50 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "GUI_ENTERPRISE_CHECKLIST.md",
+          "core/GUI/public/app.js",
+          "core/GUI/public/index.html",
+          "core/GUI/public/modules/state.js",
+          "core/GUI/public/modules/ui-core.js",
+          "core/archive/docs/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/scripts/check_syntax.js"
+        ]
+      },
+      {
+        "hash": "4f87d1d",
+        "subject": "Argos: 9 Dateien — SSOT v0.25 cleanup: removed v0…",
+        "date": "2026-07-02 17:03:43 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "AGENTS.md",
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/archive/docs/KNOWN_BUGS_REPORT.md",
+          "core/archive/docs/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/character_sheets.json",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/commit-layer/verify_commit_msg.js"
+        ]
+      },
+      {
+        "hash": "ba3578f",
+        "subject": "Ghost verzeichnet: Security fixes: CWE-22 path traversal containment…",
+        "date": "2026-07-02 17:00:13 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/GUI/server-routes.js",
+          "core/Translation/runtime-ops.js",
+          "core/archive/docs/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/commit-layer/commit_lore/utils.js"
+        ]
+      }
+    ],
+    "causal_chain_summary": [
+      "b5e548c: Spark entdeckt: DB + Translation + Scripts: db_query.js reduced…",
+      "666c4c3: Squizzles Fall: Core infrastructure: package.json scripts…",
+      "a593485: Sage lehrt: GUI Enterprise Phase 1+3: 3-Spalten-CSS-Grid…",
+      "4f87d1d: Argos: 9 Dateien — SSOT v0.25 cleanup: removed v0…",
+      "ba3578f: Ghost verzeichnet: Security fixes: CWE-22 path traversal containment…"
+    ]
   }
 ]
