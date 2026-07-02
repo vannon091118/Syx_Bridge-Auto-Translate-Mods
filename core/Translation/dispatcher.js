@@ -167,8 +167,13 @@ function createDispatcher(options) {
 
   async function runRoute(stage, executor, items = [], routeOverride = null) {
     safeRecord('dispatcher:runRoute', 'enter', { stage: (stage == null ? 'unknown' : String(stage)), items: Array.isArray(items) ? items.length : 0 });
-    // Only use translate-specific routing (stress test, UI-string, low-risk)
-    // for the translate stage. Polish/audit always use their configured provider.
+
+    // DB-Metriken für ALLE Stages laden (nicht nur translate).
+    // audit und polish brauchen getDynamicScore() fuer Score-basierte Routen-Auswahl.
+    if (getMetricsSnapshot) {
+      routingEngine.setMetricsSnapshot(getMetricsSnapshot());
+    }
+
     // DOPPEL-ROUTING-FIX: Wenn routeOverride übergeben wird (von resolveTranslateRoute
     // bereits entschieden), diesen VORZIEHEN. Vorher wurde die Entscheidung von
     // resolveTranslateRoute ignoriert — buildRoutePlan baute eine neue Route,

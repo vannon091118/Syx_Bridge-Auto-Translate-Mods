@@ -47,6 +47,10 @@ class ConfigRuntime {
     this.router = router;
   }
 
+  setMetricsSnapshotProvider(fn) {
+    this._getMetricsSnapshot = fn;
+  }
+
   getApiKey(provider) {
     const keys = this.config[`${provider.toUpperCase()}_KEYS`];
     if (!keys || keys.length === 0) return null;
@@ -81,9 +85,29 @@ class ConfigRuntime {
       if (stats._validKeys) stats.valid = stats._validKeys.size;
       if (stats._invalidKeys) stats.invalid = stats._invalidKeys.size;
     }
+    // Lade DB-Metriken für availability_pct pro Provider
+    const metricsSnapshot = this._getMetricsSnapshot ? this._getMetricsSnapshot() : null;
+    const availabilityByProvider = {};
+    if (metricsSnapshot) {
+      for (const [key, m] of Object.entries(metricsSnapshot)) {
+        const prov = key.split(':')[0];
+        if (m.availability_pct != null) {
+          // Durchschnitt über alle Modelle/Task-Types dieses Providers
+          if (!availabilityByProvider[prov]) availabilityByProvider[prov] = { total: m.availability_pct, count: 1 };
+          else { availabilityByProvider[prov].total += m.availability_pct; availabilityByProvider[prov].count++; }
+        }
+      }
+    }
+
     const clean = {};
     for (const [prov, stats] of Object.entries(this.providerStats)) {
-      clean[prov] = { valid: stats.valid || 0, invalid: stats.invalid || 0, total: stats.total || 0, rateLimited: !!stats.rateLimited, last429: stats.last429 || null, flaggedForReview: !!stats.flaggedForReview, lastErrorStatus: stats.lastErrorStatus || 0 };
+      const avail = availabilityByProvider[prov];
+      clean[prov] = {
+        valid: stats.valid || 0, invalid: stats.invalid || 0, total: stats.total || 0,
+        rateLimited: !!stats.rateLimited, last429: stats.last429 || null,
+        flaggedForReview: !!stats.flaggedForReview, lastErrorStatus: stats.lastErrorStatus || 0,
+        availability_pct: avail ? Math.round((avail.total / avail.count) * 10) / 10 : null
+      };
     }
     return clean;
   }

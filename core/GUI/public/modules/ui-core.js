@@ -237,16 +237,23 @@ function renderProviderStats() {
     if (provider === 'google_free' && !currentConfig.GOOGLE_FREE_ENABLED) return;
 
     var reqs = providerStats[provider] || { pass: 0, fail: 0 };
-    var api = apiProviderStatus[provider] || { valid: 0, total: 0, rateLimited: false };
+    var api = apiProviderStatus[provider] || { valid: 0, total: 0, rateLimited: false, availability_pct: null };
     var total = reqs.pass + reqs.fail;
     var successRate = total > 0 ? Math.round((reqs.pass / total) * 100) : 100;
     var keyLabel = api.total > 0 ? api.valid + '/' + api.total + ' Keys' : '(Lokal/Kein Key)';
     var limitLabel = api.rateLimited ? '<span style="color:var(--danger)">[429 LIMIT]</span>' : '';
     var statusColor = api.rateLimited ? 'var(--danger)' : (api.total > 0 && api.valid === 0 ? 'var(--warning)' : 'var(--success)');
 
+    // Provider-Uptime aus DB model_task_metrics (availability_pct)
+    var availLabel = '';
+    if (api.availability_pct != null && api.availability_pct !== 100) {
+      var availColor = api.availability_pct >= 90 ? 'var(--success)' : (api.availability_pct >= 70 ? 'var(--warning)' : 'var(--danger)');
+      availLabel = '<span style="color:' + availColor + '; margin-left:6px;">↑' + api.availability_pct + '%</span>';
+    }
+
     html += '<div style="margin-bottom:10px; padding:6px; background: rgba(255,255,255,0.02); border-radius:4px;" title="' + (providerLabels[provider] || 'Provider: ' + provider + ' — ' + keyLabel) + '">' +
       '<div style="display:flex; justify-content:space-between; font-size:0.65rem; margin-bottom:4px;">' +
-        '<span style="font-weight:bold;">' + provider.toUpperCase() + '</span>' +
+        '<span style="font-weight:bold;">' + provider.toUpperCase() + availLabel + '</span>' +
         '<span>' + limitLabel + ' <span style="color:' + statusColor + '">' + keyLabel + '</span></span>' +
       '</div>' +
       '<div style="display:flex; justify-content:space-between; font-size:0.6rem; color:var(--muted);">' +

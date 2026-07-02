@@ -1,5 +1,25 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-02 09:41:04] Dispatch-Routing Score+Verfuegbarkeit statt Fail-Save, Uptime-Tracking last_success_at/last_failure_at/availability_pct, Deep Polish Schwelle >100 statt >0, GUI Provider-Availability Anzeige
+**Narrator:** Vannon | **Model:** mimo-v2.5-pro | **Composite:** `c114j15n4a2p22`
+- 9 Datei(en) geändert.
+
+### [2026-07-02] Dispatch-Routing + Uptime-Tracking + Deep Polish Schwelle + GUI Availability — 4 Fixes
+**Narrator:** Buffy | **Model:** mimo-v2.5-pro | **Composite:** pending
+- **FIX-1: Dispatch-Routing audit/polish IMMER zu openrouter.** Root Cause: `buildRoutePlan()` in router.js sortierte mit harter `isUserPriority` Bool-Variable → konfigurierter Provider ging IMMER an Position 1 egal wie schlecht der DB-Score. `runRoute()` in dispatcher.js lud DB-Metriken nur fuer Translate, nie fuer audit/polish. Fix: (a) `getMetricsSnapshot()` wird jetzt fuer ALLE Stages geladen in dispatcher.js. (b) Harte `isUserPriority` Bool durch `+50` Score-Boost ersetzt in router.js (identisch mit `pickBestFromPool()` Pattern). User-Provider bekommt starken Boost aber kann uebersteuert werden wenn DB-Score dramatisch schlechter ist.
+- **FIX-2: Uptime-Tracking in model_task_metrics.** `recordModelTaskMetric()` in translation-db.js erweitert: SELECT liest jetzt `success_count`, `fail_count`. UPDATE mit CASE WHEN fuer `last_success_at`/`last_failure_at` (Code-Reviewer Bug-Fix: `undefined` ueberschrieb vorher mit NULL). `availability_pct` = Math.round((newSuccessTotal / newCount) * 100 * 10) / 10. INSERT: availability_pct = 100 bei success, 0 bei fail.
+- **FIX-3: Deep Polish Schwelle korrigiert.** Guard wurde in vorheriger Session komplett entfernt (cnt > 0) statt Schwelle einzubauen. Jetzt: `shouldRun = forcePolish || runDeepPolish || pendingCount > 100`. Doppelte dbGet-Query entfernt (nur noch 1 Query vor dem Guard). Kommentar und Code stimmen jetzt ueberein.
+- **FIX-4: GUI Provider-Availability-Anzeige.** `getProviderStatus()` in config-runtime.js laedt jetzt DB-Metriken via `_getMetricsSnapshot()`, berechnet `availability_pct` Durchschnitt pro Provider. `setMetricsSnapshotProvider()` injiziert die DB-Quelle in index.js. `renderProviderStats()` in ui-core.js zeigt `↑XX%` neben Provider-Name. Nur sichtbar wenn !== 100%. Farbkodierung: ≥90% gruen, ≥70% gelb, <70% rot.
+- **dispatcher.js:** getMetricsSnapshot() fuer alle Stages in runRoute()
+- **router.js:** isUserPriority Bool → +50 Score-Boost in buildRoutePlan()
+- **translation-db.js:** recordModelTaskMetric() mit CASE WHEN, availability_pct
+- **translation-phases.js:** Deep Polish Guard: forcePolish || runDeepPolish || pendingCount > 100
+- **config-runtime.js:** setMetricsSnapshotProvider(), availability_pct in getProviderStatus()
+- **index.js:** configRuntime.setMetricsSnapshotProvider()
+- **ui-core.js:** renderProviderStats() mit availability_pct Anzeige
+- **Verifikation:** Syntax 4/4 OK | Jest 13/13 ✅ | Code-Review approved ✅
+- 7 Datei(en) geaendert.
+
 ### [2026-07-02 09:07:55] Provider-Status 8 Fixes: markKeyStatus Sets statt Counter, PREFLIGHT Schwelle 5->15%, Ollama Cloud-URL Maskierung, Argos Cooldown-Bypass + Multi-Pair Detection, RUN_PERMANENT_COOLDOWN 24h->5min, Deep Polish Auto-Start, Schema v9 model_task_metrics availability
 **Narrator:** Ghost | **Model:** mimo-v2.5-pro | **Composite:** `c113j35n8a3p96`
 - 11 Datei(en) geändert.

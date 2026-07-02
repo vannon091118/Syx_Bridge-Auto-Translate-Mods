@@ -1,1 +1,9 @@
-Architektur-Doku-Audit nach den PREFLIGHT-Fixes und Player2-Entfernung von Devin und Squizzle. Neun BROKEN-Inkonsistenzen behoben: AGENTS.md Sektion 13 Plugin-Schicht von 16 auf 18 GameAdapter-Methoden und von 12 auf 13 GamePlugin-Methoden, SongsOfSyxPlugin von 377 auf 573 LOC mit 36 Contract-Methoden, RimWorldPlugin auf 229 LOC mit 15 Stubs, Plugin-Boundary von 84 auf 92 Checks. GUI-Server auf 187 plus 403 LOC verteilt, GUI-Client auf 96 LOC plus sechs Module. FCM-Ranking-Referenzen aus GUI und Translation INDEX entfernt. Root und Archive AGENTS.md synchronisiert.
+Drei Bugs im Routing und einer in der Anzeige.
+
+In router.js sortierte buildRoutePlan() mit harter Bool-Variable statt Score — audit und polish gingen IMMER zum konfigurierten Provider. dispatcher.js lud Metriken nur fuer Translate. Fix: plus-fuenfzig Score-Boost fuer alle Stages, getMetricsSnapshot() global.
+
+recordModelTaskMetric() in translation-db.js schrieb nie in die Uptime-Spalten. SELECT erweitert, UPDATE mit CASE WHEN fuer Timestamps, availability_pct als gerundeter Prozentsatz.
+
+translation-phases.js Guard war entfernt statt auf hundert gesetzt. Korrigiert, doppelte dbGet entfernt.
+
+config-runtime.js laedt jetzt Metriken fuer availability_pct pro Provider. index.js injiziert die Quelle. ui-core.js zeigt Prozent-Label mit Farbkodierung neben dem Provider-Namen.

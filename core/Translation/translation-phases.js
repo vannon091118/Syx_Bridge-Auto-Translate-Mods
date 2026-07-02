@@ -536,14 +536,17 @@ function createTranslationPhases(deps) {
     // Auto-Start bei >100 pending (echter DB-Backlog) ODER wenn explizit gewünscht.
     // Kleine Mengen (<100) werden beim nächsten expliziten Polish-Run mitgenommen.
     // Verhindert dass grosse Mod-Updates den Deep Polish ewig blockieren.
+    const deepPolishCount = await dbGet(
+      'SELECT COUNT(*) as cnt FROM translations WHERE target_lang = ? AND requires_deep_polish = 1 AND polish_status = ?',
+      [config.TARGET_LANG, 'pending']
+    );
+    const pendingCount = deepPolishCount ? deepPolishCount.cnt : 0;
+    const shouldRun = _ctx.options.forcePolish || _ctx.options.runDeepPolish || pendingCount > 100;
+    if (!shouldRun) return;
 
     try {
-      const deepPolishCount = await dbGet(
-        'SELECT COUNT(*) as cnt FROM translations WHERE target_lang = ? AND requires_deep_polish = 1 AND polish_status = ?',
-        [config.TARGET_LANG, 'pending']
-      );
-      if (deepPolishCount && deepPolishCount.cnt > 0) {
-        console.log(`[DEEP-POLISH] ${deepPolishCount.cnt} Eintraege warten auf Deep Polish. Starte automatisch...`);
+      if (pendingCount > 0) {
+        console.log(`[DEEP-POLISH] ${pendingCount} Eintraege warten auf Deep Polish. Starte automatisch...`);
         // BU-019: consecutiveGrammarFailuresRef Reset entfernt —
         // fixGrammarBatch() managed seinen eigenen Zähler jetzt pro Aufrufkette.
         await runDeepPolishBatch(config.TARGET_LANG);

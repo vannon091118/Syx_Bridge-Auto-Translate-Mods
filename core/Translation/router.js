@@ -552,19 +552,24 @@ class Router {
       });
     }
 
-    // ── 4. Sort: healthy → user-priority → DB-quality → cheapest fallback ───
-    // Item 0d: Dynamische Sortierung. Wenn DB-Metriken verfügbar sind, wird
-    // avg_quality aus model_task_metrics als primäres Sortierkriterium genutzt.
-    // Ohne Metriken fällt die Sortierung auf costClass zurück (wie vorher).
+    // ── 4. Sort: healthy → DB-quality (+ User-Boost) → cheapest fallback ───
+    // Dynamische Sortierung: ALLE Stages (audit/polish/translate) nutzen
+    // getDynamicScore() aus model_task_metrics. User-konfigurierter Provider
+    // bekommt +50 Boost (wie pickBestFromPool) — stark aber übersteuerbar
+    // wenn DB-Score dramatisch schlechter ist.
+    // Vorher: isUserPriority als harte Bool-Variable → audit ging IMMER zum
+    // konfigurierten Provider egal wie schlecht der Score war.
     const metrics = this._metricsSnapshot;
     return plan.sort((a, b) => {
-      if (a.isHealthy    !== b.isHealthy)    return a.isHealthy    ? -1 : 1;
-      if (a.isUserPriority !== b.isUserPriority) return a.isUserPriority ? -1 : 1;
-      // Dynamische DB-Qualität (wenn Metriken verfügbar)
-      const scoreA = getDynamicScore(a.provider, a.model, role, metrics);
-      const scoreB = getDynamicScore(b.provider, b.model, role, metrics);
+      // 1. Verfügbarkeit ist absoluter König
+      if (a.isHealthy !== b.isHealthy) return a.isHealthy ? -1 : 1;
+      // 2. DB-Score + User-Preference-Boost
+      let scoreA = getDynamicScore(a.provider, a.model, role, metrics);
+      let scoreB = getDynamicScore(b.provider, b.model, role, metrics);
+      if (a.isUserPriority) scoreA += 50;
+      if (b.isUserPriority) scoreB += 50;
       if (scoreA !== scoreB) return scoreB - scoreA;
-      // Fallback: Cost-Klasse
+      // 3. Fallback: Cost-Klasse
       return a.costClass - b.costClass;
     });
   }

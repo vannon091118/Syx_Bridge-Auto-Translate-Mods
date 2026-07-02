@@ -193,6 +193,7 @@ const routingEngine = new Router(CONFIG, {
   isArgosInstalled: () => isArgosInstalled()
 });
 configRuntime.setRouter(routingEngine);
+configRuntime.setMetricsSnapshotProvider(() => dbManager.getMetricsSnapshot());
 
 // Initialization
 setupLogging();

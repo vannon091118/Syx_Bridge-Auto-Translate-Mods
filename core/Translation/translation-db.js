@@ -446,30 +446,41 @@ function createTranslationDb(options) {
   async function recordModelTaskMetric(provider, model, taskType, qualityScore, targetLang) {
     try {
       const existing = await dbGet(
-        'SELECT avg_quality, total_calls FROM model_task_metrics WHERE model = ? AND provider = ? AND task_type = ? AND target_lang = ?',
+        'SELECT avg_quality, total_calls, success_count, fail_count FROM model_task_metrics WHERE model = ? AND provider = ? AND task_type = ? AND target_lang = ?',
         [model, provider, taskType, targetLang]
       );
       const isSuccess = (qualityScore || 0) >= 70 ? 1 : 0;
       const isFail = (qualityScore || 0) < 70 ? 1 : 0;
+      const timestamp = new Date().toISOString();
 
       if (existing) {
         const oldCount = existing.total_calls || 0;
         const oldAvg = existing.avg_quality || 0;
+        const oldSuccess = existing.success_count || 0;
         const newCount = oldCount + 1;
         const newAvg = (oldAvg * oldCount + qualityScore) / newCount;
+        const newSuccessTotal = oldSuccess + isSuccess;
+        const availabilityPct = Math.round((newSuccessTotal / newCount) * 100 * 10) / 10;
         await dbRun(
           `UPDATE model_task_metrics SET
              avg_quality = ?, success_count = success_count + ?,
              fail_count = fail_count + ?, total_calls = total_calls + 1,
-             last_used_at = CURRENT_TIMESTAMP
+             last_used_at = CURRENT_TIMESTAMP,
+             last_success_at = CASE WHEN ? = 1 THEN ? ELSE last_success_at END,
+             last_failure_at = CASE WHEN ? = 1 THEN ? ELSE last_failure_at END,
+             availability_pct = ?
            WHERE model = ? AND provider = ? AND task_type = ? AND target_lang = ?`,
-          [Math.round(newAvg), isSuccess, isFail, model, provider, taskType, targetLang]
+          [Math.round(newAvg), isSuccess, isFail,
+           isSuccess, timestamp, isFail, timestamp, availabilityPct,
+           model, provider, taskType, targetLang]
         );
       } else {
+        const availabilityPct = isSuccess ? 100.0 : 0.0;
         await dbRun(
-          `INSERT INTO model_task_metrics (model, provider, task_type, target_lang, avg_quality, success_count, fail_count, total_calls, last_used_at)
-           VALUES (?, ?, ?, ?, ?, ?, ?, 1, CURRENT_TIMESTAMP)`,
-          [model, provider, taskType, targetLang, qualityScore, isSuccess, isFail]
+          `INSERT INTO model_task_metrics (model, provider, task_type, target_lang, avg_quality, success_count, fail_count, total_calls, last_used_at, last_success_at, last_failure_at, availability_pct)
+           VALUES (?, ?, ?, ?, ?, ?, ?, 1, CURRENT_TIMESTAMP, ?, ?, ?)`,
+          [model, provider, taskType, targetLang, qualityScore, isSuccess, isFail,
+           isSuccess ? timestamp : null, isFail ? timestamp : null, availabilityPct]
         );
       }
     } catch (e) {

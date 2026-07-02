@@ -4995,5 +4995,45 @@
         "file": "core/scripts/check_argos.js"
       }
     ]
+  },
+  {
+    "p_id": "p119",
+    "id": "plot-2026-07-02T09:42:54",
+    "timestamp": "2026-07-02 09:42:54",
+    "summary": "Dispatch-Routing Score+Verfuegbarkeit statt Fail-Save, Uptime-Tracking last_success_at/last_failure_at/availability_pct, Deep Polish Schwelle >100 statt >0, GUI Provider-Availability Anzeige",
+    "narrator": "Vannon",
+    "model_id": "mimo-v2.5-pro",
+    "composite": "c114j15n4a2p22",
+    "ref_to": "plot-2026-07-02T09:08:39",
+    "prev_narrator": "Ghost",
+    "data_changes": [
+      {
+        "file": "CHANGELOG.md"
+      },
+      {
+        "file": "core/.body_text.txt"
+      },
+      {
+        "file": "core/GUI/public/modules/ui-core.js"
+      },
+      {
+        "file": "core/Translation/config/config-runtime.js"
+      },
+      {
+        "file": "core/Translation/dispatcher.js"
+      },
+      {
+        "file": "core/Translation/router.js"
+      },
+      {
+        "file": "core/Translation/translation-db.js"
+      },
+      {
+        "file": "core/Translation/translation-phases.js"
+      },
+      {
+        "file": "core/index.js"
+      }
+    ]
   }
 ]
