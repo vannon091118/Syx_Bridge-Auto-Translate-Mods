@@ -17,9 +17,9 @@
 const fs = require('fs');
 const path = require('path');
 
-const ROOT = path.join(__dirname, '..');
+const CORE_DIR = path.join(__dirname, '..');
 const DB_SRC = path.join(__dirname, 'translations.db');
-const DBOLD_DIR = path.join(ROOT, 'archive', 'dbold');
+const DBOLD_DIR = path.join(CORE_DIR, 'archive', 'dbold');
 const TREND_REPORT = path.join(DBOLD_DIR, 'DB_TREND_REPORT.md');
 
 // ── CLI (only when run directly, not when required) ────────────────────────
@@ -119,7 +119,7 @@ BEISPIELE:
         const { execSync } = require('child_process');
         const queryScript = path.join(__dirname, 'db_query.js');
         const raw = execSync(`node "${queryScript}" --report full`, {
-          cwd: ROOT, timeout: 10000, encoding: 'utf8',
+          cwd: CORE_DIR, timeout: 10000, encoding: 'utf8',
           stdio: ['ignore', 'pipe', 'pipe'],
           ...(process.platform === 'win32' ? { windowsHide: true, creationFlags: 0x08000000 } : {})
         });
@@ -159,7 +159,7 @@ BEISPIELE:
       const { execSync } = require('child_process');
       const queryScript = path.join(__dirname, 'db_query.js');
       const raw = execSync(`node "${queryScript}" --report full`, {
-        cwd: ROOT,
+        cwd: CORE_DIR,
         timeout: 10000, encoding: 'utf8',
         stdio: ['ignore', 'pipe', 'pipe'],
         ...(process.platform === 'win32' ? { windowsHide: true, creationFlags: 0x08000000 } : {})

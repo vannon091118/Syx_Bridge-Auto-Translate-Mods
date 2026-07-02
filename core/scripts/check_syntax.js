@@ -173,7 +173,7 @@ function checkGuiUXContract(coreDir) {
 
 // ── CLI (BU-030: require.main guard) ──────────────────────────────────
 if (require.main === module) {
-  const coreDir = process.cwd();
+  const coreDir = path.join(__dirname, '..');
   const result = checkSyntax(coreDir);
   const domResult = checkGuiDomContract(coreDir);
   const uxResult = checkGuiUXContract(coreDir);

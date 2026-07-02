@@ -23,8 +23,8 @@ const fs = require('fs');
 const path = require('path');
 const axios = require('axios');
 
-const ROOT = path.join(__dirname, '..');
-const ENV_PATH = path.join(ROOT, '.env');
+const CORE_DIR = path.join(__dirname, '..');
+const ENV_PATH = path.join(CORE_DIR, '.env');
 const { maskSecret } = require('./config/config-keys');
 
 // ── CLI ─────────────────────────────────────────────────────────────────────

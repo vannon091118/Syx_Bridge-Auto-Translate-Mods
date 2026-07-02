@@ -35,12 +35,12 @@
 const fs = require('fs');
 const path = require('path');
 
-const ROOT = path.join(__dirname, '..');
-const REPO_ROOT = path.join(ROOT, '..');
-const DEFAULT_MATRIX_PATH = path.join(ROOT, 'archive', 'docs', 'FOREIGN_MACHINE_PROBABILITY_2026-06-21.md');
-const DEFAULT_WEIGHTS_PATH = path.join(ROOT, 'data', 'population_weights.json');
-const CURRENT_SCORE_JSON = path.join(ROOT, 'data', 'current_score.json');
-const HISTORY_MD = path.join(ROOT, 'archive', 'docs', 'RUNTIME_SCORE_HISTORY.md');
+const CORE_DIR = path.join(__dirname, '..');
+const REPO_ROOT = path.join(CORE_DIR, '..');
+const DEFAULT_MATRIX_PATH = path.join(CORE_DIR, 'archive', 'docs', 'FOREIGN_MACHINE_PROBABILITY_2026-06-21.md');
+const DEFAULT_WEIGHTS_PATH = path.join(CORE_DIR, 'data', 'population_weights.json');
+const CURRENT_SCORE_JSON = path.join(CORE_DIR, 'data', 'current_score.json');
+const HISTORY_MD = path.join(CORE_DIR, 'archive', 'docs', 'RUNTIME_SCORE_HISTORY.md');
 const EPSILON = 1e-9;
 
 // ── Inline Fallback Matrix (kanonische Werte aus FOREIGN_MACHINE_PROBABILITY_2026-06-21.md §2) ──

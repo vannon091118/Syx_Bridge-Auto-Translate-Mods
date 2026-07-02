@@ -48,12 +48,12 @@ const { execSync } = require('child_process');
 const fs = require('fs');
 const path = require('path');
 const os = require('os');
-const ROOT = path.join(__dirname, '..');
-const REPO_ROOT = path.join(ROOT, '..');
+const CORE_DIR = path.join(__dirname, '..');
+const REPO_ROOT = path.join(CORE_DIR, '..');
 const TEST_MODS_DIR = path.join(REPO_ROOT, 'test_mods');
-const DB_JSON_OUT_DIR = path.join(ROOT, 'archive', 'dbold');
-const MD_OUT_DIR = path.join(ROOT, 'archive', 'docs');
-const PROBE_SCRIPT = path.join(ROOT, 'tests', 'plugin-boundary-contract.js');
+const DB_JSON_OUT_DIR = path.join(CORE_DIR, 'archive', 'dbold');
+const MD_OUT_DIR = path.join(CORE_DIR, 'archive', 'docs');
+const PROBE_SCRIPT = path.join(CORE_DIR, 'tests', 'plugin-boundary-contract.js');
 
 // ── CLI ─────────────────────────────────────────────────────────────────────
 const args = process.argv.slice(2);

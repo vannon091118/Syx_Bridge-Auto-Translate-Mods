@@ -13,8 +13,8 @@ const fs = require('fs');
 const fsp = require('fs').promises;
 const path = require('path');
 
-const ENV_PATH = path.join(process.cwd(), '.env');
-const BACKUP_PATH = path.join(process.cwd(), '.env.e2e-p5-backup');
+const ENV_PATH = path.join(__dirname, '..', '.env');
+const BACKUP_PATH = path.join(__dirname, '..', '.env.e2e-p5-backup');
 // Hoisted to module scope so the IIFE `finally` safety-net can also handle
 // the "user had no .env originally" cleanup case (would otherwise be a
 // ReferenceError because main()'s `const userEnvExisted` is block-scoped).

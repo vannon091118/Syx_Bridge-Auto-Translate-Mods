@@ -394,7 +394,7 @@ function registerRoutes(server) {
 
     // ── 15. Runtime Score ─────────────────────────────────────────────
     if (url.pathname === '/api/runtime-score' && req.method === 'GET') {
-      const scorePath = path.join(__dirname, '..', '..', 'data', 'current_score.json');
+      const scorePath = path.join(__dirname, '..', 'data', 'current_score.json');
       try {
         if (fs.existsSync(scorePath)) {
           const data = JSON.parse(fs.readFileSync(scorePath, 'utf-8'));
