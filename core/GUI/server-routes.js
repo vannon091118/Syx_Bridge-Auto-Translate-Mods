@@ -35,6 +35,13 @@ function registerRoutes(server) {
     if (req.method === 'GET' && (url.pathname === '/' || url.pathname.startsWith('/public/'))) {
       let filePath = url.pathname === '/' ? 'index.html' : url.pathname.replace('/public/', '');
       const fullPath = path.join(__dirname, 'public', filePath);
+      const publicRoot = path.join(__dirname, 'public');
+      const relative = path.relative(publicRoot, fullPath);
+      if (relative.startsWith('..') || path.isAbsolute(relative)) {
+        res.writeHead(403, { 'Content-Type': 'text/plain' });
+        res.end('Forbidden');
+        return;
+      }
 
       if (fs.existsSync(fullPath)) {
         const ext = path.extname(fullPath);
@@ -238,6 +245,17 @@ function registerRoutes(server) {
             res.end(JSON.stringify({ success }));
           });
         } catch (e) { res.writeHead(400); res.end(); }
+      });
+      return;
+    }
+    if (url.pathname === '/api/db/stats' && req.method === 'GET') {
+      const mode = url.searchParams.get('mode') || 'live';
+      let handled = false;
+      server.emit('db-stats', mode, (stats) => {
+        if (handled) return;
+        handled = true;
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify(stats));
       });
       return;
     }

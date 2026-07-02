@@ -1,6 +1,6 @@
 const fs = require('fs');
 const { getGateCounter, createGateCounter, resetGateCounter } = require('./gate-counter');
-const { isDryRun, getGateCounterOpts } = require('./config/config-runtime');
+const { _isDryRun, getGateCounterOpts } = require('./config/config-runtime');
 
 /**
  * BU-004: File-based mutex for the backup-creation critical section.
@@ -315,7 +315,7 @@ function createRuntimeOps(options) {
     const shieldMap = (translations && translations.__shieldResults) || null;
     let shieldStats = { totalTokens: 0, totalReplaced: 0, totalUnrestored: 0, stringsWithLoss: 0 };
     if (shieldMap && shieldMap.size > 0) {
-      for (const [source, sr] of shieldMap) {
+      for (const [_source, sr] of shieldMap) {
         const t = sr.totalTokens || 0;
         const r = sr.replacedCount || 0;
         shieldStats.totalTokens += t;
@@ -431,10 +431,29 @@ function createRuntimeOps(options) {
         const normalizedModDir = path.resolve(modDir).toLowerCase() + path.sep;
         const normalizedGameRoot = path.resolve(config.GAME_MOD_ROOT).toLowerCase() + path.sep;
         if (!normalizedModDir.startsWith(normalizedGameRoot)) {
-          const appDataDest = path.join(config.GAME_MOD_ROOT, path.basename(modDir));
-          console.log(`[NATIVE] Kopiere gesamte Mod ins AppData-Verzeichnis: ${appDataDest}`);
-          await fsp.cp(stagingPath, appDataDest, { recursive: true, force: true });
-          console.log('[NATIVE] Mod-Kopie in AppData abgeschlossen.');
+          const modBasename = path.basename(modDir);
+          if (!modBasename || modBasename === '.' || modBasename === '..') {
+            console.log('[NATIVE] Ungueltiger Mod-Name, ueberspringe AppData-Kopie.');
+          } else {
+            const appDataDest = path.join(config.GAME_MOD_ROOT, modBasename);
+            const resolvedDest = path.resolve(appDataDest);
+            const resolvedGameRoot = path.resolve(config.GAME_MOD_ROOT);
+            if (!resolvedDest.startsWith(resolvedGameRoot + path.sep) && resolvedDest !== resolvedGameRoot) {
+              console.log('[NATIVE] AppData-Ziel ausserhalb von GAME_MOD_ROOT, ueberspringe.');
+            } else {
+              try {
+                await fsp.access(resolvedDest);
+                const backupDest = resolvedDest + '.bak-' + Date.now();
+                console.log(`[NATIVE] Backup vor Ueberschreiben: ${backupDest}`);
+                await fsp.cp(resolvedDest, backupDest, { recursive: true });
+              } catch (e) {
+                if (e.code !== 'ENOENT') throw e;
+              }
+              console.log(`[NATIVE] Kopiere gesamte Mod ins AppData-Verzeichnis: ${resolvedDest}`);
+              await fsp.cp(stagingPath, resolvedDest, { recursive: true, force: true });
+              console.log('[NATIVE] Mod-Kopie in AppData abgeschlossen.');
+            }
+          }
         }
         console.log(`[NATIVE] ${stagingEntries.length} Dateien ins AppData-Verzeichnis kopiert.`);
       }

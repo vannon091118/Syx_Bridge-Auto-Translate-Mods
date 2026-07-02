@@ -1192,6 +1192,33 @@
       "narrator": "Argos",
       "model_id": "mimo-v2.5-pro",
       "date": "2026-07-02 12:52:31"
+    },
+    {
+      "seq": 138,
+      "hash": "af0e57f",
+      "composite": "c138j62n2a4p115",
+      "mood": "erschöpft",
+      "narrator": "Basher",
+      "model_id": "deepseek-v4-pro",
+      "date": "2026-07-02 14:51:00"
+    },
+    {
+      "seq": 139,
+      "hash": "af0e57f",
+      "composite": "c139j6n5a4p65",
+      "mood": "müde-zufrieden",
+      "narrator": "Squizzle",
+      "model_id": "deepseek-v4-pro",
+      "date": "2026-07-02 14:59:08"
+    },
+    {
+      "seq": 140,
+      "hash": "af0e57f",
+      "composite": "c140j25n8a3p45",
+      "mood": "neugierig",
+      "narrator": "Ghost",
+      "model_id": "deepseek-v4-pro",
+      "date": "2026-07-02 15:00:11"
     }
   ]
 }

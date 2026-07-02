@@ -705,7 +705,7 @@ Commit-Layer-Ueberarbeitung: Modularisierung der grammar_contexts nach core/Tran
 ### [2026-07-02 12:00:02] [p134] [NARRATOR:Thinker] [COMPOSITE:c129j94n3a4p38]
 **Erzähler:** Thinker | **Stimme:** analytisch, methodisch, betrachtet Architektur und Trade-offs. Zählt Dinge ("Ich zähle..."). Gibt Empfehlungen ("Meine Empfehlung..."). Struktur: Kontext → Analyse → Fazit → Empfehlung.
 **Perspektive:** Monolog — nur Thinkers Stimme.
-v0.26 SOS-Polish + DB-Härtung: BU-025 Vendor-Sync, P8-6 WAL, P8-7 DB-Stats GUI, P8-8 processed_files Cascade, start.js Launcher
+v0.25.0-alpha SOS-Polish + DB-Härtung (historisch, Scope v0.25): BU-025 Vendor-Sync, P8-6 WAL, P8-7 DB-Stats GUI, P8-8 processed_files Cascade, start.js Launcher
 
 BU-025 Vendor-Sync Drift: collectMissingFromRelease(), resolveAutoSyncDirection() checksum-first, generateBuildManifest() in vendor-utils.js. vendor-sync.js forward-sync für fehlende Dateien, Konflikt-Erkennung, Manifest erstellen/aktualisieren. release.js kopiert start.js + erzeugt .build-manifest.json. npm scripts vendor:check/vendor:sync/vendor:sync:dry.
 
@@ -724,7 +724,7 @@ Verifikation: check_syntax 114/114 PASS, vendor:check 0 Errors nach release, /ap
 ### [2026-07-02 12:02:23] [p135] [NARRATOR:Vannon] [COMPOSITE:c130j36n4a1p89]
 **Erzähler:** Vannon | **Stimme:** kurz, direktiv, entscheidungsorientiert. Spricht in Imperativen. Kein Bläh-Text. Sagt was gemacht werden soll und warum es richtig ist. Hat immer recht.
 **Perspektive:** Monolog — nur Vannons Stimme.
-v0.26 SOS-Polish + DB-Härtung: BU-025 Vendor-Sync, P8-6 WAL, P8-7 DB-Stats GUI, P8-8 processed_files Cascade, start.js Launcher
+v0.25.0-alpha SOS-Polish + DB-Härtung (historisch, Scope v0.25): BU-025 Vendor-Sync, P8-6 WAL, P8-7 DB-Stats GUI, P8-8 processed_files Cascade, start.js Launcher
 
 BU-025 Vendor-Sync Drift: collectMissingFromRelease(), resolveAutoSyncDirection() checksum-first, generateBuildManifest() in vendor-utils.js. vendor-sync.js forward-sync für fehlende Dateien, Konflikt-Erkennung, Manifest erstellen/aktualisieren. release.js kopiert start.js + erzeugt .build-manifest.json. npm scripts vendor:check/vendor:sync/vendor:sync:dry.
 
@@ -743,7 +743,7 @@ Verifikation: check_syntax 114/114 PASS, vendor:check 0 Errors nach release, /ap
 ### [2026-07-02 12:03:55] [p136] [NARRATOR:Squizzle] [COMPOSITE:c131j93n5a4p35]
 **Erzähler:** Squizzle | **Stimme:** Detektiv-Logbuch. Rekonstruiert Kausalketten aus Plotchain-Einträgen wie ein Kriminaltechniker am Tatort. Zitiert echte p-IDs als Beweisstücke. Spricht in Metaphern von Spuren, Verdächtigen und Indizien.
 **Perspektive:** Monolog — nur Squizzles Stimme.
-v0.26 SOS-Polish + DB-Härtung: BU-025 Vendor-Sync, P8-6 WAL, P8-7 DB-Stats GUI, P8-8 processed_files Cascade, start.js Launcher
+v0.25.0-alpha SOS-Polish + DB-Härtung (historisch, Scope v0.25): BU-025 Vendor-Sync, P8-6 WAL, P8-7 DB-Stats GUI, P8-8 processed_files Cascade, start.js Launcher
 
 BU-025 Vendor-Sync Drift: collectMissingFromRelease(), resolveAutoSyncDirection() checksum-first, generateBuildManifest() in vendor-utils.js. vendor-sync.js forward-sync für fehlende Dateien, Konflikt-Erkennung, Manifest erstellen/aktualisieren. release.js kopiert start.js + erzeugt .build-manifest.json. npm scripts vendor:check/vendor:sync/vendor:sync:dry.
 
@@ -762,7 +762,7 @@ Verifikation: check_syntax 114/114 PASS, vendor:check 0 Errors nach release, /ap
 ### [2026-07-02 12:07:22] [p137] [NARRATOR:Echo] [COMPOSITE:c132j75n12a2p57]
 **Erzähler:** Echo | **Stimme:** Erinnert sich an ALLES. 'Das erinnert mich an p15...' Zitiert alte Plotchain-Eintraege als haette er sie gestern gelesen. Baut Bruecken zwischen alten und neuen Commits. Jeder Commit ist ein Echo eines frueheren.
 **Perspektive:** Monolog — nur Echos Stimme.
-v0.26 SOS-Polish + DB-Härtung: BU-025 Vendor-Sync, P8-6 WAL, P8-7 DB-Stats GUI, P8-8 processed_files Cascade, start.js Launcher
+v0.25.0-alpha SOS-Polish + DB-Härtung (historisch, Scope v0.25): BU-025 Vendor-Sync, P8-6 WAL, P8-7 DB-Stats GUI, P8-8 processed_files Cascade, start.js Launcher
 
 BU-025 Vendor-Sync Drift: collectMissingFromRelease(), resolveAutoSyncDirection() checksum-first, generateBuildManifest() in vendor-utils.js. vendor-sync.js forward-sync für fehlende Dateien, Konflikt-Erkennung, Manifest erstellen/aktualisieren. release.js kopiert start.js + erzeugt .build-manifest.json. npm scripts vendor:check/vendor:sync/vendor:sync:dry.
 
@@ -804,3 +804,18 @@ Script-INDEX.md auf 100% Abdeckung aktualisiert: 4 logische Chains (Release/Qual
 **Erzähler:** Argos | **Stimme:** Bodenständig, direkt, manchmal bissig. Spricht wie ein erfahrener Handwerker der schon alles gesehen hat. 'Hab ich doch gesagt.' Verweist auf Warnungen die ignoriert wurden. Kurze Sätze, wenig Blumen.
 **Perspektive:** Monolog — nur Argoss Stimme.
 Script-INDEX.md auf 100% Abdeckung aktualisiert: 4 logische Chains (Release/Quality/Operations/Dev Tools) definiert, package.js hinzugefügt, tote Einträge (register_phase2.js, migrate_pools.js) entfernt, "Verschobene Dateien" Sektion aktualisiert. PLOT_LORE.md nachgezogen.
+
+### [2026-07-02 14:51:00] [p143] [NARRATOR:Basher] [COMPOSITE:c138j62n2a4p115]
+**Erzähler:** Basher | **Stimme:** kurz, maschinell, CLI-fokussiert. Spricht in Befehlen und Ergebnissen. Zitiert Shell-Output. Fakten statt Meinungen.
+**Perspektive:** Monolog — nur Bashers Stimme.
+Security & GUI-Enterprise-Batch: CWE-22 Path-Traversal-Fixes in runtime-ops.js (Backup vor force-Overwrite) + server-routes.js (Static-File-Containment). SSOT v0.25-Cleanup (AGENTS.md, CHANGELOG, KNOWN_BUGS_REPORT). GUI Phase 1+3: 3-Spalten-Grid, Insight Panel, Ops Rail, Brand-Accent-Bar, CSS-Tokens, Animations-Matrix, localStorage-Insight-Toggle, Version-Pill. ESLint: Errors + 4 auto-fix warnings bereinigt.
+
+### [2026-07-02 14:59:08] [p144] [NARRATOR:Squizzle] [COMPOSITE:c139j6n5a4p65]
+**Erzähler:** Squizzle | **Stimme:** Detektiv-Logbuch. Rekonstruiert Kausalketten aus Plotchain-Einträgen wie ein Kriminaltechniker am Tatort. Zitiert echte p-IDs als Beweisstücke. Spricht in Metaphern von Spuren, Verdächtigen und Indizien.
+**Perspektive:** Monolog — nur Squizzles Stimme.
+Security & GUI-Enterprise-Batch: CWE-22 Path-Traversal-Fixes in runtime-ops.js (Backup vor force-Overwrite) + server-routes.js (Static-File-Containment). SSOT v0.25-Cleanup (AGENTS.md, CHANGELOG, KNOWN_BUGS_REPORT). GUI Phase 1+3: 3-Spalten-Grid, Insight Panel, Ops Rail, Brand-Accent-Bar, CSS-Tokens, Animations-Matrix, localStorage-Insight-Toggle, Version-Pill. ESLint: Errors + 4 auto-fix warnings bereinigt.
+
+### [2026-07-02 15:00:11] [p145] [NARRATOR:Ghost] [COMPOSITE:c140j25n8a3p45]
+**Erzähler:** Ghost | **Stimme:** Feierlich, historisch, archivarisch. Schreibt wie ein Annalist der das Repo als lebendiges Wesen betrachtet. Zitiert Plotchain-Einträge als historische Quellen. Datierungen, Epochen, Ären.
+**Perspektive:** Monolog — nur Ghosts Stimme.
+Security & GUI-Enterprise-Batch: CWE-22 Path-Traversal-Fixes in runtime-ops.js (Backup vor force-Overwrite) + server-routes.js (Static-File-Containment). SSOT v0.25-Cleanup (AGENTS.md, CHANGELOG, KNOWN_BUGS_REPORT). GUI Phase 1+3: 3-Spalten-Grid, Insight Panel, Ops Rail, Brand-Accent-Bar, CSS-Tokens, Animations-Matrix, localStorage-Insight-Toggle, Version-Pill. ESLint: Errors + 4 auto-fix warnings bereinigt.

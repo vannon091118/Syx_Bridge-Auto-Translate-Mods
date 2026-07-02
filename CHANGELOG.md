@@ -1,5 +1,17 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-02 15:00:11] Security fixes: CWE-22 path traversal containment in runtime-ops.js AppData copy + automatic backup before force overwrite; path traversal containment in server-routes.js static file serving; ESLint no-useless-escape fix in core/commit-layer/commit_lore/utils.js; narrative context updated in core/.body_text.txt
+**Narrator:** Ghost | **Model:** deepseek-v4-pro | **Composite:** `c140j25n8a3p45`
+- 8 Datei(en) geändert.
+
+### [2026-07-02 14:59:08] Security fixes: CWE-22 path traversal containment in runtime-ops.js AppData copy + automatic backup before force overwrite; path traversal containment in server-routes.js static file serving; ESLint no-useless-escape fix in utils.js
+**Narrator:** Squizzle | **Model:** deepseek-v4-pro | **Composite:** `c139j6n5a4p65`
+- 8 Datei(en) geändert.
+
+### [2026-07-02 14:51:00] Security fixes: CWE-22 path traversal containment in runtime-ops.js AppData copy + automatic backup before force overwrite; path traversal containment in server-routes.js static file serving; ESLint no-useless-escape fix in utils.js
+**Narrator:** Basher | **Model:** deepseek-v4-pro | **Composite:** `c138j62n2a4p115`
+- 4 Datei(en) geändert.
+
 ### [2026-07-02 12:52:31] Script-INDEX.md aktualisiert, PLOT_LORE+Chain nachgezogen, HANDSHAKE+PLAN synchronisiert
 **Narrator:** Argos | **Model:** mimo-v2.5-pro | **Composite:** `c137j3n7a2p75`
 - 7 Datei(en) geändert.
@@ -302,7 +314,7 @@
 ### [2026-07-02] MAX-EFFORT-Priorisierung: PLAN.md restrukturiert (P4-P10 → 3 Phasen) + Doku konsolidiert
 **Narrator:** TBD | **Model:** deepseek-v4-pro | **Composite:** `tbd`
 - **PLAN.md:** P4-P10 (7 Phasen, 72.5h) → 3 klare Phasen mit Prioritätsmatrix: DB-HÄRTUNG (P8-1/2/6/7/8, 8h), SOS-POLISH (BU-025, 3h), RIMWORLD (19 Tasks, 16h). P9 Hardening (~25h) + P10 Runtime (~15h) → Backlog.
-- **ROADMAP.md:** v0.26 Scope auf Top-Prioritäten fokussiert.
+- **ROADMAP.md:** v0.25 Scope auf Top-Prioritäten fokussiert.
 - **LIVE_INDEX.md:** 13 Pläne → 3 aktive + 10 Backlog.
 - **HANDSHAKE.md:** Session-Kontext aktualisiert.
 - 4 Datei(en) geändert.
@@ -357,18 +369,18 @@
 **Narrator:** Squizzle | **Model:** deepseek-v4-pro | **Composite:** `c81j65n5a1p20`
 - 62 Datei(en) geändert.
 
-### [2026-07-02] API-Kosten-Optimierung & Pipeline-Bereinigung — v0.26.0-alpha
+### [2026-07-02] API-Kosten-Optimierung & Pipeline-Bereinigung — v0.25.0-alpha (historisch, Scope v0.25)
 **Narrator:** Argos | **Model:** Gemini 3.5 Flash (Medium) | **Composite:** `c73j32n14a4p11`
 - **Cost-Saving (translation-phases.js):** Frisch übersetzte Texte (`isFresh`) werden in `qaPhase` nur noch dann zur Korrektur zugelassen, wenn sie auch wirklich als `flagged` markiert wurden. Dies verhindert unnötige, teure LLM-Audits für bereits fehlerfreie Übersetzungen im selben Durchlauf.
 - **Deep-Polish-Auto-Trigger entkoppelt (translation-phases.js):** Die `deepPolishPhase` startet den datenbankweiten Reparatur-Batch nur noch bei expliziter Anforderung (`ctx.options.runDeepPolish === true` oder `ctx.options.forcePolish === true`), anstatt bei jedem Mod-Translation-Run unaufgefordert API-Kosten für Altlasten zu generieren.
 - 1 Datei(en) geändert.
 
-### [2026-07-02] GUI-Rework Polish & Debug — v0.26.0-alpha
+### [2026-07-02] GUI-Rework Polish & Debug — v0.25.0-alpha (historisch, Scope v0.25)
 **Narrator:** Flux | **Model:** Gemini 3.5 Flash | **Composite:** `c73j32n13a4p10`
 - **BE-01 Action Normalisierung (server-routes.js):** Action-Handler normalisiert nun Hyphen zu Underscores (z.B. `kill-all` -> `kill_all`), um Konsistenz zwischen API-Routen und Event-Emitter zu wahren.
 - **B-01 Tab-Override entfernt (ui-core.js):** Center View Toggle logic in `tick()` entfernt, um Kollisionen mit dem CSS-Tab-System zu verhindern.
 - **B-02 Settings-Panel (app.js, index.html):** `toggleSettings()` nutzt jetzt `classList.toggle('open')` statt direkter display-Manipulation. CSS Workarounds für display: block bereinigt.
-- **B-03, B-04, B-08 Version Highlights (index.html):** Version an allen 3 Stellen auf `v0.25.0-alpha` (oder v0.26.0-alpha vorbereitet) bzw. Highlights des Version-Modals aktualisiert.
+- **B-03, B-04, B-08 Version Highlights (index.html):** Version an allen 3 Stellen auf `v0.25.0-alpha` bzw. Highlights des Version-Modals aktualisiert.
 - **B-05, B-06, B-07 CSS & UI Guards (ui-core.js, index.html):** Null-Check für `dbSamplesContainer` eingefügt. `stream-llm-view` Style-Konflikt behoben (nutzt nun flex). CSS-Regel für disabled-Style des Onboarding Confirm-Buttons hinzugefügt.
 - **P-03, P-05 i18n Optimierungen (index.html, lang-strings.js):** `backup.loading` (als `sidebar.loading`) und `stream.waiting` (als `stats.waiting`) Keys für alle 15 Sprachen hinzugefügt und data-i18n Attribute in index.html korrigiert.
 - **P-06 Onboarding (ui-settings.js):** openKeyModal Delay auf 300ms verkürzt.

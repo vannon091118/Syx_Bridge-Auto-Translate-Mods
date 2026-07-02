@@ -209,7 +209,7 @@ function logAccess(action, details) {
 }
 
 function sanitizePath(filePath) {
-  return filePath.replace(/[^\w\-\.\\\/:]/g, '');
+  return filePath.replace(/[^\w\-.\\/:]/g, '');
 }
 
 module.exports = {
