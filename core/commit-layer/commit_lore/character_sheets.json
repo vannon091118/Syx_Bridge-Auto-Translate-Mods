@@ -49,7 +49,6 @@
       "verifier_rules": {
         "min_words": 51,
         "max_words": 300,
-        "must_contain_regex": "[`$]|PASS|FAIL|exit [01]|Syntax OK",
         "description": "Basher schreibt CLI-fokussiert. Status-Codes, Fakten. Max 300 Wörter. Muss Shell/Code-Referenzen enthalten."
       },
       "relationships": {

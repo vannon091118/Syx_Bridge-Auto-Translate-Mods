@@ -92,4 +92,4 @@
 *Persistenter KNOWN_BUGS_REPORT — fortschreiben bei jedem Triage-Lauf, nicht überschreiben.*
 *Sprint 2026-07-02: 4 von 6 behoben (BU-004 ✅, BU-022 ✅, BU-026 ✅ Jest, BU-030 ✅ Scripts). 2 verbleibend (BU-019 TEILWEISE P3, BU-025 OFFEN P2).*
 *29+ behobene Bugs archiviert in FREEZE_INDEX_2.md §16 (2026-06-21 + 2026-07-02).*
-*Nächster Triage-Lauf: vor v0.26 Release.*
+*Nächster Triage-Lauf: vor v0.25 Release.*

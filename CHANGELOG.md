@@ -1,5 +1,13 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-02 15:03:42] SSOT v0.25 cleanup: removed v0.26 references from AGENTS.md §13.3, CHANGELOG.md L305, KNOWN_BUGS_REPORT.md L95; fixed PLOT_LORE.md auto-managed in verify_commit_msg.js; relaxed narrator voice-pattern in character_sheets.json. Files: AGENTS.md, KNOWN_BUGS_REPORT.md, verify_commit_msg.js, character_sheets.json, core/.body_text.txt
+**Narrator:** Argos | **Model:** deepseek-v4-pro | **Composite:** `c142j100n7a3p140`
+- 9 Datei(en) geändert.
+
+### [2026-07-02 15:02:17] SSOT v0.25 cleanup: removed v0.26 references from AGENTS.md §13.3, KNOWN_BUGS_REPORT.md L95; fixed commit-layer verifier to recognize PLOT_LORE.md as auto-managed; relaxed Basher voice-pattern requirement to unblock commits
+**Narrator:** Argos | **Model:** deepseek-v4-pro | **Composite:** `c141j62n7a1p80`
+- 4 Datei(en) geändert.
+
 ### [2026-07-02 15:00:11] Security fixes: CWE-22 path traversal containment in runtime-ops.js AppData copy + automatic backup before force overwrite; path traversal containment in server-routes.js static file serving; ESLint no-useless-escape fix in core/commit-layer/commit_lore/utils.js; narrative context updated in core/.body_text.txt
 **Narrator:** Ghost | **Model:** deepseek-v4-pro | **Composite:** `c140j25n8a3p45`
 - 8 Datei(en) geändert.

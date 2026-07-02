@@ -119,7 +119,7 @@ const catMinWords = catRules.min_words?.[commitCategory] ?? 80;
 const catMaxWords = catRules.max_words?.[commitCategory] ?? 1500;
 const catBulletPolicy = catRules.bullet_policy?.[commitCategory] ?? 'allowed';
 const catStoryRequired = catRules.storytelling_required?.[commitCategory] ?? false;
-    const filesSkipThreshold = catRules.files_skip_threshold ?? 20;
+const filesSkipThreshold = catRules.files_skip_threshold ?? 20;
 
 // [FILES:SKIP] Token
 const hasFilesSkip = /\[FILES:SKIP\]/i.test(commitMsg);
@@ -171,11 +171,11 @@ if (impulseMatch) {
 // ═══════════════════════════════════════════════════════════════════
 
 // 3a: Bullet-Points nur bei übermäßiger Nutzung blockieren
-  const maxAllowedBulletRatio = 0.3; // Max 30% Bullet-Points erlaubt
-  const maxAllowedBulletLines = 5; // Max 5 Bullet-Points erlaubt, auch wenn Ratio okay
-  if (bulletLines.length > maxAllowedBulletLines || bulletRatio > maxAllowedBulletRatio) {
-    errors.push(`[STORYTELLING] Zu viele Bullet-Points (${bulletLines.length} Zeilen, ${Math.round(bulletRatio * 100)}%): Nutze mehr fließenden Text. Max ${maxAllowedBulletLines} Bullet-Points oder ${Math.round(maxAllowedBulletRatio * 100)}% erlaubt.`);
-  }
+const maxAllowedBulletRatio = 0.3; // Max 30% Bullet-Points erlaubt
+const maxAllowedBulletLines = 5; // Max 5 Bullet-Points erlaubt, auch wenn Ratio okay
+if (bulletLines.length > maxAllowedBulletLines || bulletRatio > maxAllowedBulletRatio) {
+  errors.push(`[STORYTELLING] Zu viele Bullet-Points (${bulletLines.length} Zeilen, ${Math.round(bulletRatio * 100)}%): Nutze mehr fließenden Text. Max ${maxAllowedBulletLines} Bullet-Points oder ${Math.round(maxAllowedBulletRatio * 100)}% erlaubt.`);
+}
 
 // 3b: Kausalität — Kategorie-abhängig (HOTFIX/RESTRUCTURE: optional)
 if (catStoryRequired) {
@@ -359,7 +359,7 @@ if (compositeMatch) {
 
 // Datei-Referenzen — [FILES:SKIP] bei >20 Dateien erlaubt
 // Automatisch verwaltete Narrative-Metadaten werden ausgeschlossen:
-const AUTO_MANAGED_FILES = new Set(['CHANGELOG.md', 'plotchain.json', 'composite_chain.json']);
+  const AUTO_MANAGED_FILES = new Set(['CHANGELOG.md', 'plotchain.json', 'composite_chain.json', 'PLOT_LORE.md', 'plotlore.md']);
 const missingFiles = stagedFiles.filter(f => {
   const name = f.replace(/\\/g, '/').split('/').pop();
   if (AUTO_MANAGED_FILES.has(name)) return false; // author_system auto-fügt diese hinzu
