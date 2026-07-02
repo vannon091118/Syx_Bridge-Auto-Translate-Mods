@@ -15,10 +15,10 @@
 |---|------|-------|---------|-----|------|--------|
 | 1 | **P8-1: Transaktionsgrenzen saveTranslation()** | DB-HÄRTUNG | 2h | 🔴 Datenverlust | P0 | ✅ |
 | 2 | **P8-2: Foreign Key Cascades** | DB-HÄRTUNG | 4h | 🔴 Waisen-Daten | P0 | ✅ |
-| 3 | **BU-025: Vendor-Sync Drift** | SOS-POLISH | 3h | 🔴 Release-Blocker | P0 | 🟡 |
-| 4 | P8-6: WAL-Checkpointing | DB-HÄRTUNG | 1h | 🟡 Performance | P2 | 🟡 |
-| 5 | P8-7: DB-Stats im GUI | DB-HÄRTUNG | 2h | 🟢 Monitoring | P2 | 🟡 |
-| 6 | P8-8: FK processed_files | DB-HÄRTUNG | 0.5h | 🟢 Konsistenz | P2 | 🟡 |
+| 3 | **BU-025: Vendor-Sync Drift** | SOS-POLISH | 3h | 🔴 Release-Blocker | P0 | ✅ |
+| 4 | P8-6: WAL-Checkpointing | DB-HÄRTUNG | 1h | 🟡 Performance | P2 | ✅ |
+| 5 | P8-7: DB-Stats im GUI | DB-HÄRTUNG | 2h | 🟢 Monitoring | P2 | ✅ |
+| 6 | P8-8: FK processed_files | DB-HÄRTUNG | 0.5h | 🟢 Konsistenz | P2 | ✅ |
 | 7 | **RW-1..RW-19: RimWorld** | RIMWORLD | ~16h | 🟢 Multi-Game | P3 | 🟡 |
 
 ---
@@ -45,13 +45,16 @@
 #### [ ] P8-5: Snapshot-Cleanup (auto, letzte 10) ⏱️ 30min 🟢
 `core/DB/preflight.js`, `core/DB/db_snapshot.js`
 
-#### [ ] P8-6: Kontinuierliches WAL-Checkpointing ⏱️ 1h 🟡
-`core/Translation/translation-db.js`
+#### [x] P8-6: Kontinuierliches WAL-Checkpointing ⏱️ 1h 🟡 ✅ 2026-07-02
+`checkpointWal()` in db.js — PASSIVE nach Batch-Commit, TRUNCATE in preflight + nach Sync.
+`core/DB/db.js`, `core/DB/preflight.js`, `core/index.js`
 
-#### [ ] P8-7: DB-Statistiken im GUI ⏱️ 2h 🟡
-`core/GUI/server-routes.js`, `core/DB/db_query.js`
+#### [x] P8-7: DB-Statistiken im GUI ⏱️ 2h 🟡 ✅ 2026-07-02
+`/api/db/stats` Endpoint + Sidebar-Diagnostik (Flagged, Avg Score, Processed Files).
+`core/DB/db_stats.js`, `core/GUI/server-routes.js`, `core/GUI/public/modules/ui-core.js`
 
-#### [ ] P8-8: FK in processed_files ⏱️ 30min 🟢
+#### [x] P8-8: FK in processed_files ⏱️ 30min 🟢 ✅ 2026-07-02
+BEFORE DELETE Trigger auf mods → CASCADE processed_files by source_path prefix. Schema v10.
 `core/DB/db.js`
 
 ### ✅ Bereits erledigt (v0.25)
@@ -63,9 +66,9 @@ P8-3 DB-Indizes ✅ · P8-4 SQLITE_BUSY Retry ✅ · P8-5 Snapshot-Cleanup ✅ �
 
 > **Ziel:** Letzter SoS-spezifischer Fix vor RimWorld-Start.
 
-#### [ ] BU-025: Vendor-Sync Drift (Release-Blocker) ⏱️ 3h 🔴
-Bidirektionaler Sync zwischen Source und Release-Bundle. Aktuell nur Forward-Sync.
-- **Betroffen:** `core/scripts/vendor-sync.js`, Release-Workflow
+#### [x] BU-025: Vendor-Sync Drift (Release-Blocker) ⏱️ 3h 🔴 ✅ 2026-07-02
+Bidirektionaler Sync zwischen Source und Release-Bundle. Forward/Reverse/Auto mit SHA256-Drift, Missing-File-Forward-Sync, Manifest-Generierung in release.js, npm scripts vendor:check/vendor:sync.
+- **Betroffen:** `core/scripts/vendor-sync.js`, `vendor-utils.js`, `release.js`, `check_vendor_drift.js`
 
 ---
 
@@ -121,10 +124,10 @@ RW-17..RW-19 — Plugin-Boundary, E2E-Test, Dokumentation
 
 | Phase | Tasks | Erledigt | Offen | Status |
 |-------|-------|----------|-------|--------|
-| DB-HÄRTUNG (P0–P2) | 8 | 5 | 3 | 🔴 v0.26 |
-| SOS-POLISH | 1 | 0 | 1 | 🟡 v0.26 |
+| DB-HÄRTUNG (P0–P2) | 8 | 8 | 0 | 🟢 v0.26 |
+| SOS-POLISH | 1 | 1 | 0 | 🟢 v0.26 |
 | RIMWORLD | 19 | 0 | 19 | 🟢 v0.27–v0.30a |
-| **TOTAL** | **28** | **~29+** | **24** | **~55%** |
+| **TOTAL** | **28** | **9** | **19** | **~30%** |
 
 ---
 
@@ -224,11 +227,11 @@ RW-17..RW-19 — Plugin-Boundary, E2E-Test, Dokumentation
 
 | Phase | Tasks | Erledigt | Offen | Status |
 |-------|-------|----------|-------|--------|
-| DB-HÄRTUNG (P0–P2) | 8 | 5 | 3 | 🔴 v0.26 |
-| SOS-POLISH | 1 | 0 | 1 | 🟡 v0.26 |
+| DB-HÄRTUNG (P0–P2) | 8 | 8 | 0 | 🟢 v0.26 |
+| SOS-POLISH | 1 | 1 | 0 | 🟢 v0.26 |
 | RIMWORLD | 19 | 0 | 19 | 🟢 v0.27–v0.30a |
-| CODE-QUALITÄT (CI-1–CI-7) | 7 | 4 | 7 | 🔵 Backlog |
-| **TOTAL** | **35** | **~33** | **31** | **~52%** |
+| CODE-QUALITÄT (CI-1–CI-7) | 7 | 4 | 3 | 🔵 Backlog |
+| **TOTAL** | **35** | **13** | **22** | **~37%** |
 
 ---
 

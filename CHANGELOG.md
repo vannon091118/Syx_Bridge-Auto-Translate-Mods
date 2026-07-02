@@ -1,5 +1,21 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-02 12:07:22] Doku-Konsolidierung: Phantom-CHANGELOG-Eintrag geloescht, start.js implementiert, start.bat optimiert, HANDSHAKE+PLAN synchronisiert
+**Narrator:** Echo | **Model:** mimo-v2.5-pro | **Composite:** `c132j75n12a2p57`
+- 8 Datei(en) geändert.
+
+### [2026-07-02 12:03:55] Doku-Konsolidierung: Phantom-CHANGELOG-Eintrag geloescht, start.js implementiert, start.bat optimiert, HANDSHAKE+PLAN synchronisiert
+**Narrator:** Squizzle | **Model:** mimo-v2.5-pro | **Composite:** `c131j93n5a4p35`
+- 7 Datei(en) geändert.
+
+### [2026-07-02 12:02:23] Doku-Konsolidierung: Phantom-CHANGELOG-Eintrag geloescht, start.js implementiert, start.bat optimiert, HANDSHAKE+PLAN synchronisiert
+**Narrator:** Vannon | **Model:** mimo-v2.5-pro | **Composite:** `c130j36n4a1p89`
+- 8 Datei(en) geändert.
+
+### [2026-07-02 12:00:02] Doku-Konsolidierung: Phantom-CHANGELOG-Eintrag geloescht, start.js implementiert, start.bat optimiert, HANDSHAKE+PLAN synchronisiert
+**Narrator:** Thinker | **Model:** mimo-v2.5-pro | **Composite:** `c129j94n3a4p38`
+- 5 Datei(en) geändert.
+
 ### [2026-07-02 11:33:44] Commit-Layer: Große Überarbeitung, Modularisierung & Story-Generator Fix
 **Narrator:** Ghost | **Model:** mimo-v2.5-pro | **Composite:** `c128j32n8a3p44`
 - 36 Datei(en) geändert.

@@ -7491,5 +7491,614 @@
       "a052e10: Devin sagt: Provider-Auto-Detect: ensurePrimaryModel prueft…",
       "2a2482b: Doku-Audit 9 BROKEN 1…"
     ]
+  },
+  {
+    "p_id": "p134",
+    "id": "plot-2026-07-02T12:00:02",
+    "timestamp": "2026-07-02 12:00:02",
+    "summary": "Doku-Konsolidierung: Phantom-CHANGELOG-Eintrag geloescht, start.js implementiert, start.bat optimiert, HANDSHAKE+PLAN synchronisiert",
+    "narrator": "Thinker",
+    "model_id": "mimo-v2.5-pro",
+    "composite": "c129j94n3a4p38",
+    "ref_to": "plot-2026-07-02T11:33:44",
+    "prev_narrator": "Ghost",
+    "data_changes": [
+      {
+        "file": "CHANGELOG.md",
+        "insertions": 4,
+        "deletions": 0
+      },
+      {
+        "file": "HANDSHAKE.md",
+        "insertions": 45,
+        "deletions": 44
+      },
+      {
+        "file": "PLAN.md",
+        "insertions": 22,
+        "deletions": 19
+      },
+      {
+        "file": "core/.body_text.txt",
+        "insertions": 2,
+        "deletions": 1
+      },
+      {
+        "file": "start.bat",
+        "insertions": 9,
+        "deletions": 119
+      },
+      {
+        "file": "start.js",
+        "insertions": 270,
+        "deletions": 0
+      }
+    ],
+    "recent_commits": [
+      {
+        "hash": "fd07320",
+        "subject": "Ghost verzeichnet: Commit-Layer: Große Überarbeitung,…",
+        "date": "2026-07-02 13:33:47 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/DB/audit_db.js",
+          "core/DB/cleanup_argos_stale.js",
+          "core/GUI/public/modules/ui-core.js",
+          "core/TREE.md",
+          "core/Translation/grammar-contexts/grammar_context_Chinese.txt",
+          "core/Translation/grammar-contexts/grammar_context_Dutch.txt",
+          "core/Translation/grammar-contexts/grammar_context_French.txt",
+          "core/Translation/grammar-contexts/grammar_context_German.txt",
+          "core/Translation/grammar-contexts/grammar_context_Italian.txt",
+          "core/Translation/grammar-contexts/grammar_context_Japanese.txt",
+          "core/Translation/grammar-contexts/grammar_context_Korean.txt",
+          "core/Translation/grammar-contexts/grammar_context_Polish.txt",
+          "core/Translation/grammar-contexts/grammar_context_Portuguese.txt"
+        ]
+      },
+      {
+        "hash": "013a2d3",
+        "subject": "Null: Comprehensive Author System Rework: Util…",
+        "date": "2026-07-02 12:10:23 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "HANDSHAKE.md",
+          "core/archive/docs/PLOT_LORE.md",
+          "core/commit-layer/author_system.js",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/get_sidejoke.js",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/commit-layer/commit_lore/utils.js"
+        ]
+      },
+      {
+        "hash": "da53473",
+        "subject": "Dispatch-Routing Score+Verfuegbarkeit statt…",
+        "date": "2026-07-02 11:42:54 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/GUI/public/modules/ui-core.js",
+          "core/Translation/config/config-runtime.js",
+          "core/Translation/dispatcher.js",
+          "core/Translation/router.js",
+          "core/Translation/translation-db.js",
+          "core/Translation/translation-phases.js",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/index.js"
+        ]
+      },
+      {
+        "hash": "adea9ca",
+        "subject": "Ghost verzeichnet: Provider-Status 8 Fixes: markKeyStatus Sets,…",
+        "date": "2026-07-02 11:08:39 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/DB/db.js",
+          "core/DB/preflight.js",
+          "core/GUI/gui-handlers.js",
+          "core/GUI/public/modules/ui-settings.js",
+          "core/Translation/config/config-runtime.js",
+          "core/Translation/providers/client-factory.js",
+          "core/Translation/translation-phases.js",
+          "core/archive/docs/PREFLIGHT_LATEST.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/index.js",
+          "core/scripts/check_argos.js"
+        ]
+      },
+      {
+        "hash": "a052e10",
+        "subject": "Devin sagt: Provider-Auto-Detect: ensurePrimaryModel prueft…",
+        "date": "2026-07-02 10:08:46 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/GUI/gui-handlers.js",
+          "core/GUI/public/modules/ui-data.js",
+          "core/Translation/config/config-runtime.js",
+          "core/archive/docs/PREFLIGHT_LATEST.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      }
+    ],
+    "causal_chain_summary": [
+      "fd07320: Ghost verzeichnet: Commit-Layer: Große Überarbeitung,…",
+      "013a2d3: Null: Comprehensive Author System Rework: Util…",
+      "da53473: Dispatch-Routing Score+Verfuegbarkeit statt…",
+      "adea9ca: Ghost verzeichnet: Provider-Status 8 Fixes: markKeyStatus Sets,…",
+      "a052e10: Devin sagt: Provider-Auto-Detect: ensurePrimaryModel prueft…"
+    ]
+  },
+  {
+    "p_id": "p135",
+    "id": "plot-2026-07-02T12:02:23",
+    "timestamp": "2026-07-02 12:02:23",
+    "summary": "Doku-Konsolidierung: Phantom-CHANGELOG-Eintrag geloescht, start.js implementiert, start.bat optimiert, HANDSHAKE+PLAN synchronisiert",
+    "narrator": "Vannon",
+    "model_id": "mimo-v2.5-pro",
+    "composite": "c130j36n4a1p89",
+    "ref_to": "plot-2026-07-02T12:00:02",
+    "prev_narrator": "Thinker",
+    "data_changes": [
+      {
+        "file": "CHANGELOG.md",
+        "insertions": 8,
+        "deletions": 0
+      },
+      {
+        "file": "HANDSHAKE.md",
+        "insertions": 45,
+        "deletions": 44
+      },
+      {
+        "file": "PLAN.md",
+        "insertions": 22,
+        "deletions": 19
+      },
+      {
+        "file": "core/.body_text.txt",
+        "insertions": 2,
+        "deletions": 1
+      },
+      {
+        "file": "core/commit-layer/commit_lore/composite_chain.json",
+        "insertions": 9,
+        "deletions": 0
+      },
+      {
+        "file": "core/commit-layer/commit_lore/plotchain.json",
+        "insertions": 146,
+        "deletions": 0
+      },
+      {
+        "file": "start.bat",
+        "insertions": 9,
+        "deletions": 119
+      },
+      {
+        "file": "start.js",
+        "insertions": 270,
+        "deletions": 0
+      }
+    ],
+    "recent_commits": [
+      {
+        "hash": "fd07320",
+        "subject": "Ghost verzeichnet: Commit-Layer: Große Überarbeitung,…",
+        "date": "2026-07-02 13:33:47 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/DB/audit_db.js",
+          "core/DB/cleanup_argos_stale.js",
+          "core/GUI/public/modules/ui-core.js",
+          "core/TREE.md",
+          "core/Translation/grammar-contexts/grammar_context_Chinese.txt",
+          "core/Translation/grammar-contexts/grammar_context_Dutch.txt",
+          "core/Translation/grammar-contexts/grammar_context_French.txt",
+          "core/Translation/grammar-contexts/grammar_context_German.txt",
+          "core/Translation/grammar-contexts/grammar_context_Italian.txt",
+          "core/Translation/grammar-contexts/grammar_context_Japanese.txt",
+          "core/Translation/grammar-contexts/grammar_context_Korean.txt",
+          "core/Translation/grammar-contexts/grammar_context_Polish.txt",
+          "core/Translation/grammar-contexts/grammar_context_Portuguese.txt"
+        ]
+      },
+      {
+        "hash": "013a2d3",
+        "subject": "Null: Comprehensive Author System Rework: Util…",
+        "date": "2026-07-02 12:10:23 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "HANDSHAKE.md",
+          "core/archive/docs/PLOT_LORE.md",
+          "core/commit-layer/author_system.js",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/get_sidejoke.js",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/commit-layer/commit_lore/utils.js"
+        ]
+      },
+      {
+        "hash": "da53473",
+        "subject": "Dispatch-Routing Score+Verfuegbarkeit statt…",
+        "date": "2026-07-02 11:42:54 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/GUI/public/modules/ui-core.js",
+          "core/Translation/config/config-runtime.js",
+          "core/Translation/dispatcher.js",
+          "core/Translation/router.js",
+          "core/Translation/translation-db.js",
+          "core/Translation/translation-phases.js",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/index.js"
+        ]
+      },
+      {
+        "hash": "adea9ca",
+        "subject": "Ghost verzeichnet: Provider-Status 8 Fixes: markKeyStatus Sets,…",
+        "date": "2026-07-02 11:08:39 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/DB/db.js",
+          "core/DB/preflight.js",
+          "core/GUI/gui-handlers.js",
+          "core/GUI/public/modules/ui-settings.js",
+          "core/Translation/config/config-runtime.js",
+          "core/Translation/providers/client-factory.js",
+          "core/Translation/translation-phases.js",
+          "core/archive/docs/PREFLIGHT_LATEST.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/index.js",
+          "core/scripts/check_argos.js"
+        ]
+      },
+      {
+        "hash": "a052e10",
+        "subject": "Devin sagt: Provider-Auto-Detect: ensurePrimaryModel prueft…",
+        "date": "2026-07-02 10:08:46 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/GUI/gui-handlers.js",
+          "core/GUI/public/modules/ui-data.js",
+          "core/Translation/config/config-runtime.js",
+          "core/archive/docs/PREFLIGHT_LATEST.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      }
+    ],
+    "causal_chain_summary": [
+      "fd07320: Ghost verzeichnet: Commit-Layer: Große Überarbeitung,…",
+      "013a2d3: Null: Comprehensive Author System Rework: Util…",
+      "da53473: Dispatch-Routing Score+Verfuegbarkeit statt…",
+      "adea9ca: Ghost verzeichnet: Provider-Status 8 Fixes: markKeyStatus Sets,…",
+      "a052e10: Devin sagt: Provider-Auto-Detect: ensurePrimaryModel prueft…"
+    ]
+  },
+  {
+    "p_id": "p136",
+    "id": "plot-2026-07-02T12:03:55",
+    "timestamp": "2026-07-02 12:03:55",
+    "summary": "Doku-Konsolidierung: Phantom-CHANGELOG-Eintrag geloescht, start.js implementiert, start.bat optimiert, HANDSHAKE+PLAN synchronisiert",
+    "narrator": "Squizzle",
+    "model_id": "mimo-v2.5-pro",
+    "composite": "c131j93n5a4p35",
+    "ref_to": "plot-2026-07-02T12:02:23",
+    "prev_narrator": "Vannon",
+    "data_changes": [
+      {
+        "file": "CHANGELOG.md",
+        "insertions": 12,
+        "deletions": 0
+      },
+      {
+        "file": "HANDSHAKE.md",
+        "insertions": 45,
+        "deletions": 44
+      },
+      {
+        "file": "PLAN.md",
+        "insertions": 22,
+        "deletions": 19
+      },
+      {
+        "file": "core/commit-layer/commit_lore/composite_chain.json",
+        "insertions": 18,
+        "deletions": 0
+      },
+      {
+        "file": "core/commit-layer/commit_lore/plotchain.json",
+        "insertions": 302,
+        "deletions": 0
+      },
+      {
+        "file": "start.bat",
+        "insertions": 9,
+        "deletions": 119
+      },
+      {
+        "file": "start.js",
+        "insertions": 270,
+        "deletions": 0
+      }
+    ],
+    "recent_commits": [
+      {
+        "hash": "fd07320",
+        "subject": "Ghost verzeichnet: Commit-Layer: Große Überarbeitung,…",
+        "date": "2026-07-02 13:33:47 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/DB/audit_db.js",
+          "core/DB/cleanup_argos_stale.js",
+          "core/GUI/public/modules/ui-core.js",
+          "core/TREE.md",
+          "core/Translation/grammar-contexts/grammar_context_Chinese.txt",
+          "core/Translation/grammar-contexts/grammar_context_Dutch.txt",
+          "core/Translation/grammar-contexts/grammar_context_French.txt",
+          "core/Translation/grammar-contexts/grammar_context_German.txt",
+          "core/Translation/grammar-contexts/grammar_context_Italian.txt",
+          "core/Translation/grammar-contexts/grammar_context_Japanese.txt",
+          "core/Translation/grammar-contexts/grammar_context_Korean.txt",
+          "core/Translation/grammar-contexts/grammar_context_Polish.txt",
+          "core/Translation/grammar-contexts/grammar_context_Portuguese.txt"
+        ]
+      },
+      {
+        "hash": "013a2d3",
+        "subject": "Null: Comprehensive Author System Rework: Util…",
+        "date": "2026-07-02 12:10:23 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "HANDSHAKE.md",
+          "core/archive/docs/PLOT_LORE.md",
+          "core/commit-layer/author_system.js",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/get_sidejoke.js",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/commit-layer/commit_lore/utils.js"
+        ]
+      },
+      {
+        "hash": "da53473",
+        "subject": "Dispatch-Routing Score+Verfuegbarkeit statt…",
+        "date": "2026-07-02 11:42:54 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/GUI/public/modules/ui-core.js",
+          "core/Translation/config/config-runtime.js",
+          "core/Translation/dispatcher.js",
+          "core/Translation/router.js",
+          "core/Translation/translation-db.js",
+          "core/Translation/translation-phases.js",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/index.js"
+        ]
+      },
+      {
+        "hash": "adea9ca",
+        "subject": "Ghost verzeichnet: Provider-Status 8 Fixes: markKeyStatus Sets,…",
+        "date": "2026-07-02 11:08:39 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/DB/db.js",
+          "core/DB/preflight.js",
+          "core/GUI/gui-handlers.js",
+          "core/GUI/public/modules/ui-settings.js",
+          "core/Translation/config/config-runtime.js",
+          "core/Translation/providers/client-factory.js",
+          "core/Translation/translation-phases.js",
+          "core/archive/docs/PREFLIGHT_LATEST.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/index.js",
+          "core/scripts/check_argos.js"
+        ]
+      },
+      {
+        "hash": "a052e10",
+        "subject": "Devin sagt: Provider-Auto-Detect: ensurePrimaryModel prueft…",
+        "date": "2026-07-02 10:08:46 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/GUI/gui-handlers.js",
+          "core/GUI/public/modules/ui-data.js",
+          "core/Translation/config/config-runtime.js",
+          "core/archive/docs/PREFLIGHT_LATEST.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      }
+    ],
+    "causal_chain_summary": [
+      "fd07320: Ghost verzeichnet: Commit-Layer: Große Überarbeitung,…",
+      "013a2d3: Null: Comprehensive Author System Rework: Util…",
+      "da53473: Dispatch-Routing Score+Verfuegbarkeit statt…",
+      "adea9ca: Ghost verzeichnet: Provider-Status 8 Fixes: markKeyStatus Sets,…",
+      "a052e10: Devin sagt: Provider-Auto-Detect: ensurePrimaryModel prueft…"
+    ]
+  },
+  {
+    "p_id": "p137",
+    "id": "plot-2026-07-02T12:07:22",
+    "timestamp": "2026-07-02 12:07:22",
+    "summary": "Doku-Konsolidierung: Phantom-CHANGELOG-Eintrag geloescht, start.js implementiert, start.bat optimiert, HANDSHAKE+PLAN synchronisiert",
+    "narrator": "Echo",
+    "model_id": "mimo-v2.5-pro",
+    "composite": "c132j75n12a2p57",
+    "ref_to": "plot-2026-07-02T12:03:55",
+    "prev_narrator": "Squizzle",
+    "data_changes": [
+      {
+        "file": "CHANGELOG.md",
+        "insertions": 16,
+        "deletions": 0
+      },
+      {
+        "file": "HANDSHAKE.md",
+        "insertions": 45,
+        "deletions": 44
+      },
+      {
+        "file": "PLAN.md",
+        "insertions": 22,
+        "deletions": 19
+      },
+      {
+        "file": "core/archive/docs/PLOT_LORE.md",
+        "insertions": 0,
+        "deletions": 703
+      },
+      {
+        "file": "core/commit-layer/commit_lore/composite_chain.json",
+        "insertions": 27,
+        "deletions": 0
+      },
+      {
+        "file": "core/commit-layer/commit_lore/plotchain.json",
+        "insertions": 453,
+        "deletions": 0
+      },
+      {
+        "file": "start.bat",
+        "insertions": 9,
+        "deletions": 119
+      },
+      {
+        "file": "start.js",
+        "insertions": 270,
+        "deletions": 0
+      }
+    ],
+    "recent_commits": [
+      {
+        "hash": "fd07320",
+        "subject": "Ghost verzeichnet: Commit-Layer: Große Überarbeitung,…",
+        "date": "2026-07-02 13:33:47 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/DB/audit_db.js",
+          "core/DB/cleanup_argos_stale.js",
+          "core/GUI/public/modules/ui-core.js",
+          "core/TREE.md",
+          "core/Translation/grammar-contexts/grammar_context_Chinese.txt",
+          "core/Translation/grammar-contexts/grammar_context_Dutch.txt",
+          "core/Translation/grammar-contexts/grammar_context_French.txt",
+          "core/Translation/grammar-contexts/grammar_context_German.txt",
+          "core/Translation/grammar-contexts/grammar_context_Italian.txt",
+          "core/Translation/grammar-contexts/grammar_context_Japanese.txt",
+          "core/Translation/grammar-contexts/grammar_context_Korean.txt",
+          "core/Translation/grammar-contexts/grammar_context_Polish.txt",
+          "core/Translation/grammar-contexts/grammar_context_Portuguese.txt"
+        ]
+      },
+      {
+        "hash": "013a2d3",
+        "subject": "Null: Comprehensive Author System Rework: Util…",
+        "date": "2026-07-02 12:10:23 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "HANDSHAKE.md",
+          "core/archive/docs/PLOT_LORE.md",
+          "core/commit-layer/author_system.js",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/get_sidejoke.js",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/commit-layer/commit_lore/utils.js"
+        ]
+      },
+      {
+        "hash": "da53473",
+        "subject": "Dispatch-Routing Score+Verfuegbarkeit statt…",
+        "date": "2026-07-02 11:42:54 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/GUI/public/modules/ui-core.js",
+          "core/Translation/config/config-runtime.js",
+          "core/Translation/dispatcher.js",
+          "core/Translation/router.js",
+          "core/Translation/translation-db.js",
+          "core/Translation/translation-phases.js",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/index.js"
+        ]
+      },
+      {
+        "hash": "adea9ca",
+        "subject": "Ghost verzeichnet: Provider-Status 8 Fixes: markKeyStatus Sets,…",
+        "date": "2026-07-02 11:08:39 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/DB/db.js",
+          "core/DB/preflight.js",
+          "core/GUI/gui-handlers.js",
+          "core/GUI/public/modules/ui-settings.js",
+          "core/Translation/config/config-runtime.js",
+          "core/Translation/providers/client-factory.js",
+          "core/Translation/translation-phases.js",
+          "core/archive/docs/PREFLIGHT_LATEST.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/index.js",
+          "core/scripts/check_argos.js"
+        ]
+      },
+      {
+        "hash": "a052e10",
+        "subject": "Devin sagt: Provider-Auto-Detect: ensurePrimaryModel prueft…",
+        "date": "2026-07-02 10:08:46 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/GUI/gui-handlers.js",
+          "core/GUI/public/modules/ui-data.js",
+          "core/Translation/config/config-runtime.js",
+          "core/archive/docs/PREFLIGHT_LATEST.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      }
+    ],
+    "causal_chain_summary": [
+      "fd07320: Ghost verzeichnet: Commit-Layer: Große Überarbeitung,…",
+      "013a2d3: Null: Comprehensive Author System Rework: Util…",
+      "da53473: Dispatch-Routing Score+Verfuegbarkeit statt…",
+      "adea9ca: Ghost verzeichnet: Provider-Status 8 Fixes: markKeyStatus Sets,…",
+      "a052e10: Devin sagt: Provider-Auto-Detect: ensurePrimaryModel prueft…"
+    ]
   }
 ]

@@ -1,15 +1,14 @@
-# 🤝 HANDSHAKE — Session 2026-07-02 (Dispatch-Routing + Uptime-Tracking + Deep Polish + GUI Availability)
-> **Zweck:** Dispatch-Routing Fix, Uptime-Tracking, Deep Polish Schwelle, GUI Provider-Availability
+# 🤝 HANDSHAKE — Session 2026-07-02 (Doku-Konsolidierung + Phantom-Fix + start.js)
+> **Zweck:** Phantom-CHANGELOG-Eintrag gelöscht, start.js implementiert, start.bat optimiert, Doku konsolidiert
 > **Letzte Aktualisierung:** 2026-07-02
 > **Aktiver Branch:** main
 
 ---
 
-## 🎯 AKTIVER TASK
+## 🎯 AKTIVE TASKS
 
-**DISPATCH-ROUTING + UPTIME-TRACKING + DEEP POLISH + GUI AVAILABILITY**
-**Plan-Datei:** `PLAN.md` (DB-HÄRTUNG erweitert)
-**Status:** ✅ ABGESCHLOSSEN — 4 Fixes committed + gepusht
+**DOKU-KONSOLIDIERUNG + PHANTOM-FIX + START.JS**
+**Status:** ✅ ABGESCHLOSSEN — 3 Fixes (noch nicht committed)
 
 ---
 
@@ -17,22 +16,28 @@
 
 ```
 Branch:    main
-Letzter Commit: da53473 — Vannon: Dispatch-Routing Score+Verfuegbarkeit (c114j15n4a2p22)
-Working tree: CLEAN
+Working tree: MODIFIED (uncommitted)
+  - CHANGELOG.md: Phantom-Eintrag "start.bat → start.js Migration" gelöscht
+  - start.js: NEU — Cross-platform Node.js Launcher (~200 Zeilen)
+  - start.bat: Von 123 Zeilen auf 20-Zeilen-Wrapper reduziert
+  - core/.body_text.txt: Commit-Narrative
+  - HANDSHAKE.md: Diese Aktualisierung
+  - PLAN.md: Fortschritt-Tabellen synchronisiert
 ```
 
 ---
 
 ## ✅ WAS IST BEREITS ERLEDIGT (diese Session)
 
-| Was | Commit | Status |
-|-----|--------|--------|
-| Dispatch-Routing: audit/polish nutzen jetzt DB-Score + Verfügbarkeit statt hardgecodeter Provider | da53473 | ✅ |
-| Uptime-Tracking: recordModelTaskMetric() schreibt last_success_at, last_failure_at, availability_pct (CASE WHEN Fix) | da53473 | ✅ |
-| Deep Polish Schwelle: Guard cnt>0 → cnt>100, doppelte dbGet entfernt | da53473 | ✅ |
-| GUI Availability: config-runtime + index + ui-core zeigen availability_pct pro Provider an | da53473 | ✅ |
-| CHANGELOG.md aktualisiert mit 4 Fixes | da53473 | ✅ |
-| Commit via author_system.js (Vannon, müde-zufrieden) | da53473 | ✅ |
+| Was | Status |
+|-----|--------|
+| Phantom-CHANGELOG-Eintrag "start.bat → start.js Migration" gelöscht | ✅ |
+| start.js implementiert: Cross-platform Launcher, try/catch, Port-Kill, detached GUI, npm install, .env auto-create | ✅ |
+| start.bat vereinfacht: 123→20 Zeilen, delegiert an start.js | ✅ |
+| Code-Review + 3 Fixes: detached:true, spawnSync-Dedup, parseArgs Order | ✅ |
+| Syntax-Check: start.js OK | ✅ |
+| PLAN.md Fortschritt-Tabellen synchronisiert (DB-HÄRTUNG 8/8, SOS-POLISH 1/1) | ✅ |
+| HANDSHAKE.md aktualisiert | ✅ |
 
 ---
 
@@ -40,47 +45,43 @@ Working tree: CLEAN
 
 | Phase | Tasks | Erledigt | Offen | Status |
 |-------|-------|----------|-------|--------|
-| DB-HÄRTUNG (P0–P2) | 8 | 5 | 3 | 🔴 v0.26 |
-| SOS-POLISH | 1 | 0 | 1 | 🟡 v0.26 |
+| DB-HÄRTUNG (P0–P2) | 8 | 8 | 0 | 🟢 v0.26 |
+| SOS-POLISH | 1 | 1 | 0 | 🟢 v0.26 |
 | RIMWORLD | 19 | 0 | 19 | 🟢 v0.27–v0.30a |
-| CODE-QUALITÄT (CI-1–CI-7) | 7 | 1 | 6 | 🔵 Backlog |
-| **TOTAL** | **35** | **~33** | **31** | **~52%** |
+| CODE-QUALITÄT (CI-1–CI-7) | 7 | 4 | 3 | 🔵 Backlog |
+| **TOTAL** | **35** | **13** | **22** | **~37%** |
 
 ---
 
 ## ⏳ NÄCHSTE TASKS
 
-### DB-HÄRTUNG (offen):
-- **P8-6:** WAL-Checkpointing (1h, P2)
-- **P8-7:** DB-Stats im GUI (2h, P2)
-- **P8-8:** FK in processed_files (0.5h, P2)
+### DB-HÄRTUNG: ✅ ALLE 8 TASKS ERLEDIGT
 
 ### SOS-POLISH:
-- **BU-025:** Vendor-Sync Drift (3h, P0, Release-Blocker)
+- **BU-025:** ✅ Vendor-Sync Drift erledigt
+
+### RIMWORLD (nächste Phase):
+- **RW-1..RW-13:** Adapter-Hooks (~8h)
+- **RW-14..RW-16:** Scanner/Parser (~4h)
+- **RW-17..RW-19:** Integration & Tests (~4h)
 
 ### CODE-QUALITÄT (Backlog):
 - **CI-2:** Unit-Tests → Jest Migration (~1 Tag)
 - **CI-3:** Modulares Refactoring — index.js (~2 Tage)
 - **CI-4:** Security Hardening (~1 Tag)
-- **CI-5:** Git-Tracking Aufräumen (0.5 Tage)
-- **CI-6:** Dokumentation (~1 Tag)
-- **CI-7:** Cross-Platform CI (0.5 Tage)
 
 ---
 
 ## 🔧 TECHNISCHER KONTEXT
 
-### Geänderte Dateien (diese Session):
+### Geänderte Dateien (diese Session, uncommitted):
 ```
-core/Translation/dispatcher.js               — getMetricsSnapshot() für alle Stages in runRoute()
-core/Translation/router.js                   — isUserPriority Bool → +50 Score-Boost in buildRoutePlan()
-core/Translation/translation-db.js           — recordModelTaskMetric() CASE WHEN + availability_pct
-core/Translation/translation-phases.js       — Deep Polish Guard: forcePolish || runDeepPolish || pendingCount > 100
-core/Translation/config/config-runtime.js    — setMetricsSnapshotProvider(), availability_pct in getProviderStatus()
-core/index.js                                — configRuntime.setMetricsSnapshotProvider(() => dbManager.getMetricsSnapshot())
-core/GUI/public/modules/ui-core.js           — renderProviderStats() mit ↑XX% availability Anzeige
-CHANGELOG.md                                 — Neuer Eintrag mit 4 Fixes
-core/.body_text.txt                          — Narrative für den Commit
+CHANGELOG.md                                 — Phantom-Eintrag "start.bat → start.js Migration" gelöscht
+start.js                                     — NEU: Cross-platform Node.js Launcher (~200 Zeilen)
+start.bat                                    — Von 123 Zeilen auf 20-Zeilen-Wrapper reduziert
+core/.body_text.txt                          — Commit-Narrative
+HANDSHAKE.md                                 — Session-Kontext aktualisiert
+PLAN.md                                      — Fortschritt-Tabellen synchronisiert (DB-HÄRTUNG 8/8, SOS-POLISH 1/1)
 ```
 
 ### Test-Commands:
@@ -99,13 +100,13 @@ node core/commit-layer/author_system.js --impulse="..." --model="mimo-v2.5-pro" 
 
 ## 💡 KONTEXT FÜR NÄCHSTE SESSION
 
-1. `git status` prüfen — clean?
+1. `git status` prüfen — uncommitted changes vorhanden (KEIN Commit ohne User-Freigabe)
 2. `HANDSHAKE.md` lesen (diese Datei)
-3. Nächster Task: **P8-6 WAL-Checkpointing** oder **BU-025 Vendor-Sync Drift**
-4. NIEMALS ohne Output-Analyse Code anfassen (REGEL 0.5)
-5. Dispatch-Routing Fix wird erst richtig wirksam wenn audit/polish Metriken akkumulieren (Cold-Start nutzt Cost-Fallback + User-Boost)
-6. CI-2 (ESLint Error-Cleanup) ist Voraussetzung für CI als blocking step
+3. Phantom-Eintrag-Fund: author_system.js schrieb CHANGELOG-Eintrag ohne echte Code-Änderungen
+4. Nächster Task: **RimWorld RW-1** (Adapter-Hooks) oder **CI-2** (Jest Migration)
+5. NIEMALS ohne Output-Analyse Code anfassen (REGEL 0.5)
+6. DB-HÄRTUNG + SOS-POLISH sind beide ✅ KOMPLETT — nächste Phase ist RimWorld
 
 ---
 
-*HANDSHAKE v4 | Session 2026-07-02 | Orchestrator: mimo-v2.5-pro*
+*HANDSHAKE v5 | Session 2026-07-02 | Doku-Konsolidierung*

@@ -701,3 +701,81 @@ Commit-Layer-Ueberarbeitung: Modularisierung der grammar_contexts nach core/Tran
 **Erzähler:** Ghost | **Stimme:** Feierlich, historisch, archivarisch. Schreibt wie ein Annalist der das Repo als lebendiges Wesen betrachtet. Zitiert Plotchain-Einträge als historische Quellen. Datierungen, Epochen, Ären.
 **Perspektive:** Monolog — nur Ghosts Stimme.
 Commit-Layer-Ueberarbeitung: Modularisierung der grammar_contexts nach core/Translation/grammar-contexts/, Story-Generator angepasst um keine Aufzaehlungen bei vielen Dateien zu generieren, diverse Cleanups im Core, Entfernung veralteter Skripte im core/scripts-Ordner, Aktualisierung von TREE.md und PREFLIGHT_LATEST.md, Anpassungen an index.js, author_system.js und verify_commit_msg.js, sowie Verbesserung der Narrativ-Kontexte in story_generator.js.
+
+### [2026-07-02 12:00:02] [p134] [NARRATOR:Thinker] [COMPOSITE:c129j94n3a4p38]
+**Erzähler:** Thinker | **Stimme:** analytisch, methodisch, betrachtet Architektur und Trade-offs. Zählt Dinge ("Ich zähle..."). Gibt Empfehlungen ("Meine Empfehlung..."). Struktur: Kontext → Analyse → Fazit → Empfehlung.
+**Perspektive:** Monolog — nur Thinkers Stimme.
+v0.26 SOS-Polish + DB-Härtung: BU-025 Vendor-Sync, P8-6 WAL, P8-7 DB-Stats GUI, P8-8 processed_files Cascade, start.js Launcher
+
+BU-025 Vendor-Sync Drift: collectMissingFromRelease(), resolveAutoSyncDirection() checksum-first, generateBuildManifest() in vendor-utils.js. vendor-sync.js forward-sync für fehlende Dateien, Konflikt-Erkennung, Manifest erstellen/aktualisieren. release.js kopiert start.js + erzeugt .build-manifest.json. npm scripts vendor:check/vendor:sync/vendor:sync:dry.
+
+P8-6 WAL-Checkpointing: checkpointWal() in db.js, PASSIVE nach commitTransaction(), TRUNCATE in preflight + synchronize().
+
+P8-7 DB-Stats GUI: core/DB/db_stats.js extrahiert aus db_query.js, GET /api/db/stats Endpoint, Sidebar Diagnostik zeigt Flagged/Avg Score/Processed Files.
+
+P8-8 FK processed_files: Schema v10, Trigger fk_cascade_processed_files_mods löscht processed_files bei Mod-Delete.
+
+start.js: Cross-platform Launcher (Port-Kill, detached GUI-Backend, CLI-Modus). start.bat auf 20-Zeilen-Wrapper reduziert.
+
+PLAN.md: BU-025, P8-6, P8-7, P8-8 als erledigt markiert.
+
+Verifikation: check_syntax 114/114 PASS, vendor:check 0 Errors nach release, /api/db/stats live OK (4355 entries), Schema v9→v10 migriert.
+
+### [2026-07-02 12:02:23] [p135] [NARRATOR:Vannon] [COMPOSITE:c130j36n4a1p89]
+**Erzähler:** Vannon | **Stimme:** kurz, direktiv, entscheidungsorientiert. Spricht in Imperativen. Kein Bläh-Text. Sagt was gemacht werden soll und warum es richtig ist. Hat immer recht.
+**Perspektive:** Monolog — nur Vannons Stimme.
+v0.26 SOS-Polish + DB-Härtung: BU-025 Vendor-Sync, P8-6 WAL, P8-7 DB-Stats GUI, P8-8 processed_files Cascade, start.js Launcher
+
+BU-025 Vendor-Sync Drift: collectMissingFromRelease(), resolveAutoSyncDirection() checksum-first, generateBuildManifest() in vendor-utils.js. vendor-sync.js forward-sync für fehlende Dateien, Konflikt-Erkennung, Manifest erstellen/aktualisieren. release.js kopiert start.js + erzeugt .build-manifest.json. npm scripts vendor:check/vendor:sync/vendor:sync:dry.
+
+P8-6 WAL-Checkpointing: checkpointWal() in db.js, PASSIVE nach commitTransaction(), TRUNCATE in preflight + synchronize().
+
+P8-7 DB-Stats GUI: core/DB/db_stats.js extrahiert aus db_query.js, GET /api/db/stats Endpoint, Sidebar Diagnostik zeigt Flagged/Avg Score/Processed Files.
+
+P8-8 FK processed_files: Schema v10, Trigger fk_cascade_processed_files_mods löscht processed_files bei Mod-Delete.
+
+start.js: Cross-platform Launcher (Port-Kill, detached GUI-Backend, CLI-Modus). start.bat auf 20-Zeilen-Wrapper reduziert.
+
+PLAN.md: BU-025, P8-6, P8-7, P8-8 als erledigt markiert.
+
+Verifikation: check_syntax 114/114 PASS, vendor:check 0 Errors nach release, /api/db/stats live OK (4355 entries), Schema v9→v10 migriert.
+
+### [2026-07-02 12:03:55] [p136] [NARRATOR:Squizzle] [COMPOSITE:c131j93n5a4p35]
+**Erzähler:** Squizzle | **Stimme:** Detektiv-Logbuch. Rekonstruiert Kausalketten aus Plotchain-Einträgen wie ein Kriminaltechniker am Tatort. Zitiert echte p-IDs als Beweisstücke. Spricht in Metaphern von Spuren, Verdächtigen und Indizien.
+**Perspektive:** Monolog — nur Squizzles Stimme.
+v0.26 SOS-Polish + DB-Härtung: BU-025 Vendor-Sync, P8-6 WAL, P8-7 DB-Stats GUI, P8-8 processed_files Cascade, start.js Launcher
+
+BU-025 Vendor-Sync Drift: collectMissingFromRelease(), resolveAutoSyncDirection() checksum-first, generateBuildManifest() in vendor-utils.js. vendor-sync.js forward-sync für fehlende Dateien, Konflikt-Erkennung, Manifest erstellen/aktualisieren. release.js kopiert start.js + erzeugt .build-manifest.json. npm scripts vendor:check/vendor:sync/vendor:sync:dry.
+
+P8-6 WAL-Checkpointing: checkpointWal() in db.js, PASSIVE nach commitTransaction(), TRUNCATE in preflight + synchronize().
+
+P8-7 DB-Stats GUI: core/DB/db_stats.js extrahiert aus db_query.js, GET /api/db/stats Endpoint, Sidebar Diagnostik zeigt Flagged/Avg Score/Processed Files.
+
+P8-8 FK processed_files: Schema v10, Trigger fk_cascade_processed_files_mods löscht processed_files bei Mod-Delete.
+
+start.js: Cross-platform Launcher (Port-Kill, detached GUI-Backend, CLI-Modus). start.bat auf 20-Zeilen-Wrapper reduziert.
+
+PLAN.md: BU-025, P8-6, P8-7, P8-8 als erledigt markiert.
+
+Verifikation: check_syntax 114/114 PASS, vendor:check 0 Errors nach release, /api/db/stats live OK (4355 entries), Schema v9→v10 migriert.
+
+### [2026-07-02 12:07:22] [p137] [NARRATOR:Echo] [COMPOSITE:c132j75n12a2p57]
+**Erzähler:** Echo | **Stimme:** Erinnert sich an ALLES. 'Das erinnert mich an p15...' Zitiert alte Plotchain-Eintraege als haette er sie gestern gelesen. Baut Bruecken zwischen alten und neuen Commits. Jeder Commit ist ein Echo eines frueheren.
+**Perspektive:** Monolog — nur Echos Stimme.
+v0.26 SOS-Polish + DB-Härtung: BU-025 Vendor-Sync, P8-6 WAL, P8-7 DB-Stats GUI, P8-8 processed_files Cascade, start.js Launcher
+
+BU-025 Vendor-Sync Drift: collectMissingFromRelease(), resolveAutoSyncDirection() checksum-first, generateBuildManifest() in vendor-utils.js. vendor-sync.js forward-sync für fehlende Dateien, Konflikt-Erkennung, Manifest erstellen/aktualisieren. release.js kopiert start.js + erzeugt .build-manifest.json. npm scripts vendor:check/vendor:sync/vendor:sync:dry.
+
+P8-6 WAL-Checkpointing: checkpointWal() in db.js, PASSIVE nach commitTransaction(), TRUNCATE in preflight + synchronize().
+
+P8-7 DB-Stats GUI: core/DB/db_stats.js extrahiert aus db_query.js, GET /api/db/stats Endpoint, Sidebar Diagnostik zeigt Flagged/Avg Score/Processed Files.
+
+P8-8 FK processed_files: Schema v10, Trigger fk_cascade_processed_files_mods löscht processed_files bei Mod-Delete.
+
+start.js: Cross-platform Launcher (Port-Kill, detached GUI-Backend, CLI-Modus). start.bat auf 20-Zeilen-Wrapper reduziert.
+
+PLAN.md: BU-025, P8-6, P8-7, P8-8 als erledigt markiert.
+
+PLOT_LORE.md: Session-Doku-Konsolidierung dokumentiert — Phantom-Eintrag-Fund, start.js Migration, Doku-Sync.
+
+Verifikation: check_syntax 114/114 PASS, vendor:check 0 Errors nach release, /api/db/stats live OK (4355 entries), Schema v9→v10 migriert.
