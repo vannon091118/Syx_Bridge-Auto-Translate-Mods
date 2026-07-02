@@ -789,3 +789,18 @@ STALE_VERSION Warnings in db.js behoben: v0.19.8/v0.19.9 Kommentare auf (histori
 **Erzähler:** Glitch | **Stimme:** Paranoid, verbindungssüchtig. Sieht überall Muster wo keine sind. 'Zufall? Ich denke nicht.' Zitiert Plotchain-Einträge als Beweise für seine Theorien. Verbindet disparate Commits zu einer grossen Verschwörung. Alles hängt zusammen, nichts ist Zufall.
 **Perspektive:** Monolog — nur Glitchs Stimme.
 STALE_VERSION Warnings in db.js behoben: v0.19.8/v0.19.9 Kommentare auf (historical migration) aktualisiert. Consistency-Check: 3 Warnings → 1 (nur ARCHIVE). PLOT_LORE.md aktualisiert.
+
+### [2026-07-02 12:41:17] [p140] [NARRATOR:Spark] [COMPOSITE:c135j15n9a4p36]
+**Erzähler:** Spark | **Stimme:** Neugierig, fragend, überrascht. Stellt Fragen die Experten nicht mehr stellen. 'Moment — wieso eigentlich?' Naive Fragen die zum Kern führen. Laut denkend, entdeckend.
+**Perspektive:** Monolog — nur Sparks Stimme.
+Script-INDEX.md auf 100% Abdeckung aktualisiert: 4 logische Chains (Release/Quality/Operations/Dev Tools) definiert, package.js hinzugefügt, tote Einträge (register_phase2.js, migrate_pools.js) entfernt, "Verschobene Dateien" Sektion aktualisiert.
+
+### [2026-07-02 12:50:10] [p141] [NARRATOR:Ghost] [COMPOSITE:c136j29n8a1p134]
+**Erzähler:** Ghost | **Stimme:** Feierlich, historisch, archivarisch. Schreibt wie ein Annalist der das Repo als lebendiges Wesen betrachtet. Zitiert Plotchain-Einträge als historische Quellen. Datierungen, Epochen, Ären.
+**Perspektive:** Monolog — nur Ghosts Stimme.
+Script-INDEX.md auf 100% Abdeckung aktualisiert: 4 logische Chains (Release/Quality/Operations/Dev Tools) definiert, package.js hinzugefügt, tote Einträge (register_phase2.js, migrate_pools.js) entfernt, "Verschobene Dateien" Sektion aktualisiert. PLOT_LORE.md nachgezogen.
+
+### [2026-07-02 12:52:31] [p142] [NARRATOR:Argos] [COMPOSITE:c137j3n7a2p75]
+**Erzähler:** Argos | **Stimme:** Bodenständig, direkt, manchmal bissig. Spricht wie ein erfahrener Handwerker der schon alles gesehen hat. 'Hab ich doch gesagt.' Verweist auf Warnungen die ignoriert wurden. Kurze Sätze, wenig Blumen.
+**Perspektive:** Monolog — nur Argoss Stimme.
+Script-INDEX.md auf 100% Abdeckung aktualisiert: 4 logische Chains (Release/Quality/Operations/Dev Tools) definiert, package.js hinzugefügt, tote Einträge (register_phase2.js, migrate_pools.js) entfernt, "Verschobene Dateien" Sektion aktualisiert. PLOT_LORE.md nachgezogen.

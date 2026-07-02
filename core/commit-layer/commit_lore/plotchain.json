@@ -8369,5 +8369,422 @@
       "da53473: Dispatch-Routing Score+Verfuegbarkeit statt…",
       "adea9ca: Ghost verzeichnet: Provider-Status 8 Fixes: markKeyStatus Sets,…"
     ]
+  },
+  {
+    "p_id": "p140",
+    "id": "plot-2026-07-02T12:41:17",
+    "timestamp": "2026-07-02 12:41:17",
+    "summary": "Script-INDEX.md auf 100% Abdeckung: 4 Chains, package.js hinzugefuegt, tote Eintraege entfernt",
+    "narrator": "Spark",
+    "model_id": "mimo-v2.5-pro",
+    "composite": "c135j15n9a4p36",
+    "ref_to": "plot-2026-07-02T12:33:28",
+    "prev_narrator": "Glitch",
+    "data_changes": [
+      {
+        "file": "CHANGELOG.md",
+        "insertions": 4,
+        "deletions": 0
+      },
+      {
+        "file": "core/.body_text.txt",
+        "insertions": 1,
+        "deletions": 2
+      },
+      {
+        "file": "core/scripts/INDEX.md",
+        "insertions": 88,
+        "deletions": 37
+      }
+    ],
+    "recent_commits": [
+      {
+        "hash": "db73827",
+        "subject": "Glitch ermittelt: STALE_VERSION Warnings in db.js behoben —…",
+        "date": "2026-07-02 14:33:29 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/DB/db.js",
+          "core/archive/docs/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "a0061ea",
+        "subject": "Echo erinnert: Doku-Konsolidierung: Phantom-CHANGELOG-Eintrag…",
+        "date": "2026-07-02 14:07:24 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "HANDSHAKE.md",
+          "PLAN.md",
+          "core/archive/docs/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "start.bat",
+          "start.js"
+        ]
+      },
+      {
+        "hash": "fd07320",
+        "subject": "Ghost verzeichnet: Commit-Layer: Große Überarbeitung,…",
+        "date": "2026-07-02 13:33:47 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/DB/audit_db.js",
+          "core/DB/cleanup_argos_stale.js",
+          "core/GUI/public/modules/ui-core.js",
+          "core/TREE.md",
+          "core/Translation/grammar-contexts/grammar_context_Chinese.txt",
+          "core/Translation/grammar-contexts/grammar_context_Dutch.txt",
+          "core/Translation/grammar-contexts/grammar_context_French.txt",
+          "core/Translation/grammar-contexts/grammar_context_German.txt",
+          "core/Translation/grammar-contexts/grammar_context_Italian.txt",
+          "core/Translation/grammar-contexts/grammar_context_Japanese.txt",
+          "core/Translation/grammar-contexts/grammar_context_Korean.txt",
+          "core/Translation/grammar-contexts/grammar_context_Polish.txt",
+          "core/Translation/grammar-contexts/grammar_context_Portuguese.txt"
+        ]
+      },
+      {
+        "hash": "013a2d3",
+        "subject": "Null: Comprehensive Author System Rework: Util…",
+        "date": "2026-07-02 12:10:23 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "HANDSHAKE.md",
+          "core/archive/docs/PLOT_LORE.md",
+          "core/commit-layer/author_system.js",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/get_sidejoke.js",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/commit-layer/commit_lore/utils.js"
+        ]
+      },
+      {
+        "hash": "da53473",
+        "subject": "Dispatch-Routing Score+Verfuegbarkeit statt…",
+        "date": "2026-07-02 11:42:54 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/GUI/public/modules/ui-core.js",
+          "core/Translation/config/config-runtime.js",
+          "core/Translation/dispatcher.js",
+          "core/Translation/router.js",
+          "core/Translation/translation-db.js",
+          "core/Translation/translation-phases.js",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/index.js"
+        ]
+      }
+    ],
+    "causal_chain_summary": [
+      "db73827: Glitch ermittelt: STALE_VERSION Warnings in db.js behoben —…",
+      "a0061ea: Echo erinnert: Doku-Konsolidierung: Phantom-CHANGELOG-Eintrag…",
+      "fd07320: Ghost verzeichnet: Commit-Layer: Große Überarbeitung,…",
+      "013a2d3: Null: Comprehensive Author System Rework: Util…",
+      "da53473: Dispatch-Routing Score+Verfuegbarkeit statt…"
+    ]
+  },
+  {
+    "p_id": "p141",
+    "id": "plot-2026-07-02T12:50:10",
+    "timestamp": "2026-07-02 12:50:10",
+    "summary": "Script-INDEX.md aktualisiert, PLOT_LORE+Chain nachgezogen, HANDSHAKE+PLAN synchronisiert",
+    "narrator": "Ghost",
+    "model_id": "mimo-v2.5-pro",
+    "composite": "c136j29n8a1p134",
+    "ref_to": "plot-2026-07-02T12:41:17",
+    "prev_narrator": "Spark",
+    "data_changes": [
+      {
+        "file": "CHANGELOG.md",
+        "insertions": 16,
+        "deletions": 0
+      },
+      {
+        "file": "HANDSHAKE.md",
+        "insertions": 20,
+        "deletions": 85
+      },
+      {
+        "file": "PLAN.md",
+        "insertions": 19,
+        "deletions": 10
+      },
+      {
+        "file": "core/.body_text.txt",
+        "insertions": 1,
+        "deletions": 2
+      },
+      {
+        "file": "core/archive/docs/PLOT_LORE.md",
+        "insertions": 0,
+        "deletions": 791
+      },
+      {
+        "file": "core/commit-layer/commit_lore/composite_chain.json",
+        "insertions": 9,
+        "deletions": 0
+      },
+      {
+        "file": "core/commit-layer/commit_lore/plotchain.json",
+        "insertions": 124,
+        "deletions": 0
+      },
+      {
+        "file": "core/scripts/INDEX.md",
+        "insertions": 88,
+        "deletions": 37
+      }
+    ],
+    "recent_commits": [
+      {
+        "hash": "db73827",
+        "subject": "Glitch ermittelt: STALE_VERSION Warnings in db.js behoben —…",
+        "date": "2026-07-02 14:33:29 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/DB/db.js",
+          "core/archive/docs/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "a0061ea",
+        "subject": "Echo erinnert: Doku-Konsolidierung: Phantom-CHANGELOG-Eintrag…",
+        "date": "2026-07-02 14:07:24 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "HANDSHAKE.md",
+          "PLAN.md",
+          "core/archive/docs/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "start.bat",
+          "start.js"
+        ]
+      },
+      {
+        "hash": "fd07320",
+        "subject": "Ghost verzeichnet: Commit-Layer: Große Überarbeitung,…",
+        "date": "2026-07-02 13:33:47 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/DB/audit_db.js",
+          "core/DB/cleanup_argos_stale.js",
+          "core/GUI/public/modules/ui-core.js",
+          "core/TREE.md",
+          "core/Translation/grammar-contexts/grammar_context_Chinese.txt",
+          "core/Translation/grammar-contexts/grammar_context_Dutch.txt",
+          "core/Translation/grammar-contexts/grammar_context_French.txt",
+          "core/Translation/grammar-contexts/grammar_context_German.txt",
+          "core/Translation/grammar-contexts/grammar_context_Italian.txt",
+          "core/Translation/grammar-contexts/grammar_context_Japanese.txt",
+          "core/Translation/grammar-contexts/grammar_context_Korean.txt",
+          "core/Translation/grammar-contexts/grammar_context_Polish.txt",
+          "core/Translation/grammar-contexts/grammar_context_Portuguese.txt"
+        ]
+      },
+      {
+        "hash": "013a2d3",
+        "subject": "Null: Comprehensive Author System Rework: Util…",
+        "date": "2026-07-02 12:10:23 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "HANDSHAKE.md",
+          "core/archive/docs/PLOT_LORE.md",
+          "core/commit-layer/author_system.js",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/get_sidejoke.js",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/commit-layer/commit_lore/utils.js"
+        ]
+      },
+      {
+        "hash": "da53473",
+        "subject": "Dispatch-Routing Score+Verfuegbarkeit statt…",
+        "date": "2026-07-02 11:42:54 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/GUI/public/modules/ui-core.js",
+          "core/Translation/config/config-runtime.js",
+          "core/Translation/dispatcher.js",
+          "core/Translation/router.js",
+          "core/Translation/translation-db.js",
+          "core/Translation/translation-phases.js",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/index.js"
+        ]
+      }
+    ],
+    "causal_chain_summary": [
+      "db73827: Glitch ermittelt: STALE_VERSION Warnings in db.js behoben —…",
+      "a0061ea: Echo erinnert: Doku-Konsolidierung: Phantom-CHANGELOG-Eintrag…",
+      "fd07320: Ghost verzeichnet: Commit-Layer: Große Überarbeitung,…",
+      "013a2d3: Null: Comprehensive Author System Rework: Util…",
+      "da53473: Dispatch-Routing Score+Verfuegbarkeit statt…"
+    ]
+  },
+  {
+    "p_id": "p142",
+    "id": "plot-2026-07-02T12:52:31",
+    "timestamp": "2026-07-02 12:52:31",
+    "summary": "Script-INDEX.md aktualisiert, PLOT_LORE+Chain nachgezogen, HANDSHAKE+PLAN synchronisiert",
+    "narrator": "Argos",
+    "model_id": "mimo-v2.5-pro",
+    "composite": "c137j3n7a2p75",
+    "ref_to": "plot-2026-07-02T12:50:10",
+    "prev_narrator": "Ghost",
+    "data_changes": [
+      {
+        "file": "CHANGELOG.md",
+        "insertions": 20,
+        "deletions": 0
+      },
+      {
+        "file": "HANDSHAKE.md",
+        "insertions": 20,
+        "deletions": 85
+      },
+      {
+        "file": "PLAN.md",
+        "insertions": 19,
+        "deletions": 10
+      },
+      {
+        "file": "core/archive/docs/PLOT_LORE.md",
+        "insertions": 10,
+        "deletions": 0
+      },
+      {
+        "file": "core/commit-layer/commit_lore/composite_chain.json",
+        "insertions": 18,
+        "deletions": 0
+      },
+      {
+        "file": "core/commit-layer/commit_lore/plotchain.json",
+        "insertions": 273,
+        "deletions": 0
+      },
+      {
+        "file": "core/scripts/INDEX.md",
+        "insertions": 88,
+        "deletions": 37
+      }
+    ],
+    "recent_commits": [
+      {
+        "hash": "db73827",
+        "subject": "Glitch ermittelt: STALE_VERSION Warnings in db.js behoben —…",
+        "date": "2026-07-02 14:33:29 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/DB/db.js",
+          "core/archive/docs/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "a0061ea",
+        "subject": "Echo erinnert: Doku-Konsolidierung: Phantom-CHANGELOG-Eintrag…",
+        "date": "2026-07-02 14:07:24 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "HANDSHAKE.md",
+          "PLAN.md",
+          "core/archive/docs/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "start.bat",
+          "start.js"
+        ]
+      },
+      {
+        "hash": "fd07320",
+        "subject": "Ghost verzeichnet: Commit-Layer: Große Überarbeitung,…",
+        "date": "2026-07-02 13:33:47 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/DB/audit_db.js",
+          "core/DB/cleanup_argos_stale.js",
+          "core/GUI/public/modules/ui-core.js",
+          "core/TREE.md",
+          "core/Translation/grammar-contexts/grammar_context_Chinese.txt",
+          "core/Translation/grammar-contexts/grammar_context_Dutch.txt",
+          "core/Translation/grammar-contexts/grammar_context_French.txt",
+          "core/Translation/grammar-contexts/grammar_context_German.txt",
+          "core/Translation/grammar-contexts/grammar_context_Italian.txt",
+          "core/Translation/grammar-contexts/grammar_context_Japanese.txt",
+          "core/Translation/grammar-contexts/grammar_context_Korean.txt",
+          "core/Translation/grammar-contexts/grammar_context_Polish.txt",
+          "core/Translation/grammar-contexts/grammar_context_Portuguese.txt"
+        ]
+      },
+      {
+        "hash": "013a2d3",
+        "subject": "Null: Comprehensive Author System Rework: Util…",
+        "date": "2026-07-02 12:10:23 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "HANDSHAKE.md",
+          "core/archive/docs/PLOT_LORE.md",
+          "core/commit-layer/author_system.js",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/get_sidejoke.js",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/commit-layer/commit_lore/utils.js"
+        ]
+      },
+      {
+        "hash": "da53473",
+        "subject": "Dispatch-Routing Score+Verfuegbarkeit statt…",
+        "date": "2026-07-02 11:42:54 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/GUI/public/modules/ui-core.js",
+          "core/Translation/config/config-runtime.js",
+          "core/Translation/dispatcher.js",
+          "core/Translation/router.js",
+          "core/Translation/translation-db.js",
+          "core/Translation/translation-phases.js",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/index.js"
+        ]
+      }
+    ],
+    "causal_chain_summary": [
+      "db73827: Glitch ermittelt: STALE_VERSION Warnings in db.js behoben —…",
+      "a0061ea: Echo erinnert: Doku-Konsolidierung: Phantom-CHANGELOG-Eintrag…",
+      "fd07320: Ghost verzeichnet: Commit-Layer: Große Überarbeitung,…",
+      "013a2d3: Null: Comprehensive Author System Rework: Util…",
+      "da53473: Dispatch-Routing Score+Verfuegbarkeit statt…"
+    ]
   }
 ]

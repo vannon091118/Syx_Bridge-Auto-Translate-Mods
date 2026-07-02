@@ -23,7 +23,7 @@
 
 ---
 
-## 🔴 PHASE 1 — DB-HÄRTUNG (v0.26 Prio 1) ⏱️ ~11.5h
+## 🔴 PHASE 1 — DB-HÄRTUNG (v0.25 Prio 1) ⏱️ ~11.5h
 
 > **Ziel:** Datenintegrität garantieren. Keine verwaisten Revisionen, keine FK-Orphans.
 > **Betroffen:** `core/DB/db.js`, `core/Translation/translation-db.js`
@@ -42,7 +42,7 @@
 
 ### P2 — Wichtig
 
-#### [ ] P8-5: Snapshot-Cleanup (auto, letzte 10) ⏱️ 30min 🟢
+#### [x] P8-5: Snapshot-Cleanup (auto, letzte 10) ⏱️ 30min 🟢 ✅ 2026-07-02
 `core/DB/preflight.js`, `core/DB/db_snapshot.js`
 
 #### [x] P8-6: Kontinuierliches WAL-Checkpointing ⏱️ 1h 🟡 ✅ 2026-07-02
@@ -62,7 +62,7 @@ P8-3 DB-Indizes ✅ · P8-4 SQLITE_BUSY Retry ✅ · P8-5 Snapshot-Cleanup ✅ �
 
 ---
 
-## 🟡 PHASE 2 — SOS-POLISH (v0.26 Prio 2) ⏱️ ~3h
+## 🟡 PHASE 2 — SOS-POLISH (v0.25 Prio 2) ⏱️ ~3h
 
 > **Ziel:** Letzter SoS-spezifischer Fix vor RimWorld-Start.
 
@@ -117,6 +117,15 @@ RW-17..RW-19 — Plugin-Boundary, E2E-Test, Dokumentation
 | PREFLIGHT-FIX | PREFLIGHT kritische Issues 440→0 (Post-LLM Auto-Flag, kulturelle Suffixe, DB Repair) | 2026-07-02 |
 | INFO-BLOCK-EXTRACT | Selektive INFO-Block-Extraktion: DESC_LONG, PROS, CONS jetzt uebersetzbar | 2026-07-02 |
 | LIVE1-FIX | LIVE-1 Dry Run Fix: dotenv-Laden + PLAYER2-Bereinigung, 21/21 PASS | 2026-07-02 |
+| DISPATCH-ROUTING | DB-Score + Verfügbarkeit statt hardcoded Provider (audit/polish) | 2026-07-02 |
+| UPTIME-TRACKING | availability_pct, last_success_at, last_failure_at | 2026-07-02 |
+| DEEP-POLISH-GUARD | Schwelle >100 statt >0 | 2026-07-02 |
+| GUI-AVAILABILITY | Provider-Stats ↑XX% in ui-core.js | 2026-07-02 |
+| BU-025 | Vendor-Sync bidirektional, Manifest, npm vendor:* | 2026-07-02 |
+| P8-6 | WAL-Checkpointing checkpointWal() | 2026-07-02 |
+| P8-7 | DB-Stats GUI /api/db/stats | 2026-07-02 |
+| P8-8 | processed_files Cascade Schema v10 | 2026-07-02 |
+| START-JS | Cross-Platform-Launcher start.js + start.bat Wrapper | 2026-07-02 |
 
 ---
 
@@ -124,8 +133,8 @@ RW-17..RW-19 — Plugin-Boundary, E2E-Test, Dokumentation
 
 | Phase | Tasks | Erledigt | Offen | Status |
 |-------|-------|----------|-------|--------|
-| DB-HÄRTUNG (P0–P2) | 8 | 8 | 0 | 🟢 v0.26 |
-| SOS-POLISH | 1 | 1 | 0 | 🟢 v0.26 |
+| DB-HÄRTUNG (P0–P2) | 8 | 8 | 0 | 🟢 v0.25 |
+| SOS-POLISH | 1 | 1 | 0 | 🟢 v0.25 |
 | RIMWORLD | 19 | 0 | 19 | 🟢 v0.27–v0.30a |
 | **TOTAL** | **28** | **9** | **19** | **~30%** |
 
@@ -165,7 +174,7 @@ RW-17..RW-19 — Plugin-Boundary, E2E-Test, Dokumentation
 ## 🔵 PHASE 4 — CODE-QUALITÄT & INFRASTRUKTUR (Backlog) ⏱️ ~8–10 Tage
 
 > **Ziel:** Langfristige Wartbarkeit, CI/CD-Automatisierung, Testabdeckung, Sicherheit.
-> **Status:** Backlog — wird nach v0.26 abgearbeitet, blockiert nichts.
+> **Status:** Backlog — wird nach v0.25 (GUI-Polish) abgearbeitet, blockiert nichts.
 > **Maximal-Einsatz:** Alle 8 Items sind geplant, priorisiert nach ROI.
 
 ### P1 — Höchster ROI
@@ -227,8 +236,8 @@ RW-17..RW-19 — Plugin-Boundary, E2E-Test, Dokumentation
 
 | Phase | Tasks | Erledigt | Offen | Status |
 |-------|-------|----------|-------|--------|
-| DB-HÄRTUNG (P0–P2) | 8 | 8 | 0 | 🟢 v0.26 |
-| SOS-POLISH | 1 | 1 | 0 | 🟢 v0.26 |
+| DB-HÄRTUNG (P0–P2) | 8 | 8 | 0 | 🟢 v0.25 |
+| SOS-POLISH | 1 | 1 | 0 | 🟢 v0.25 |
 | RIMWORLD | 19 | 0 | 19 | 🟢 v0.27–v0.30a |
 | CODE-QUALITÄT (CI-1–CI-7) | 7 | 4 | 3 | 🔵 Backlog |
 | **TOTAL** | **35** | **13** | **22** | **~37%** |
@@ -237,8 +246,8 @@ RW-17..RW-19 — Plugin-Boundary, E2E-Test, Dokumentation
 
 ## 🔍 Verifikation
 
-- [ ] `node core/scripts/check_syntax.js` — Syntax OK
-- [ ] `npm run test` — alle Tests grün
+- [x] `node core/scripts/check_syntax.js` — 114/114 PASS (2026-07-02)
+- [ ] `npm run test` — volle Suite (testline + jest)
 - [ ] CHANGELOG-Eintrag mit Composite vorhanden
 - [ ] Code-Review (>10 Zeilen, U-3)
 

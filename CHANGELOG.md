@@ -1,5 +1,25 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-02 12:52:31] Script-INDEX.md aktualisiert, PLOT_LORE+Chain nachgezogen, HANDSHAKE+PLAN synchronisiert
+**Narrator:** Argos | **Model:** mimo-v2.5-pro | **Composite:** `c137j3n7a2p75`
+- 7 Datei(en) geändert.
+
+### [2026-07-02 12:50:10] Script-INDEX.md aktualisiert, PLOT_LORE+Chain nachgezogen, HANDSHAKE+PLAN synchronisiert
+**Narrator:** Ghost | **Model:** mimo-v2.5-pro | **Composite:** `c136j29n8a1p134`
+- 8 Datei(en) geändert.
+
+### [2026-07-02] GUI-PHASE-0 — Enterprise GUI Blocker-Fixes (Live-Bugs LB-01..LB-09)
+**Task-ID:** GUI-PHASE-0 | **Warum:** Phase-0-Blocker vor Layout-Umzug — tote DOM-Refs, fehlende Tokens, Status-Owner, Provider-Dedupe
+**Dateien:** `core/GUI/public/modules/state.js`, `core/GUI/public/modules/ui-core.js`, `core/GUI/public/index.html`, `core/scripts/check_syntax.js`, `GUI_ENTERPRISE_CHECKLIST.md`, `CHANGELOG.md`
+- `state.js`: `tickDomCache.runBtn` → `#btn-sync` (LB-01)
+- `ui-core.js`: Status-Owner `#bridge-status-badge` via `setBackgroundState()`, Sync-i18n-Contract (idle=fullAutoSync/running=stopBtn), Provider-Stats Dirty-Check, Neon-Throttle (LB-02/05/06/09)
+- `index.html`: `--warning` Token, Duplicate `#provider-stats-container` entfernt, stop-btn CSS, responsive/reduced-motion prep, body.state-error ohne Full-Body-Blink (LB-03/04/07/08)
+- `check_syntax.js`: DOM-Contract-Smoke Phase 0.5 integriert
+
+### [2026-07-02 12:41:17] Script-INDEX.md auf 100% Abdeckung: 4 Chains, package.js hinzugefuegt, tote Eintraege entfernt
+**Narrator:** Spark | **Model:** mimo-v2.5-pro | **Composite:** `c135j15n9a4p36`
+- 2 Datei(en) geändert.
+
 ### [2026-07-02 12:33:28] STALE_VERSION Warnings in db.js behoben — Kommentar-Versionen auf historical migration aktualisiert
 **Narrator:** Glitch | **Model:** mimo-v2.5-pro | **Composite:** `c134j90n10a5p107`
 - 5 Datei(en) geändert.
