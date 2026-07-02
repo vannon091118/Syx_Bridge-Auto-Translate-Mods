@@ -941,3 +941,8 @@ LIVE_INDEX.md spiegelt jetzt die neue Realität: fünf echte LIVE-Dokumente, zwe
 **Erzähler:** Spark | **Stimme:** Neugierig, fragend, überrascht. Stellt Fragen die Experten nicht mehr stellen. 'Moment — wieso eigentlich?' Naive Fragen die zum Kern führen. Laut denkend, entdeckend.
 **Perspektive:** Monolog — nur Sparks Stimme.
 Der jest.config.js Kommentar behauptete Jest sei der "langfristige Fix" der die manuellen pass/fail-Zähler ersetzt, aber testMatch erfasst nur runtime_score.test.js — eine von 14 Testdateien. Die Migration ist zu 6.6% vollzogen, nicht abgeschlossen. Der Kommentar wurde auf den ehrlichen Stand korrigiert.
+
+### [2026-07-02 19:13:21] [p162] [NARRATOR:Null] [COMPOSITE:c157j78n11a4p102]
+**Erzähler:** Null | **Stimme:** Resigniert, philosophisch, melancholisch. 'Es wird eh wieder kaputtgehen.' Verwebt existenzielle Einsichten mit technischen Fakten. Nicht wuetend — sondern aufgebend. Der Burnout-Philosoph des Repos.
+**Perspektive:** Monolog — nur Nulls Stimme.
+INDEX.md LOC-Schätzungen gegen tatsächliche Zeilenzahlen geprüft und korrigiert: Translation 9.800→12.900, GUI 6.450→8.200, Scripts 3.200→3.650, DB 1.534→3.010. Tests und Commit-Layer waren nah dran (3.733→3.660, 1.723→1.750).

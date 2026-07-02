@@ -1,1 +1,1 @@
-Der jest.config.js Kommentar behauptete Jest sei der "langfristige Fix" der die manuellen pass/fail-Zähler ersetzt, aber testMatch erfasst nur runtime_score.test.js — eine von 14 Testdateien. Die Migration ist zu 6.6% vollzogen, nicht abgeschlossen. Der Kommentar wurde auf den ehrlichen Stand korrigiert.
+INDEX.md LOC-Schätzungen gegen tatsächliche Zeilenzahlen geprüft und korrigiert: Translation 9.800→12.900, GUI 6.450→8.200, Scripts 3.200→3.650, DB 1.534→3.010. Tests und Commit-Layer waren nah dran (3.733→3.660, 1.723→1.750).

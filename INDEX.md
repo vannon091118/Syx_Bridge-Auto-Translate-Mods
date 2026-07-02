@@ -10,15 +10,15 @@
 
 | Domain | Pfad | Dateien | LOC | Beschreibung |
 |--------|------|---------|-----|--------------|
-| Translation | `core/Translation/` | 37 | ~9.800 | Pipelines, Plugins, Adapter, Provider, Text-Core |
+| Translation | `core/Translation/` | 37 | ~12.900 | Pipelines, Plugins, Adapter, Provider, Text-Core |
 | Translation/Plugins | `core/Translation/plugins/` | 3 | ~911 | GameAdapter, GamePlugin, SongsOfSyx, RimWorld |
 | Translation/Adapters | `core/Translation/adapters/` | 1 | 124 | GameAdapter abstract base |
 | Translation/Providers | `core/Translation/providers/` | 4 | ~690 | Provider-Client-Factory, Argos, Gemini, Chat-Config |
-| GUI | `core/GUI/` | 7 | ~6.450 | HTTP-Server, SSE, REST, Client-Module, i18n |
-| Scripts | `core/scripts/` | 16 | ~3.200 | Release, Vendor, Quality, Operations, Dev-Tools |
-| Tests | `core/tests/` | 14 | ~3.733 | Static, Unit, Smoke, E2E, Remote |
-| DB | `core/DB/` | 11 | ~1.534 | SQLite Connection, Init, Migration, Stats |
-| Commit-Layer | `core/commit-layer/` | 15 | ~1.723 | Narrative Commit System, Author, RNG, Lore |
+| GUI | `core/GUI/` | 7 | ~8.200 | HTTP-Server, SSE, REST, Client-Module, i18n |
+| Scripts | `core/scripts/` | 16 | ~3.650 | Release, Vendor, Quality, Operations, Dev-Tools |
+| Tests | `core/tests/` | 14 | ~3.660 | Static, Unit, Smoke, E2E, Remote |
+| DB | `core/DB/` | 11 | ~3.010 | SQLite Connection, Init, Migration, Stats |
+| Commit-Layer | `core/commit-layer/` | 15 | ~1.750 | Narrative Commit System, Author, RNG, Lore |
 | Data | `core/data/` | 1 | — | Runtime data, runs.jsonl, scores, debug payloads |
 
 ---

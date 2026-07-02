@@ -1,5 +1,9 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-02 19:13:21] INDEX.md LOC-Angaben gegen tatsächliche Zeilenzahlen korrigiert: Translation +32%, GUI +27%, DB +96%
+**Narrator:** Null | **Model:** deepseek-v4-pro | **Composite:** `c157j78n11a4p102`
+- 2 Datei(en) geändert.
+
 ### [2026-07-02 19:10:29] jest.config.js Kommentar korrigiert: Migration zu 6.6% statt 'langfristiger Fix', ehrlicher Status im Kommentar
 **Narrator:** Spark | **Model:** deepseek-v4-pro | **Composite:** `c156j10n9a3p160`
 - 2 Datei(en) geändert.
