@@ -38,6 +38,7 @@ const {
   ROOT_SOURCE_FILES, MOD_ASSET_DIRS, CORE_RUNTIME_FILES,
   computeSha256, readFileSafe,
   findLatestRelease, walkRelease, releaseToSource,
+  collectMissingFromRelease, resolveAutoSyncDirection, generateBuildManifest,
 } = require('./vendor-utils');
 
 // Exclude-Listen aus release.js — werden bei Reverse-Sync respektiert
@@ -241,8 +242,23 @@ function runVendorSync(targetRelease, direction, dryRun) {
     } else if (direction === 'reverse') {
       syncDir = 'reverse';
     } else {
-      // auto: mtime entscheidet
-      syncDir = sourceMtime > releaseMtime ? 'forward' : 'reverse';
+      // auto: checksum-first, mtime as tiebreaker
+      syncDir = resolveAutoSyncDirection(sourceMtime, releaseMtime, sourceHash, releaseHash);
+      if (syncDir === 'conflict') {
+        syncCandidates.push({
+          type: 'CONFLICT',
+          sourcePath: mapping.sourcePath,
+          releasePath: rf.absPath,
+          relPath: rf.relPath,
+          direction: null,
+          sourceMtime,
+          releaseMtime,
+          sourceHash,
+          releaseHash,
+        });
+        continue;
+      }
+      if (!syncDir) continue;
     }
 
     syncCandidates.push({
@@ -258,6 +274,26 @@ function runVendorSync(targetRelease, direction, dryRun) {
     });
   }
 
+  // ── Phase 1b: Source files missing from release (forward-only) ─────
+  const reviewBase = hasManifest && (() => {
+    try {
+      const m = JSON.parse(readFileSafe(manifestPath) || '{}');
+      return m.label === 'REVIEW BASE';
+    } catch { return false; }
+  })();
+
+  if (direction === 'forward' || direction === 'auto') {
+    for (const miss of collectMissingFromRelease(release.path, reviewBase)) {
+      syncCandidates.push({
+        type: 'MISSING_FROM_RELEASE',
+        sourcePath: miss.sourcePath,
+        releasePath: miss.releasePath,
+        relPath: miss.relPath,
+        direction: 'forward',
+      });
+    }
+  }
+
   // ── Phase 2: Ausführung ────────────────────────────────────────────
   if (syncCandidates.length === 0) {
     console.log('✅ KEIN DRIFT — Live-Core und Release sind synchron.');
@@ -271,8 +307,16 @@ function runVendorSync(targetRelease, direction, dryRun) {
   let reverseCount = 0;
   let failCount = 0;
   let skipCount = 0;
+  let conflictCount = 0;
 
   for (const cand of syncCandidates) {
+    if (cand.type === 'CONFLICT') {
+      conflictCount++;
+      console.log(`  ⚠ [CONFLICT] ${cand.relPath}`);
+      console.log('    Gleiche mtime, unterschiedlicher Hash — nutze --direction forward|reverse');
+      continue;
+    }
+
     const ageDiff = cand.sourceMtime && cand.releaseMtime
       ? ` (Source: ${cand.sourceMtime.toISOString().slice(0, 19)}, Release: ${cand.releaseMtime.toISOString().slice(0, 19)})`
       : '';
@@ -287,7 +331,8 @@ function runVendorSync(targetRelease, direction, dryRun) {
         reverseCount++;
       }
     } else if (cand.direction === 'forward') {
-      console.log(`  → [DRIFT]  ${cand.relPath}${ageDiff}`);
+      const label = cand.type === 'MISSING_FROM_RELEASE' ? 'MISSING' : 'DRIFT';
+      console.log(`  → [${label}]  ${cand.relPath}${ageDiff}`);
       if (!dryRun) {
         const ok = syncForward(cand.sourcePath, cand.releasePath, dryRun);
         if (ok) forwardCount++; else failCount++;
@@ -311,16 +356,25 @@ function runVendorSync(targetRelease, direction, dryRun) {
     }
   }
 
-  // ── Manifest aktualisieren ─────────────────────────────────────────
+  // ── Manifest aktualisieren / erstellen ─────────────────────────────
   if (!dryRun && (forwardCount > 0 || reverseCount > 0)) {
-    updateManifest(release.path);
-    console.log('\n  📋 .build-manifest.json aktualisiert');
+    if (fs.existsSync(path.join(release.path, '.build-manifest.json'))) {
+      updateManifest(release.path);
+      console.log('\n  📋 .build-manifest.json aktualisiert');
+    } else {
+      generateBuildManifest(release.path, {
+        version: release.name.replace('SyxBridge_v', ''),
+        label: 'RUNTIME RELEASE',
+      });
+      console.log('\n  📋 .build-manifest.json erstellt');
+    }
   }
 
   // ── Summary ────────────────────────────────────────────────────────
   console.log(`\n${'─'.repeat(60)}`);
   console.log(`  Forward  (Source→Release): ${forwardCount}`);
   console.log(`  Reverse  (Release→Source): ${reverseCount}`);
+  console.log(`  Konflikte (manuell):      ${conflictCount}`);
   console.log(`  Übersprungen (Exclude):    ${skipCount}`);
   console.log(`  Fehlgeschlagen:            ${failCount}`);
   console.log(`${'─'.repeat(60)}`);
@@ -341,33 +395,36 @@ function runVendorSync(targetRelease, direction, dryRun) {
   }
 
   const totalActions = forwardCount + reverseCount;
-  if (failCount > 0) {
+  if (failCount > 0 || (conflictCount > 0 && direction === 'auto')) {
     process.exit(1);
   }
   process.exit(0);
 }
 
+module.exports = { runVendorSync };
+
 // ── CLI ────────────────────────────────────────────────────────────────
+if (require.main === module) {
+  const args = process.argv.slice(2);
+  let targetRelease = null;
+  let direction = 'auto';
+  let dryRun = true;
 
-const args = process.argv.slice(2);
-let targetRelease = null;
-let direction = 'auto';
-let dryRun = true;
-
-for (let i = 0; i < args.length; i++) {
-  if (args[i] === '--release' && i + 1 < args.length) {
-    targetRelease = args[++i];
-  } else if (args[i] === '--direction' && i + 1 < args.length) {
-    direction = args[++i];
-    if (!['forward', 'reverse', 'auto'].includes(direction)) {
-      console.error(`❌ Ungültige Richtung: "${direction}". Erwartet: forward, reverse, auto`);
-      process.exit(1);
+  for (let i = 0; i < args.length; i++) {
+    if (args[i] === '--release' && i + 1 < args.length) {
+      targetRelease = args[++i];
+    } else if (args[i] === '--direction' && i + 1 < args.length) {
+      direction = args[++i];
+      if (!['forward', 'reverse', 'auto'].includes(direction)) {
+        console.error(`❌ Ungültige Richtung: "${direction}". Erwartet: forward, reverse, auto`);
+        process.exit(1);
+      }
+    } else if (args[i] === '--apply') {
+      dryRun = false;
+    } else if (args[i] === '--dry-run') {
+      dryRun = true;
     }
-  } else if (args[i] === '--apply') {
-    dryRun = false;
-  } else if (args[i] === '--dry-run') {
-    dryRun = true;
   }
-}
 
-runVendorSync(targetRelease, direction, dryRun);
+  runVendorSync(targetRelease, direction, dryRun);
+}

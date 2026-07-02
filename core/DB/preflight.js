@@ -63,9 +63,13 @@ function createPreflight(dbManager) {
       return { ok: false, report };
     }
 
-    // ── 2. WAL checkpoint ───────────────────────────────────────────
+    // ── 2. WAL checkpoint (P8-6) ────────────────────────────────────
     try {
-      await run('PRAGMA wal_checkpoint(TRUNCATE)');
+      if (typeof dbManager.checkpointWal === 'function') {
+        await dbManager.checkpointWal('TRUNCATE');
+      } else {
+        await run('PRAGMA wal_checkpoint(TRUNCATE)');
+      }
     } catch (e) {
       report.warnings.push(`WAL checkpoint failed: ${e.message}`);
     }

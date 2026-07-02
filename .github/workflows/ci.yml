@@ -24,23 +24,6 @@ jobs:
         working-directory: core
         run: npm ci
 
-      - name: Lint (informational)
+      - name: Unified Testline (Static + Unit + Smoke + E2E)
         working-directory: core
-        run: npm run lint:check
-        continue-on-error: true
-
-      - name: Syntax check
-        working-directory: core
-        run: npm run test:syntax
-
-      - name: Consistency check
-        working-directory: core
-        run: npm run consistency
-
-      - name: Plugin boundary contract
-        working-directory: core
-        run: npm run test:plugin-boundary
-
-      - name: Jest unit tests
-        working-directory: core
-        run: npm run test:jest
+        run: npm run testline

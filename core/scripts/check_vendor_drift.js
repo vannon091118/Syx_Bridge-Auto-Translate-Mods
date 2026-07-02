@@ -30,6 +30,7 @@ const {
   ROOT_SOURCE_FILES, MOD_ASSET_DIRS, CORE_RUNTIME_FILES,
   computeSha256, readFileSafe,
   findLatestRelease, walkRelease, releaseToSource,
+  collectMissingFromRelease,
 } = require('./vendor-utils');
 
 // NOTE: This script is invoked as checkVendorDrift() by AGENTS.md § FIX-KATEGORIEN — 🟡 Spezialfall.
@@ -150,65 +151,12 @@ function checkVendorDrift(targetRelease) {
   }
 
   // ── Check 3: Core source files missing from release ────────────────
-  const releaseRelPaths = new Set(releaseFiles.map(rf => rf.relPath));
-
-  // Root-level files
-  for (const f of ROOT_SOURCE_FILES) {
-    const srcPath = path.join(ROOT, f);
-    if (fs.existsSync(srcPath) && !releaseRelPaths.has(f) && f !== 'TUTORIAL.txt') {
-      addFinding('MISSING_FROM_RELEASE', 'WARN', srcPath, f,
-        'Source-Datei existiert, aber fehlt im Release');
-    }
+  for (const miss of collectMissingFromRelease(release.path, reviewBase)) {
+    const severity = miss.relPath.startsWith('core/src/') || CORE_RUNTIME_FILES.some(f => miss.relPath === 'core/' + f)
+      ? 'ERROR' : 'WARN';
+    addFinding('MISSING_FROM_RELEASE', severity, miss.sourcePath, miss.relPath,
+      reviewBase ? 'Source-Datei fehlt im Review-Base-Release' : 'Source-Datei fehlt im Release');
   }
-
-  // core/index.js, package.json, LICENSE
-  for (const f of CORE_RUNTIME_FILES) {
-    const srcPath = path.join(CORE, f);
-    const relPath = 'core/' + f;
-    if (fs.existsSync(srcPath) && !releaseRelPaths.has(relPath)) {
-      addFinding('MISSING_FROM_RELEASE', 'ERROR', srcPath, relPath,
-        'Runtime-Datei fehlt im Release');
-    }
-  }
-
-  // core/src/ files
-  function walkSrc(dir, relBase) {
-    if (!fs.existsSync(dir)) return;
-    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-      const fullPath = path.join(dir, entry.name);
-      const relPath = path.join(relBase, entry.name).replace(/\\/g, '/');
-      if (entry.isDirectory()) {
-        walkSrc(fullPath, relPath);
-      } else {
-        const releasePath = 'core/' + relPath;
-        if (!releaseRelPaths.has(releasePath)) {
-          addFinding('MISSING_FROM_RELEASE', 'ERROR', fullPath, releasePath,
-            reviewBase ? 'Source-Datei fehlt im Review-Base-Release' : 'Source-Datei fehlt im Release');
-        }
-      }
-    }
-  }
-  walkSrc(path.join(CORE, 'src'), 'src');
-
-  // Also check core/scripts/ for missing files (regular release: only ALLOWED_SCRIPTS)
-  // For review-base: all scripts should be present
-  function scanScriptsDir(dir, relBase) {
-    if (!fs.existsSync(dir)) return;
-    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-      const fullPath = path.join(dir, entry.name);
-      const relPath = path.join(relBase, entry.name).replace(/\\/g, '/');
-      if (entry.isDirectory()) {
-        scanScriptsDir(fullPath, relPath);
-      } else if (entry.isFile() && entry.name.endsWith('.js')) {
-        const releasePath = 'core/' + relPath;
-        if (!releaseRelPaths.has(releasePath)) {
-          addFinding('MISSING_FROM_RELEASE', 'WARN', fullPath, releasePath,
-            'Script in Source, fehlt im Release');
-        }
-      }
-    }
-  }
-  scanScriptsDir(path.join(CORE, 'scripts'), 'scripts');
 
   // ── Output ──────────────────────────────────────────────────────────
   const errors = findings.filter(f => f.severity === 'ERROR');
@@ -257,8 +205,11 @@ function checkVendorDrift(targetRelease) {
 
   // DRIFT means rebuild needed
   const driftErrors = findings.filter(f => f.category === 'DRIFT').length;
-  if (driftErrors > 0) {
-    console.log('⏭️  NÄCHSTER SCHRITT: npm run release ausführen, dann erneut prüfen.\n');
+  if (driftErrors > 0 || errors.length > 0) {
+    console.log('⏭️  NÄCHSTER SCHRITT:');
+    console.log('   node scripts/vendor-sync.js --dry-run');
+    console.log('   node scripts/vendor-sync.js --apply --direction forward|reverse|auto');
+    console.log('   Oder vollständiger Rebuild: npm run release\n');
   }
 
   process.exit(errors.length > 0 ? 1 : 0);

@@ -1,5 +1,9 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-02 15:09:06] DB + Translation + Scripts: db_query.js reduced redundancy (clean SELECT paths), preflight.js env checks tightened, translation-db.js cache stats fixed, db_stats.js new statistics module added, vendor-drift + vendor-sync + vendor-utils patched for repository hygiene, release.js build pipeline hardened, .github/workflows/ci.yml workflow tightened. Files: core/DB/db_query.js, core/DB/preflight.js, core/Translation/translation-db.js, core/DB/db_stats.js, core/scripts/check_vendor_drift.js, core/scripts/release.js, core/scripts/vendor-sync.js, core/scripts/vendor-utils.js, .github/workflows/ci.yml
+**Narrator:** Spark | **Model:** deepseek-v4-pro | **Composite:** `c145j66n9a4p20`
+- 8 Datei(en) geändert.
+
 ### [2026-07-02 15:07:53] Core infrastructure: package.json scripts restructured (test:static, vendor:check/sync, consistency), index.js exports cleaned up, author_system.js narrator auto-selection + plotchain story generation, story_generator.js LLM narrative integration, character_sheets.json verifier rules relaxed, gui-handlers.js DB repair + health endpoints, vendor-utils.js drift detection improved. Files: core/package.json, core/index.js, core/commit-layer/author_system.js, core/commit-layer/commit_lore/story_generator.js, core/commit-layer/commit_lore/character_sheets.json, core/GUI/gui-handlers.js, core/scripts/vendor-utils.js, core/.body_text.txt
 **Narrator:** Squizzle | **Model:** deepseek-v4-pro | **Composite:** `c144j100n5a1p128`
 - 8 Datei(en) geändert.

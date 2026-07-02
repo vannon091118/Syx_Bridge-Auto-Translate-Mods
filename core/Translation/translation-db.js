@@ -471,8 +471,8 @@ function createTranslationDb(options) {
              availability_pct = ?
            WHERE model = ? AND provider = ? AND task_type = ? AND target_lang = ?`,
           [Math.round(newAvg), isSuccess, isFail,
-           isSuccess, timestamp, isFail, timestamp, availabilityPct,
-           model, provider, taskType, targetLang]
+            isSuccess, timestamp, isFail, timestamp, availabilityPct,
+            model, provider, taskType, targetLang]
         );
       } else {
         const availabilityPct = isSuccess ? 100.0 : 0.0;
@@ -480,7 +480,7 @@ function createTranslationDb(options) {
           `INSERT INTO model_task_metrics (model, provider, task_type, target_lang, avg_quality, success_count, fail_count, total_calls, last_used_at, last_success_at, last_failure_at, availability_pct)
            VALUES (?, ?, ?, ?, ?, ?, ?, 1, CURRENT_TIMESTAMP, ?, ?, ?)`,
           [model, provider, taskType, targetLang, qualityScore, isSuccess, isFail,
-           isSuccess ? timestamp : null, isFail ? timestamp : null, availabilityPct]
+            isSuccess ? timestamp : null, isFail ? timestamp : null, availabilityPct]
         );
       }
     } catch (e) {

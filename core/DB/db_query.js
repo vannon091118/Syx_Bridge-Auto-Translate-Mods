@@ -17,6 +17,7 @@
  */
 
 const path = require('path');
+const { getDbStats } = require('./db_stats');
 const dbPath = path.join(__dirname, '..', 'translations.db');
 
 // ── CLI Argument Parsing ────────────────────────────────────────────────────
@@ -79,95 +80,17 @@ function runQuery(sql, params = []) {
   }
 }
 
-// ── Built-in Reports ────────────────────────────────────────────────────────
+// ── Built-in Reports (delegated to db_stats.js — P8-7) ─────────────────────
 
 function reportFull() {
-  const meta = db.prepare(`
-    SELECT
-      COUNT(*) as total,
-      SUM(CASE WHEN source_text=translation THEN 1 ELSE 0 END) as stale,
-      SUM(CASE WHEN flagged=1 THEN 1 ELSE 0 END) as flagged,
-      ROUND(AVG(CAST(quality_score AS FLOAT)),1) as avg_score,
-      ROUND(AVG(CASE WHEN source_text!=translation THEN CAST(quality_score AS FLOAT) END),1) as avg_translated_only,
-      COUNT(DISTINCT source_hash) as distinct_sources,
-      SUM(CASE WHEN audit_stage=0 THEN 1 ELSE 0 END) as stage0,
-      SUM(CASE WHEN audit_stage=1 THEN 1 ELSE 0 END) as stage1,
-      SUM(CASE WHEN audit_stage=2 THEN 1 ELSE 0 END) as stage2
-    FROM translations
-  `).get();
-
-  const prov = db.prepare(`
-    SELECT provider, COUNT(*) as cnt,
-      ROUND(100.0*COUNT(*)/(SELECT COUNT(*) FROM translations),1) as pct,
-      SUM(CASE WHEN audit_stage=0 THEN 1 ELSE 0 END) as s0,
-      SUM(CASE WHEN audit_stage=1 THEN 1 ELSE 0 END) as s1,
-      SUM(CASE WHEN audit_stage=2 THEN 1 ELSE 0 END) as s2,
-      SUM(CASE WHEN source_text=translation THEN 1 ELSE 0 END) as stale,
-      ROUND(100.0*SUM(CASE WHEN source_text=translation THEN 1 ELSE 0 END)/COUNT(*),1) as stale_pct,
-      ROUND(AVG(CAST(quality_score AS FLOAT)),1) as avg_score
-    FROM translations GROUP BY provider ORDER BY cnt DESC
-  `).all();
-
-  const flags = db.prepare(`
-    SELECT flag_reason, COUNT(*) as cnt
-    FROM translations WHERE flagged=1 AND flag_reason IS NOT NULL
-    GROUP BY flag_reason ORDER BY cnt DESC
-  `).all();
-
-  const scores = db.prepare(`
-    SELECT
-      CASE
-        WHEN CAST(quality_score AS INTEGER)<30 THEN '0-29 (kritisch)'
-        WHEN CAST(quality_score AS INTEGER)<60 THEN '30-59 (schwach)'
-        WHEN CAST(quality_score AS INTEGER)<80 THEN '60-79 (ok)'
-        WHEN CAST(quality_score AS INTEGER)<90 THEN '80-89 (gut)'
-        ELSE '90+ (exzellent)'
-      END as bucket,
-      COUNT(*) as cnt,
-      ROUND(100.0*COUNT(*)/(SELECT COUNT(*) FROM translations),1) as pct
-    FROM translations GROUP BY bucket ORDER BY MIN(CAST(quality_score AS INTEGER))
-  `).all();
-
-  const work = db.prepare(`
-    SELECT
-      SUM(CASE WHEN source_text=translation AND (flag_reason IS NULL OR flag_reason='') THEN 1 ELSE 0 END) as stale_unflagged,
-      SUM(CASE WHEN source_text=translation AND flag_reason='stale_retranslate' THEN 1 ELSE 0 END) as stale_flagged_for_retranslate,
-      SUM(CASE WHEN source_text!=translation AND audit_stage<2 THEN 1 ELSE 0 END) as translated_not_verified,
-      SUM(CASE WHEN audit_stage=2 AND source_text!=translation THEN 1 ELSE 0 END) as verified_ready_for_export
-    FROM translations
-  `).get();
-
-  output({ meta, providers: prov, flags, scores, work });
+  output(getDbStats('full'));
 }
 
 function reportLive() {
-  const meta = db.prepare(`
-    SELECT COUNT(*) as total,
-      SUM(CASE WHEN source_text=translation THEN 1 ELSE 0 END) as stale,
-      SUM(CASE WHEN flagged=1 THEN 1 ELSE 0 END) as flagged,
-      ROUND(AVG(CAST(quality_score AS FLOAT)),1) as avg_score
-    FROM translations
-  `).get();
-
-  const prov = db.prepare(`
-    SELECT provider, COUNT(*) as cnt,
-      ROUND(100.0*COUNT(*)/(SELECT COUNT(*) FROM translations),1) as pct,
-      SUM(CASE WHEN audit_stage=2 THEN 1 ELSE 0 END) as verified
-    FROM translations GROUP BY provider ORDER BY cnt DESC
-  `).all();
-
-  const stages = db.prepare(`
-    SELECT audit_stage, COUNT(*) as cnt,
-      ROUND(100.0*COUNT(*)/(SELECT COUNT(*) FROM translations),1) as pct
-    FROM translations GROUP BY audit_stage ORDER BY audit_stage
-  `).all();
-
-  output({ meta, providers: prov, stages });
+  output(getDbStats('live'));
 }
 
 function reportPostRun() {
-  // Same as full for now — post-run diff requires two snapshots
-  // (future: accept --baseline <snapshot> to compare)
   console.log('📊 Post-Run Report (aktueller DB-Stand)');
   console.log('   (Für Vorher/Nachher-Vergleich: --baseline <snapshot.db> in künftiger Version)');
   console.log('');
@@ -175,20 +98,7 @@ function reportPostRun() {
 }
 
 function reportProviders() {
-  const prov = db.prepare(`
-    SELECT provider, COUNT(*) as cnt,
-      ROUND(100.0*COUNT(*)/(SELECT COUNT(*) FROM translations),1) as pct,
-      SUM(CASE WHEN audit_stage=0 THEN 1 ELSE 0 END) as stage0,
-      SUM(CASE WHEN audit_stage=1 THEN 1 ELSE 0 END) as stage1,
-      SUM(CASE WHEN audit_stage=2 THEN 1 ELSE 0 END) as stage2,
-      SUM(CASE WHEN source_text=translation THEN 1 ELSE 0 END) as stale,
-      ROUND(100.0*SUM(CASE WHEN source_text=translation THEN 1 ELSE 0 END)/COUNT(*),1) as stale_pct,
-      ROUND(AVG(CAST(quality_score AS FLOAT)),1) as avg_score,
-      SUM(CASE WHEN flagged=1 THEN 1 ELSE 0 END) as flagged
-    FROM translations GROUP BY provider ORDER BY cnt DESC
-  `).all();
-
-  output(prov);
+  output(getDbStats('providers'));
 }
 
 // ── db.close() on all exit paths ────────────────────────────────────────────

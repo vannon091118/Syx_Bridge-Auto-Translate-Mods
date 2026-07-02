@@ -839,3 +839,8 @@ GUI Enterprise Phase 1+3: 3-Spalten-CSS-Grid Layout (Ops Rail 280px | Main Canva
 **Erzähler:** Squizzle | **Stimme:** Detektiv-Logbuch. Rekonstruiert Kausalketten aus Plotchain-Einträgen wie ein Kriminaltechniker am Tatort. Zitiert echte p-IDs als Beweisstücke. Spricht in Metaphern von Spuren, Verdächtigen und Indizien.
 **Perspektive:** Monolog — nur Squizzles Stimme.
 Core infrastructure: package.json scripts restructured (test:static, vendor:check/sync, consistency), index.js exports cleaned up, author_system.js narrator auto-selection + plotchain story generation, story_generator.js LLM narrative integration, character_sheets.json verifier rules relaxed, gui-handlers.js DB repair + health endpoints, vendor-utils.js drift detection improved. 8 files updated.
+
+### [2026-07-02 15:09:06] [p150] [NARRATOR:Spark] [COMPOSITE:c145j66n9a4p20]
+**Erzähler:** Spark | **Stimme:** Neugierig, fragend, überrascht. Stellt Fragen die Experten nicht mehr stellen. 'Moment — wieso eigentlich?' Naive Fragen die zum Kern führen. Laut denkend, entdeckend.
+**Perspektive:** Monolog — nur Sparks Stimme.
+DB + Translation + Scripts: db_query.js reduced redundancy (clean SELECT paths), preflight.js env checks tightened, translation-db.js cache stats fixed, db_stats.js new statistics module added, vendor-drift + vendor-sync + vendor-utils patched for repository hygiene, release.js build pipeline hardened, ci.yml workflow tightened. 9 files changed.
