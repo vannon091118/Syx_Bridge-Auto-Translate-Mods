@@ -379,6 +379,91 @@ const phMatch = commitMsg.match(/\{[A-Z][A-Z0-9_]+\}/g);
 if (phMatch) errors.push(`[PLACEHOLDER] Unaufgelöst: ${[...new Set(phMatch)].join(', ')}`);
 
 // ═══════════════════════════════════════════════════════════════════
+// CHECK 8: BUG-REPORT vs PLAN — Konsistenz-Check
+// Prüft ob im PLAN.md als erledigt markierte Bugs auch im
+// KNOWN_BUGS_REPORT.md als erledigt (✅) erscheinen.
+// WARNT bei Mismatch, blockiert NICHT.
+// ═══════════════════════════════════════════════════════════════════
+{
+  const planPath = path.join(repoRoot, 'PLAN.md');
+  const bugReportPath = path.join(repoRoot, 'core', 'archive', 'docs', 'KNOWN_BUGS_REPORT.md');
+
+  let planContent = '';
+  let bugReportContent = '';
+
+  // Staged Content zuerst (wie CHANGELOG-Check)
+  try { planContent = execSync('git show :PLAN.md', { encoding: 'utf8', stdio: 'pipe' }); } catch (_) {}
+  if (!planContent && fs.existsSync(planPath)) {
+    try { planContent = fs.readFileSync(planPath, 'utf8'); } catch (_) {}
+  }
+
+  try { bugReportContent = execSync('git show :core/archive/docs/KNOWN_BUGS_REPORT.md', { encoding: 'utf8', stdio: 'pipe' }); } catch (_) {}
+  if (!bugReportContent && fs.existsSync(bugReportPath)) {
+    try { bugReportContent = fs.readFileSync(bugReportPath, 'utf8'); } catch (_) {}
+  }
+
+  if (planContent && bugReportContent) {
+    // Parse PLAN.md: finde alle BU-XXX IDs die als erledigt markiert sind
+    const planDoneBugIds = new Set();
+    // Zeilenweise scannen — BU-XXX irgendwo auf der Zeile + ✅ auf derselben Zeile = done
+    const planLines = planContent.split('\n');
+    for (const line of planLines) {
+      const bugMatch = line.match(/\b(BU-\d+)\b/);
+      if (bugMatch && line.includes('✅')) {
+        planDoneBugIds.add(bugMatch[1]);
+      }
+    }
+    // Auch DONE-INDEX prüfen: alle BU-XXX in der Tabelle sind done
+    const doneIndexStart = planContent.indexOf('## ✅ DONE-INDEX');
+    if (doneIndexStart !== -1) {
+      const doneSection = planContent.substring(doneIndexStart);
+      const doneBugIds = doneSection.match(/\bBU-\d+\b/g) || [];
+      doneBugIds.forEach(id => planDoneBugIds.add(id));
+    }
+
+    // Parse KNOWN_BUGS_REPORT.md: finde alle BU-XXX und ihren Status
+    const bugReportOpenBugs = new Set(); // Bugs die NOCH OFFEN sind
+    const bugReportAllBugs = new Set();
+    const brLines = bugReportContent.split('\n');
+    for (const line of brLines) {
+      const bugMatch = line.match(/\b(BU-\d+)\b/);
+      if (bugMatch) {
+        const bugId = bugMatch[1];
+        bugReportAllBugs.add(bugId);
+        // Ohne ✅ auf derselben Zeile = noch offen
+        if (!line.includes('✅')) {
+          bugReportOpenBugs.add(bugId);
+        }
+      }
+    }
+
+    // Cross-Reference: PLAN sagt done → Bug-Report muss auch ✅ haben
+    const zombieBugs = [];
+    for (const bugId of planDoneBugIds) {
+      if (bugReportOpenBugs.has(bugId)) {
+        zombieBugs.push(bugId);
+      }
+      // Auch warnen wenn der Bug gar nicht im Report vorkommt
+      if (!bugReportAllBugs.has(bugId)) {
+        zombieBugs.push(`${bugId} (fehlt komplett in KNOWN_BUGS_REPORT.md)`);
+      }
+    }
+
+    if (zombieBugs.length > 0) {
+      console.warn('═══════════════════════════════════════════');
+      console.warn('  ⚠️  [BUG-CONSISTENCY] PLAN.md vs KNOWN_BUGS_REPORT.md');
+      console.warn('═══════════════════════════════════════════');
+      console.warn(`  ${zombieBugs.length} Bug(s) in PLAN.md als ✅ markiert,`);
+      console.warn('  aber in KNOWN_BUGS_REPORT.md noch offen oder fehlend:');
+      zombieBugs.forEach(b => console.warn(`    • ${b}`));
+      console.warn('');
+      console.warn('  → KNOWN_BUGS_REPORT.md aktualisieren oder PLAN.md Status korrigieren.');
+      console.warn('  → Commit wird NICHT blockiert.\n');
+    }
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════════
 // AUSWERTUNG
 // ═══════════════════════════════════════════════════════════════════
 

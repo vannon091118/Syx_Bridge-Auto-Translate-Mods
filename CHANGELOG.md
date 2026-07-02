@@ -1,5 +1,9 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-02 19:47:09] Pre-commit Bug-Konsistenz-Check: verify_commit_msg.js CHECK 8 gleicht PLAN.md gegen KNOWN_BUGS_REPORT.md ab, warnt bei Zombie-Bugs
+**Narrator:** Null | **Model:** deepseek-v4-pro | **Composite:** `c163j45n11a2p105`
+- 2 Datei(en) geändert.
+
 ### [2026-07-02 19:41:05] FCM+Player2 Zombie-Referenzen komplett entfernt: 14 i18n-Dateien, README.md, TUTORIAL.txt, tests/fulltest_run.js
 **Narrator:** Glitch | **Model:** deepseek-v4-pro | **Composite:** `c162j85n10a5p47`
 - 23 Datei(en) geändert.
