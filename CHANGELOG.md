@@ -1,5 +1,9 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-02 19:23:22] ROADMAP.md + PLAN.md aktualisiert: AGENTS-Ref korrigiert, Doku-Modularisierung und Archive-Cleanup in DONE-INDEX, Jest testMatch Status
+**Narrator:** Flux | **Model:** deepseek-v4-pro | **Composite:** `c159j85n13a5p102`
+- 3 Datei(en) geändert.
+
 ### [2026-07-02 19:18:32] jest.config.js testMatch erweitert: von 1/14 auf 14/14 Testdateien (smoke, e2e, contract, test, _test Patterns)
 **Narrator:** Ghost | **Model:** deepseek-v4-pro | **Composite:** `c158j51n8a4p87`
 - 2 Datei(en) geändert.

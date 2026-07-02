@@ -201,7 +201,7 @@ gantt
 
 - **Aktueller Plan:** [PLAN.md](PLAN.md) — Detaillierte Task-Liste mit Aufwandschätzungen
 - **Changelog:** [CHANGELOG.md](CHANGELOG.md) — Vollständige Commit-Historie
-- **Architektur:** [AGENTS.md](AGENTS.md) §13 — Plugin-Schicht, GUI, Status
+- **Architektur:** [ARCHITECTURE.md](ARCHITECTURE.md) — Plugin-Schicht, GUI, Projekt-Struktur
 - **Vision:** [VISION.md](VISION.md) — Multi-Game Langzeit-Scope (READ-ONLY)
 
 ---

@@ -12182,5 +12182,128 @@
       "f849950: Ghost verzeichnet: Doku-Widersprüche behoben: AGENTS.md…",
       "b751ad3: Spark entdeckt: AGENTS Modularisierung + CHANGELOG Freeze +…"
     ]
+  },
+  {
+    "p_id": "p164",
+    "id": "plot-2026-07-02T19:23:22",
+    "timestamp": "2026-07-02 19:23:22",
+    "summary": "ROADMAP.md + PLAN.md aktualisiert: AGENTS-Ref korrigiert, Doku-Modularisierung und Archive-Cleanup in DONE-INDEX, Jest testMatch Status",
+    "narrator": "Flux",
+    "model_id": "deepseek-v4-pro",
+    "composite": "c159j85n13a5p102",
+    "ref_to": "plot-2026-07-02T19:18:32",
+    "prev_narrator": "Ghost",
+    "data_changes": [
+      {
+        "file": "CHANGELOG.md",
+        "insertions": 4,
+        "deletions": 0
+      },
+      {
+        "file": "PLAN.md",
+        "insertions": 4,
+        "deletions": 1
+      },
+      {
+        "file": "ROADMAP.md",
+        "insertions": 1,
+        "deletions": 1
+      },
+      {
+        "file": "core/.body_text.txt",
+        "insertions": 1,
+        "deletions": 1
+      }
+    ],
+    "recent_commits": [
+      {
+        "hash": "ea18206",
+        "subject": "Ghost verzeichnet: jest.config.js testMatch erweitert: von 1/14 auf…",
+        "date": "2026-07-02 21:18:33 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/jest.config.js"
+        ]
+      },
+      {
+        "hash": "ae96ee9",
+        "subject": "Null: INDEX.md LOC-Angaben gegen tatsächliche…",
+        "date": "2026-07-02 21:13:22 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "INDEX.md",
+          "core/.body_text.txt",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "e645212",
+        "subject": "Spark entdeckt: jest.config.js Kommentar korrigiert: Migration zu…",
+        "date": "2026-07-02 21:10:32 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/jest.config.js"
+        ]
+      },
+      {
+        "hash": "5fed355",
+        "subject": "Devin sagt: Archive-Cleanup: PLOT_LORE nach commit-layer,…",
+        "date": "2026-07-02 21:07:31 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "ARCHITECTURE.md",
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/archive/docs/AGENTS.md",
+          "core/archive/docs/KNOWN_BUGS_REPORT.md",
+          "core/archive/docs/LIVE_INDEX.md",
+          "core/archive/docs/MASTER_DOC.md",
+          "core/archive/docs/PLOT_LORE.md",
+          "core/archive/docs/TREE.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/annotate_plot_lore.js",
+          "core/commit-layer/commit_lore/build_pool.js",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/commit-layer/commit_lore/utils.js"
+        ]
+      },
+      {
+        "hash": "f849950",
+        "subject": "Ghost verzeichnet: Doku-Widersprüche behoben: AGENTS.md…",
+        "date": "2026-07-02 20:51:09 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "AGENTS.md",
+          "CHANGELOG.md",
+          "INDEX.md",
+          "RULES.md",
+          "core/.body_text.txt",
+          "core/archive/docs/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      }
+    ],
+    "causal_chain_summary": [
+      "ea18206: Ghost verzeichnet: jest.config.js testMatch erweitert: von 1/14 auf…",
+      "ae96ee9: Null: INDEX.md LOC-Angaben gegen tatsächliche…",
+      "e645212: Spark entdeckt: jest.config.js Kommentar korrigiert: Migration zu…",
+      "5fed355: Devin sagt: Archive-Cleanup: PLOT_LORE nach commit-layer,…",
+      "f849950: Ghost verzeichnet: Doku-Widersprüche behoben: AGENTS.md…"
+    ]
   }
 ]

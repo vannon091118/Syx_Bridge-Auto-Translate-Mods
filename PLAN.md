@@ -126,6 +126,9 @@ RW-17..RW-19 — Plugin-Boundary, E2E-Test, Dokumentation
 | P8-7 | DB-Stats GUI /api/db/stats | 2026-07-02 |
 | P8-8 | processed_files Cascade Schema v10 | 2026-07-02 |
 | START-JS | Cross-Platform-Launcher start.js + start.bat Wrapper | 2026-07-02 |
+| DOKU-MODULAR | AGENTS-Monolith in 6 Root-Dateien zerlegt (RULES/WORKFLOWS/ARCHITECTURE/ROUTING/INDEX/Pointer) | 2026-07-02 |
+| DOKU-CLEANUP | Archive-Cleanup: PLOT_LORE nach commit-layer, 3 Redirect-Stubs, KNOWN_BUGS entruempelt, LOC korrigiert | 2026-07-02 |
+| JEST-MATCH | jest.config.js testMatch von 1/14 auf 14/14 Testdateien erweitert | 2026-07-02 |
 
 ---
 
@@ -189,7 +192,7 @@ RW-17..RW-19 — Plugin-Boundary, E2E-Test, Dokumentation
 - **Problem:** Router, Parser, Export haben nur Smoke-Tests mit manuellen pass/fail-Zählern, nicht `describe/it/expect`.
 - **Fix:** Smoke-Tests zu Jest migrieren. Edge Cases hinzufügen (JSON-Parsing-Fehler, fehlende ENV-Variablen, leere Batches).
 - **Betroffen:** `core/tests/parser_smoke.js`, `core/tests/validator-smoke.js`, `core/tests/translation-runtime-smoke.js`
-- **Status:** runtime_score.test.js (13 Tests) bereits auf Jest ✅
+- **Status:** runtime_score.test.js (13 Tests) bereits auf Jest ✅. testMatch erfasst jetzt 14/14 Dateien ✅
 
 ### P2 — Hoher ROI
 

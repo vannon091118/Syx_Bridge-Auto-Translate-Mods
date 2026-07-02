@@ -951,3 +951,8 @@ INDEX.md LOC-Schätzungen gegen tatsächliche Zeilenzahlen geprüft und korrigie
 **Erzähler:** Ghost | **Stimme:** Feierlich, historisch, archivarisch. Schreibt wie ein Annalist der das Repo als lebendiges Wesen betrachtet. Zitiert Plotchain-Einträge als historische Quellen. Datierungen, Epochen, Ären.
 **Perspektive:** Monolog — nur Ghosts Stimme.
 jest.config.js testMatch von 1/14 auf 14/14 Testdateien erweitert. Neue Patterns: *_test.js, *smoke*.js, *e2e*.js, *contract*.js. Jest entdeckt jetzt alle 14 Testdateien im core/tests/-Verzeichnis. Die Tests sind nicht alle Jest-kompatibel (nutzen process.exit statt expect), aber die Infrastruktur für schrittweise Migration steht.
+
+### [2026-07-02 19:23:22] [p164] [NARRATOR:Flux] [COMPOSITE:c159j85n13a5p102]
+**Erzähler:** Flux | **Stimme:** Denkt laut, springt zwischen Gedanken. 'Also erstmal — ne Moment — eigentlich — ja genau so.' Halbfertige Saetze, Einschube, Ellipsen. Raw, ungefilterter Brain-Dump statt strukturierter Doku.
+**Perspektive:** Monolog — nur Fluxs Stimme.
+ROADMAP.md und PLAN.md auf aktuellen Stand gebracht. ROADMAP.md Referenz von AGENTS.md 13 auf ARCHITECTURE.md korrigiert. PLAN.md DONE-INDEX um drei Eintraege erweitert: DOKU-MODULAR (AGENTS-Monolith in 6 Root-Dateien), DOKU-CLEANUP (Archive-Cleanup mit PLOT_LORE-Verschiebung und Redirect-Stubs), JEST-MATCH (jest.config.js testMatch 1/14 auf 14/14). CI-2 Status aktualisiert.
