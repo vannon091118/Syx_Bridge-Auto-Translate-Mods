@@ -1,5 +1,9 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-02 18:51:07] Doku-Widersprüche behoben: AGENTS.md Lesereihenfolge vs RULES.md Regel 4, INDEX.md Dateizählung (83→101), RULES.md U-1 Doku-Commit-Verbot entschärft
+**Narrator:** Ghost | **Model:** deepseek-v4-pro | **Composite:** `c152j83n8a1p127`
+- 4 Datei(en) geändert.
+
 ### [2026-07-02 18:39:02] AGENTS Modularisierung + CHANGELOG Freeze + Domain-INDEX: Monolith in 6 Dateien zerlegt (RULES/WORKFLOWS/ARCHITECTURE/ROUTING/INDEX/Pointer), Changelog von 1980 auf 47 Zeilen gekürzt, 3 Domain-INDEX erstellt (DB/Commit-Layer/Data), Archive Freeze AGENTS
 **Narrator:** Spark | **Model:** deepseek-v4-pro | **Composite:** `c151j3n9a4p148`
 - 49 Datei(en) geändert.

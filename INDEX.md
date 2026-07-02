@@ -10,16 +10,16 @@
 
 | Domain | Pfad | Dateien | LOC | Beschreibung |
 |--------|------|---------|-----|--------------|
-| Translation | `core/Translation/` | 34 | ~9.800 | Pipelines, Plugins, Adapter, Provider, Text-Core |
+| Translation | `core/Translation/` | 37 | ~9.800 | Pipelines, Plugins, Adapter, Provider, Text-Core |
 | Translation/Plugins | `core/Translation/plugins/` | 3 | ~911 | GameAdapter, GamePlugin, SongsOfSyx, RimWorld |
 | Translation/Adapters | `core/Translation/adapters/` | 1 | 124 | GameAdapter abstract base |
 | Translation/Providers | `core/Translation/providers/` | 4 | ~690 | Provider-Client-Factory, Argos, Gemini, Chat-Config |
-| GUI | `core/GUI/` | 30 | ~6.450 | HTTP-Server, SSE, REST, Client-Module, i18n |
-| Scripts | `core/scripts/` | 17 | ~3.200 | Release, Vendor, Quality, Operations, Dev-Tools |
+| GUI | `core/GUI/` | 7 | ~6.450 | HTTP-Server, SSE, REST, Client-Module, i18n |
+| Scripts | `core/scripts/` | 16 | ~3.200 | Release, Vendor, Quality, Operations, Dev-Tools |
 | Tests | `core/tests/` | 14 | ~3.733 | Static, Unit, Smoke, E2E, Remote |
-| DB | `core/DB/` | 5 | 1.534 | SQLite Connection, Init, Migration, Stats |
-| Commit-Layer | `core/commit-layer/` | 16 | ~1.723 | Narrative Commit System, Author, RNG, Lore |
-| Data | `core/data/` | 4 | — | Runtime data, runs.jsonl, scores, debug payloads |
+| DB | `core/DB/` | 11 | ~1.534 | SQLite Connection, Init, Migration, Stats |
+| Commit-Layer | `core/commit-layer/` | 15 | ~1.723 | Narrative Commit System, Author, RNG, Lore |
+| Data | `core/data/` | 1 | — | Runtime data, runs.jsonl, scores, debug payloads |
 
 ---
 
@@ -33,5 +33,5 @@
 
 ---
 
-*📖 Master-INDEX v0.25.0-alpha — 10 Domains, 83+ Dateien.*
+*📖 Master-INDEX v0.25.0-alpha — 10 Domains, 101+ Dateien (Hauptdomains), 109+ inkl. Sub-Domains.*
 *Generiert: 2026-07-02*

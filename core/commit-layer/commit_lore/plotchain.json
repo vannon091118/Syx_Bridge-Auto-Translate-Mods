@@ -11140,5 +11140,137 @@
       "16b02dd: Basher (6 files): Docs + Tests: README.md badges + usage updated,…",
       "b5e548c: Spark entdeckt: DB + Translation + Scripts: db_query.js reduced…"
     ]
+  },
+  {
+    "p_id": "p157",
+    "id": "plot-2026-07-02T18:51:07",
+    "timestamp": "2026-07-02 18:51:07",
+    "summary": "Doku-Widersprüche behoben: AGENTS.md Lesereihenfolge vs RULES.md Regel 4, INDEX.md Dateizählung (83→101), RULES.md U-1 Doku-Commit-Verbot entschärft",
+    "narrator": "Ghost",
+    "model_id": "deepseek-v4-pro",
+    "composite": "c152j83n8a1p127",
+    "ref_to": "plot-2026-07-02T18:39:02",
+    "prev_narrator": "Spark",
+    "data_changes": [
+      {
+        "file": "AGENTS.md",
+        "insertions": 1,
+        "deletions": 1
+      },
+      {
+        "file": "CHANGELOG.md",
+        "insertions": 4,
+        "deletions": 0
+      },
+      {
+        "file": "INDEX.md",
+        "insertions": 7,
+        "deletions": 7
+      },
+      {
+        "file": "RULES.md",
+        "insertions": 3,
+        "deletions": 3
+      },
+      {
+        "file": "core/.body_text.txt",
+        "insertions": 5,
+        "deletions": 3
+      }
+    ],
+    "recent_commits": [
+      {
+        "hash": "b751ad3",
+        "subject": "Spark entdeckt: AGENTS Modularisierung + CHANGELOG Freeze +…",
+        "date": "2026-07-02 20:39:03 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          ".gitignore",
+          "AGENTS.md",
+          "ARCHITECTURE.md",
+          "CHANGELOG.md",
+          "INDEX.md",
+          "README.md",
+          "ROUTING.md",
+          "RULES.md",
+          "WORKFLOWS.md",
+          "core/.body_text.txt",
+          "core/.last_test_output.txt",
+          "core/DB/INDEX.md",
+          "core/DB/db.js",
+          "core/DB/db_audit.js",
+          "core/DB/db_query.js"
+        ]
+      },
+      {
+        "hash": "16516c9",
+        "subject": "Glitch ermittelt: Fixed Windows terminal popup from Python scripts:…",
+        "date": "2026-07-02 18:07:24 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/Translation/providers/argos-client.js",
+          "core/archive/docs/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/scripts/check_argos.js",
+          "core/scripts/check_syntax.js"
+        ]
+      },
+      {
+        "hash": "74293fe",
+        "subject": "Phase 2 Status & Animation: verified… [Analyse: Thinker]",
+        "date": "2026-07-02 17:29:59 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "GUI_ENTERPRISE_CHECKLIST.md",
+          "HANDSHAKE.md",
+          "core/.body_text.txt",
+          "core/GUI/public/index.html",
+          "core/archive/docs/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "0136026",
+        "subject": "Ghost verzeichnet: .gitignore update: added .kilo/ and…",
+        "date": "2026-07-02 17:14:46 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          ".gitignore",
+          "CHANGELOG.md",
+          "core/archive/docs/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "16b02dd",
+        "subject": "Basher (6 files): Docs + Tests: README.md badges + usage updated,…",
+        "date": "2026-07-02 17:10:39 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "README.md",
+          "ROADMAP.md",
+          "core/.body_text.txt",
+          "core/archive/docs/FREEZE/GUI_REWORK.md",
+          "core/archive/docs/PLOT_LORE.md",
+          "core/archive/docs/PREFLIGHT_LATEST.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/tests/INDEX.md"
+        ]
+      }
+    ],
+    "causal_chain_summary": [
+      "b751ad3: Spark entdeckt: AGENTS Modularisierung + CHANGELOG Freeze +…",
+      "16516c9: Glitch ermittelt: Fixed Windows terminal popup from Python scripts:…",
+      "74293fe: Phase 2 Status & Animation: verified… [Analyse: Thinker]",
+      "0136026: Ghost verzeichnet: .gitignore update: added .kilo/ and…",
+      "16b02dd: Basher (6 files): Docs + Tests: README.md badges + usage updated,…"
+    ]
   }
 ]

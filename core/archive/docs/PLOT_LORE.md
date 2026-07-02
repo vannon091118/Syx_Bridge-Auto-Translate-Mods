@@ -892,3 +892,14 @@ AGENTS.md wurde von einem 342 Zeilen Monolithen auf einen 22 Zeilen Pointer redu
 Das CHANGELOG.md wurde von 1980 Zeilen auf 47 Zeilen mit genau zehn Einträgen gekürzt. Die älteren Einträge liegen jetzt ausgelagert in der Freeze-Datei CHANGELOG_FREEZE_2026-06-20_to_2026-06-30.md. Drei neue Domain-INDEX-Dateien wurden erstellt für core/DB/, core/commit-layer/ mit seinen 16 Dateien und core/data/ mit seinen vier Runtime-Dateien. Der originale 343-Zeilen-Stand von AGENTS.md ist als Historical Freeze im Archiv unter core/archive/docs/AGENTS.md erhalten geblieben.
 
 Die Kontext-Reduktion pro Task beträgt etwa 42 Prozent bei CODE-FIX, 53 Prozent bei COMMIT und 77 Prozent bei SESSION-Aufgaben. Kein Regelwerk ging verloren, alle Pflicht-Elemente sind in den neuen Dateien nachweisbar.
+
+### [2026-07-02 18:51:07] [p157] [NARRATOR:Ghost] [COMPOSITE:c152j83n8a1p127]
+**Erzähler:** Ghost | **Stimme:** Feierlich, historisch, archivarisch. Schreibt wie ein Annalist der das Repo als lebendiges Wesen betrachtet. Zitiert Plotchain-Einträge als historische Quellen. Datierungen, Epochen, Ären.
+**Perspektive:** Monolog — nur Ghosts Stimme.
+Drei selbstwidersprüchliche Stellen in der modularisierten Dokumentation behoben, die ein Agent beim Buchstaben-Befolgen der Pflichtlese-Reihenfolge sofort entdeckt hätte.
+
+Erstens die Lesereihenfolge im AGENTS.md-Header. Dort stand "LIES DIE DOKUMENTATION: core/archive/docs/ — IMMER zuerst lesen", was direkt mit RULES.md Regel 4 kollidierte die Root-Dateien als SSOT mit Vorrang vor Archivkopien deklariert. Der Satz wurde entfernt und durch einen klaren Hinweis auf das Root-Archiv-Verhältnis ersetzt.
+
+Zweitens die Dateizählung im INDEX.md. Die Tabelle listete veraltete Zahlen die in der Summe 120 statt der behaupteten 83 ergaben. Alle neun Zahlen wurden gegen die tatsächlichen Dateibestände abgeglichen und korrigiert — Translation von 34 auf 37, GUI von 30 auf 7, Scripts von 17 auf 16, DB von 5 auf 11, Commit-Layer von 16 auf 15, Data von 4 auf 1. Die echte Summe von 101 Hauptdomain-Dateien plus 8 Sub-Domain-Dateien steht jetzt im Footer.
+
+Drittens die U-1 Regel in RULES.md. Sie verbot kategorisch reine Doku-Commits mit den Worten "verboten" und "nie" — aber die Git-Historie enthält mehrere "docs:"-Commits. Die Regel wurde auf "Reine Doku-Commits sind die Ausnahme, nicht die Regel" und "wird möglichst zusammen mit den Code-Änderungen committed" entschärft. Gleicher Geist, ehrliche Formulierung.

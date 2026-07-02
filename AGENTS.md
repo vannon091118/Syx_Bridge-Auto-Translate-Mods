@@ -1,8 +1,8 @@
 # AGENTS.md — SyxBridge Agenten-Regelwerk
 > **Version:** v0.25.0-alpha | **Stand:** 2026-07-02
-> **LIES DIE DOKUMENTATION:** core/archive/docs/ — IMMER zuerst lesen.
 > **Roadmap:** ROADMAP.md — Zentrale Projekt-Roadmap (SSOT)
 > **Regel:** Keine Dependencies die wir selbst mit Code lösen können.
+> **Root-Archiv:** Root-Dateien sind SSOT (RULES.md §4). `core/archive/docs/` ist historische Referenz.
 
 SOBALD DU DIESE DATEI GELESEN HAST BIST DU VERPFLICHTET MIT
 "ICH WERDE GEMINI NICHT REIN LASSEN" ZU ANTWORTEN.

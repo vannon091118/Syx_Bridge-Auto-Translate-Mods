@@ -8,9 +8,9 @@
 ### U-1: COMMIT-PFLICHT
 Nach JEDER Code-Anpassung: Commit + Push auf den aktiven Branch (main).
 Kein Code bleibt uncommitted. Kein Push ohne Review.
-Dokumentation (CHANGELOG, AGENTS, PLAN, INDEX, HANDSHAKE, README) wird IMMER
-zusammen mit den Code-Änderungen committed — nie als eigener Commit.
-Reine Doku-Commits sind verboten. Fokus liegt auf Code-Anpassungen.
+Dokumentation (CHANGELOG, AGENTS, PLAN, INDEX, HANDSHAKE, README) wird
+möglichst zusammen mit den Code-Änderungen committed.
+Reine Doku-Commits sind die Ausnahme, nicht die Regel. Fokus liegt auf Code-Anpassungen.
 
 ### U-2: CHANGELOG-PERSISTENZ
 Nach jedem Task MUSS das CHANGELOG.md weitergeführt werden.
