@@ -31,7 +31,7 @@ function getCommitLorePaths(repoRoot) {
     sidejokes: path.join(LORE_DIR, 'sidejoke_pool.json'),
     loreArcs: path.join(LORE_DIR, 'lore_arcs.json'),
     crossRefs: path.join(LORE_DIR, 'cross_references.json'),
-    plotLore: path.join(repoRoot, 'core/archive/docs/PLOT_LORE.md'),
+    plotLore: path.join(repoRoot, 'core/commit-layer/PLOT_LORE.md'),
     changelog: path.join(repoRoot, 'CHANGELOG.md'),
     commitMsg: path.join(repoRoot, 'core/.commit_msg.txt'),
     accessLog: path.join(LORE_DIR, 'author_system.log')

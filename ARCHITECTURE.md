@@ -96,5 +96,31 @@ Launcher-Settings-Pfad (Steam-Installation), _Info.txt-Äquivalent (About.xml?).
 
 ---
 
+## Projekt-Struktur (Domänen)
+
+| Domäne | Pfad | Dateien | Zweck |
+|--------|------|---------|-------|
+| **Translation** | `core/Translation/` | 37 | Übersetzung: Pipeline, Plugins, Providers, Config |
+| **GUI** | `core/GUI/` | 7 | Web-Interface: Server, Handler, Frontend, i18n |
+| **Scripts** | `core/scripts/` | 16 | DevOps: Checks, Build, Release, Vendor |
+| **Tests** | `core/tests/` | 14 | Test-Suiten: Smoke, E2E, Contract |
+| **DB** | `core/DB/` | 11 | Datenbank: Schema, Repair, Audit, Snapshots |
+| **Commit-Layer** | `core/commit-layer/` | 15 | Narrative Commit System, Author, RNG, Lore |
+| **Data** | `core/data/` | 1 | Runtime-Daten: runs.jsonl, scores |
+
+### Pipeline-Phasen (7 Phasen)
+
+| Phase | Modul | Funktion |
+|-------|-------|----------|
+| 1 | `scanner.js` | Mod-Dateien finden |
+| 2 | `parser.js` | Format erkennen, Strings extrahieren |
+| 3 | `planner.js` | Batches planen |
+| 4 | `dispatcher.js` | Risk-Routing, Provider-Auswahl |
+| 5 | `translation-runtime.js` | LLM-Übersetzung, A/B-Polish |
+| 6 | `validator.js` | Validierung, Placeholder-Restore |
+| 7 | `exporter.js` | Write-Back ins Mod-Format |
+
+---
+
 *Restructuriert 2026-06-23 — User-Vorgaben getrennt von Agent-Regeln.*
-*Synchronisiert 2026-06-26 — Root↔Archive SSOT via Doku-Divergenz-Audit (DD-002).*
+*Synchronisiert 2026-07-02 — TREE.md integriert, INDEX.md-Zahlen abgeglichen.*

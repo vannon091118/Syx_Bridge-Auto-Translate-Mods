@@ -25,7 +25,7 @@ try {
   console.warn(`WARN: Kein Git-Repo. Fallback: ${repoRoot}`);
 }
 
-const plotLorePath = path.join(repoRoot, 'core/archive/docs/PLOT_LORE.md');
+const plotLorePath = path.join(repoRoot, 'core/commit-layer/PLOT_LORE.md');
 
 // Alle Commit-Nachrichten holen
 let rawLog = '';

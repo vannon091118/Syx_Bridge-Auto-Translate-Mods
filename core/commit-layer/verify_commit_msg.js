@@ -359,7 +359,7 @@ if (compositeMatch) {
 
 // Datei-Referenzen — [FILES:SKIP] bei >20 Dateien erlaubt
 // Automatisch verwaltete Narrative-Metadaten werden ausgeschlossen:
-  const AUTO_MANAGED_FILES = new Set(['CHANGELOG.md', 'plotchain.json', 'composite_chain.json', 'PLOT_LORE.md', 'plotlore.md']);
+  const AUTO_MANAGED_FILES = new Set(['CHANGELOG.md', 'plotchain.json', 'composite_chain.json', 'PLOT_LORE.md', 'plotlore.md', '.body_text.txt']);
 const missingFiles = stagedFiles.filter(f => {
   const name = f.replace(/\\/g, '/').split('/').pop();
   if (AUTO_MANAGED_FILES.has(name)) return false; // author_system auto-fügt diese hinzu

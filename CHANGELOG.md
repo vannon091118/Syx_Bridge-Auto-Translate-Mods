@@ -1,5 +1,17 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-02 19:07:30] Archive-Cleanup: PLOT_LORE nach commit-layer, AGENTS/TREE/CHANGELOG auf Redirect-Stubs, KNOWN_BUGS auf 2 aktive Bugs, LIVE_INDEX/MASTER_DOC aktualisiert
+**Narrator:** Devin | **Model:** deepseek-v4-pro | **Composite:** `c155j54n6a4p128`
+- 15 Datei(en) geändert.
+
+### [2026-07-02 19:02:50] Archive-Cleanup: PLOT_LORE nach commit-layer verschoben, AGENTS+TREE+CHANGELOG auf Redirect-Stubs reduziert, KNOWN_BUGS auf 2 aktive Bugs entrümpelt, LIVE_INDEX+MASTER_DOC aktualisiert
+**Narrator:** Vannon | **Model:** deepseek-v4-pro | **Composite:** `c154j30n4a5p77`
+- 15 Datei(en) geändert.
+
+### [2026-07-02 19:01:40] Archive-Cleanup: PLOT_LORE nach commit-layer verschoben, AGENTS+TREE+CHANGELOG auf Redirect-Stubs reduziert, KNOWN_BUGS auf 2 aktive Bugs entrümpelt, LIVE_INDEX+MASTER_DOC aktualisiert
+**Narrator:** Spark | **Model:** deepseek-v4-pro | **Composite:** `c153j41n9a1p105`
+- 11 Datei(en) geändert.
+
 ### [2026-07-02 18:51:07] Doku-Widersprüche behoben: AGENTS.md Lesereihenfolge vs RULES.md Regel 4, INDEX.md Dateizählung (83→101), RULES.md U-1 Doku-Commit-Verbot entschärft
 **Narrator:** Ghost | **Model:** deepseek-v4-pro | **Composite:** `c152j83n8a1p127`
 - 4 Datei(en) geändert.

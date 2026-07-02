@@ -176,12 +176,12 @@ Zwei kritische Methoden wurden von validator.js/text-core.js ins Plugin delegier
 ```
 core/archive/docs/
 ├── MASTER_DOC.md              # ← DIESER REPORT (SSOT: aktueller Stand)
-├── CHANGELOG.md               # Versionshistorie (persistent — wird NIE gelöscht)
+├── CHANGELOG.md               # → Redirect-Stub (SSOT = Root CHANGELOG.md)
 ├── PREFLIGHT_LATEST.md        # Aktueller PREFLIGHT-Report (auto-gen)
 ├── KNOWN_BUGS_REPORT.md       # Bug-Triage (4 aktive + 29 behobene Bugs)
 ├── LIVE_INDEX.md              # Index aller Dokumente
-├── PLOT_LORE.md               # RULE 2 Lore Layer (commit_lore — PFADEXIST)
-├── AGENTS.md                  # Root-Sync-Kopie (SSOT = Root AGENTS.md)
+├── PLOT_LORE.md               # → Verschoben nach core/commit-layer/PLOT_LORE.md
+├── AGENTS.md                  # → Redirect-Stub (SSOT = Root AGENTS.md)
 ├── preflight_history.log      # PREFLIGHT-Verlauf
 ├── FREEZE/                    # 12 Dateien
 │   ├── FREEZE_INDEX.md        # Das Buch [ARCHIVIERT] — 142 Einträge

@@ -29,7 +29,7 @@ try {
 }
 
 const plotchainPath = path.join(__dirname, 'plotchain.json');
-const plotLorePath = path.join(repoRoot, 'core/archive/docs/PLOT_LORE.md');
+const plotLorePath = path.join(repoRoot, 'core/commit-layer/PLOT_LORE.md');
 
 const dryRun = process.argv.includes('--dry-run');
 
