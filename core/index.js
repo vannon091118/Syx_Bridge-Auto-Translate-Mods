@@ -639,6 +639,15 @@ async function synchronize(planner, options = {}) {
       await syncLauncherSettings({ activePatchesCount: createdPatches.length, targetLang: CONFIG.TARGET_LANG, nativeMode: CONFIG.NATIVE_MODE });
     }
   }
+  // P8-6: Truncate WAL after sync completes — keeps translations.db-wal small
+  if (!options.dryRun && typeof dbManager.checkpointWal === 'function') {
+    try {
+      await dbManager.checkpointWal('TRUNCATE');
+    } catch (e) {
+      console.warn(`[DB] WAL checkpoint nach Sync fehlgeschlagen: ${e.message}`);
+    }
+  }
+
   printHeader(options.dryRun ? 'Simulation abgeschlossen' : 'Synchronisation abgeschlossen');
 }
 

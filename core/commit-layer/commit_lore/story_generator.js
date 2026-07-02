@@ -139,17 +139,17 @@ function generateFallbackStory(context) {
   }
   
   story += `Der User hat den Impuls gegeben: "${context.impulse}". `;
-  story += `Deshalb haben wir mehrere Änderungen vorgenommen. `;
+  story += 'Deshalb haben wir mehrere Änderungen vorgenommen. ';
   
   if (context.stagedFiles.length > 0) {
     if (context.stagedFiles.length === 1) {
       story += `Wir haben die Datei ${context.stagedFiles[0]} angefasst. `;
     } else if (context.stagedFiles.length <= 5) {
-      story += `Wir haben mehrere Dateien bearbeitet: `;
+      story += 'Wir haben mehrere Dateien bearbeitet: ';
       story += context.stagedFiles.slice(0, -1).join(', ') + ' und ' + context.stagedFiles.at(-1);
       story += '. ';
     } else {
-      story += `Wir haben mehrere Dateien bearbeitet. `;
+      story += 'Wir haben mehrere Dateien bearbeitet. ';
     }
   }
   
@@ -157,7 +157,7 @@ function generateFallbackStory(context) {
     story += context.customBody + ' ';
   }
   
-  story += `Dies ist der nächste logische Schritt in der Geschichte von SyxBridge. `;
+  story += 'Dies ist der nächste logische Schritt in der Geschichte von SyxBridge. ';
   story += `Erzählt von ${narratorName}, in der Laune ${context.mood}.`;
   
   return story;

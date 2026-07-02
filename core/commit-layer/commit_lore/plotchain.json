@@ -9620,5 +9620,151 @@
       "db73827: Glitch ermittelt: STALE_VERSION Warnings in db.js behoben —…",
       "a0061ea: Echo erinnert: Doku-Konsolidierung: Phantom-CHANGELOG-Eintrag…"
     ]
+  },
+  {
+    "p_id": "p149",
+    "id": "plot-2026-07-02T15:07:53",
+    "timestamp": "2026-07-02 15:07:53",
+    "summary": "Core infrastructure: package.json scripts restructured (test:static, vendor:check/sync, consistency), index.js exports cleaned up, author_system.js narrator auto-selection + plotchain story generation, story_generator.js LLM narrative integration, character_sheets.json verifier rules relaxed, gui-handlers.js DB repair + health endpoints, vendor-utils.js drift detection improved. Files: core/package.json, core/index.js, core/commit-layer/author_system.js, core/commit-layer/commit_lore/story_generator.js, core/commit-layer/commit_lore/character_sheets.json, core/GUI/gui-handlers.js, core/scripts/vendor-utils.js, core/.body_text.txt",
+    "narrator": "Squizzle",
+    "model_id": "deepseek-v4-pro",
+    "composite": "c144j100n5a1p128",
+    "ref_to": "plot-2026-07-02T15:06:48",
+    "prev_narrator": "Sage",
+    "data_changes": [
+      {
+        "file": "CHANGELOG.md",
+        "insertions": 4,
+        "deletions": 0
+      },
+      {
+        "file": "core/.body_text.txt",
+        "insertions": 1,
+        "deletions": 1
+      },
+      {
+        "file": "core/GUI/gui-handlers.js",
+        "insertions": 9,
+        "deletions": 0
+      },
+      {
+        "file": "core/commit-layer/author_system.js",
+        "insertions": 254,
+        "deletions": 254
+      },
+      {
+        "file": "core/commit-layer/commit_lore/character_sheets.json",
+        "insertions": 0,
+        "deletions": 12
+      },
+      {
+        "file": "core/commit-layer/commit_lore/story_generator.js",
+        "insertions": 4,
+        "deletions": 4
+      },
+      {
+        "file": "core/index.js",
+        "insertions": 9,
+        "deletions": 0
+      },
+      {
+        "file": "core/package.json",
+        "insertions": 14,
+        "deletions": 5
+      },
+      {
+        "file": "core/scripts/vendor-utils.js",
+        "insertions": 131,
+        "deletions": 1
+      }
+    ],
+    "recent_commits": [
+      {
+        "hash": "a593485",
+        "subject": "Sage lehrt: GUI Enterprise Phase 1+3: 3-Spalten-CSS-Grid…",
+        "date": "2026-07-02 17:06:50 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "GUI_ENTERPRISE_CHECKLIST.md",
+          "core/GUI/public/app.js",
+          "core/GUI/public/index.html",
+          "core/GUI/public/modules/state.js",
+          "core/GUI/public/modules/ui-core.js",
+          "core/archive/docs/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/scripts/check_syntax.js"
+        ]
+      },
+      {
+        "hash": "4f87d1d",
+        "subject": "Argos: 9 Dateien — SSOT v0.25 cleanup: removed v0…",
+        "date": "2026-07-02 17:03:43 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "AGENTS.md",
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/archive/docs/KNOWN_BUGS_REPORT.md",
+          "core/archive/docs/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/character_sheets.json",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/commit-layer/verify_commit_msg.js"
+        ]
+      },
+      {
+        "hash": "ba3578f",
+        "subject": "Ghost verzeichnet: Security fixes: CWE-22 path traversal containment…",
+        "date": "2026-07-02 17:00:13 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/GUI/server-routes.js",
+          "core/Translation/runtime-ops.js",
+          "core/archive/docs/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/commit-layer/commit_lore/utils.js"
+        ]
+      },
+      {
+        "hash": "af0e57f",
+        "subject": "Argos: 7 Dateien — Script-INDEX.md aktualisiert, …",
+        "date": "2026-07-02 14:52:33 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "HANDSHAKE.md",
+          "PLAN.md",
+          "core/archive/docs/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/scripts/INDEX.md"
+        ]
+      },
+      {
+        "hash": "db73827",
+        "subject": "Glitch ermittelt: STALE_VERSION Warnings in db.js behoben —…",
+        "date": "2026-07-02 14:33:29 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/DB/db.js",
+          "core/archive/docs/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      }
+    ],
+    "causal_chain_summary": [
+      "a593485: Sage lehrt: GUI Enterprise Phase 1+3: 3-Spalten-CSS-Grid…",
+      "4f87d1d: Argos: 9 Dateien — SSOT v0.25 cleanup: removed v0…",
+      "ba3578f: Ghost verzeichnet: Security fixes: CWE-22 path traversal containment…",
+      "af0e57f: Argos: 7 Dateien — Script-INDEX.md aktualisiert, …",
+      "db73827: Glitch ermittelt: STALE_VERSION Warnings in db.js behoben —…"
+    ]
   }
 ]

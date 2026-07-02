@@ -16,7 +16,7 @@ const CORE = path.join(__dirname, '..');
 const RELEASE_ROOT = path.join(CORE, 'release');
 
 // ── Config (Single Source of Truth) ──────────────────────────────────
-const ROOT_SOURCE_FILES = ['start.bat', 'README.md', '_Info.txt', 'TUTORIAL.txt'];
+const ROOT_SOURCE_FILES = ['start.bat', 'start.js', 'README.md', '_Info.txt', 'TUTORIAL.txt'];
 const MOD_ASSET_DIRS = ['V70', 'V71'];
 const CORE_RUNTIME_FILES = ['index.js', 'package.json', 'LICENSE'];
 
@@ -135,6 +135,133 @@ function releaseToSource(releaseRelPath) {
   return null;
 }
 
+/**
+ * BU-025: Files present in source but missing from release bundle.
+ * @returns {{ sourcePath: string, releasePath: string, relPath: string }[]}
+ */
+function collectMissingFromRelease(releasePath, reviewBase = false) {
+  const releaseFiles = walkRelease(releasePath, releasePath);
+  const releaseRelPaths = new Set(releaseFiles.map(rf => rf.relPath));
+  const missing = [];
+
+  for (const f of ROOT_SOURCE_FILES) {
+    if (f === 'TUTORIAL.txt' && !reviewBase) continue;
+    const srcPath = path.join(ROOT, f);
+    if (fs.existsSync(srcPath) && !releaseRelPaths.has(f)) {
+      missing.push({
+        sourcePath: srcPath,
+        releasePath: path.join(releasePath, f),
+        relPath: f,
+      });
+    }
+  }
+
+  for (const f of CORE_RUNTIME_FILES) {
+    const srcPath = path.join(CORE, f);
+    const relPath = 'core/' + f;
+    if (fs.existsSync(srcPath) && !releaseRelPaths.has(relPath)) {
+      missing.push({
+        sourcePath: srcPath,
+        releasePath: path.join(releasePath, relPath),
+        relPath,
+      });
+    }
+  }
+
+  function walkSrc(dir, relBase) {
+    if (!fs.existsSync(dir)) return;
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const fullPath = path.join(dir, entry.name);
+      const relPath = path.join(relBase, entry.name).replace(/\\/g, '/');
+      if (entry.isDirectory()) {
+        walkSrc(fullPath, relPath);
+      } else {
+        const releaseRel = 'core/' + relPath;
+        if (!releaseRelPaths.has(releaseRel)) {
+          missing.push({
+            sourcePath: fullPath,
+            releasePath: path.join(releasePath, releaseRel),
+            relPath: releaseRel,
+          });
+        }
+      }
+    }
+  }
+  walkSrc(path.join(CORE, 'src'), 'src');
+
+  function scanScriptsDir(dir, relBase) {
+    if (!fs.existsSync(dir)) return;
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const fullPath = path.join(dir, entry.name);
+      const relPath = path.join(relBase, entry.name).replace(/\\/g, '/');
+      if (entry.isDirectory()) {
+        scanScriptsDir(fullPath, relPath);
+      } else if (entry.isFile() && entry.name.endsWith('.js')) {
+        const releaseRel = 'core/' + relPath;
+        if (!releaseRelPaths.has(releaseRel)) {
+          missing.push({
+            sourcePath: fullPath,
+            releasePath: path.join(releasePath, releaseRel),
+            relPath: releaseRel,
+          });
+        }
+      }
+    }
+  }
+  scanScriptsDir(path.join(CORE, 'scripts'), 'scripts');
+
+  return missing;
+}
+
+/**
+ * BU-025: Checksum-first auto direction. Returns 'forward'|'reverse'|'conflict'|null.
+ */
+function resolveAutoSyncDirection(sourceMtime, releaseMtime, sourceHash, releaseHash) {
+  if (sourceHash === releaseHash) return null;
+  const sourceMs = sourceMtime.getTime();
+  const releaseMs = releaseMtime.getTime();
+  if (sourceMs > releaseMs) return 'forward';
+  if (releaseMs > sourceMs) return 'reverse';
+  return 'conflict';
+}
+
+/**
+ * BU-025: Generate .build-manifest.json for a release stage directory.
+ */
+function generateBuildManifest(stageDir, metadata = {}) {
+  const manifestEntries = [];
+  function walkStage(dir) {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (entry.name === '.build-manifest.json') continue;
+      const fullPath = path.join(dir, entry.name);
+      if (entry.isDirectory()) {
+        walkStage(fullPath);
+      } else {
+        const relPath = path.relative(stageDir, fullPath).replace(/\\/g, '/');
+        manifestEntries.push({ path: relPath, sha256: computeSha256(fullPath) });
+      }
+    }
+  }
+  walkStage(stageDir);
+  manifestEntries.sort((a, b) => a.path.localeCompare(b.path));
+
+  const manifest = {
+    version: metadata.version || 'unknown',
+    label: metadata.label || 'RUNTIME RELEASE',
+    generated_at: new Date().toISOString(),
+    source_root: metadata.source_root || 'core/',
+    file_count: manifestEntries.length,
+    includes: metadata.includes || ['runtime release bundle'],
+    excludes: metadata.excludes || ['node_modules', '.env', '*.db'],
+    files: manifestEntries,
+  };
+  if (metadata.base_version) manifest.base_version = metadata.base_version;
+
+  const manifestPath = path.join(stageDir, '.build-manifest.json');
+  fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2), 'utf-8');
+  return manifestPath;
+}
+
 module.exports = {
   ROOT,
   CORE,
@@ -147,4 +274,7 @@ module.exports = {
   findLatestRelease,
   walkRelease,
   releaseToSource,
+  collectMissingFromRelease,
+  resolveAutoSyncDirection,
+  generateBuildManifest,
 };

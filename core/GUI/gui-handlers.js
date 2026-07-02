@@ -197,6 +197,15 @@ function registerGuiHandlers(ctx) {
     }
   });
 
+  global.guiServer.on('db-stats', async (mode, callback) => {
+    try {
+      const { getDbStats } = require('../DB/db_stats');
+      callback(getDbStats(mode || 'live'));
+    } catch (e) {
+      callback({ error: e.message });
+    }
+  });
+
   global.guiServer.on('get-revisions', async (data, callback) => {
     try {
       const { source_text, target_lang } = data || {};

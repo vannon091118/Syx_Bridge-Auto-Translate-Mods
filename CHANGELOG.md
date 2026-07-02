@@ -1,5 +1,9 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-02 15:07:53] Core infrastructure: package.json scripts restructured (test:static, vendor:check/sync, consistency), index.js exports cleaned up, author_system.js narrator auto-selection + plotchain story generation, story_generator.js LLM narrative integration, character_sheets.json verifier rules relaxed, gui-handlers.js DB repair + health endpoints, vendor-utils.js drift detection improved. Files: core/package.json, core/index.js, core/commit-layer/author_system.js, core/commit-layer/commit_lore/story_generator.js, core/commit-layer/commit_lore/character_sheets.json, core/GUI/gui-handlers.js, core/scripts/vendor-utils.js, core/.body_text.txt
+**Narrator:** Squizzle | **Model:** deepseek-v4-pro | **Composite:** `c144j100n5a1p128`
+- 8 Datei(en) geändert.
+
 ### [2026-07-02 15:06:48] GUI Enterprise Phase 1+3: 3-Spalten-CSS-Grid Layout (Ops Rail 280px | Main Canvas | Insight Panel 320px), Insight-Toggle mit localStorage-Persistenz, responsive @media max-width:1280px, Brand-Accent-Bar (#brand-bar), CSS-Tokens (--text-hi, --surface-raised, --border-hi), Animations-Matrix erweitert (sample-card slide-in, btn hover, runtime-score panel), Version-Pill localStorage, Phase 0 Bug-Fixes (runBtn→btn-sync, --warning Token, provider-stats-dedupe). Files: core/GUI/public/index.html, core/GUI/public/modules/state.js, core/GUI/public/modules/ui-core.js, core/GUI/public/app.js, core/scripts/check_syntax.js, GUI_ENTERPRISE_CHECKLIST.md
 **Narrator:** Sage | **Model:** deepseek-v4-pro | **Composite:** `c143j38n14a3p28`
 - 6 Datei(en) geändert.

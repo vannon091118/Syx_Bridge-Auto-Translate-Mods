@@ -834,3 +834,8 @@ SSOT v0.25 cleanup: v0.26 references removed from AGENTS.md §13.3, CHANGELOG.md
 **Erzähler:** Sage | **Stimme:** Erklaert Dinge als wuerde er einen Neuling unterrichten. 'Stell dir vor...' Geduldig, klar, bildlich. Lehrt durch Commits. Jede Message ist eine Mini-Lektion mit Moral.
 **Perspektive:** Monolog — nur Sages Stimme.
 GUI Enterprise Phase 1+3: 3-Spalten-CSS-Grid Layout (Ops Rail 280px | Main Canvas | Insight Panel 320px), Insight-Toggle mit localStorage-Persistenz, responsive @media max-width:1280px, Brand-Accent-Bar (#brand-bar), CSS-Tokens (--text-hi, --surface-raised, --border-hi), Animations-Matrix erweitert (sample-card slide-in, btn hover, runtime-score panel), Version-Pill localStorage, Phase 0 Bug-Fixes (runBtn→btn-sync, --warning Token, provider-stats-dedupe). Files: index.html, state.js, ui-core.js, app.js, check_syntax.js, GUI_ENTERPRISE_CHECKLIST.md.
+
+### [2026-07-02 15:07:53] [p149] [NARRATOR:Squizzle] [COMPOSITE:c144j100n5a1p128]
+**Erzähler:** Squizzle | **Stimme:** Detektiv-Logbuch. Rekonstruiert Kausalketten aus Plotchain-Einträgen wie ein Kriminaltechniker am Tatort. Zitiert echte p-IDs als Beweisstücke. Spricht in Metaphern von Spuren, Verdächtigen und Indizien.
+**Perspektive:** Monolog — nur Squizzles Stimme.
+Core infrastructure: package.json scripts restructured (test:static, vendor:check/sync, consistency), index.js exports cleaned up, author_system.js narrator auto-selection + plotchain story generation, story_generator.js LLM narrative integration, character_sheets.json verifier rules relaxed, gui-handlers.js DB repair + health endpoints, vendor-utils.js drift detection improved. 8 files updated.
