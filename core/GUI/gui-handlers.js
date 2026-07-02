@@ -276,14 +276,18 @@ function registerGuiHandlers(ctx) {
     try {
       const { provider, key, index = 0 } = data || {};
       if (!provider || !key) return callback({ ok: false, detail: 'Fehlende Parameter' });
+      let result;
       // BUGFIX: Ollama ist ein lokaler Provider — checkLocalProvider statt checkCloudKey
       if (provider === 'ollama') {
-        const result = await configRuntime.checkLocalProvider('ollama');
-        callback(result);
+        result = await configRuntime.checkLocalProvider('ollama');
       } else {
-        const result = await configRuntime.checkCloudKey(provider, key, index);
-        callback(result);
+        result = await configRuntime.checkCloudKey(provider, key, index);
       }
+      // Write key-test result into providerStats so GUI shows correct valid/invalid counts
+      if (result && configRuntime) {
+        configRuntime.markKeyStatus(provider, result.ok, index);
+      }
+      callback(result);
     } catch (e) {
       callback({ ok: false, detail: e.message });
     }

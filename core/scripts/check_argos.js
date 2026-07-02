@@ -178,37 +178,62 @@ async function getAvailableArgosLanguages() {
 }
 
 /**
- * Checks which of the given target languages have an installed EN→XX translation model.
+ * Checks which of the given target languages have ANY installed translation model.
+ * NOT limited to EN→XX — checks all installed pairs (DE→FR, FR→ES, etc.).
+ * A language is considered 'installed' if it appears as source OR target in any
+ * installed Argos translation pair.
  * @param {string[]} targetLangs - ISO 639-1 codes (e.g. ['de', 'fr', 'pl'])
  * @returns {Promise<{[code: string]: boolean}>} Map of code -> installed (false on error for all)
  */
 async function checkArgosLanguages(targetLangs) {
   if (!Array.isArray(targetLangs) || targetLangs.length === 0) return {};
-  // Skip if in failure cooldown (verhindert GUI-Poll-Spam)
-  if (isArgosOnCooldown()) {
-    return Object.fromEntries(targetLangs.map(code => [code, false]));
-  }
+  // NOTE: Cooldown intentionally NOT checked here.
+  // getAvailableArgosLanguages() (5s timeout, GUI-poll-spam-prone) triggers cooldown,
+  // but checkArgosLanguages() (20s timeout, called once per status poll) should always
+  // attempt detection. Otherwise a 5s timeout from language LISTING blocks the actual
+  // language CHECK, making installed languages appear as 'not installed'.
   if (!isArgosInstalled()) {
     return Object.fromEntries(targetLangs.map(code => [code, false]));
   }
   const python = getPython();
   const codesJson = JSON.stringify(targetLangs);
+  // BUGFIX: Check ALL installed translation pairs, not just EN→XX.
+  // Argos supports DE→FR, FR→ES, etc. A language is 'installed' if it appears
+  // as source OR target in any installed pair. This matches getAvailableArgosLanguages()
+  // behavior and the GUI's language status display.
   const script = [
     'import json, sys',
     'try:',
-    '  target_codes = json.loads(sys.argv[1])',
+    '  target_codes = set(json.loads(sys.argv[1]))',
     '  from argostranslate import translate',
-    '  available = {}',
-    '  for code in target_codes:',
-    '    available[code] = translate.get_translation_from_codes("en", code) is not None',
+    '  installed = translate.get_installed_languages()',
+    '  # Collect all codes that appear in any installed translation pair',
+    '  reachable = set()',
+    '  for lang in installed:',
+    '    for t in lang.translations_from:',
+    '      reachable.add(lang.code)',
+    '      reachable.add(t.to_lang.code)',
+    '    for t in lang.translations_to:',
+    '      reachable.add(lang.code)',
+    '      reachable.add(t.from_lang.code)',
+    '  available = {code: code in reachable for code in target_codes}',
     '  print(json.dumps(available))',
     'except Exception as e:',
-    '  print(json.dumps({"error": str(e)}))'
+    '  # Fallback: check EN→XX only (original behavior)',
+    '  try:',
+    '    target_codes = set(json.loads(sys.argv[1]))',
+    '    from argostranslate import translate',
+    '    available = {}',
+    '    for code in target_codes:',
+    '      available[code] = translate.get_translation_from_codes("en", code) is not None',
+    '    print(json.dumps(available))',
+    '  except Exception as e2:',
+    '    print(json.dumps({"error": str(e2)}))'
   ].join('\n');
   try {
     // Inline codesJson directly into the script to avoid sys.argv + shell escaping issues on Windows.
-    // codesJson is already a valid Python literal (e.g. ["de"]).
-    const fullScript = script.replace('json.loads(sys.argv[1])', codesJson);
+    // codesJson is already a valid Python literal (e.g. ["de"]). Replace BOTH sys.argv[1] references.
+    const fullScript = script.replace(/json\.loads\(sys\.argv\[1\]\)/g, codesJson);
     const result = spawnSync(python, ['-'], { input: fullScript, encoding: 'utf-8', timeout: 20000 });
     if (result.error) throw result.error;
     if (result.status !== 0) throw new Error(result.stderr || `Python exited with code ${result.status}`);

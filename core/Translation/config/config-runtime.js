@@ -65,7 +65,7 @@ class ConfigRuntime {
 
     for (const provider of allProviders) {
       if (!this.providerStats[provider]) {
-        this.providerStats[provider] = { valid: 0, invalid: 0, total: 0, rateLimited: false, last429: null };
+        this.providerStats[provider] = { valid: 0, invalid: 0, total: 0, rateLimited: false, last429: null, _validKeys: new Set(), _invalidKeys: new Set() };
       }
       const keys = this.config[`${provider.toUpperCase()}_KEYS`] || [];
       this.providerStats[provider].total = keys.length;
@@ -75,6 +75,11 @@ class ConfigRuntime {
           this.providerStats[provider].last429 = new Date(routerStats[provider].cooldownUntil).toISOString();
         }
       }
+    }
+    // Recompute valid/invalid from per-key Sets (ensures consistency)
+    for (const [prov, stats] of Object.entries(this.providerStats)) {
+      if (stats._validKeys) stats.valid = stats._validKeys.size;
+      if (stats._invalidKeys) stats.invalid = stats._invalidKeys.size;
     }
     const clean = {};
     for (const [prov, stats] of Object.entries(this.providerStats)) {
@@ -90,17 +95,33 @@ class ConfigRuntime {
     }
   }
 
-  markKeyStatus(provider, isValid) {
-    if (this.providerStats[provider]) {
-      if (isValid) this.providerStats[provider].valid++;
-      else this.providerStats[provider].invalid++;
+  markKeyStatus(provider, isValid, keyIndex) {
+    // Lazy-init: ensure provider entry exists before first getProviderStatus() poll
+    if (!this.providerStats[provider]) {
+      this.providerStats[provider] = { valid: 0, invalid: 0, total: 0, rateLimited: false, last429: null, _validKeys: new Set(), _invalidKeys: new Set() };
     }
+    const stats = this.providerStats[provider];
+    // Per-key tracking: only count each key once (not per API call)
+    if (!stats._validKeys) stats._validKeys = new Set();
+    if (!stats._invalidKeys) stats._invalidKeys = new Set();
+    const idx = (keyIndex != null) ? keyIndex : ((this.config.KEY_INDICES && this.config.KEY_INDICES[provider]) || 0);
+    if (isValid) {
+      stats._validKeys.add(idx);
+      stats._invalidKeys.delete(idx); // override prior failure
+    } else {
+      stats._invalidKeys.add(idx);
+      stats._validKeys.delete(idx); // override prior success
+    }
+    stats.valid = stats._validKeys.size;
+    stats.invalid = stats._invalidKeys.size;
   }
 
   resetValidationStats(provider) {
     if (this.providerStats[provider]) {
       this.providerStats[provider].valid = 0;
       this.providerStats[provider].invalid = 0;
+      this.providerStats[provider]._validKeys = new Set();
+      this.providerStats[provider]._invalidKeys = new Set();
     }
   }
 

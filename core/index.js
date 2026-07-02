@@ -182,7 +182,8 @@ if (!CONFIG.AUDITOR_PROVIDER) CONFIG.AUDITOR_PROVIDER = CONFIG.PRIMARY_PROVIDER;
 CONFIG._OLLAMA_URL_RAW = CONFIG.OLLAMA_URL;
 if (CONFIG.OLLAMA_CLOUD_ENABLED && CONFIG.OLLAMA_CLOUD_URL) {
   CONFIG.OLLAMA_URL = CONFIG.OLLAMA_CLOUD_URL;
-  console.log(`[CLOUD] Ollama Cloud-Modus aktiv: ${CONFIG.OLLAMA_CLOUD_URL}`);
+  const _maskedCloudUrl = CONFIG.OLLAMA_CLOUD_URL.length > 16 ? CONFIG.OLLAMA_CLOUD_URL.substring(0, 8) + '...' + CONFIG.OLLAMA_CLOUD_URL.substring(CONFIG.OLLAMA_CLOUD_URL.length - 4) : CONFIG.OLLAMA_CLOUD_URL;
+  console.log(`[CLOUD] Ollama Cloud-Modus aktiv: ${_maskedCloudUrl}`);
 }
 
 const configRuntime = new ConfigRuntime(CONFIG);

@@ -283,7 +283,8 @@ function updateOllamaCloudUI() {
 
   if (status) {
     if (enabled && cloudUrl) {
-      status.textContent = tk('settings.ollamaCloudActive') + ' ' + cloudUrl;
+      var maskedUrl = cloudUrl.length > 16 ? cloudUrl.substring(0, 8) + '...' + cloudUrl.substring(cloudUrl.length - 4) : cloudUrl;
+      status.textContent = tk('settings.ollamaCloudActive') + ' ' + maskedUrl;
       status.style.color = '#5a9fd4';
     } else if (enabled && !cloudUrl) {
       status.textContent = tk('settings.ollamaCloudNoUrl');

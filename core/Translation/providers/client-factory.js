@@ -15,10 +15,10 @@ const { getProviderChatConfig } = require('./provider-chat-config');
 const { createArgosClient } = require('./argos-client');
 const { buildGeminiSchema, buildGeminiRequest } = require('./gemini-utils');
 
-// 429-RUN-PERMANENT: When a key hits 429, disable it for the entire run.
-// 24h cooldown is effectively permanent since runs are much shorter.
-// Prevents 429-loops where a rate-limited key would be retried after 30s.
-const RUN_PERMANENT_COOLDOWN = 86400000; // 24 hours in ms
+// 429-RUN-PERMANENT: When a key hits 429, disable it temporarily.
+// 5min cooldown allows rate limit to reset without killing the provider for the entire run.
+// rotateApiKey() handles the immediate rotation; cooldown prevents rapid retry loops.
+const RUN_PERMANENT_COOLDOWN = 300000; // 5 minutes in ms
 
 function createProviderClients(ctx) {
   const {
@@ -214,14 +214,14 @@ function createProviderClients(ctx) {
       }));
 
       if (pc.handleRateLimits) handleRateLimits(provider, response.headers);
-      if (pc.markKeyStatus && configRuntime) configRuntime.markKeyStatus(provider, true);
+      if (pc.markKeyStatus && configRuntime) configRuntime.markKeyStatus(provider, true, (config.KEY_INDICES && config.KEY_INDICES[provider]) || 0);
 
       return response;
     } catch (e) {
       const status = e.response ? e.response.status : 0;
 
       if (status === 401 || status === 403) {
-        if (pc.markKeyStatus && configRuntime) configRuntime.markKeyStatus(provider, false);
+        if (pc.markKeyStatus && configRuntime) configRuntime.markKeyStatus(provider, false, (config.KEY_INDICES && config.KEY_INDICES[provider]) || 0);
       }
       if (status === 429) {
         batchMultipliers[provider] = Math.max(0.25, (batchMultipliers[provider] || 1.0) * 0.5);
@@ -320,13 +320,13 @@ function createProviderClients(ctx) {
     try {
       const response = await withRetry('Gemini Batch', () => axios.post(url, buildGeminiRequest(prompt, 'text', items.length), { timeout: 60000, signal: getAbortSignal() }));
       handleRateLimits('gemini', response.headers);
-      if (configRuntime) configRuntime.markKeyStatus('gemini', true);
+      if (configRuntime) configRuntime.markKeyStatus('gemini', true, (config.KEY_INDICES && config.KEY_INDICES.gemini) || 0);
       const raw = (response.data.candidates?.[0]?.content?.parts || []).map(part => part.text || '').join('');
       logPayload('gemini', 'RESPONSE', raw);
       return parseBatchResponse(raw, { expectedCount: items.length, shieldMaps });
     } catch (e) {
       const status = e.response ? e.response.status : 0;
-      if (status === 401 || status === 403) if (configRuntime) configRuntime.markKeyStatus('gemini', false);
+      if (status === 401 || status === 403) if (configRuntime) configRuntime.markKeyStatus('gemini', false, (config.KEY_INDICES && config.KEY_INDICES.gemini) || 0);
       if (status === 429) {
         // Item 0e: Halbiere Batch-Größe bei Rate-Limit sofort
         batchMultipliers['gemini'] = Math.max(0.25, (batchMultipliers['gemini'] || 1.0) * 0.5);
@@ -500,7 +500,7 @@ function createProviderClients(ctx) {
         // P1-7: Gemini liefert KEINE Rate-Limit-Header (nur 429 ohne Quota-Info).
         // handleRateLimits() ist trotzdem aufgerufen — für Batch-Multiplier-Recovery (+0.05).
         handleRateLimits('gemini', response.headers);
-        if (configRuntime) configRuntime.markKeyStatus('gemini', true);
+        if (configRuntime) configRuntime.markKeyStatus('gemini', true, (config.KEY_INDICES && config.KEY_INDICES.gemini) || 0);
         const raw = (response.data.candidates?.[0]?.content?.parts || []).map(part => part.text || '').join('');
         logPayload(provider, `RESPONSE [${stage}]`, raw);
         return parseRaw(raw);

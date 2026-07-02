@@ -533,11 +533,9 @@ function createTranslationPhases(deps) {
   async function deepPolishPhase(_ctx) {
     if (isAborting()) return;
 
-    // Kosten sparen: Deep Polish der DB nur ausführen, wenn explizit gewünscht (forcePolish oder runDeepPolish).
-    // Verhindert, dass kleine Mod-Updates unerwartet Hunderte alte DB-Einträge via API reparieren.
-    if (!_ctx.options.forcePolish && !_ctx.options.runDeepPolish) {
-      return;
-    }
+    // Auto-Start bei >100 pending (echter DB-Backlog) ODER wenn explizit gewünscht.
+    // Kleine Mengen (<100) werden beim nächsten expliziten Polish-Run mitgenommen.
+    // Verhindert dass grosse Mod-Updates den Deep Polish ewig blockieren.
 
     try {
       const deepPolishCount = await dbGet(

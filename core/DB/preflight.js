@@ -89,12 +89,18 @@ function createPreflight(dbManager) {
       .filter(([k]) => !excludedKeys.has(k))
       .reduce((sum, [, v]) => sum + v, 0);
 
-    // criticalIssues = totalIssues (nativeStale already excluded, no subtraction needed)
-    const criticalIssues = totalIssues;
-    report.issues = { ...issues, total: totalIssues, critical: criticalIssues };
+    // Exclude fresh entries (< 1 hour old) from critical count.
+    // After a sync, many entries are legitimately pending polish/audit — these are
+    // NOT DB corruption, just normal pipeline state. Only warn about OLD stale entries.
+    const freshRow = await q1(`SELECT COUNT(*) as c FROM translations
+      WHERE updated_at > datetime('now', '-1 hour')
+        AND (source_text = translation AND flagged = 0 AND provider NOT IN ('native_runtime','native_proper_noun','native_non_translatable'))`);
+    const freshStale = (freshRow && freshRow.c) || 0;
+    const criticalIssues = Math.max(0, totalIssues - freshStale);
+    report.issues = { ...issues, total: totalIssues, critical: criticalIssues, freshExcluded: freshStale };
 
     // ── 5. Decision: repair or abort? ───────────────────────────────
-    const pct = criticalIssues / total;          // Threshold only considers non-native issues
+    const pct = total > 0 ? criticalIssues / total : 0;
     const nativePct = issues.nativeStale / total;
 
     // Soft warning if >50% of DB is native_stale (large untranslated file)
@@ -115,13 +121,13 @@ function createPreflight(dbManager) {
       report.health = 'healthy';
       console.log('[PREFLIGHT] ✅ DB healthy — no issues found.');
 
-    } else if (pct < 0.05) {
+    } else if (pct < 0.15) {
       report.health = 'auto-repaired';
       console.log(`[PREFLIGHT] 🔧 ${totalIssues} total issues (critical: ${criticalIssues}, ${(pct * 100).toFixed(1)}%) — auto-repairing...`);
 
-      // Snapshot NUR wenn echte (non-nativeStale) Issues repariert werden.
+      // Snapshot NUR wenn echte (non-nativeStale, non-fresh) Issues repariert werden.
       // nativeStale-only Runs brauchen keinen Snapshot — nichts wird geändert.
-      if (criticalIssues > 0) {
+      if (criticalIssues > 0 && totalIssues > 5) {
         report.snapshot = await createSnapshot();
         if (report.snapshot) {
           console.log(`[PREFLIGHT]    → Snapshot: ${report.snapshot}`);
@@ -155,15 +161,16 @@ function createPreflight(dbManager) {
         lowScore: issues.lowScore,
         javaNoise: issues.javaNoise,
         orphanedRevisions: issues.orphanedRevisions,
-        // Blink-Stufe: 5-6% = slowFade, 6-7% = fade, 7-10% = fastFade, >10% = blinkAlarm
-        blinkTier: pct < 0.06 ? 'slowFade' : pct < 0.07 ? 'fade' : pct < 0.10 ? 'fastFade' : 'blinkAlarm'
+        freshExcluded: freshStale,
+        // Blink-Stufe: 15-20% = slowFade, 20-25% = fade, 25-30% = fastFade, >30% = blinkAlarm
+        blinkTier: pct < 0.20 ? 'slowFade' : pct < 0.25 ? 'fade' : pct < 0.30 ? 'fastFade' : 'blinkAlarm'
       };
       report.warnings.push(
-        `>5% of DB has CRITICAL issues (${criticalIssues}/${total} = ${(pct * 100).toFixed(1)}%). ` +
+        `>15% of DB has OLD critical issues (${criticalIssues}/${total} = ${(pct * 100).toFixed(1)}%, ${freshStale} fresh entries excluded). ` +
         'GUI shows repair button.'
       );
-      console.warn(`[PREFLIGHT] ⚠️ WARNING: ${criticalIssues}/${total} critical issues (${(pct * 100).toFixed(1)}%) — exceeds 5% threshold.`);
-      console.warn(`[PREFLIGHT]    → (${issues.nativeStale} NATIVE_STALE excluded — these are expected.)`);
+      console.warn(`[PREFLIGHT] ⚠️ WARNING: ${criticalIssues}/${total} OLD critical issues (${(pct * 100).toFixed(1)}%) — exceeds 15% threshold.`);
+      console.warn(`[PREFLIGHT]    → (${issues.nativeStale} NATIVE_STALE + ${freshStale} fresh excluded — expected pipeline state.)`);
       console.warn('[PREFLIGHT]    → GUI repair button available. Sync continues.');
     }
 

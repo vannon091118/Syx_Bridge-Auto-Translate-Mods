@@ -127,7 +127,7 @@ async function addColumnIfMissing(table, column, type) {
 // Schema-Version — inkrementieren wenn neue Migrationen/Spalten hinzukommen.
 // Jeder init()-Aufruf prüft diese Version. Bei Match → alle addColumnIfMissing
 // und Bulk-UPDATE-Migrationen werden übersprungen. Spart 2-5s auf HDD.
-const CURRENT_SCHEMA_VERSION = '8';
+const CURRENT_SCHEMA_VERSION = '9';
 
 /**
  * Initializes the database schema and performs migrations.
@@ -346,9 +346,16 @@ async function init() {
         fail_count INTEGER NOT NULL DEFAULT 0,
         total_calls INTEGER NOT NULL DEFAULT 0,
         last_used_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        last_success_at TEXT,
+        last_failure_at TEXT,
+        availability_pct REAL NOT NULL DEFAULT 100,
         UNIQUE(model, provider, task_type, target_lang)
     )`);
   await run('CREATE INDEX IF NOT EXISTS idx_model_task_metrics_lookup ON model_task_metrics(target_lang, task_type, avg_quality DESC)');
+  // v0.25.1: Provider-Uptime-Tracking — availability columns
+  await addColumnIfMissing('model_task_metrics', 'last_success_at', 'TEXT');
+  await addColumnIfMissing('model_task_metrics', 'last_failure_at', 'TEXT');
+  await addColumnIfMissing('model_task_metrics', 'availability_pct', 'REAL NOT NULL DEFAULT 100');
 
   // --- v0.19.9 Shield-Leak Cleanup ---
   try {
@@ -435,7 +442,7 @@ function getMetricsSnapshot() {
   if (!db) return {};
   try {
     const rows = db.prepare(
-      'SELECT model, provider, task_type, target_lang, avg_quality, success_count, fail_count, total_calls FROM model_task_metrics'
+      'SELECT model, provider, task_type, target_lang, avg_quality, success_count, fail_count, total_calls, last_success_at, last_failure_at, availability_pct FROM model_task_metrics'
     ).all();
     const map = {};
     for (const r of rows) {
@@ -444,7 +451,10 @@ function getMetricsSnapshot() {
         avg_quality: r.avg_quality,
         success_count: r.success_count,
         fail_count: r.fail_count,
-        total_calls: r.total_calls
+        total_calls: r.total_calls,
+        last_success_at: r.last_success_at || null,
+        last_failure_at: r.last_failure_at || null,
+        availability_pct: r.availability_pct != null ? r.availability_pct : 100
       };
     }
     return map;

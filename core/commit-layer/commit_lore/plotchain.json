@@ -4949,5 +4949,51 @@
         "file": "core/archive/docs/PREFLIGHT_LATEST.md"
       }
     ]
+  },
+  {
+    "p_id": "p118",
+    "id": "plot-2026-07-02T09:08:39",
+    "timestamp": "2026-07-02 09:08:39",
+    "summary": "Provider-Status 8 Fixes: markKeyStatus Sets, PREFLIGHT Schwelle, Ollama Maskierung, Argos Multi-Pair, Cooldown 5min, Deep Polish Auto, Schema v9",
+    "narrator": "Ghost",
+    "model_id": "mimo-v2.5-pro",
+    "composite": "c113j35n8a3p96",
+    "ref_to": "plot-2026-07-02T08:08:46",
+    "prev_narrator": "Devin",
+    "data_changes": [
+      {
+        "file": "CHANGELOG.md"
+      },
+      {
+        "file": "core/DB/db.js"
+      },
+      {
+        "file": "core/DB/preflight.js"
+      },
+      {
+        "file": "core/GUI/gui-handlers.js"
+      },
+      {
+        "file": "core/GUI/public/modules/ui-settings.js"
+      },
+      {
+        "file": "core/Translation/config/config-runtime.js"
+      },
+      {
+        "file": "core/Translation/providers/client-factory.js"
+      },
+      {
+        "file": "core/Translation/translation-phases.js"
+      },
+      {
+        "file": "core/archive/docs/PREFLIGHT_LATEST.md"
+      },
+      {
+        "file": "core/index.js"
+      },
+      {
+        "file": "core/scripts/check_argos.js"
+      }
+    ]
   }
 ]

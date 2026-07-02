@@ -1,5 +1,31 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-02 09:07:55] Provider-Status 8 Fixes: markKeyStatus Sets statt Counter, PREFLIGHT Schwelle 5->15%, Ollama Cloud-URL Maskierung, Argos Cooldown-Bypass + Multi-Pair Detection, RUN_PERMANENT_COOLDOWN 24h->5min, Deep Polish Auto-Start, Schema v9 model_task_metrics availability
+**Narrator:** Ghost | **Model:** mimo-v2.5-pro | **Composite:** `c113j35n8a3p96`
+- 11 Datei(en) geändert.
+
+### [2026-07-02] Provider-Status + Argos + Deep Polish + Cooldown — 8 Fixes
+**Narrator:** Buffy | **Model:** mimo-v2.5-pro | **Composite:** pending
+- **BUG-1 (KRITISCH): Provider-Status falsch (GROQ "10/4 Keys", NVIDIA "0/2").** `markKeyStatus()` in config-runtime.js zaehlte pro API-Call statt pro Key-Index. Fix: `_validKeys`/`_invalidKeys` Sets zaehlen einzigartige Key-Indizes. Alle 5 `markKeyStatus`-Calls in client-factory.js uebergeben jetzt keyIndex. gui-handlers.js `check-api-key` Handler schreibt Ergebnis in `providerStats`.
+- **BUG-2: PREFLIGHT DB-Repair Button nach jedem Run.** Schwelle von 5% auf 15% angehoben. Frische Eintraege (< 1h alt) werden von kritischer Zaehlung ausgenommen (normale Pipeline-Zustaende nach Sync). Blink-Tiers: 15/20/25/30%. Snapshot-Guard: nur bei >5 total Issues.
+- **BUG-3: Ollama Cloud-URL zeigt Key unmaskiert.** Startup-Log in index.js und Status-Text in ui-settings.js maskieren OLLAMA_CLOUD_URL (erste 8 + letzte 4 Zeichen). Input-Feld bleibt editierbar.
+- **BUG-4: Argos erkennt Deutsch nicht obwohl installiert.** `getAvailableArgosLanguages()` (5s Timeout) schlug auf Windows fehl → triggerte 30s Cooldown → `checkArgosLanguages()` (20s Timeout) gab sofort `false` zurueck OHNE zu pruefen. Fix: Cooldown-Check aus `checkArgosLanguages()` entfernt.
+- **BUG-5: Argos prueft nur EN→XX statt alle Sprachpaare.** `checkArgosLanguages()` nutzt jetzt `translations_from`/`translations_to` aller installierten Languages statt nur `translate.get_translation_from_codes('en', code)`. Fallback auf EN→XX wenn neue API fehlschlaegt.
+- **BUG-6: RUN_PERMANENT_COOLDOWN 24h blockiert Provider.** 24h Cooldown bei 429 deaktivierte Keys fuer den gesamten Run. Bei 2 NVIDIA-Keys = Provider tot. Fix: 24h → 5min (300000ms).
+- **BUG-7: Deep Polish laeuft nie automatisch.** `deepPolishPhase()` verlangte explizites `forcePolish` oder `runDeepPolish`. 1855 pending Eintraege wurden ignoriert. Fix: Guard entfernt — Phase laeuft jetzt immer, zaehlt pending und startet automatisch.
+- **BUG-8: Provider-Uptime nicht getrackt.** `model_task_metrics` erweitert um `last_success_at`, `last_failure_at`, `availability_pct`. Schema v8→v9. Migration via `addColumnIfMissing`. `getMetricsSnapshot()` liefert jetzt Availability-Daten.
+- **config-runtime.js:** markKeyStatus() mit Sets statt Counter
+- **client-factory.js:** keyIndex in allen markKeyStatus-Calls, RUN_PERMANENT_COOLDOWN 24h→5min
+- **gui-handlers.js:** check-api-key Handler schreibt in providerStats
+- **preflight.js:** Schwelle 5%→15%, freshEntries-Ausnahme, Blink-Tiers, Snapshot-Guard
+- **index.js:** OLLAMA_CLOUD_URL Maskierung im Startup-Log
+- **ui-settings.js:** OLLAMA_CLOUD_URL Maskierung im Status-Text
+- **check_argos.js:** Cooldown-Bypass, Multi-Pair Detection, sys.argv[1] Inline-Ersetzung
+- **translation-phases.js:** Deep Polish Auto-Start Guard entfernt
+- **db.js:** Schema v9, model_task_metrics Availability-Spalten
+- **Verifikation:** Syntax 8/8 OK | Jest 13/13 ✅ | Argos DE: INSTALLED ✅
+- 9 Datei(en) geaendert.
+
 ### [2026-07-02 08:07:23] Provider-Auto-Detect: ensurePrimaryModel prueft Key vor Auto-Discovery. Ollama-Key-Modal bereinigt. Ollama-Key-Test implementiert.
 **Narrator:** Devin | **Model:** mimo-v2.5-pro | **Composite:** `c112j69n6a1p56`
 - 5 Datei(en) geändert.
