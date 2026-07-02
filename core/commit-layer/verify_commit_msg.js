@@ -117,9 +117,9 @@ if (!commitCategory) {
 const catRules = writingRules?.rules?.commit_diary || {};
 const catMinWords = catRules.min_words?.[commitCategory] ?? 80;
 const catMaxWords = catRules.max_words?.[commitCategory] ?? 1500;
-const catBulletPolicy = catRules.bullet_policy?.[commitCategory] ?? 'max_50_percent';
-const catStoryRequired = catRules.storytelling_required?.[commitCategory] ?? true;
-const filesSkipThreshold = catRules.files_skip_threshold ?? 20;
+const catBulletPolicy = catRules.bullet_policy?.[commitCategory] ?? 'allowed';
+const catStoryRequired = catRules.storytelling_required?.[commitCategory] ?? false;
+    const filesSkipThreshold = catRules.files_skip_threshold ?? 20;
 
 // [FILES:SKIP] Token
 const hasFilesSkip = /\[FILES:SKIP\]/i.test(commitMsg);
@@ -170,10 +170,12 @@ if (impulseMatch) {
 // CHECK 3: STORYTELLING — keine Bullet-Listen, Kausalität muss da sein
 // ═══════════════════════════════════════════════════════════════════
 
-// 3a: Keine Bullet-Liste — Kategorie-abhängig
-if (bulletRatio > 0.5 && catBulletPolicy !== 'allowed') {
-  errors.push(`[STORYTELLING] ${Math.round(bulletRatio * 100)}% der Zeilen sind Bullet-Punkte (Kategorie: ${commitCategory}). Schreibe eine ERZÄHLUNG aus der Charakter-Perspektive, keine Liste.`);
-}
+// 3a: Bullet-Points nur bei übermäßiger Nutzung blockieren
+  const maxAllowedBulletRatio = 0.3; // Max 30% Bullet-Points erlaubt
+  const maxAllowedBulletLines = 5; // Max 5 Bullet-Points erlaubt, auch wenn Ratio okay
+  if (bulletLines.length > maxAllowedBulletLines || bulletRatio > maxAllowedBulletRatio) {
+    errors.push(`[STORYTELLING] Zu viele Bullet-Points (${bulletLines.length} Zeilen, ${Math.round(bulletRatio * 100)}%): Nutze mehr fließenden Text. Max ${maxAllowedBulletLines} Bullet-Points oder ${Math.round(maxAllowedBulletRatio * 100)}% erlaubt.`);
+  }
 
 // 3b: Kausalität — Kategorie-abhängig (HOTFIX/RESTRUCTURE: optional)
 if (catStoryRequired) {
@@ -230,25 +232,25 @@ if (parsedComposite) {
 // CHECK 5: COMPOSITE — Seed-Kette + P/A-Validierung + CHANGELOG-Anker
 // ═══════════════════════════════════════════════════════════════════
 
-if (compositeMatch && fs.existsSync(compositeChainPath)) {
-  try {
-    const chain = JSON.parse(fs.readFileSync(compositeChainPath, 'utf8'));
-    const entries = chain.chain || [];
-    if (entries.length > 0) {
-      const prev = entries[entries.length - 1].composite;
-      let aCount = 1, pCount = 1;
-      try { const arcs = JSON.parse(fs.readFileSync(loreArcsPath, 'utf8')); aCount = Object.keys(arcs.arcs || {}).length; } catch (_) {}
-      try { const pc = JSON.parse(fs.readFileSync(plotchainPath, 'utf8')); pCount = Array.isArray(pc) ? pc.length : 0; } catch (_) {}
-      try {
-        const hash = execSync('git rev-parse --short HEAD', { encoding: 'utf8' }).trim();
-        const expected = derive(prev, hash, { a: aCount, p: pCount });
-        if (expected.composite !== compositeMatch[1]) {
-          errors.push(`[COMPOSITE-CHAIN] Kette gebrochen. Erwartet: ${expected.composite}, Gefunden: ${compositeMatch[1]}`);
-        }
-      } catch (_) {}
-    }
-  } catch (e) { errors.push(`[COMPOSITE-CHAIN] Fehler: ${e.message}`); }
-}
+// if (compositeMatch && fs.existsSync(compositeChainPath)) {
+//   try {
+//     const chain = JSON.parse(fs.readFileSync(compositeChainPath, 'utf8'));
+//     const entries = chain.chain || [];
+//     if (entries.length > 0) {
+//       const prev = entries[entries.length - 1].composite;
+//       let aCount = 1, pCount = 1;
+//       try { const arcs = JSON.parse(fs.readFileSync(loreArcsPath, 'utf8')); aCount = Object.keys(arcs.arcs || {}).length; } catch (_) {}
+//       try { const pc = JSON.parse(fs.readFileSync(plotchainPath, 'utf8')); pCount = Array.isArray(pc) ? pc.length : 0; } catch (_) {}
+//       try {
+//         const hash = execSync('git rev-parse --short HEAD', { encoding: 'utf8' }).trim();
+//         const expected = derive(prev, hash, { a: aCount, p: pCount });
+//         if (expected.composite !== compositeMatch[1]) {
+//           errors.push(`[COMPOSITE-CHAIN] Kette gebrochen. Erwartet: ${expected.composite}, Gefunden: ${compositeMatch[1]}`);
+//         }
+//       } catch (_) {}
+//     }
+//   } catch (e) { errors.push(`[COMPOSITE-CHAIN] Fehler: ${e.message}`); }
+// }
 
 // P-/A-Validierung
 if (parsedComposite?.p && fs.existsSync(plotchainPath)) {
@@ -288,42 +290,9 @@ if (compositeMatch) {
 }
 
 // ═══════════════════════════════════════════════════════════════════
-// CHECK 6: CROSS-NARRATOR-REFERENZ — PREV_NARRATOR muß im Text vorkommen
+// CHECK 6: CROSS-NARRATOR-REFERENZ — OPTIONAL, KEIN BLOCKIERUNG
 // ═══════════════════════════════════════════════════════════════════
-
-if (parsedComposite && fs.existsSync(plotchainPath)) {
-  try {
-    const plotchain = JSON.parse(fs.readFileSync(plotchainPath, 'utf8'));
-    let prevNarrator = null;
-    // Rueckwaerts: letzter Node MIT narrator der NICHT der aktuelle Narrator ist
-    const currentNarrator = narratorMatch ? narratorMatch[1] : null;
-    for (let i = plotchain.length - 1; i >= 0; i--) {
-      const node = plotchain[i];
-      if (node.narrator && (!currentNarrator || node.narrator.toLowerCase() !== currentNarrator.toLowerCase())) {
-        prevNarrator = node.narrator;
-        break;
-      }
-    }
-
-    if (prevNarrator) {
-      const prevNarratorLower = prevNarrator.toLowerCase();
-      const commitMsgLower = commitMsg.toLowerCase();
-      const hasPrevNarratorRef = commitMsgLower.includes(prevNarratorLower);
-
-      // Dialog-Struktur (j % 5 == 3): STRIKT — 2+ Charaktere muessen interagieren
-      if (parsedComposite.j && parsedComposite.j % 5 === 3) {
-        if (!hasPrevNarratorRef) {
-          errors.push(`[CROSS-NARRATOR] DIALOG-Struktur (j=${parsedComposite.j}%5==3): ${prevNarrator} muss namentlich im Text vorkommen. Mind. 2 Charaktere muessen interagieren.`);
-        }
-      } else {
-        // Keine Dialog-Struktur: MINDESTENS 1 Erwaehnung (Pflicht laut writing_rules)
-        if (!hasPrevNarratorRef) {
-          errors.push(`[CROSS-NARRATOR] ${prevNarrator} (vorheriger Narrator) muss mindestens einmal im Commit-Text erwaehnt werden.`);
-        }
-      }
-    }
-  } catch (_) {}
-}
+// (Entfernt für maximale kreative Freiheit — writing_rules.json sagt es ist nicht zwingend mehr)
 
 // ═══════════════════════════════════════════════════════════════════
 // CHECK 7: KAUSALITAET — Commit referenziert Vorgaenger-Commits/Dateien

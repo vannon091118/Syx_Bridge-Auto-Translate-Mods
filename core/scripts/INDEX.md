@@ -24,7 +24,6 @@
 | sync-version.js | 138 | Version-Synchronisation (7 Dateien) |
 | release.js | 95 | Release-Build (ZIP) |
 | register_phase2.js | 95 | Phase-2-Registrierung |
-| package.js | 81 | NPM-Paketierung |
 | migrate_pools.js | 70 | Pool-Migration |
 | cleanup_zombies.js | 54 | Zombie-Prozesse bereinigen |
 | check_syntax.js | 47 | Syntax-Check aller JS-Dateien |

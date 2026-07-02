@@ -36,9 +36,7 @@ SyxBridge_Live/                          # Root — Deployment-Verzeichnis
     │   ├── db_query.js                  # SQLite CLI Query-Runner & Report-Generator
     │   ├── db_repair.js                 # DB-Repair — 7 Repair-Funktionen
     │   ├── db_snapshot.js               # One-Click DB Snapshot & Trend-Report
-    │   ├── audit_db.js                  # DB-Audit mit Metriken (CLI)
-    │   ├── analyze_snapshots.js         # Snapshot-Analyse (sql.js)
-    │   └── cleanup_argos_stale.js       # Stale Argos-Einträge bereinigen
+    │   └── analyze_snapshots.js         # Snapshot-Analyse (sql.js)
     │
     │   ═══════════════════════════════════════════════════════
     │   Translation/ — Übersetzungs-Engine (40 Dateien)
@@ -131,9 +129,6 @@ SyxBridge_Live/                          # Root — Deployment-Verzeichnis
     │   ├── .commit_msg.txt              # Aktuelle Commit-Message
     │   └── commit_lore/
     │       ├── rng.js                   # XorShift128 + djb2 (deterministisch)
-    │       ├── derive_composite.js      # Composite-Hash + Narrative
-    │       ├── update_plot.js           # Plot-Chain + Cross-References
-    │       ├── get_sidejoke.js          # Sidejoke-Auswahl
     │       ├── annotate_plot_lore.js    # Plot-Lore-Annotation
     │       ├── build_pool.js            # Pool-Builder
     │       ├── plotchain.json           # Plot-Chain-Daten
@@ -164,12 +159,10 @@ SyxBridge_Live/                          # Root — Deployment-Verzeichnis
     │   │
     │   │   ─── Build & Release ───
     │   ├── release.js                   # Release-Build (ZIP)
-    │   ├── package.js                   # NPM-Paketierung
     │   ├── sync-version.js              # Version-Synchronisation
     │   ├── fresh-readme.js              # README-Generierung
     │   ├── gen-index.js                 # INDEX.md-Generierung
     │   ├── build-review-base.js         # Review-Base-Builder
-    │   ├── register_phase2.js           # Phase-2-Registrierung
     │   │
     │   │   ─── Vendor ───
     │   ├── vendor-sync.js               # Bidirektionaler Vendor-Sync
@@ -220,11 +213,11 @@ SyxBridge_Live/                          # Root — Deployment-Verzeichnis
 
 | Domäne | Dateien | Zweck |
 |--------|---------|-------|
-| **DB/** | 9 | Datenbank: Schema, Repair, Audit, Snapshots |
+| **DB/** | 7 | Datenbank: Schema, Repair, Audit, Snapshots |
 | **Translation/** | 40 | Übersetzung: Pipeline, Plugins, Providers, Config |
 | **GUI/** | 5 | Web-Interface: Server, Handler, Frontend |
-| **commit-layer/** | 16 | Commit-Narrative: RNG, Charaktere, Plot |
-| **scripts/** | 18 | DevOps: Checks, Build, Release, Vendor |
+| **commit-layer/** | 12 | Commit-Narrative: RNG, Charaktere, Plot |
+| **scripts/** | 15 | DevOps: Checks, Build, Release, Vendor |
 | **tests/** | 13 | Test-Suiten: Smoke, E2E, Contract |
 
 ### Pipeline-Phasen (7 Phasen)

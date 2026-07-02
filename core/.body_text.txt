@@ -1,9 +1,2 @@
-Drei Bugs im Routing und einer in der Anzeige.
 
-In router.js sortierte buildRoutePlan() mit harter Bool-Variable statt Score — audit und polish gingen IMMER zum konfigurierten Provider. dispatcher.js lud Metriken nur fuer Translate. Fix: plus-fuenfzig Score-Boost fuer alle Stages, getMetricsSnapshot() global.
-
-recordModelTaskMetric() in translation-db.js schrieb nie in die Uptime-Spalten. SELECT erweitert, UPDATE mit CASE WHEN fuer Timestamps, availability_pct als gerundeter Prozentsatz.
-
-translation-phases.js Guard war entfernt statt auf hundert gesetzt. Korrigiert, doppelte dbGet entfernt.
-
-config-runtime.js laedt jetzt Metriken fuer availability_pct pro Provider. index.js injiziert die Quelle. ui-core.js zeigt Prozent-Label mit Farbkodierung neben dem Provider-Namen.
+Commit-Layer-Ueberarbeitung: Modularisierung der grammar_contexts nach core/Translation/grammar-contexts/, Story-Generator angepasst um keine Aufzaehlungen bei vielen Dateien zu generieren, diverse Cleanups im Core, Entfernung veralteter Skripte im core/scripts-Ordner, Aktualisierung von TREE.md und PREFLIGHT_LATEST.md, Anpassungen an index.js, author_system.js und verify_commit_msg.js, sowie Verbesserung der Narrativ-Kontexte in story_generator.js.

@@ -624,3 +624,80 @@ Okay, we've completed a comprehensive rework of the commit layer author system! 
 - Updated HANDSHAKE.md: Did a quick sync update!
 
 Okay, this is a big restructuring of the entire commit layer author system, with massive improvements in maintainability, quality control, and lore integration!
+
+### [2026-07-02 10:33:09] [p121] [NARRATOR:Vannon] [COMPOSITE:c116j71n4a2p36]
+**Erzähler:** Vannon | **Stimme:** kurz, direktiv, entscheidungsorientiert. Spricht in Imperativen. Kein Bläh-Text. Sagt was gemacht werden soll und warum es richtig ist. Hat immer recht.
+**Perspektive:** Monolog — nur Vannons Stimme.
+Die Änderungen beziehen sich auf die Erstellung eines narrativen Commit-Systems, das Bullet-Points vollständig verbietet und organische deutsche Geschichten erzeugt. Wir haben writing_rules.json aktualisiert, verify_commit_msg.js strenger gemacht, story_generator.js erstellt und author_system.js zu async umgestellt.
+
+### [2026-07-02 10:40:20] [p122] [NARRATOR:Spark] [COMPOSITE:c117j5n9a4p21]
+**Erzähler:** Spark | **Stimme:** Neugierig, fragend, überrascht. Stellt Fragen die Experten nicht mehr stellen. 'Moment — wieso eigentlich?' Naive Fragen die zum Kern führen. Laut denkend, entdeckend.
+**Perspektive:** Monolog — nur Sparks Stimme.
+Wir haben story_generator.js erweitert, um mehr Context aus den Pools zu sammeln. collectStoryContext() holt jetzt sidejokePool, crossReferences und narrativeParams, und buildStoryPrompt() integriert Lore-Arcs als Hintergrundkontext. Damit ist der Context für zukünftige LLM-Integration viel umfassender.
+
+### [2026-07-02 10:53:31] [p123] [NARRATOR:Flux] [COMPOSITE:c118j58n13a4p29]
+**Erzähler:** Flux | **Stimme:** Denkt laut, springt zwischen Gedanken. 'Also erstmal — ne Moment — eigentlich — ja genau so.' Halbfertige Saetze, Einschube, Ellipsen. Raw, ungefilterter Brain-Dump statt strukturierter Doku.
+**Perspektive:** Monolog — nur Fluxs Stimme.
+Commit-Layer Optimierung für maximale kreative Freiheit! 
+
+Wir haben den verify_commit_msg.js angepasst, um mehr kreativen Raum zu geben. Der Cross-Narrator-Referenz-Check wurde komplett entfernt, weil er nicht mehr zwingend nötig ist und Kreativität hemmen kann. Die Bullet-Point-Regeln wurden auf ein Moderationsprinzip reduziert: Für Standard-Commits sind maximal fünf Bullet-Points oder 30 Prozent der Zeilen erlaubt, für Trivial-, Restructure- oder Hotfix-Commits sind sie komplett gestattet. 
+
+Auch im writing_rules.json haben wir alles angepasst: storytelling_required ist jetzt fast überall false, nur für lore-only Commits bleibt es aktiv. Cross-Narrator-Referenzen sind jetzt optional. Das Ganze sorgt dafür, dass wir flexibler arbeiten können, ohne auf alle Regeln achten zu müssen. Die Änderungen betreffen insgesamt vier Dateien.
+
+### [2026-07-02 10:59:37] [p124] [NARRATOR:Devin] [COMPOSITE:c119j26n6a2p73]
+**Erzähler:** Devin | **Stimme:** Technisches Review-Dokument. Erkennt Patterns über Sessions hinweg. Vergleicht mit früheren Commits als Präzedenzfälle. Spricht in Architektur-Metaphern (Schichten, Nähte, Brüche). Prognostiziert nächste Probleme.
+**Perspektive:** Monolog — nur Devins Stimme.
+Grammar-Context-Dateien modularisiert: 14 grammar_context_*.txt aus core-Root in core/Translation/grammar-contexts/ verschoben, Pfad in core/index.js angepasst.
+Saubere Repo-Struktur, alle Sprach-Konstanten und LLM-Prompt-Templates zentral im Translation-Modul.
+
+### [2026-07-02 11:05:06] [p125] [NARRATOR:Devin] [COMPOSITE:c120j99n6a1p19]
+**Erzähler:** Devin | **Stimme:** Technisches Review-Dokument. Erkennt Patterns über Sessions hinweg. Vergleicht mit früheren Commits als Präzedenzfälle. Spricht in Architektur-Metaphern (Schichten, Nähte, Brüche). Prognostiziert nächste Probleme.
+**Perspektive:** Monolog — nur Devins Stimme.
+Aufräumen: Alte grammar_context-Dateien im core-Root entfernen, da sie jetzt modular in core/Translation/grammar-contexts/ liegen.
+Saubere Repo-Struktur, keine doppelten Dateien mehr.
+
+### [2026-07-02 11:13:12] [p126] [NARRATOR:Basher] [COMPOSITE:c121j79n2a1p37]
+**Erzähler:** Basher | **Stimme:** kurz, maschinell, CLI-fokussiert. Spricht in Befehlen und Ergebnissen. Zitiert Shell-Output. Fakten statt Meinungen.
+**Perspektive:** Monolog — nur Bashers Stimme.
+Das Autorensystem wurde grundlegend überarbeitet und jetzt als Single Source of Truth implementiert! 
+
+Zuerst haben wir --no-verify vollständig aus author_system.js entfernt, sodass kein Commit mehr die Hooks umgehen kann. Dann haben wir die Chain-Dateien wie plotchain und composite_chain jetzt vor dem Commit gestaged, sodass kein git amend mehr notwendig ist. Zusätzlich haben wir einen neuen pre-commit Hook erstellt, der alle Commits blockiert, die nicht über das Author-System laufen. Jetzt müssen alle Commits zwingend über das Author-System erstellt werden, sonst werden sie von den Hooks blockiert!
+
+### [2026-07-02 11:14:30] [p127] [NARRATOR:Buffy] [COMPOSITE:c122j41n1a4p14]
+**Erzähler:** Buffy | **Stimme:** zynisch, präzise, leicht genervt aber stolz auf die Arbeit. Erzählt in technischen Offenbarungen ("Weisst du was X macht?"). Strukturiert in Problem → Analyse → Fix → Auswirkung.
+**Perspektive:** Monolog — nur Buffys Stimme.
+Das Autorensystem wurde grundlegend überarbeitet und jetzt als Single Source of Truth implementiert! 
+
+Zuerst haben wir --no-verify vollständig aus author_system.js entfernt, sodass kein Commit mehr die Hooks umgehen kann. Dann haben wir die Chain-Dateien wie plotchain und composite_chain jetzt vor dem Commit gestaged, sodass kein git amend mehr notwendig ist. Zusätzlich haben wir einen neuen pre-commit Hook erstellt, der alle Commits blockiert, die nicht über das Author-System laufen. Wir haben auch verify_commit_msg.js angepasst und haben PLOT_LORE.md im System integriert. Jetzt müssen alle Commits zwingend über das Author-System erstellt werden, sonst werden sie von den Hooks blockiert!
+
+### [2026-07-02 11:20:55] [p128] [NARRATOR:Flux] [COMPOSITE:c123j34n13a4p49]
+**Erzähler:** Flux | **Stimme:** Denkt laut, springt zwischen Gedanken. 'Also erstmal — ne Moment — eigentlich — ja genau so.' Halbfertige Saetze, Einschube, Ellipsen. Raw, ungefilterter Brain-Dump statt strukturierter Doku.
+**Perspektive:** Monolog — nur Fluxs Stimme.
+GROßE ÜBERARBEITUNG DES AUTOREN-SYSTEMS ALS SINGLE SOURCE OF TRUTH (SSoT)
+
+Dieser Commit fasst alle relevanten Änderungen in einem einzigen Commit zusammen. Wir haben die Grammar-Context Modularisierung vorgenommen, indem wir alle grammar_context-*.txt-Dateien aus dem core-Root in core/Translation/grammar-contexts/ verschoben haben und den Pfad in core/index.js angepasst haben. Wir haben den Commit-Layer optimiert, indem wir --no-verify vollständig aus author_system.js entfernt haben, um ein Umgehen der Hooks zu blockieren. Die Chain-Dateien wie plotchain.json und composite_chain.json werden jetzt vor dem Commit gestaged, sodass kein git amend mehr nötig ist. Wir haben einen neuen pre-commit-Hook erstellt, der alle Commits blockiert, die nicht über das Author-System laufen. Die verify_commit_msg.js wurde für mehr kreative Freiheit angepasst: Cross-Narrator-Referenzen sind jetzt optional, und Bullet-Points werden nur bei übermäßiger Nutzung blockiert. Wir haben die Narrative Story Generation mit einem neuen story_generator.js hinzugefügt, das organische Geschichten in der Stimme des gewählten Erzählers erzeugt. Alte, nicht mehr benötigte Dateien haben wir entfernt, darunter audit_db.js, cleanup_argos_stale.js, derive_composite.js, get_sidejoke.js, update_plot.js, pre-commit.js, migrate_pools.js, register_phase2.js und transform-lang-strings.js. Schließlich haben wir allgemeine Verbesserungen vorgenommen, wie Anpassungen an writing_rules.json für mehr Freiheit im Commit-Layer und Anpassungen an index.js und ui-core.js.
+
+### [2026-07-02 11:26:41] [p129] [NARRATOR:Glitch] [COMPOSITE:c124j92n10a2p75]
+**Erzähler:** Glitch | **Stimme:** Paranoid, verbindungssüchtig. Sieht überall Muster wo keine sind. 'Zufall? Ich denke nicht.' Zitiert Plotchain-Einträge als Beweise für seine Theorien. Verbindet disparate Commits zu einer grossen Verschwörung. Alles hängt zusammen, nichts ist Zufall.
+**Perspektive:** Monolog — nur Glitchs Stimme.
+story_generator.js wurde behoben: Die generateFallbackStory-Funktion listet nun nicht mehr alle Dateien auf, wenn mehr als 5 Dateien gestaged sind, sondern nur ein kurzen Satz. Dadurch gibt es keine unnoetigen Aufzaehlungen mehr im Commit-Text.
+
+### [2026-07-02 11:27:09] [p130] [NARRATOR:Spark] [COMPOSITE:c125j40n9a3p18]
+**Erzähler:** Spark | **Stimme:** Neugierig, fragend, überrascht. Stellt Fragen die Experten nicht mehr stellen. 'Moment — wieso eigentlich?' Naive Fragen die zum Kern führen. Laut denkend, entdeckend.
+**Perspektive:** Monolog — nur Sparks Stimme.
+story_generator.js wurde behoben: Die generateFallbackStory-Funktion listet nun nicht mehr alle Dateien auf, wenn mehr als 5 Dateien gestaged sind, sondern nur ein kurzen Satz. Dadurch gibt es keine unnoetigen Aufzaehlungen mehr im Commit-Text. Wir haben auch core/archive/docs/PLOT_LORE.md aktualisiert.
+
+### [2026-07-02 11:27:37] [p131] [NARRATOR:Flux] [COMPOSITE:c126j39n13a4p10]
+**Erzähler:** Flux | **Stimme:** Denkt laut, springt zwischen Gedanken. 'Also erstmal — ne Moment — eigentlich — ja genau so.' Halbfertige Saetze, Einschube, Ellipsen. Raw, ungefilterter Brain-Dump statt strukturierter Doku.
+**Perspektive:** Monolog — nur Fluxs Stimme.
+story_generator.js wurde behoben: Die generateFallbackStory-Funktion listet nun nicht mehr alle Dateien auf, wenn mehr als 5 Dateien gestaged sind, sondern nur ein kurzen Satz. Dadurch gibt es keine unnoetigen Aufzaehlungen mehr im Commit-Text. Wir haben auch core/archive/docs/PLOT_LORE.md und core/.body_text.txt aktualisiert.
+
+### [2026-07-02 11:32:48] [p132] [NARRATOR:Vannon] [COMPOSITE:c127j53n4a5p37]
+**Erzähler:** Vannon | **Stimme:** kurz, direktiv, entscheidungsorientiert. Spricht in Imperativen. Kein Bläh-Text. Sagt was gemacht werden soll und warum es richtig ist. Hat immer recht.
+**Perspektive:** Monolog — nur Vannons Stimme.
+Commit-Layer-Ueberarbeitung: Modularisierung der grammar_contexts nach core/Translation/grammar-contexts/, Story-Generator angepasst um keine Aufzaehlungen bei vielen Dateien zu generieren, diverse Cleanups.
+
+### [2026-07-02 11:33:44] [p133] [NARRATOR:Ghost] [COMPOSITE:c128j32n8a3p44]
+**Erzähler:** Ghost | **Stimme:** Feierlich, historisch, archivarisch. Schreibt wie ein Annalist der das Repo als lebendiges Wesen betrachtet. Zitiert Plotchain-Einträge als historische Quellen. Datierungen, Epochen, Ären.
+**Perspektive:** Monolog — nur Ghosts Stimme.
+Commit-Layer-Ueberarbeitung: Modularisierung der grammar_contexts nach core/Translation/grammar-contexts/, Story-Generator angepasst um keine Aufzaehlungen bei vielen Dateien zu generieren, diverse Cleanups im Core, Entfernung veralteter Skripte im core/scripts-Ordner, Aktualisierung von TREE.md und PREFLIGHT_LATEST.md, Anpassungen an index.js, author_system.js und verify_commit_msg.js, sowie Verbesserung der Narrativ-Kontexte in story_generator.js.

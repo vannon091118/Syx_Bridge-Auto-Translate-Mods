@@ -282,15 +282,6 @@ function triggerAction(action) {
     });
 }
 
-function _toggleBridge() {
-  var action = liveStats.isRunning ? 'stop' : 'sync';
-  if (action === 'sync') {
-    if (logContainer) logContainer.innerHTML = '';
-  }
-  triggerAction(action);
-}
-window.toggleBridge = _toggleBridge;
-
 // ── Health ────────────────────────────────────────────────────────────
 function fetchHealth() {
   apiClient('/api/system-health')

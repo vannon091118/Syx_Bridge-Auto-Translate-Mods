@@ -371,13 +371,14 @@ async function initDbRo() {
 function getGrammarContext() {
   if (!CONFIG.GRAMMAR_CHECK) return '';
   const lang = CONFIG.TARGET_LANG;
+  const grammarDir = path.join(__dirname, 'Translation', 'grammar-contexts');
   try {
     // Look for language-specific grammar context first (e.g., grammar_context_French.txt)
-    const specificPath = path.join(__dirname, `grammar_context_${lang}.txt`);
+    const specificPath = path.join(grammarDir, `grammar_context_${lang}.txt`);
     if (fs.existsSync(specificPath)) return fs.readFileSync(specificPath, 'utf-8');
     
     // Fallback to default grammar_context.txt if German or generic
-    const defaultPath = path.join(__dirname, CONFIG.GRAMMAR_PROMPT_FILE);
+    const defaultPath = path.join(grammarDir, CONFIG.GRAMMAR_PROMPT_FILE);
     if (fs.existsSync(defaultPath)) return fs.readFileSync(defaultPath, 'utf-8');
   } catch (e) {
     console.warn(`[WARN] Fehler beim Lesen des Grammatik-Kontexts: ${e.message}`);

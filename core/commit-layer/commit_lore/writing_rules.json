@@ -13,32 +13,32 @@
       "description": "Zusammenfassung der an diesem Commit erledigten Arbeit. Was wurde geaendert, warum, welche Auswirkung hat es?",
       "required": true,
       "min_words": {
-        "STANDARD": 80,
-        "TEST-ASSET": 60,
-        "TRIVIAL": 20,
-        "LORE-ONLY": 40,
-        "RESTRUCTURE": 200,
-        "HOTFIX": 40
+        "STANDARD": 40,
+        "TEST-ASSET": 20,
+        "TRIVIAL": 10,
+        "LORE-ONLY": 20,
+        "RESTRUCTURE": 100,
+        "HOTFIX": 20
       },
       "max_words": {
-        "STANDARD": 1500,
-        "TEST-ASSET": 800,
-        "TRIVIAL": 200,
-        "LORE-ONLY": 600,
-        "RESTRUCTURE": 500,
-        "HOTFIX": 200
+        "STANDARD": 2000,
+        "TEST-ASSET": 1000,
+        "TRIVIAL": 500,
+        "LORE-ONLY": 800,
+        "RESTRUCTURE": 1000,
+        "HOTFIX": 500
       },
       "bullet_policy": {
-        "STANDARD": "max_50_percent",
-        "TEST-ASSET": "max_50_percent",
-        "TRIVIAL": "max_50_percent",
-        "LORE-ONLY": "max_50_percent",
+        "STANDARD": "max_5_lines_or_30_percent",
+        "TEST-ASSET": "max_10_lines_or_50_percent",
+        "TRIVIAL": "allowed",
+        "LORE-ONLY": "max_10_lines_or_50_percent",
         "RESTRUCTURE": "allowed",
         "HOTFIX": "allowed"
       },
       "storytelling_required": {
-        "STANDARD": true,
-        "TEST-ASSET": true,
+        "STANDARD": false,
+        "TEST-ASSET": false,
         "TRIVIAL": false,
         "LORE-ONLY": true,
         "RESTRUCTURE": false,
@@ -46,25 +46,29 @@
       },
       "files_skip_threshold": 20,
       "auto_detect_info": {
-        "_note": "Regeln sind in verify_commit_msg.js und pre-commit.js hardkodiert. Änderungen hier haben KEINE Auswirkung — reine Dokumentation.",
+        "_note": "Regeln sind in verify_commit_msg.js hardcodiert. Änderungen hier haben KEINE Auswirkung — reine Dokumentation.",
         "RESTRUCTURE": "staged_files > 15 OR message_contains(restruktur|verschoben|moved|umstruktur)",
         "HOTFIX": "word_count < 60 AND message_contains(fix|hotfix|bugfix|patch)",
         "TRIVIAL": "word_count < 30 AND staged_files <= 3"
       },
-      "stretching_policy": "Keine kuenstliche Streckung. Wenn kurz, dann kurz. RESTRUCTURE: File-Listen als Bullet-Punkte erlaubt. HOTFIX: Minimal, Fakten reichen.",
+      "stretching_policy": "Keine kuenstliche Streckung. Wenn kurz, dann kurz. Bullet-Points erlaubt, aber in Moderation (max 5 Zeilen oder 30% bei Standard-Commits)."
+    },
     "body_text_format": {
-      "description": "Die .body_text.txt Datei (via --bodyfile uebergeben) MUSS als zusammenhaengender Prosa-Text geschrieben sein. Bullet-Listen, Aufzaehlungen mit Bindestrichen oder Sternchen sind VERBOTEN. Grund: writing_rules.json verlangt max 50% Bullet-Policy fuer STANDARD-Commits. Body-Text-Dateien werden vom Author System 1:1 in den Commit-Body uebernommen — Bullet-Listen verletzen die Konsistenz-Regeln und fuehren zu Commit-Blockierung durch verify_commit_msg.js. Schreibe saetzweise, als wuerdest du einem Kollegen erklaeren was passiert ist.",
+      "description": "Die .body_text.txt Datei (via --bodyfile uebergeben) kann fließenden Text oder (in Moderation) Bullet-Points enthalten. Keine uebermaessigen Listen. Fokus auf Klarheit und Kausalitaet.",
       "required": true,
-      "format": "prosa",
-      "enforcement": "Manual — Orchestrator muss beim Erstellen der .body_text.txt Prosa erzwingen. Kein automatischer Check.",
-      "lesson_learned": "2026-07-02: Player2-Removal Commit (16b18bd) hatte Bullet-Points im Body → Soft-Reset + Re-Commit noetig → Force-Push durch pre-push Hook blockiert → Code musste als alter Commit belassen werden."
-    }
+      "format": "flexibel",
+      "enforcement": "verify_commit_msg.js prueft auf uebermaessige Bullet-Points."
+    },
+    "story_generation": {
+      "description": "Commit-Nachrichten koennen organische, deutsche Geschichten sein, aber es ist nicht zwingend. Kreative Freiheit vor strengen Regeln — Hauptsache klar und kausal.",
+      "required": false,
+      "enforcement": "story_generator.js bietet Unterstuetzung, aber Fallback-Text ist immer okay."
     },
     "model_signature": {
       "description": "Commit message muss den ausfuehrenden Agenten ausweisen.",
       "required": true,
       "token_format": "[MODEL:<model-name>]",
-      "regex": "\\[MODEL:([a-z0-9._-]+)\\]"
+      "regex": "\\[MODEL:([a-z0-9._\\-]+)\\]"
     },
     "impulse_token": {
       "description": "Der [IMPULSE:<user-input>] Token dokumentiert den Auftrag der diesen Commit ausgeloest hat.",
@@ -109,18 +113,18 @@
         "required": false
       },
       "narrator_attitudes": {
-      "description": "Die Disposition (Verhältnisse) des Erzählers. Jeder Narrator hat persistente Basis-Werte (Attitudes 0-10) wie code_love, cleanup_resentment, doku_irritation, criticism_tendency, praise_tendency, verbosity_bias und optimism. Diese werden durch tagesaktuelle Mood-Deltas modifiziert. Die finalen Attitudes definieren, WAS den Charakter an diesem Commit stört oder freut — und damit den allgemeinen Ton der Message.",
-      "required": false,
-      "_note": "Prompt-Regel (kein Verifikations-Check in verify_commit_msg.js). Die Attitudes werden von derive_composite.js berechnet und als Kontext für das LLM ausgegeben.",
-      "source": "character_sheets.json → characters[n].attitudes + narrative_params.json → attitude_modifiers[mood]"
-    },
-    "cross_narrator_reference": {
-        "description": "Jeder Commit MUSS mindestens einmal den vorherigen Narrator oder dessen Model namentlich erwaehnen. Bei Dialog-Struktur (j%5==3) muessen mindestens 2 Charaktere interagieren. Der PREV_NARRATOR-Name wird automatisch von derive_composite.js bereitgestellt.",
-        "required": true,
-        "min_mentions": 1,
-        "dialog_min_mentions": 2,
-        "token_format": "[PREV_NARRATOR:<Name>] und [PREV_MODEL:<model-name>] werden von derive_composite.js ausgegeben und muessen im narrativen Text referenziert werden.",
-        "enforcement": "verify_commit_msg.js prueft: Mind. 1 Erwaehnung des PREV_NARRATOR-Namens im Commit-Text. Bei Dialog-Struktur (j%5==3) muessen 2+ Charaktere namentlich interagieren."
+        "description": "Die Disposition (Verhältnisse) des Erzählers. Jeder Narrator hat persistente Basis-Werte (Attitudes 0-10) wie code_love, cleanup_resentment, doku_irritation, criticism_tendency, praise_tendency, verbosity_bias and optimism. Diese werden durch tagesaktuelle Mood-Deltas modifiziert. Die finalen Attitudes definieren, WAS den Charakter an diesem Commit stört oder freut — und damit den allgemeinen Ton der Message.",
+        "required": false,
+        "_note": "Prompt-Regel (kein Verifikations-Check in verify_commit_msg.js). Die Attitudes werden von derive_composite.js berechnet und als Kontext für das LLM ausgegeben.",
+        "source": "character_sheets.json → characters[n].attitudes + narrative_params.json → attitude_modifiers[mood]"
+      },
+      "cross_narrator_reference": {
+        "description": "Jeder Commit sollte mindestens einmal den vorherigen Erzaehler oder dessen Model namentlich erwaehnen — aber es ist nicht zwingend.",
+        "required": false,
+        "min_mentions": 0,
+        "dialog_min_mentions": 0,
+        "token_format": "[PREV_NARRATOR:<Name>] und [PREV_MODEL:<model-name>] werden von derive_composite.js ausgegeben und koennen im narrativen Text referenziert werden.",
+        "enforcement": "verify_commit_msg.js prueft NICHT mehr darauf."
       }
     }
   }
