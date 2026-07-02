@@ -1,5 +1,13 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-02 12:33:28] STALE_VERSION Warnings in db.js behoben — Kommentar-Versionen auf historical migration aktualisiert
+**Narrator:** Glitch | **Model:** mimo-v2.5-pro | **Composite:** `c134j90n10a5p107`
+- 5 Datei(en) geändert.
+
+### [2026-07-02 12:29:49] STALE_VERSION Warnings in db.js behoben — Kommentar-Versionen auf historical migration aktualisiert
+**Narrator:** Null | **Model:** mimo-v2.5-pro | **Composite:** `c133j7n11a5p70`
+- 1 Datei(en) geändert.
+
 ### [2026-07-02 12:07:22] Doku-Konsolidierung: Phantom-CHANGELOG-Eintrag geloescht, start.js implementiert, start.bat optimiert, HANDSHAKE+PLAN synchronisiert
 **Narrator:** Echo | **Model:** mimo-v2.5-pro | **Composite:** `c132j75n12a2p57`
 - 8 Datei(en) geändert.

@@ -127,7 +127,7 @@ async function addColumnIfMissing(table, column, type) {
 // Schema-Version — inkrementieren wenn neue Migrationen/Spalten hinzukommen.
 // Jeder init()-Aufruf prüft diese Version. Bei Match → alle addColumnIfMissing
 // und Bulk-UPDATE-Migrationen werden übersprungen. Spart 2-5s auf HDD.
-const CURRENT_SCHEMA_VERSION = '9';
+const CURRENT_SCHEMA_VERSION = '10';
 
 /**
  * Initializes the database schema and performs migrations.
@@ -200,7 +200,7 @@ async function init() {
   await run('CREATE INDEX IF NOT EXISTS idx_trans_quality_score ON translations(target_lang, quality_score)');
   await run('CREATE INDEX IF NOT EXISTS idx_trans_stale ON translations(target_lang, flagged)');
 
-  // --- v0.19.8 Deep Polish / Preserve-Content-First Flags ---
+  // --- Deep Polish / Preserve-Content-First Flags (historical migration) ---
   await addColumnIfMissing('translations', 'polish_status', 'TEXT NOT NULL DEFAULT \'completed\'');
   await addColumnIfMissing('translations', 'requires_deep_polish', 'INTEGER NOT NULL DEFAULT 0');
   await addColumnIfMissing('translations', 'overwrite_fallback_used', 'INTEGER NOT NULL DEFAULT 0');
@@ -357,7 +357,7 @@ async function init() {
   await addColumnIfMissing('model_task_metrics', 'last_failure_at', 'TEXT');
   await addColumnIfMissing('model_task_metrics', 'availability_pct', 'REAL NOT NULL DEFAULT 100');
 
-  // --- v0.19.9 Shield-Leak Cleanup ---
+  // --- Shield-Leak Cleanup (historical migration) ---
   try {
     const shieldLeakResult = await run(
       `UPDATE translations SET flagged = 1, flag_reason = 'shield_leak_migration',
@@ -422,6 +422,15 @@ async function init() {
       WHERE source_text = OLD.source_text AND target_lang = OLD.target_lang;
     END;`);
 
+  // P8-8: Cascade-delete processed_files when a mod is removed.
+  // processed_files.source_path is absolute; mods.source_path is the mod root directory.
+  await run(`CREATE TRIGGER IF NOT EXISTS fk_cascade_processed_files_mods
+    BEFORE DELETE ON mods FOR EACH ROW BEGIN
+      DELETE FROM processed_files
+      WHERE OLD.source_path IS NOT NULL
+        AND source_path LIKE OLD.source_path || '%';
+    END;`);
+
   // --- Schema-Version speichern (nach erfolgreichen Migrationen) ---
   db.prepare('INSERT OR REPLACE INTO _schema_meta (key, value) VALUES (\'schema_version\', ?)').run(CURRENT_SCHEMA_VERSION);
   console.log(`[DB] Migrationen abgeschlossen — Schema v${CURRENT_SCHEMA_VERSION} gespeichert.`);
@@ -474,8 +483,25 @@ async function beginTransaction() {
   return Promise.resolve();
 }
 
+/**
+ * P8-6: WAL checkpoint — PASSIVE during batches, TRUNCATE at run boundaries.
+ * @param {'PASSIVE'|'FULL'|'RESTART'|'TRUNCATE'} mode
+ */
+async function checkpointWal(mode = 'PASSIVE') {
+  const allowed = new Set(['PASSIVE', 'FULL', 'RESTART', 'TRUNCATE']);
+  const safeMode = allowed.has(mode) ? mode : 'PASSIVE';
+  return withBusyRetry(() => {
+    db.prepare(`PRAGMA wal_checkpoint(${safeMode})`).run();
+    return Promise.resolve();
+  });
+}
+
 async function commitTransaction() {
   db.prepare('COMMIT').run();
+  // P8-6: Passive checkpoint after each batch commit — keeps -wal file bounded
+  try {
+    db.prepare('PRAGMA wal_checkpoint(PASSIVE)').run();
+  } catch (_) { /* non-fatal */ }
   return Promise.resolve();
 }
 
@@ -496,6 +522,7 @@ module.exports = {
   beginTransaction,
   commitTransaction,
   rollbackTransaction,
+  checkpointWal,
   getMetricsSnapshot,
   db: () => db
 };

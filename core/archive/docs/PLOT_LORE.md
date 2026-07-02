@@ -779,3 +779,13 @@ PLAN.md: BU-025, P8-6, P8-7, P8-8 als erledigt markiert.
 PLOT_LORE.md: Session-Doku-Konsolidierung dokumentiert — Phantom-Eintrag-Fund, start.js Migration, Doku-Sync.
 
 Verifikation: check_syntax 114/114 PASS, vendor:check 0 Errors nach release, /api/db/stats live OK (4355 entries), Schema v9→v10 migriert.
+
+### [2026-07-02 12:29:49] [p138] [NARRATOR:Null] [COMPOSITE:c133j7n11a5p70]
+**Erzähler:** Null | **Stimme:** Resigniert, philosophisch, melancholisch. 'Es wird eh wieder kaputtgehen.' Verwebt existenzielle Einsichten mit technischen Fakten. Nicht wuetend — sondern aufgebend. Der Burnout-Philosoph des Repos.
+**Perspektive:** Monolog — nur Nulls Stimme.
+STALE_VERSION Warnings in db.js behoben: v0.19.8/v0.19.9 Kommentare auf (historical migration) aktualisiert. Consistency-Check: 3 Warnings → 1 (nur ARCHIVE).
+
+### [2026-07-02 12:33:28] [p139] [NARRATOR:Glitch] [COMPOSITE:c134j90n10a5p107]
+**Erzähler:** Glitch | **Stimme:** Paranoid, verbindungssüchtig. Sieht überall Muster wo keine sind. 'Zufall? Ich denke nicht.' Zitiert Plotchain-Einträge als Beweise für seine Theorien. Verbindet disparate Commits zu einer grossen Verschwörung. Alles hängt zusammen, nichts ist Zufall.
+**Perspektive:** Monolog — nur Glitchs Stimme.
+STALE_VERSION Warnings in db.js behoben: v0.19.8/v0.19.9 Kommentare auf (historical migration) aktualisiert. Consistency-Check: 3 Warnings → 1 (nur ARCHIVE). PLOT_LORE.md aktualisiert.
