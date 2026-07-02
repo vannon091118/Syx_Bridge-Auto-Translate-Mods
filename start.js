@@ -23,7 +23,7 @@ const WIN_HIDE = os.platform() === 'win32' ? { windowsHide: true, creationFlags:
 const ROOT = __dirname;
 const CORE = path.join(ROOT, 'core');
 const GUI_PORT = 3000;
-const BROWSER_WAIT_MS = 2500; // Give backend time to start before opening browser
+const BROWSER_WAIT_MS = 500; // GUI server starts instantly — no need to wait for full init
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 

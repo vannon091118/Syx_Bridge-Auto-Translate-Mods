@@ -1,6 +1,6 @@
 
 const fs = require('fs');
-const path = require('path');
+
 const {
   findRepoRoot,
   getCommitLorePaths,
@@ -18,7 +18,7 @@ async function collectStoryContext(options) {
   const stagedFiles = getStagedFiles();
   const plotchain = loadJSON(lorePaths.plotchain, []);
   const compositeChain = loadJSON(lorePaths.compositeChain, { chain: [] });
-  const characterSheets = loadJSON(lorePaths.charSheets, { characters: {} });
+  const _characterSheets = loadJSON(lorePaths.charSheets, { characters: {} });
   const loreArcs = loadJSON(lorePaths.loreArcs, { arcs: {} });
   const recentCommits = getRecentCommits(5);
   const prevNarrator = getPrevNarratorFromPlotchain(plotchain, options.selectedNarrator?.name);

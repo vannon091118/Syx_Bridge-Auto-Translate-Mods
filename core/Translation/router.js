@@ -11,6 +11,7 @@ const PROVIDER_REGISTRY = {
   groq:         { type: 'cloud', defaultModel: 'llama-3.1-8b-instant',  fetchMethod: 'fetchGroqModels',       costClass: 4,  limits: { items: 8,  chars: 1200, pItems: 5, pChars: 900 },  caps: { translate: true, audit: true, polish: true, compare: true, review: true } },
   gemini:       { type: 'cloud', defaultModel: 'gemini-2.5-flash-lite', fetchMethod: 'fetchGeminiModels',     costClass: 5,  limits: { items: 8,  chars: 1500, pItems: 5, pChars: 1000 }, caps: { translate: true, audit: true, polish: true, compare: true, review: true } },
   nvidia:       { type: 'cloud', defaultModel: 'auto',                  fetchMethod: 'fetchNvidiaModels',     costClass: 4,  limits: { items: 15, chars: 3000, pItems: 10, pChars: 2200 }, caps: { translate: true, audit: true, polish: true, compare: true, review: true } },
+  puter:        { type: 'cloud', defaultModel: 'deepseek-chat',         fetchMethod: 'fetchPuterModels',     costClass: 2,  limits: { items: 10, chars: 1800, pItems: 6, pChars: 1200 }, caps: { translate: true, audit: true, polish: true, compare: true, review: true } },
   custom_api:   { type: 'cloud', defaultModel: 'auto',                  fetchMethod: 'fetchCustomApiModels',  costClass: 3,  limits: { items: 10, chars: 1800, pItems: 6, pChars: 1200 }, caps: { translate: true, audit: true, polish: true, compare: true, review: true } },
   ollama:       { type: 'local', defaultModel: 'llama3.2',              fetchMethod: 'fetchOllamaModels',     costClass: 1,  limits: { items: 12, chars: 1800, pItems: 8, pChars: 1200 }, caps: { translate: true, audit: true, polish: true, compare: true, review: true } },
   google_free:  { type: 'local', defaultModel: 'google-translate-free', fetchMethod: null,                    costClass: 9,  limits: { items: 8,  chars: 1200, pItems: 8, pChars: 1200 }, caps: { translate: true, audit: false, polish: false, compare: false, review: false } },
@@ -41,7 +42,7 @@ const NVIDIA_FREE_MODELS = new Set([
   'nvidia/llama-3.1-nemotron-70b-instruct',
 ]);
 
-const GROQ_FREE_MODELS = null;
+const _GROQ_FREE_MODELS = null;
 
 const GEMINI_FREE_MODELS = new Set([
   'gemini-2.5-flash',
@@ -225,6 +226,8 @@ class Router {
     if (id === 'argos') return this.helpers.isArgosInstalled();
     // FCM removed (v0.25): local daemon proxy defunct — no longer available
     if (id === 'openai') return isEnabledFlag(this.config.OPENAI_ENABLED, true) && !!this.helpers.getApiKey(id);
+    // Puter: free-tier cloud provider (OpenAI-compatible via api.puter.com)
+    if (id === 'puter') return isEnabledFlag(this.config.PUTER_ENABLED, true) && !!this.helpers.getApiKey(id);
     // Custom API: accessible when enabled and URL is configured
     if (id === 'custom_api') return isEnabledFlag(this.config.CUSTOM_API_ENABLED, true) && !!this.config.CUSTOM_API_URL;
     // Lokale LLM-Modelle (Ollama) nur mit explizitem Opt-in
@@ -338,6 +341,7 @@ class Router {
     const isGarbageBatch = error && error.message && error.message.includes('keine brauchbaren Uebersetzungen');
     if (isGarbageBatch) {
       provider.consecutiveGarbageBatches = (provider.consecutiveGarbageBatches || 0) + 1;
+      // Pipeline GUI: garbage broadcast is now in translation-phases.js with real batchId
       console.warn(`[ROUTER] ${id}: ${provider.consecutiveGarbageBatches}. konsekutive Muell-Batch — Provider wird geskippt ab >=2.`);
     } else if (provider.consecutiveGarbageBatches > 0) {
       // Reset on non-garbage failures — a real network error or rate limit
@@ -454,6 +458,7 @@ class Router {
       translate: [
         { provider: userProvider, model: userModel },
         { provider: 'nvidia',     model: 'auto' },             // ← HIGH PRIORITY (API key)
+        { provider: 'puter',      model: 'auto' },             // ← Free Premium (Claude Sonnet/DeepSeek)
         { provider: 'groq',       model: 'auto' },             // ← promoted (free quality LLM)
         { provider: 'openrouter', model: 'openrouter/free' },
         { provider: 'gemini',     model: 'auto' },
@@ -465,6 +470,7 @@ class Router {
       audit: [
         { provider: userProvider, model: userModel },
         { provider: 'nvidia',     model: 'auto' },
+        { provider: 'puter',      model: 'auto' },             // ← Free Premium
         { provider: 'openai',     model: 'auto' },
         { provider: 'groq',       model: 'auto' },
         ...freeFallbacks,
@@ -475,6 +481,7 @@ class Router {
       polish: [
         { provider: userProvider, model: userModel },
         { provider: 'nvidia',     model: 'auto' },
+        { provider: 'puter',      model: 'auto' },             // ← Free Premium
         { provider: 'openai',     model: 'auto' },
         { provider: 'groq',       model: 'auto' },
         ...freeFallbacks,

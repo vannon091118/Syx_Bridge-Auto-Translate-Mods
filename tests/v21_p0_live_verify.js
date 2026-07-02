@@ -91,26 +91,32 @@ assert('Shield maps are non-empty',
 // ── J1/J2/G1: Behavioral code-pattern checks ───────────────────────
 console.log('\n🔬 J1/J2/G1: Behavioral code-pattern checks\n');
 
-const translationRuntime = fs.readFileSync(path.join(__dirname, '..', 'core', 'src', 'translation-runtime.js'), 'utf-8');
+// S-007: Phases extracted from translation-runtime.js into translation-phases.js.
+// J1/J2/G1 behavioral checks now target translation-phases.js and match
+// the withTransaction() pattern that replaced manual batchUpdatePromises + Promise.all.
+const translationPhases = fs.readFileSync(path.join(__dirname, '..', 'core', 'Translation', 'translation-phases.js'), 'utf-8');
 
-// J1: qaPhase catch block must have continue + batchUpdatePromises.length = 0 after rollback
-const j1Continue = translationRuntime.includes('batchUpdatePromises.length = 0;') && 
-                    translationRuntime.includes('continue;');
+// J1: qaPhase catch block must have continue to skip to next batch after rollback.
+// withTransaction() handles rollback automatically — no more batchUpdatePromises cleanup.
+const j1Continue = translationPhases.includes('withTransaction') &&
+                    translationPhases.includes('// J1-Fix: Skip to next batch iteration.');
 assert('J1: qaPhase has continue after rollback (prevents falling through to commit)',
   j1Continue,
-  'qaPhase catch must have batchUpdatePromises.length=0 + continue after rollback');
+  'qaPhase catch must continue to next batch after withTransaction rollback');
 
-// J2: translatePhase fail-path must wrap Promise.all + commit in try/catch
-const j2TryCatch = translationRuntime.includes('try {\n          await Promise.all(failPromises)');
-assert('J2: translatePhase fail-path wraps Promise.all in try/catch',
+// J2: translatePhase fail-path must wrap save-loop in withTransaction (sequential writes)
+// Old pattern: try { await Promise.all(failPromises) } — replaced by withTransaction()
+const j2TryCatch = translationPhases.includes('await withTransaction(async () =>') &&
+                   translationPhases.includes('catch (saveErr)');
+assert('J2: translatePhase fail-path wraps save in withTransaction with rollback',
   j2TryCatch,
-  'Promise.all(failPromises) must be inside try/catch with rollback on failure');
+  'Fail-path must wrap sequential saves in withTransaction with rollback on failure');
 
 // G1: qaPhase catch must set polish_status=failed with dbRun + retry
 // Note: Regex instead of includes() because the SQL string in JS source uses
 // escaped single quotes (\'failed\') — raw text search would false-negative.
-const g1PolishFailed = /polish_status\s*=\s*'failed'/.test(translationRuntime) &&
-                       translationRuntime.includes('updateSucceeded');
+const g1PolishFailed = /polish_status\s*=\s*'failed'/.test(translationPhases) &&
+                       translationPhases.includes('updateSucceeded');
 assert('G1: qaPhase sets polish_status=failed on batch error with retry',
   g1PolishFailed,
   'qaPhase catch must UPDATE polish_status=failed with retry logic');

@@ -27,7 +27,6 @@ const { createTranslationRuntime } = require('./Translation/translation-runtime'
 const { 
   ConfigRuntime, 
   persistConfigToEnv,
-  persistSingleEnvVar,
   parseEnvFlag, 
   parseKeys, 
   isUsableTextModel, 
@@ -37,8 +36,7 @@ const {
 } = require('./Translation/config/config-runtime');
 
 const { setupLogging, setDb, logPayload } = require('./Translation/logger');
-const { restorePlaceholders, getHash, shieldPlaceholders } = require('./Translation/extractor');
-const parser = require('./Translation/parser');
+const { restorePlaceholders, shieldPlaceholders } = require('./Translation/extractor');
 const { validateFileSyntax } = require('./Translation/validator');
 const {
   protectPlaceholders,
@@ -65,13 +63,15 @@ const {
 
 const GuiServer = require('./GUI/server');
 const { registerGuiHandlers } = require('./GUI/gui-handlers');
-const { readDisplayName, restoreBackup } = require('./GUI/backup-utils');
 const { createPreflight } = require('./DB/preflight');
 
 const { isArgosInstalled, ensureArgos } = require('./scripts/check_argos');
 const cleanupZombies = require('./scripts/cleanup_zombies');
 const { checkOllama, startOllama } = require('./scripts/start_ollama');
 const { createModelRegistry } = require('./Translation/model-registry');
+const { runStartupWizard } = require('./Translation/startup-wizard');
+const { createFileOps } = require('./Translation/file-ops');
+const { createResetOps } = require('./Translation/reset-ops');
 
 // Constants & Defaults
 const DEFAULT_BATCH_SIZE = 24;
@@ -113,7 +113,7 @@ function envFirst(...names) {
   return '';
 }
 
-const os = require('os');
+
 // Game-specific default: delegated to plugin.getDefaultModRoot()
 // (no hardcoded game paths in engine code — P3 Modularisierung)
 const DEFAULT_GAME_MOD_ROOT = activePlugin.getDefaultModRoot();
@@ -204,115 +204,7 @@ function printHeader(text) {
   console.log(`\n${line}\n  ${text.toUpperCase()}\n${line}`);
 }
 
-/**
- * P2: Interactive startup wizard for CLI mode.
- * Checks Argos + target-language model + Ollama status, prompts for missing pieces.
- * Called once per CLI session from main() if not in --auto and not in --gui.
- */
-async function runStartupWizard() {
-  const registry = createModelRegistry({
-    ollamaUrl: CONFIG.OLLAMA_URL,
-    // Lazy targetLang so the wizard always reflects the latest config value
-    getTargetLang: () => CONFIG.TARGET_LANG
-  });
-
-  let status;
-  try { status = await registry.getModelStatus(); }
-  catch (e) {
-    console.warn(`[WIZARD] Modell-Status konnte nicht abgerufen werden: ${e.message}`);
-    return;
-  }
-
-  printHeader('Startup-Wizard (Modell-Check)');
-
-  // 0) Sprachauswahl (P5) — User kann die Zielsprache wählen, default = aktueller Wert.
-  //    Wenn etwas anderes gewählt wird, persistieren wir CONFIG.TARGET_LANG in .env
-  //    und lesen den Status neu, damit das richtige Sprachmodell installiert wird.
-  const { SUPPORTED_LANGS } = registry;
-  const currentLang = status.targetLang && SUPPORTED_LANGS.includes(status.targetLang)
-    ? status.targetLang
-    : (SUPPORTED_LANGS.includes(CONFIG.TARGET_LANG) ? CONFIG.TARGET_LANG : SUPPORTED_LANGS[0]);
-  const { targetLang: chosenLang } = await prompts({
-    type: 'select',
-    name: 'targetLang',
-    message: 'Zielsprache für die Übersetzung wählen:',
-    initial: SUPPORTED_LANGS.indexOf(currentLang),
-    choices: SUPPORTED_LANGS.map(l => ({ title: `${l} (${LANG_CODES[l]})`, value: l }))
-  });
-  if (!chosenLang) return;
-  if (chosenLang !== CONFIG.TARGET_LANG) {
-    console.log(`  [INFO] Zielsprache: ${CONFIG.TARGET_LANG} → ${chosenLang}`);
-    CONFIG.TARGET_LANG = chosenLang;
-    process.env.TARGET_LANG = chosenLang;
-    // Gezielter Single-Var-Write: schreibt NUR TARGET_LANG in .env und lässt
-    // alle anderen Env-Variablen (Custom-Keys, LOG_LEVEL, etc.) unangetastet.
-    try {
-      await persistSingleEnvVar('TARGET_LANG', chosenLang);
-    } catch (e) {
-      console.warn(`  [WARN] Konnte Zielsprache nicht in .env schreiben: ${e.message}`);
-    }
-    // Status neu lesen, damit das richtige targetLangInstalled-Flag geprüft wird
-    try { status = await registry.getModelStatus(); }
-    catch (e) { /* alter Status reicht für die Folgeschritte */ }
-  }
-  console.log(`Zielsprache: ${status.targetLang} (${status.targetLangCode || '—'})`);
-
-  const needsAnything =
-    !status.argos.installed ||
-    (status.argos.installed && !status.argos.targetLangInstalled) ||
-    !status.ollama.running;
-  if (!needsAnything) return; // alles vorhanden, kein Wizard noetig
-
-  // 1) Argos
-  console.log('\n[1/3] Argos Translate:');
-  if (!status.argos.installed) {
-    const { installArgos } = await prompts({
-      type: 'confirm', name: 'installArgos', initial: true,
-      message: 'Argos Translate ist nicht installiert. Jetzt installieren?'
-    });
-    if (installArgos) {
-      const ok = await ensureArgos();
-      console.log(ok ? '  [OK] Installiert' : '  [FAIL] Installation fehlgeschlagen');
-    }
-  } else {
-    console.log('  [OK] Installiert');
-  }
-
-  // 2) Target language
-  console.log(`\n[2/3] Sprachmodell (${status.targetLang} / ${status.targetLangCode}):`);
-  const recheck = await registry.getModelStatus().catch(() => status);
-  if (recheck.argos.installed && !recheck.argos.targetLangInstalled) {
-    const { installLang } = await prompts({
-      type: 'confirm', name: 'installLang', initial: true,
-      message: `Sprachmodell "${status.targetLang}" jetzt installieren?`
-    });
-    if (installLang) {
-      const result = await registry.installTargetLanguage();
-      console.log(`  ${result.ok ? '[OK]' : '[FAIL]'} ${result.message}`);
-    }
-  } else if (recheck.argos.targetLangInstalled) {
-    console.log('  [OK] Sprachmodell vorhanden');
-  } else {
-    console.log('  [SKIP] Argos nicht installiert');
-  }
-
-  // 3) Ollama (optional)
-  console.log('\n[3/3] Ollama (optional, lokale KI):');
-  const recheck2 = await registry.getModelStatus().catch(() => status);
-  if (!recheck2.ollama.running) {
-    const { setupOllama } = await prompts({
-      type: 'confirm', name: 'setupOllama', initial: false,
-      message: 'Ollama ist nicht erreichbar. Jetzt starten?'
-    });
-    if (setupOllama) {
-      const ok = await startOllama();
-      console.log(ok ? '  [OK] Ollama laeuft' : '  [WARN] Ollama konnte nicht gestartet werden');
-    }
-  } else {
-    console.log(`  [OK] Ollama laeuft (${recheck2.ollama.models.length} Modelle lokal verfuegbar)`);
-  }
-  console.log('');
-}
+// runStartupWizard extracted → Translation/startup-wizard.js (S-010)
 
 async function stopOllama() {
   if (CONFIG.PRIMARY_PROVIDER === 'ollama') {
@@ -373,11 +265,8 @@ function getGrammarContext() {
   const lang = CONFIG.TARGET_LANG;
   const grammarDir = path.join(__dirname, 'Translation', 'grammar-contexts');
   try {
-    // Look for language-specific grammar context first (e.g., grammar_context_French.txt)
     const specificPath = path.join(grammarDir, `grammar_context_${lang}.txt`);
     if (fs.existsSync(specificPath)) return fs.readFileSync(specificPath, 'utf-8');
-    
-    // Fallback to default grammar_context.txt if German or generic
     const defaultPath = path.join(grammarDir, CONFIG.GRAMMAR_PROMPT_FILE);
     if (fs.existsSync(defaultPath)) return fs.readFileSync(defaultPath, 'utf-8');
   } catch (e) {
@@ -461,109 +350,8 @@ function extractErrorMessage(e) {
 const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
 const withRetry = (label, fn) => configRuntime.withRetry(label, fn);
 
-// Runtime Logic
-async function collectTextFiles(dir, baseDir) {
-  if (!fs.existsSync(dir)) return [];
-  const entries = await fsp.readdir(dir, { withFileTypes: true });
-  const results = await Promise.all(entries.map(async (entry) => {
-    const fullPath = path.join(dir, entry.name);
-    if (entry.isDirectory()) return collectTextFiles(fullPath, baseDir);
-    if (entry.isFile() && entry.name.endsWith('.txt')) {
-      return [{ filePath: fullPath, relativePath: path.relative(baseDir, fullPath) }];
-    }
-    return [];
-  }));
-  return results.flat();
-}
-
-async function readFileJob(job) {
-  let content;
-  try {
-    content = await fsp.readFile(job.filePath, 'utf-8');
-  } catch (e) {
-    if (e.code === 'ENOENT') {
-      console.warn(`[SKIP] Datei zwischen Scan und Read verschwunden: ${job.relativePath}`);
-      return null;
-    }
-    throw e;
-  }
-  // Use parser.parse() with adapter-driven format detection.
-  // The parser entries include full/index/key for write-back compatibility.
-  const adapter = job.adapter || null;
-  const format = adapter ? adapter.getParserFormat(job.filePath) : undefined;
-  const entries = parser.parse(content, { filePath: job.relativePath, format, adapter });
-  // Map parser output to replacement format expected by writeTranslatedFile/applyTranslations
-  // Filter: apply shouldTranslate() like the old extractReplacements did.
-  // The sos parser filters INTERNAL_ID/URL, but shouldTranslate also catches
-  // booleans, filenames, and other non-translatable noise.
-  const filtered = entries.filter(e => shouldTranslate(e.source));
-  const replacements = filtered.map(e => ({
-    full: e.full || e.fullMatch,
-    value: e.source,
-    source: e.source,
-    type: e.type,
-    hash: e.hash,
-    relativePath: e.relativePath || job.relativePath,
-    index: e.index,
-    key: e.key || ''
-  }));
-  return { ...job, content, replacements };
-}
-
-async function mapLimit(items, limit, mapper) {
-  const results = [];
-  for (let i = 0; i < items.length; i += limit) {
-    const chunk = items.slice(i, i + limit);
-    results.push(...await Promise.all(chunk.map(mapper)));
-  }
-  return results;
-}
-
-async function shouldSkipFile(filePath, outPath, options = {}) {
-  if (process.argv.includes('--force') || options.mode === 'force') return false;
-  
-  // If we are in polish mode or grammar check is enabled, we might need to re-process 
-  // even if the source file hasn't changed, to improve translation quality.
-  if (options.mode === 'polish' || options.forcePolish || CONFIG.GRAMMAR_CHECK) return false;
-
-  if (!fs.existsSync(outPath)) return false;
-  const stat = await fsp.stat(filePath);
-  const content = await fsp.readFile(filePath, 'utf-8');
-  const currentHash = getHash(content);
-
-  const row = await dbGet('SELECT mtime_ms, hash, processed_at FROM processed_files WHERE source_path = ? AND target_lang = ?', [filePath, CONFIG.TARGET_LANG]);
-    
-  if (row && row.hash === currentHash) return true;  // File content unchanged — skip
-  // mtime_ms check removed: hash is sufficient and more reliable (mtime can be reset by copy/mount)
-
-  return false; 
-}
-
-async function markProcessed(filePath, outPath) {
-  const stat = await fsp.stat(filePath);
-  const content = await fsp.readFile(filePath, 'utf-8');
-  const hash = getHash(content);
-
-  await dbRun(`INSERT INTO processed_files (source_path, target_lang, mtime_ms, hash, output_path, processed_at)
-        VALUES (?, ?, ?, ?, ?, CURRENT_TIMESTAMP)
-        ON CONFLICT(source_path, target_lang)
-        DO UPDATE SET mtime_ms = excluded.mtime_ms, hash = excluded.hash, output_path = excluded.output_path, processed_at = CURRENT_TIMESTAMP`,
-  [filePath, CONFIG.TARGET_LANG, Math.floor(stat.mtimeMs), hash, outPath]);
-}
-
-async function writeTranslatedFile(job, modOutputPath, translations, options = {}) {
-  const outPath = path.join(modOutputPath, job.relativePath);
-  if (await shouldSkipFile(job.filePath, outPath, options)) return { skipped: true };
-  console.log(`[ECHO] Schreibe: ${job.relativePath}`);
-  const writeResult = await exporter.writeTranslatedFile(job.filePath, job.content, job.replacements, translations, outPath, activePlugin);
-  // Only mark as processed if the file was actually written (not blocked by critical syntax gate)
-  if (writeResult && writeResult.skipped) {
-    console.warn(`[WARN] ${job.relativePath} nicht geschrieben (kritischer Syntax-Fehler).`);
-    return { skipped: true, reason: writeResult.reason };
-  }
-  await markProcessed(job.filePath, outPath);
-  return { skipped: false };
-}
+// collectTextFiles, readFileJob, mapLimit, shouldSkipFile, markProcessed, writeTranslatedFile
+// extracted → Translation/file-ops.js (S-010)
 
 function ensureTranslations(texts, options = {}) {
   return translationRuntime.ensureTranslations(texts, options);
@@ -683,184 +471,53 @@ async function managePatches() {
 
 
 
-async function restoreAllBackups() {
-  if (!fs.existsSync(CONFIG.BACKUP_ROOT)) return;
-  const entries = await fsp.readdir(CONFIG.BACKUP_ROOT, { withFileTypes: true });
-  for (const entry of entries) {
-    if (entry.isDirectory() && entry.name.startsWith('.backup_') && entry.name.endsWith('_ORIGINAL')) {
-      const backupDir = path.join(CONFIG.BACKUP_ROOT, entry.name);
-      
-      // Determine original path
-      let originalPath = null;
-      const infoJsonPath = path.join(backupDir, '.backup_info.json');
-      if (fs.existsSync(infoJsonPath)) {
-        try {
-          const info = JSON.parse(await fsp.readFile(infoJsonPath, 'utf-8'));
-          if (info && info.originalPath) {
-            originalPath = info.originalPath;
-          }
-        } catch (e) {
-          console.warn(`[WARN] Fehler beim Lesen von .backup_info.json in ${entry.name}: ${e.message}`);
-        }
-      }
-      
-      // Fallback: reconstruct from backupId
-      if (!originalPath) {
-        const match = entry.name.match(/^\.backup_(.+?)_ORIGINAL$/);
-        if (match) {
-          const backupId = match[1];
-          originalPath = path.join(CONFIG.MOD_ROOT, backupId);
-        }
-      }
-      
-      if (originalPath) {
-        console.log(`[INFO] Restoriere Backup für Mod: ${path.basename(originalPath)} nach ${originalPath}...`);
-        await restoreBackup(backupDir, originalPath);
-      }
-    }
-  }
-}
-
-async function fullReset() {
-  printHeader('Vollständiger Reset');
-  let isSure;
-  if (process.argv.includes('--gui')) {
-    isSure = true;
-  } else {
-    const confirm = await prompts({ type: 'confirm', name: 'sure', message: 'Bist du sicher? Alle lokalen Patches werden gelöscht.', initial: false });
-    isSure = !!(confirm && confirm.sure);
-  }
-  if (!isSure) return;
-  try {
-    console.log('[INFO] Stelle alle Originaldateien aus Backups wieder her...');
-    await restoreAllBackups();
-
-    if (fs.existsSync(CONFIG.GAME_MOD_ROOT)) {
-      const mods = await fsp.readdir(CONFIG.GAME_MOD_ROOT, { withFileTypes: true });
-      for (const m of mods) {
-        if (m.isDirectory() && (m.name.endsWith(`_${CONFIG.TARGET_LANG}`) || m.name === 'BridgeCore' || m.name.startsWith('.backup_'))) {
-          await fsp.rm(path.join(CONFIG.GAME_MOD_ROOT, m.name), { recursive: true, force: true });
-        }
-      }
-    }
-    if (fs.existsSync(CONFIG.PATCH_ROOT)) await fsp.rm(CONFIG.PATCH_ROOT, { recursive: true, force: true });
-    if (fs.existsSync(CONFIG.BACKUP_ROOT)) await fsp.rm(CONFIG.BACKUP_ROOT, { recursive: true, force: true });
-    if (fs.existsSync(SETTINGS_PATH)) {
-      const content = await fsp.readFile(SETTINGS_PATH, 'utf-8');
-      const { mods } = parseSoSConfig(content);
-      const cleanMods = mods.filter(m => !m.endsWith(`_${CONFIG.TARGET_LANG}`) && m !== 'BridgeCore');
-      await fsp.writeFile(SETTINGS_PATH, stringifySoSConfig(content, cleanMods), 'utf-8');
-    }
-    await dbRun('DELETE FROM processed_files');
-    console.log('\n[FERTIG] Reset abgeschlossen.');
-  } catch (e) {
-    console.error(`[!] Fehler beim Reset: ${e.message}`);
-  }
-}
-
-async function cleanupLegacyFolders() {
-  if (!fs.existsSync(CONFIG.GAME_MOD_ROOT)) return;
-  const entries = await fsp.readdir(CONFIG.GAME_MOD_ROOT, { withFileTypes: true });
-  const targets = entries.filter(e => e.isDirectory() && (e.name.startsWith('.backup_') || (e.name.endsWith(`_${CONFIG.TARGET_LANG}`) && e.name !== 'BridgeCore')));
-  if (targets.length === 0) return;
-
-  // Ensure target directories exist before parallel operations
-  const needsBackup = targets.some(e => e.name.startsWith('.backup_'));
-  const needsPatch = targets.some(e => !e.name.startsWith('.backup_'));
-  if (needsBackup && !fs.existsSync(CONFIG.BACKUP_ROOT)) await fsp.mkdir(CONFIG.BACKUP_ROOT, { recursive: true });
-  if (needsPatch && !fs.existsSync(CONFIG.PATCH_ROOT)) await fsp.mkdir(CONFIG.PATCH_ROOT, { recursive: true });
-
-  // Parallel I/O: each entry is independent (different source paths)
-  // Use allSettled so one failure doesn't block remaining entries
-  const results = await Promise.allSettled(targets.map(async (entry) => {
-    const isBackup = entry.name.startsWith('.backup_');
-    const targetRoot = isBackup ? CONFIG.BACKUP_ROOT : CONFIG.PATCH_ROOT;
-    const oldPath = path.join(CONFIG.GAME_MOD_ROOT, entry.name);
-    const newPath = path.join(targetRoot, entry.name);
-    if (fs.existsSync(newPath)) await fsp.rm(oldPath, { recursive: true, force: true });
-    else await fsp.rename(oldPath, newPath);
-  }));
-  const failures = results.filter(r => r.status === 'rejected');
-  if (failures.length > 0) {
-    console.warn(`[CLEANUP] ${failures.length}/${targets.length} Legacy-Ordner konnten nicht verschoben werden: ${failures[0].reason?.message || 'unknown'}`);
-  }
-
-  const coreExists = fs.existsSync(path.join(CONFIG.GAME_MOD_ROOT, 'BridgeCore'));
-  await syncLauncherSettings({ activePatchesCount: coreExists ? 1 : 0, targetLang: CONFIG.TARGET_LANG, nativeMode: CONFIG.NATIVE_MODE });
-}
-
-async function runIntegrityAudit() {
-  printHeader('Integritaets-Audit');
-  console.log(`[INFO] Scanne Datenbank fuer Sprache: ${CONFIG.TARGET_LANG}...`);
-  
-  const rows = await dbAll('SELECT source_text, translation, audit_stage FROM translations WHERE target_lang = ?', [CONFIG.TARGET_LANG]);
-  let corruptedCount = 0;
-  
-  for (const row of rows) {
-    if (!translationLooksSafe(row.source_text, row.translation)) {
-      corruptedCount++;
-      await dbRun('UPDATE translations SET flagged = 1, flag_reason = ? WHERE source_text = ? AND target_lang = ?', 
-        ['integrity_failure', row.source_text, CONFIG.TARGET_LANG]);
-    }
-  }
-  
-  console.log('\n[FERTIG] Audit abgeschlossen.');
-  console.log(`  Geprueft: ${rows.length}`);
-  console.log(`  Korrupt:  ${corruptedCount}`);
-  
-  if (corruptedCount > 0) {
-    let startRepair;
-    if (process.argv.includes('--gui')) {
-      startRepair = true;
-    } else {
-      startRepair = await UI.confirm(`${corruptedCount} fehlerhafte Eintraege gefunden. Reparatur mit Tier-A KI starten?`, true);
-    }
-    if (startRepair) {
-      const corrupted = await dbAll('SELECT source_text as source FROM translations WHERE target_lang = ? AND flag_reason = ?', [CONFIG.TARGET_LANG, 'integrity_failure']);
-      await ensureTranslations(corrupted, { forcePolish: true });
-    }
-  }
-}
-
-// ── Separater Polish-Lauf (--polish): NUR QA + Deep Polish für bestehende Übersetzungen ──
-async function runPolishOnly(planner) {
-  printHeader('Deep Polish Only');
-  const mods = await dbAll('SELECT DISTINCT mod_id FROM files WHERE file_type IN (\'TEXT_FILE\',\'WIKI_TEXT\')');
-  if (mods.length === 0) {
-    console.log('[INFO] Keine Mods mit Text-Dateien in der DB.');
-    return;
-  }
-  console.log(`[INFO] Lade Übersetzungen für ${mods.length} Mods...`);
-  const texts = await dbAll('SELECT DISTINCT source_text as source FROM translations WHERE target_lang = ?', [CONFIG.TARGET_LANG]);
-  if (texts.length === 0) {
-    console.log('[INFO] Keine Übersetzungen in der DB — zuerst --auto laufen lassen.');
-    return;
-  }
-  console.log(`[INFO] Polish-only für ${texts.length} Texte...`);
-  await ensureTranslations(texts.map(t => t.source), { skipPolish: false, forcePolish: true });
-  console.log('\n[FERTIG] Deep Polish abgeschlossen.');
-}
+// restoreAllBackups, fullReset, cleanupLegacyFolders, runIntegrityAudit, runPolishOnly
+// extracted → Translation/reset-ops.js (S-010)
 
 async function main() {
   const isAuto = process.argv.includes('--auto');
   const isGui = process.argv.includes('--gui');
 
+  // ── Progressive Loading: Start GUI server immediately ──────────────
+  if (isGui) {
+    global.guiServer = new GuiServer({ port: 3000, config: CONFIG });
+    global.guiServer.start();
+    global.isInitComplete = false;
+    global.guiServer.broadcast({ type: 'init_progress', message: 'Server gestartet…', phase: 'server', percent: 5 });
+  }
+
+  const _broadcastInit = (msg, phase, pct) => {
+    if (global.guiServer) global.guiServer.broadcast({ type: 'init_progress', message: msg, phase, percent: pct });
+    console.log(`[INIT] ${msg}`);
+  };
+
   // 1. Database & Logic Init
+  _broadcastInit('Datenbank wird initialisiert…', 'db', 10);
   await initDb();
   await initDbRo();
+  _broadcastInit('Datenbank bereit.', 'db', 30);
 
   // Item 3/9: DB-gestütztes Model-Ranking — Metrik-Cache nach DB-Init befüllen
   setMetricsCache(dbManager.getMetricsSnapshot());
 
-  await cleanupLegacyFolders();
+  _broadcastInit('Module werden geladen…', 'modules', 40);
+
+  // S-010: Create extracted module instances
+  const fileOps = createFileOps({ config: CONFIG, dbGet, dbRun, exporter, plugin: activePlugin });
+  const resetOps = createResetOps({
+    config: CONFIG, dbRun, dbAll, ensureTranslations, syncLauncherSettings,
+    parseSoSConfig, stringifySoSConfig, SETTINGS_PATH, translationLooksSafe, UI
+  });
+
+  await resetOps.cleanupLegacyFolders();
 
   // gameAdapter + activePlugin are initialized at module scope (safe — no DB/async deps)
 
   // readFileJobWithAdapter: wraps readFileJob to inject the adapter
-  const readFileJobWithAdapter = (job) => readFileJob({ ...job, adapter: gameAdapter });
+  const readFileJobWithAdapter = (job) => fileOps.readFileJob({ ...job, adapter: gameAdapter });
 
   runtimeOps = createRuntimeOps({
-    config: CONFIG, fs, fsp, path, prompts, exporter, ensureTranslations, mapLimit, readFileJob: readFileJobWithAdapter, collectTextFiles, writeTranslatedFile,
+    config: CONFIG, fs, fsp, path, prompts, exporter, ensureTranslations, mapLimit: fileOps.mapLimit, readFileJob: readFileJobWithAdapter, collectTextFiles: fileOps.collectTextFiles, writeTranslatedFile: fileOps.writeTranslatedFile,
     getMajorVersion: async (dir) => {
       try {
         const entries = await fsp.readdir(dir);
@@ -932,11 +589,13 @@ async function main() {
   global._runMetricsDb = runMetricsDb;
   global._adminDb = adminDb;
 
+  _broadcastInit('Übersetzungs-Engine bereit. Dashboard wird konfiguriert…', 'gui', 85);
+
   // 2. GUI Mode Setup
   let guiIdlePromise = null;
   if (isGui) {
     const result = registerGuiHandlers({
-      GuiServer, config: CONFIG, configRuntime, planner,
+      guiServer: global.guiServer, config: CONFIG, configRuntime, planner,
       dbManager, dbGet, dbAll, dbAllReadOnly, dbRun,
       filterLLMs,
       parseSoSConfig, stringifySoSConfig, SETTINGS_PATH,
@@ -944,12 +603,18 @@ async function main() {
       ensureArgos, startOllama, checkOllama, isArgosInstalled,
       argos: require('./scripts/check_argos'),
       createModelRegistry,
-      ensureTranslations, synchronize, managePatches, runIntegrityAudit,
-      fullReset, stopOllama, cleanupZombies, persistConfig, applyEnvToConfig,
+      ensureTranslations, synchronize, managePatches, runIntegrityAudit: resetOps.runIntegrityAudit,
+      fullReset: resetOps.fullReset, stopOllama, cleanupZombies, persistConfig, applyEnvToConfig,
       getIsAborting: () => isAborting,
       setIsAborting: (v) => { isAborting = v; }
     });
     guiIdlePromise = result.guiIdlePromise;
+  }
+
+  // Progressive Loading: Signal completion
+  if (isGui) {
+    global.isInitComplete = true;
+    global.guiServer.broadcast({ type: 'init_complete' });
   }
 
   // 4. Mode Logic
@@ -959,13 +624,13 @@ async function main() {
 
   if (process.argv.includes('--polish')) {
     // Separater Polish-Lauf: NUR QA + Deep Polish für bereits übersetzte Texte
-    await runPolishOnly(planner);
+    await resetOps.runPolishOnly();
     process.exit(0);
   }
 
   // P2: Startup-Wizard nur in interaktivem CLI-Mode (nicht GUI, nicht Auto)
   if (!isGui) {
-    await runStartupWizard();
+    await runStartupWizard({ CONFIG, LANG_CODES, ensureArgos, startOllama });
   }
 
 
@@ -977,8 +642,8 @@ async function main() {
     const options = { batchSize: parseInt(CONFIG.BATCH_SIZE) || 20, maxParallelFiles: MAX_PARALLEL_FILES };
     if (menu.action === 'sync') await synchronize(planner, options);
     else if (menu.action === 'manage') await managePatches();
-    else if (menu.action === 'audit-integrity') await runIntegrityAudit();
-    else if (menu.action === 'full_reset') await fullReset();
+    else if (menu.action === 'audit-integrity') await resetOps.runIntegrityAudit();
+    else if (menu.action === 'full_reset') await resetOps.fullReset();
     else if (menu.action === 'config') await configRuntime.configure();
     else if (menu.action === 'qa') {
       const { runDiagnostics } = require('./Translation/diagnostics');

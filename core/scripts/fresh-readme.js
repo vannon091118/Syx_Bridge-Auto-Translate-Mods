@@ -79,8 +79,7 @@ let original = readme;
 const changes = [];
 
 // ── 3. CHANGELOG-Tabelle aktualisieren ────────────────────────────
-// Format: | **v0.20.0** | 2026-06-20 | Highlights |
-const tableRegex = /^(\| \*\*v)[\d.]+[\w-]*(\*\* \| \d{4}-\d{2}-\d{2} \|)/m;
+// Format: | **v0.20.0** | 2026-06-20 | Highlights |  const _tableRegex = /^(\| \*\*v)[\d.]+[\w-]*(\*\* \| \d{4}-\d{2}-\d{2} \|)/m;
 const existingVersionRow = readme.match(
   new RegExp(`\\| \\*\\*v${NEW_VERSION.replace(/\./g, '\\.')}\\*\\* \\| \\d{4}-\\d{2}-\\d{2} \\|`, 'm')
 );

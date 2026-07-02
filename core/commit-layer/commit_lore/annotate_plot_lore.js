@@ -17,11 +17,12 @@
 const fs = require('fs');
 const path = require('path');
 const { execSync } = require('child_process');
+const WIN_HIDE = process.platform === 'win32' ? { windowsHide: true, creationFlags: 0x08000000 } : {};
 
 // ─── Repo-Root finden ──────────────────────────────────────────────
 let repoRoot;
 try {
-  repoRoot = execSync('git rev-parse --show-toplevel', { encoding: 'utf8' }).trim();
+  repoRoot = execSync('git rev-parse --show-toplevel', { encoding: 'utf8', ...WIN_HIDE }).trim();
   process.chdir(repoRoot);
 } catch (e) {
   repoRoot = path.resolve(__dirname, '../../..');

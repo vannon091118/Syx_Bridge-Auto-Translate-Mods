@@ -7,7 +7,7 @@ const {
   getHash,
   stripWatermarks
 } = require('./extractor');
-const { validatePlaceholders, validateTags, checkStructure, classifyStructureIssues } = require('./validator');
+const { validatePlaceholders, validateTags, classifyStructureIssues } = require('./validator');
 // S-009: Prompt-Building Funktionen extrahiert nach text-prompts.js
 const { buildBatchPrompt, buildProofreadPrompt } = require('./text-prompts');
 

@@ -27,7 +27,7 @@ const { getHash, classifyString } = require('../Translation/extractor');
 const { shouldTranslate } = require('../Translation/text-core');
 
 // ── Paths ──────────────────────────────────────────────────────────────────
-const ROOT_DIR = path.join(__dirname, '..', '..');
+const _ROOT_DIR = path.join(__dirname, '..', '..');
 const CORE_DIR = path.join(__dirname, '..');
 const DBOLD_DIR = path.join(CORE_DIR, 'archive', 'dbold');
 const REPORT_DIR = path.join(CORE_DIR, 'archive', 'docs');

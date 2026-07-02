@@ -11,6 +11,7 @@
 const { execSync } = require('child_process');
 const fs = require('fs');
 const path = require('path');
+const WIN_HIDE = process.platform === 'win32' ? { windowsHide: true, creationFlags: 0x08000000 } : {};
 
 const poolPath = path.join(__dirname, 'sidejoke_pool.json');
 const backupPath = path.join(__dirname, 'sidejoke_pool.backup.json');
@@ -18,7 +19,7 @@ const backupPath = path.join(__dirname, 'sidejoke_pool.backup.json');
 // ─── Locate repo root (Standalone) ──────────────────────────────────
 let repoRoot;
 try {
-  repoRoot = execSync('git rev-parse --show-toplevel', { encoding: 'utf8' }).trim();
+  repoRoot = execSync('git rev-parse --show-toplevel', { encoding: 'utf8', ...WIN_HIDE }).trim();
   process.chdir(repoRoot);
 } catch (e) {
   repoRoot = path.resolve(__dirname, '../../..');
@@ -30,7 +31,7 @@ const plotLorePath = path.join(repoRoot, 'core/commit-layer/PLOT_LORE.md');
 // Alle Commit-Nachrichten holen
 let rawLog = '';
 try {
-  rawLog = execSync('git log --format="%B---COMMIT_SEP---"', { encoding: 'utf8' });
+  rawLog = execSync('git log --format="%B---COMMIT_SEP---"', { encoding: 'utf8', ...WIN_HIDE });
 } catch (e) {
   console.warn('WARN: Git-History nicht lesbar. Nur PLOT_LORE + Fallbacks werden genutzt.');
 }

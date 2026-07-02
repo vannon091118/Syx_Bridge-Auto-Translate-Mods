@@ -14,6 +14,7 @@ const OLLAMA_FALLBACK_MODELS = ['llama3.2', 'llama3.1', 'mistral', 'gemma3', 'ge
 // NVIDIA-Fallbacks aktualisiert 2026-06-21: nemotron-mini deaktiviert (deprecated),
 // 49b durch 70b ersetzt (aktueller Catalog-Stand). Siehe build.nvidia.com/models.
 const NVIDIA_FALLBACK_MODELS  = ['meta/llama-3.3-70b-instruct', 'meta/llama-3.1-8b-instruct', 'nvidia/llama-3.1-nemotron-70b-instruct'];
+const PUTER_FALLBACK_MODELS   = ['deepseek-chat', 'claude-sonnet-5', 'gemini-2.5-flash', 'gpt-4o-mini'];
 const MODEL_BLACKLIST = ['whisper', 'stt', 'tts', 'embedding', 'bert', 'vision', 'guard', 'moderation', 'rerank'];
 
 // ── Metrics Cache (P0-4: ZWEI Caches) ──────────────────────────────
@@ -131,6 +132,7 @@ module.exports = {
   GROQ_FALLBACK_MODELS,
   OLLAMA_FALLBACK_MODELS,
   NVIDIA_FALLBACK_MODELS,
+  PUTER_FALLBACK_MODELS,
   MODEL_BLACKLIST,
   setMetricsCache,
   isUsableTextModel,

@@ -23,8 +23,7 @@ const dbPath = path.join(__dirname, 'translations.db');
 // ── CLI Argument Parsing ────────────────────────────────────────────────────
 const args = process.argv.slice(2);
 const isHelp    = args.includes('--help') || args.includes('-h');
-const isReport  = args.includes('--report');
-const isJson    = args.includes('--json');
+const isReport  = args.includes('--report');  const _isJson = args.includes('--json');
 const isTable   = args.includes('--table');
 
 if (isHelp) {

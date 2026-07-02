@@ -31,12 +31,28 @@ function registerRoutes(server) {
   return function handleRequest(req, res) {
     const url = new URL(req.url, `http://localhost:${server.port}`);
 
+    // ── 0. Init Status (Progressive Loading) ────────────────────────
+    if (url.pathname === '/api/init-status' && req.method === 'GET') {
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ complete: !!global.isInitComplete }));
+      return;
+    }
+
     // ── 1. Static Files ────────────────────────────────────────────────
-    if (req.method === 'GET' && (url.pathname === '/' || url.pathname.startsWith('/public/'))) {
-      let filePath = url.pathname === '/' ? 'index.html' : url.pathname.replace('/public/', '');
-      const fullPath = path.join(__dirname, 'public', filePath);
+    if (req.method === 'GET' && (url.pathname === '/' || url.pathname.startsWith('/public/') || url.pathname.startsWith('/GAME/'))) {
+      let filePath;
+      if (url.pathname === '/') {
+        filePath = 'index.html';
+      } else if (url.pathname.startsWith('/GAME/')) {
+        filePath = url.pathname;
+      } else {
+        filePath = url.pathname.replace('/public/', '');
+      }
+      const baseDir = url.pathname.startsWith('/GAME/') ? __dirname : path.join(__dirname, 'public');
+      const fullPath = url.pathname.startsWith('/GAME/') ? path.join(__dirname, filePath) : path.join(baseDir, filePath);
       const publicRoot = path.join(__dirname, 'public');
-      const relative = path.relative(publicRoot, fullPath);
+      const securityRoot = url.pathname.startsWith('/GAME/') ? __dirname : publicRoot;
+      const relative = path.relative(securityRoot, fullPath);
       if (relative.startsWith('..') || path.isAbsolute(relative)) {
         res.writeHead(403, { 'Content-Type': 'text/plain' });
         res.end('Forbidden');
@@ -316,6 +332,62 @@ function registerRoutes(server) {
         handled = true;
         res.writeHead(result.ok ? 200 : 500, { 'Content-Type': 'application/json' });
         res.end(JSON.stringify(result));
+      });
+      return;
+    }
+
+    // ── 13. Leaderboard ───────────────────────────────────────────────
+    const leaderboardPath = path.join(__dirname, '..', 'data', 'leaderboard.json');
+
+    if (url.pathname === '/api/leaderboard' && req.method === 'GET') {
+      try {
+        if (fs.existsSync(leaderboardPath)) {
+          const data = JSON.parse(fs.readFileSync(leaderboardPath, 'utf-8'));
+          res.writeHead(200, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify(data));
+        } else {
+          res.writeHead(200, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ entries: [] }));
+        }
+      } catch (e) {
+        res.writeHead(500, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ error: e.message }));
+      }
+      return;
+    }
+    if (url.pathname === '/api/leaderboard' && req.method === 'POST') {
+      parseJsonBody(req).then(data => {
+        try {
+          let entries = [];
+          if (fs.existsSync(leaderboardPath)) {
+            entries = JSON.parse(fs.readFileSync(leaderboardPath, 'utf-8')).entries || [];
+          }
+          // Sanitize: no source/target strings, no file paths
+          // Score bounds validation
+          const safeEntry = {
+            score: Math.max(0, Math.min(999999, data.score || 0)),
+            hits: data.hits || 0,
+            misses: data.misses || 0,
+            maxCombo: data.maxCombo || 0,
+            totalNotes: data.totalNotes || 0,
+            accuracy: data.accuracy || 0,
+            durationMs: data.durationMs || 0,
+            timestamp: data.timestamp || new Date().toISOString(),
+            providerMix: data.providerMix || {},
+            version: data.version || ''
+          };
+          entries.push(safeEntry);
+          entries.sort(function(a, b) { return (b.score || 0) - (a.score || 0); });
+          entries = entries.slice(0, 50); // keep top 50
+          const lbDir = path.dirname(leaderboardPath);
+          if (!fs.existsSync(lbDir)) fs.mkdirSync(lbDir, { recursive: true });
+          fs.writeFileSync(leaderboardPath, JSON.stringify({ entries: entries }, null, 2), 'utf-8');
+          res.writeHead(200, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ ok: true, entries: entries.slice(0, 10) }));
+        } catch (e) {
+          res.writeHead(500, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ ok: false, error: e.message }));
+        }
       });
       return;
     }

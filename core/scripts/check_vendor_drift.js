@@ -26,8 +26,8 @@ const fs = require('fs');
 const path = require('path');
 
 const {
-  ROOT, CORE, RELEASE_ROOT,
-  ROOT_SOURCE_FILES, MOD_ASSET_DIRS, CORE_RUNTIME_FILES,
+  ROOT, _CORE, RELEASE_ROOT,
+  _ROOT_SOURCE_FILES, _MOD_ASSET_DIRS, CORE_RUNTIME_FILES,
   computeSha256, readFileSafe,
   findLatestRelease, walkRelease, releaseToSource,
   collectMissingFromRelease,
@@ -35,12 +35,11 @@ const {
 
 // NOTE: This script is invoked as checkVendorDrift() by AGENTS.md § FIX-KATEGORIEN — 🟡 Spezialfall.
 //       Run before completing any cross-cutting change that touches Vendor/Release paths.
-
-let issueCount = 0;
+let _issueCount = 0;
 const findings = [];
 
 function addFinding(category, severity, sourcePath, releasePath, detail) {
-  issueCount++;
+  _issueCount++;
   findings.push({ category, severity, sourcePath, releasePath, detail });
 }
 
@@ -239,7 +238,7 @@ if (doSync) {
   }
   // Starte vendor-sync.js als Child-Prozess
   const { spawnSync } = require('child_process');
-  const result = spawnSync('node', [syncScript, ...syncArgs], { stdio: 'inherit' });
+  const result = spawnSync('node', [syncScript, ...syncArgs], { stdio: 'inherit', ...(process.platform === 'win32' ? { windowsHide: true, creationFlags: 0x08000000 } : {}) });
   process.exit(result.status || 0);
 } else {
   checkVendorDrift(targetRelease);

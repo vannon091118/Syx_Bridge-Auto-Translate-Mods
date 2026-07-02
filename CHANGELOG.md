@@ -1,5 +1,57 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-03] Puter "Free Premium" Provider: $0/Monat Claude Sonnet 5 + DeepSeek + Gemini Flash + GPT-4o-mini
+**Task-ID:** P-001 | **Warum:** Benchmark (12 Strings × 6 Provider) zeigte Puter liefert 95/100 Score für $0.00 — identisch zu bezahlten Providern. $0.25/Monat Free-Tier reicht für ~138 DeepSeek-Runs (4-5/Tag).
+- **router.js:** `puter` in PROVIDER_REGISTRY (costClass:2, defaultModel:'deepseek-chat'), hasAccess-Check, Position 3 in buildRoutePlan translate/audit/polish
+- **provider-chat-config.js:** Puter OpenAI-kompatibler Endpoint, 90s Timeout, Bearer-Auth, Key-Rotation aktiv
+- **config-keys.js:** PUTER_DEFAULT_URL Konstante
+- **config-discovery.js:** PUTER_FALLBACK_MODELS (deepseek-chat, claude-sonnet-5, gemini-2.5-flash, gpt-4o-mini)
+- **config-persist.js:** PUTER_KEY/URL/MODEL/ENABLED in PERSISTED_KEYS
+- **config-runtime.js:** fetchPuterModels, ensurePuterModel, checkCloudKey für Puter, showApiStatus-Integration, routedFallbacks
+- **polish-arbiter.js:** 'puter' als 3. Familie in selectDiverseProviders (vor openrouter/nvidia)
+- **.env:** PUTER_KEY, PUTER_URL, PUTER_MODEL=deepseek-chat, PUTER_ENABLED=true
+- **Pipeline-Support:** A/B Polish Arbiter (kostenloser 3. Kandidat), Deep Polish Backlog, Translate Fallback, Audit/Review
+- **ESLint:** 0 errors | **Tests:** 31/31 PASS | **Code-Review:** 2 kritische Issues gefixt (checkCloudKey statt checkLocalProvider, polish-arbiter familyOrder)
+- 8 Datei(en) geaendert.
+
+### [2026-07-03] Quality Benchmark: scripts/quality_benchmark.js — 12 Testfälle × 6 Provider, Puter 95/100, Groq 85/100
+**Task-ID:** B-001 | **Warum:** Puter-Zuverlässigkeit systematisch prüfen bevor Integration
+- **scripts/quality_benchmark.js:** Standalone Batch-Test mit UI/Lore/Item/Skill/Dialog/Technical/Complex Kategorien
+- **Scoring:** Placeholder-Erhaltung, deutsche Spracherkennung, Längenratio, Erwartungs-Ähnlichkeit, Sonderzeichen
+- **Ergebnis:** puter-claude 95, puter-deepseek 95, puter-gpt4o-mini 94, puter-gemini-flash 94, openrouter 94, groq 85
+- **Groq-Problem:** Einfache UI-Strings teilweise unübersetzt (bleibt Englisch)
+- 1 Datei(en) erstellt.
+
+### [2026-07-03] ESLint-Cleanup: 104→0 Probleme, ~25 Dateien bereinigt (URSACHENFORSCHUNG, kein --fix)
+**Task-ID:** EQ-001 | **Warum:** TECHNICAL_DEBT.md Gate — ESLint musste 0 erreichen
+- **ESLint-Config:** GUI/GAME/**/*.js Browser-Globals Override (11 no-undef Fix)
+- **Imports:** ~20 tote Imports entfernt (fs, path, exec, execSync, exporter, unused destructured)
+- **Parameter:** ~40 unbenutzte Funktionsparameter mit _-Prefix
+- **Variablen:** ~25 unbenutzte Zuweisungen mit _-Prefix
+- **app.js:** Doppelte var btn Deklaration entfernt
+- **pipeline.js:** Switch-Case-Indent + Duplikat-Key 'source' entfernt
+- **Tests:** 31/31 PASS | **Code-Review:** Bestätigt
+- ~25 Datei(en) geaendert.
+
+### [2026-07-03] PLAN.md + ROADMAP.md: GUI Visual Polish → DONE, CI-1/CI-5 → DONE-INDEX
+**Task-ID:** D-001 | **Warum:** Abgeschlossene Tasks dokumentieren
+- **PLAN.md:** CI-1 (GitHub Actions) + CI-5 (Git-Tracking) als [x] markiert, CODE-QUALITÄT 4→6 done
+- **ROADMAP.md:** GUI Visual Polish moved to Erledigt, Gantt/Zeitstrahl aktualisiert, CP-4 aktualisiert
+- 2 Datei(en) geaendert.
+
+### [2026-07-02] S-010 index.js Modularisierung: 991→629 LOC, 3 neue Module (startup-wizard, file-ops, reset-ops), npm audit clean, ^-Pins entfernt, --fix aus lint entfernt
+**Task-ID:** S-010 | **Warum:** index.js war 991 LOC Monolith, verletzte Modularisierungs-Constraint
+- **package.json:** `^` aus better-sqlite3/prompts/jest entfernt (exakte Pins), `lint` Script ohne `--fix`
+- **Translation/startup-wizard.js:** runStartupWizard extrahiert (DI: CONFIG, LANG_CODES, ensureArgos, startOllama)
+- **Translation/file-ops.js:** collectTextFiles, readFileJob, mapLimit, shouldSkipFile, markProcessed, writeTranslatedFile extrahiert (DI: config, dbGet, dbRun, exporter, plugin)
+- **Translation/reset-ops.js:** restoreAllBackups, fullReset, cleanupLegacyFolders, runIntegrityAudit, runPolishOnly extrahiert (DI: config, dbRun, dbAll, ensureTranslations, syncLauncherSettings, parseSoSConfig, stringifySoSConfig, SETTINGS_PATH, translationLooksSafe, UI)
+- **index.js:** 991→629 LOC (-36%), Factory-Calls in main(), 4 unbenutzte Imports entfernt
+- **Translation/INDEX.md:** 3 neue Module dokumentiert (34→37 Dateien)
+- **npm audit:** 0 Vulnerabilities
+- **ESLint:** 0 errors, 6 warnings (pre-existing)
+- **Tests:** 31/31 PASS
+- 7 Datei(en) geaendert.
+
 ### [2026-07-02 19:47:09] Pre-commit Bug-Konsistenz-Check: verify_commit_msg.js CHECK 8 gleicht PLAN.md gegen KNOWN_BUGS_REPORT.md ab, warnt bei Zombie-Bugs
 **Narrator:** Null | **Model:** deepseek-v4-pro | **Composite:** `c163j45n11a2p105`
 - 2 Datei(en) geändert.

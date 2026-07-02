@@ -1,18 +1,14 @@
-const fs = require('fs');
-const path = require('path');
 const axios = require('axios');
-const { exec, execSync } = require('child_process');
 
 // ── S-006: Key-Management & Utilities aus config-keys.js ────────────
 const {
   firstDefined, parseEnvFlag, parseDryRunFlag, isDryRun, resetDryRunCache,
-  getGateCounterOpts, parseKeys, maskSecret, ENV_PATH, OLLAMA_DEFAULT_URL, OPENAI_DEFAULT_URL, CUSTOM_API_DEFAULT_URL,
+  getGateCounterOpts, parseKeys, maskSecret, ENV_PATH, OLLAMA_DEFAULT_URL, OPENAI_DEFAULT_URL, PUTER_DEFAULT_URL, CUSTOM_API_DEFAULT_URL,
 } = require('./config-keys');
 
 // ── S-004: Model-Metriken & Filtering aus config-discovery.js ───────
-const {
-  OPENROUTER_FREE_MODEL, GROQ_FALLBACK_MODELS, OLLAMA_FALLBACK_MODELS,
-  NVIDIA_FALLBACK_MODELS, MODEL_BLACKLIST,
+const { OPENROUTER_FREE_MODEL, GROQ_FALLBACK_MODELS, OLLAMA_FALLBACK_MODELS,
+  NVIDIA_FALLBACK_MODELS, PUTER_FALLBACK_MODELS, MODEL_BLACKLIST,
   setMetricsCache, isUsableTextModel, rankModel, getModelMetrics,
   filterLLMs, getDefaultModelForProvider,
 } = require('./config-discovery');
@@ -25,7 +21,7 @@ const { configureWizard } = require('./config-wizard');
 
 // ── Router-Imports (kein Zirkular-Import: router.js importiert NICHT von hier) ──
 const { translateHttpError, PROVIDER_REGISTRY } = require('../router');
-const { setOpenRouterFreeModels, setNvidiaFreeModels, setGeminiFreeModels } = require('../router');
+const { setOpenRouterFreeModels, setNvidiaFreeModels } = require('../router');
 const { DEFAULT_GAME } = require('../plugin-registry');
 
 // ── S-005: Persistenz-Funktionen mit DEFAULT_GAME injiziert ─────────
@@ -61,7 +57,7 @@ class ConfigRuntime {
 
   getProviderStatus() {
     const routerStats = this.router ? this.router.getAllProviderStatuses() : {};
-    const knownProviders = ['gemini', 'groq', 'openrouter', 'ollama', 'nvidia', 'openai', 'custom_api'];
+    const knownProviders = ['gemini', 'groq', 'openrouter', 'ollama', 'nvidia', 'openai', 'puter', 'custom_api'];
     const configProviders = Object.keys(this.config)
       .filter(k => k.endsWith('_KEYS') && Array.isArray(this.config[k]) && this.config[k].length > 0)
       .map(k => k.replace('_KEYS', '').toLowerCase());
@@ -81,7 +77,7 @@ class ConfigRuntime {
       }
     }
     // Recompute valid/invalid from per-key Sets (ensures consistency)
-    for (const [prov, stats] of Object.entries(this.providerStats)) {
+    for (const [_prov, stats] of Object.entries(this.providerStats)) {
       if (stats._validKeys) stats.valid = stats._validKeys.size;
       if (stats._invalidKeys) stats.invalid = stats._invalidKeys.size;
     }
@@ -100,9 +96,9 @@ class ConfigRuntime {
     }
 
     const clean = {};
-    for (const [prov, stats] of Object.entries(this.providerStats)) {
-      const avail = availabilityByProvider[prov];
-      clean[prov] = {
+    for (const [_prov, stats] of Object.entries(this.providerStats)) {
+      const avail = availabilityByProvider[_prov];
+      clean[_prov] = {
         valid: stats.valid || 0, invalid: stats.invalid || 0, total: stats.total || 0,
         rateLimited: !!stats.rateLimited, last429: stats.last429 || null,
         flaggedForReview: !!stats.flaggedForReview, lastErrorStatus: stats.lastErrorStatus || 0,
@@ -376,6 +372,13 @@ class ConfigRuntime {
         const text = response.data.choices?.[0]?.message?.content || '';
         return { provider, index, key: maskSecret(key), ok: /ok/i.test(text), detail: `chat ok (${testModel})`, ms: `${Date.now() - startedAt}ms` };
       }
+      if (provider === 'puter') {
+        const testModel = this.config.PUTER_MODEL || 'deepseek-chat';
+        const url = `${this.config.PUTER_URL || PUTER_DEFAULT_URL}/chat/completions`;
+        response = await this._testOpenAiChat(url, key, testModel, {}, 15000);
+        const text = response.data.choices?.[0]?.message?.content || '';
+        return { provider, index, key: maskSecret(key), ok: /ok/i.test(text) || response.status === 200, detail: `chat ok (${testModel})`, ms: `${Date.now() - startedAt}ms` };
+      }
       if (provider === 'custom_api') {
         const url = `${this.config.CUSTOM_API_URL || CUSTOM_API_DEFAULT_URL}/chat/completions`;
         const model = this.config.CUSTOM_API_MODEL || 'auto';
@@ -567,6 +570,21 @@ class ConfigRuntime {
     return this._ensureProviderModel('nvidia', 'NVIDIA', () => this.fetchNvidiaModels(), NVIDIA_FALLBACK_MODELS);
   }
 
+  async fetchPuterModels() {
+    return this._fetchModels({
+      provider: 'puter',
+      url: `${this.config.PUTER_URL || PUTER_DEFAULT_URL}/models`,
+      authType: 'bearer',
+      requireKey: true,
+      timeout: 5000,
+      fallback: PUTER_FALLBACK_MODELS
+    });
+  }
+
+  async ensurePuterModel() {
+    return this._ensureProviderModel('puter', 'Puter', () => this.fetchPuterModels(), PUTER_FALLBACK_MODELS);
+  }
+
   async fetchModelsFor(provider, freeOnly = false) {
     const reg = PROVIDER_REGISTRY[provider];
     if (!reg) throw new Error(`Unbekannter Provider: ${provider}`);
@@ -609,6 +627,7 @@ class ConfigRuntime {
     // Fallback chain: try providers with available keys, best-first
     const routedFallbacks = [
       { provider: 'nvidia',     model: 'auto',                  enabled: !!this.getApiKey('nvidia') && this.isProviderHealthy('nvidia') },
+      { provider: 'puter',      model: 'auto',                  enabled: !!this.getApiKey('puter') && this.isProviderHealthy('puter') },
       { provider: 'groq',       model: 'auto',                  enabled: !!this.getApiKey('groq') && this.isProviderHealthy('groq') },
       { provider: 'gemini',     model: 'auto',                  enabled: !!this.getApiKey('gemini') && this.isProviderHealthy('gemini') },
       { provider: 'openai',     model: 'auto',                  enabled: !!this.getApiKey('openai') && this.isProviderHealthy('openai') },
@@ -634,6 +653,7 @@ class ConfigRuntime {
       await this.ensureGroqModel();
       await this.ensureOllamaModel();
       await this.ensureNvidiaModel();
+      await this.ensurePuterModel();
       await this.ensurePrimaryModel();
     }
   }
@@ -664,6 +684,13 @@ class ConfigRuntime {
       });
     } else if (this.config.PRIMARY_PROVIDER === 'openai') {
       checks.push(Promise.resolve({ provider: 'openai', index: 0, key: '(kein Key)', ok: false, detail: 'nicht konfiguriert', ms: '-' }));
+    }
+    // Puter: Free Premium Tier
+    const puterKeys = this.config.PUTER_KEYS || [];
+    if (puterKeys.length > 0) {
+      puterKeys.forEach((key, index) => {
+        checks.push(this.checkCloudKey('puter', key, index + 1));
+      });
     }
     checks.push(this.checkLocalProvider('custom_api'));
     const results = await Promise.all(checks);

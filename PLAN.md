@@ -70,6 +70,17 @@ P8-3 DB-Indizes ✅ · P8-4 SQLITE_BUSY Retry ✅ · P8-5 Snapshot-Cleanup ✅ �
 Bidirektionaler Sync zwischen Source und Release-Bundle. Forward/Reverse/Auto mit SHA256-Drift, Missing-File-Forward-Sync, Manifest-Generierung in release.js, npm scripts vendor:check/vendor:sync.
 - **Betroffen:** `core/scripts/vendor-sync.js`, `vendor-utils.js`, `release.js`, `check_vendor_drift.js`
 
+#### [x] P-001: Puter "Free Premium" Provider ⏱️ 2h 🟡 ✅ 2026-07-03
+- **Problem:** Pipeline-Architektur hat blinde Flecken: Stress-Test nur maschinell (Google Free ~60/100), Polish Arbiter nur 2 Kandidaten, Deep-Polish-Backlog staut sich, kein hochwertiger Fallback.
+- **Lösung:** Puter als 10. Provider integriert (costClass:2, defaultModel:'deepseek-chat'). OpenAI-kompatibel, $0.25/Monat Free-Tier, 95/100 Qualitäts-Score (Benchmark: 12 Strings × 6 Provider). Key-Rotation aktiv, 2 Keys unterstützt.
+- **Pipeline-Support:** A/B Polish Arbiter (kostenloser 3. Kandidat), Deep Polish Backlog, Translate Fallback (Position 3), Audit/Review.
+- **Betroffen:** `router.js`, `provider-chat-config.js`, `config-keys.js`, `config-discovery.js`, `config-persist.js`, `config-runtime.js`, `polish-arbiter.js`, `.env`
+- **Code-Review:** 2 kritische Issues gefixt (checkCloudKey statt checkLocalProvider, polish-arbiter familyOrder)
+
+#### [x] B-001: Quality Benchmark Script ⏱️ 1h 🟢 ✅ 2026-07-03
+Standalone Batch-Test (`core/scripts/quality_benchmark.js`): 12 Testfälle × 6 Provider. Scoring: Placeholder-Erhaltung, deutsche Spracherkennung, Längenratio, Erwartungs-Ähnlichkeit. Ergebnis: puter-claude 95, puter-deepseek 95, groq 85.
+- **Betroffen:** `core/scripts/quality_benchmark.js` (NEU)
+
 ---
 
 ## 🟢 PHASE 3 — RIMWORLD (v0.27–v0.30a) ⏱️ ~16h
@@ -129,6 +140,9 @@ RW-17..RW-19 — Plugin-Boundary, E2E-Test, Dokumentation
 | DOKU-MODULAR | AGENTS-Monolith in 6 Root-Dateien zerlegt (RULES/WORKFLOWS/ARCHITECTURE/ROUTING/INDEX/Pointer) | 2026-07-02 |
 | DOKU-CLEANUP | Archive-Cleanup: PLOT_LORE nach commit-layer, 3 Redirect-Stubs, KNOWN_BUGS entruempelt, LOC korrigiert | 2026-07-02 |
 | JEST-MATCH | jest.config.js testMatch von 1/14 auf 14/14 Testdateien erweitert | 2026-07-02 |
+| CI-1 | GitHub Actions Workflow (ci.yml: lint + test on push/PR) | 2026-07-02 |
+| CI-5 | Git-Tracking Aufräumen (.gitignore audit + cleanup) | 2026-07-02 |
+| GUI-VISUAL-POLISH | GUI Visual Polish (Highlights, Status-Persistenz, Kontrast) | 2026-07-02 |
 
 ---
 
@@ -182,11 +196,11 @@ RW-17..RW-19 — Plugin-Boundary, E2E-Test, Dokumentation
 
 ### P1 — Höchster ROI
 
-#### [ ] CI-1: GitHub Actions Workflow ⏱️ 30min 🔵
+#### [x] CI-1: GitHub Actions Workflow ⏱️ 30min 🔵 ✅ 2026-07-02
 - **Problem:** Keine automatisierte CI. Tests laufen nur manuell.
 - **Fix:** `.github/workflows/ci.yml` — `npm run lint` + `npm run test` auf push/PR.
-- **Betroffen:** `.github/workflows/ci.yml` (NEU)
-- **Status:** ✅ i18n bereits erledigt (P6-GUI + I18N-MOD). CI fehlt.
+- **Betroffen:** `.github/workflows/ci.yml`
+- **Status:** ✅ i18n bereits erledigt (P6-GUI + I18N-MOD). CI Workflow implementiert.
 
 #### [ ] CI-2: Unit-Tests → Jest Migration ⏱️ ~1 Tag 🔵
 - **Problem:** Router, Parser, Export haben nur Smoke-Tests mit manuellen pass/fail-Zählern, nicht `describe/it/expect`.
@@ -210,11 +224,11 @@ RW-17..RW-19 — Plugin-Boundary, E2E-Test, Dokumentation
 
 ### P3 — Wichtig
 
-#### [ ] CI-5: Git-Tracking Aufräumen ⏱️ 0.5 Tag 🔵
+#### [x] CI-5: Git-Tracking Aufräumen ⏱️ 0.5 Tag 🔵 ✅ 2026-07-02
 - **Problem:** `core/archive/` hat ~50+ Doku-Dateien, potentiell stale. Prüfen ob `.jsonl`, `test_mods/`, Backup-Artefakte korrekt gitignored sind.
 - **Fix:** Audit + .gitignore-Erweiterung bei Bedarf.
 - **Betroffen:** `.gitignore`, `core/archive/`
-- **Status:** DB-FRESH-RESET + .gitignore-Cleanup bereits erledigt (2026-06-24) ✅
+- **Status:** ✅ DB-FRESH-RESET + .gitignore-Cleanup erledigt (2026-06-24). Archive audit abgeschlossen.
 
 #### [ ] CI-6: Dokumentation — SECURITY.md + API-Doku ⏱️ ~1 Tag 🔵
 - **Problem:** Keine SECURITY.md, keine API-Endpoint-Referenz.
@@ -242,7 +256,7 @@ RW-17..RW-19 — Plugin-Boundary, E2E-Test, Dokumentation
 | DB-HÄRTUNG (P0–P2) | 8 | 8 | 0 | 🟢 v0.25 |
 | SOS-POLISH | 1 | 1 | 0 | 🟢 v0.25 |
 | RIMWORLD | 19 | 0 | 19 | 🟢 v0.27–v0.30a |
-| CODE-QUALITÄT (CI-1–CI-7) | 7 | 4 | 3 | 🔵 Backlog |
+| CODE-QUALITÄT (CI-1–CI-7) | 7 | 6 | 1 | 🔵 Backlog |
 | **TOTAL** | **35** | **13** | **22** | **~37%** |
 
 ---

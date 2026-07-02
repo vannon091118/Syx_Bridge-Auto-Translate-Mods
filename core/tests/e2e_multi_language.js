@@ -300,7 +300,7 @@ async function main() {
       for (const c of codes) map[c] = ['de','fr','es','pl','ru','zh-CN'].includes(c);
       return map;
     };
-    argos.installArgosLanguage = async (code) => true;
+    argos.installArgosLanguage = async (_code) => true;
     ollama.checkOllama = async () => false;
     ollama.getOllamaAvailableModels = async () => [];
 

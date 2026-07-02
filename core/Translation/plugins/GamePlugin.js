@@ -32,7 +32,7 @@ class GamePlugin extends GameAdapter {
    * @param {object} entry      - Original entry { key, full, index, type, ... }
    * @returns {string} Formatted fragment for positional replacement
    */
-  serializeTranslation(translated, entry) {
+  serializeTranslation(translated, _entry) {
     // Default: quoted value with backslash escaping (SoS-compatible)
     return `"${escapeTextValue(translated)}"`;
   }

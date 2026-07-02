@@ -290,7 +290,7 @@ function formatResultTable(result) {
 }
 
 // ── History-Writer ──
-function writeHistoryMd(result, weightsSource, formulaExplicit) {
+function writeHistoryMd(result, weightsSource, _formulaExplicit) {
   if (!fs.existsSync(path.dirname(HISTORY_MD))) fs.mkdirSync(path.dirname(HISTORY_MD), { recursive: true });
   // Timestamp mit Millisekunden + Zufalls-Suffix gegen Doppel-Einträge bei
   // schnellem wiederholtem --write-history in der gleichen Sekunde.
@@ -308,7 +308,7 @@ function writeHistoryMd(result, weightsSource, formulaExplicit) {
   fs.appendFileSync(HISTORY_MD, entry, 'utf8');
 }
 
-function writeCurrentScoreJson(result, weightsSource, formulaExplicit) {
+function writeCurrentScoreJson(result, weightsSource, _formulaExplicit) {
   if (!fs.existsSync(path.dirname(CURRENT_SCORE_JSON))) fs.mkdirSync(path.dirname(CURRENT_SCORE_JSON), { recursive: true });
   const ts = new Date().toISOString();
   let gitCommit = 'unknown';

@@ -203,7 +203,7 @@ class SongsOfSyxPlugin extends GamePlugin {
     return /^V\d+$/i.test(dirName);
   }
 
-  getOverrideHeader(versionDir) {
+  getOverrideHeader(_versionDir) {
     // ── PATCH-Modus: SyxBridge erzeugt KEINE eigenen __OVERWRITE-Header ──
     // __OVERWRITE: true ist eine legitime Workshop-Direktive der Mod-Autoren.
     // SyxBridge übersetzt nur Strings — bestehende __OVERWRITE-Zeilen bleiben
@@ -343,7 +343,7 @@ class SongsOfSyxPlugin extends GamePlugin {
   /**
    * SoS format: serialize as quoted, backslash-escaped value.
    */
-  serializeTranslation(translated, entry) {
+  serializeTranslation(translated, _entry) {
     return `"${escapeTextValue(translated)}"`;
   }
 
@@ -480,7 +480,7 @@ class SongsOfSyxPlugin extends GamePlugin {
   /**
    * SoS V71+: KEIN __OVERWRITE — Patch-Modus für Übersetzungs-Mods.
    */
-  getFileHeader(filePath, version) {
+  getFileHeader(_filePath, _version) {
     // ── KEIN __OVERWRITE — Patch-Modus ist korrekt für Übersetzungs-Mods ──
     // __OVERWRITE: true zerstört Vanilla-Texte (siehe BU-OVERWRITE-2026-06-22).
     return '';

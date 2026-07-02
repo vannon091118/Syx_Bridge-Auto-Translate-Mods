@@ -32,7 +32,7 @@ const DRY_RUN = process.argv.includes('--dry-run');
 
 // ── Imports ──────────────────────────────────────────────────────────────
 const parser = require('./parser');
-const exporter = require('./exporter');
+
 const { applyTranslations } = require('./text-core');
 const { getHash } = require('./extractor');
 const { shouldTranslate } = require('./text-core');
@@ -40,7 +40,7 @@ const { validateAndPrepareContent } = require('./exporter');
 // Dynamic plugin loading via GAME env var (default: songs_of_syx)
 const { createPlugin, DEFAULT_GAME } = require('./plugin-registry');
 const plugin = createPlugin(process.env.GAME || DEFAULT_GAME);
-const { getActiveMods, syncLauncherSettings, parseSoSConfig, stringifySoSConfig, SETTINGS_PATH } = require('./sos-runtime');
+const { getActiveMods, syncLauncherSettings } = require('./sos-runtime');
 
 // Game-specific default: delegated to plugin.getDefaultModRoot()
 // (no hardcoded game paths in engine code — P3 Modularisierung)
@@ -192,7 +192,7 @@ async function exportMod(modDir, modName) {
   // Write files
   if (!DRY_RUN) {
     let written = 0;
-    let skipped = 0;
+    let _skipped = 0;
 
     for (const job of jobs) {
       const outPath = path.join(stagingPath, job.relativePath);
@@ -207,7 +207,7 @@ async function exportMod(modDir, modName) {
       newContent = results.content;
       if (results.skip) {
         console.error(`[BLOCKED] ${job.relativePath}: Validation fehlgeschlagen (${results.issues.join('; ')}). Überspringe.`);
-        skipped++;
+        _skipped++;
         continue;
       }
 

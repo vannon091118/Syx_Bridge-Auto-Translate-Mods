@@ -13,7 +13,7 @@
 const { stripWatermarks } = require('../extractor');
 const { getProviderChatConfig } = require('./provider-chat-config');
 const { createArgosClient } = require('./argos-client');
-const { buildGeminiSchema, buildGeminiRequest } = require('./gemini-utils');
+const { buildGeminiRequest } = require('./gemini-utils');
 
 // 429-RUN-PERMANENT: When a key hits 429, disable it temporarily.
 // 5min cooldown allows rate limit to reset without killing the provider for the entire run.

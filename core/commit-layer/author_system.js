@@ -19,6 +19,7 @@
 const fs   = require('fs');
 const path = require('path');
 const { execSync } = require('child_process');
+const WIN_HIDE = process.platform === 'win32' ? { windowsHide: true, creationFlags: 0x08000000 } : {};
 
 // Import our new utils module
 const {
@@ -30,7 +31,7 @@ const {
   getStagedFiles,
   getRecentCommits,
   getDiffStats,
-  selectNarrator,
+  _selectNarrator,
   calculateFinalAttitudes,
   getCounts,
   getPrevComposite,
@@ -43,8 +44,7 @@ const {
 const { generateStory } = require('./commit_lore/story_generator');
 
 // Import RNG module
-const LORE_DIR = path.join(__dirname, 'commit_lore');
-const { derive, decodeJ, parseComposite, XorShift128, djb2 } = require(path.join(LORE_DIR, 'rng'));
+const LORE_DIR = path.join(__dirname, 'commit_lore');  const { derive, _decodeJ, parseComposite, XorShift128, djb2 } = require(path.join(LORE_DIR, 'rng'));
 
 (async () => {
   // ─── Repo Root & Paths ─────────────────────────────────────────────────────────
@@ -131,7 +131,7 @@ const { derive, decodeJ, parseComposite, XorShift128, djb2 } = require(path.join
   const moodNarratorCombo = narrativeParams?.narrator_mood_combination?.examples?.[moodNarratorKey] || '';
 
   // ─── 4c. Narrator-Voice-Intro generieren ─────────────────────────────────
-  function buildVoiceIntro(narrator, att, mood, combo, impulse) {
+  function buildVoiceIntro(narrator, att, mood, combo, _impulse) {
     const name = narrator.name;
     const brief = narrator.tone_brief || '';
     const codeLove = att.code_love || 5;
@@ -300,10 +300,10 @@ const { derive, decodeJ, parseComposite, XorShift128, djb2 } = require(path.join
       changelog = `# CHANGELOG\n\n${changelogEntry}`;
     }
     fs.writeFileSync(PATHS.changelog, changelog, 'utf8');
-    execSync(`git add "${PATHS.changelog}"`, { stdio: 'inherit' });
+    execSync(`git add "${PATHS.changelog}"`, { stdio: 'inherit', ...WIN_HIDE });
     console.log(`📋 CHANGELOG aktualisiert + gestaged (SSoT: ${path.relative(REPO_ROOT, PATHS.changelog)})`);
   } else {
-    execSync(`git add "${PATHS.changelog}"`, { stdio: 'inherit' });
+    execSync(`git add "${PATHS.changelog}"`, { stdio: 'inherit', ...WIN_HIDE });
   }
 
   const lastPlotNode = plotchain.length > 0 ? plotchain[plotchain.length - 1] : null;
@@ -379,7 +379,7 @@ const { derive, decodeJ, parseComposite, XorShift128, djb2 } = require(path.join
   const ssotFiles = [PATHS.plotchain, PATHS.compositeChain];
   if (fs.existsSync(PATHS.plotLore)) ssotFiles.push(PATHS.plotLore);
   // Staging durchführen
-  execSync(`git add ${ssotFiles.map(f => `"${f}"`).join(' ')}`, { stdio: 'pipe' });
+  execSync(`git add ${ssotFiles.map(f => `"${f}"`).join(' ')}`, { stdio: 'pipe', ...WIN_HIDE });
 
   fs.writeFileSync(PATHS.commitMsg, fullCommitMessage, 'utf8');
   console.log(`📝 Commit-Message: ${PATHS.commitMsg}`);
@@ -389,7 +389,7 @@ const { derive, decodeJ, parseComposite, XorShift128, djb2 } = require(path.join
   console.log('═══════════════════════════════════════════\n');
 
   try {
-    execSync(`git commit -F "${PATHS.commitMsg}"`, { stdio: 'inherit' });
+    execSync(`git commit -F "${PATHS.commitMsg}"`, { stdio: 'inherit', ...WIN_HIDE });
     logAccess('SUCCESS', { impulse, model, compositeHash, narrator: selectedNarrator.name });
     console.log('\n✅ AUTHOR SYSTEM: Commit erfolgreich. Narrative aktualisiert.');
   } catch (e) {

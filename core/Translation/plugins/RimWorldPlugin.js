@@ -140,7 +140,7 @@ class RimWorldPlugin extends GamePlugin {
   /**
    * RimWorld V71+: XML declaration header.
    */
-  getFileHeader(filePath, version) {
+  getFileHeader(_filePath, _version) {
     return '<?xml version="1.0" encoding="utf-8"?>\n';
   }
 
@@ -152,11 +152,11 @@ class RimWorldPlugin extends GamePlugin {
     throw new Error('RimWorldPlugin: getMetadataFileName not yet implemented');
   }
 
-  parseMetadata(content) {
+  parseMetadata(_content) {
     throw new Error('RimWorldPlugin: parseMetadata not yet implemented');
   }
 
-  formatMetadata(infoObj) {
+  formatMetadata(_infoObj) {
     throw new Error('RimWorldPlugin: formatMetadata not yet implemented');
   }
 
@@ -164,11 +164,11 @@ class RimWorldPlugin extends GamePlugin {
     throw new Error('RimWorldPlugin: getCoreModFolderName not yet implemented');
   }
 
-  getCoreModMetadata(bridgeVersion) {
+  getCoreModMetadata(_bridgeVersion) {
     throw new Error('RimWorldPlugin: getCoreModMetadata not yet implemented');
   }
 
-  applyPatchModifications(infoObj, targetLanguage) {
+  applyPatchModifications(_infoObj, _targetLanguage) {
     throw new Error('RimWorldPlugin: applyPatchModifications not yet implemented');
   }
 
@@ -176,23 +176,23 @@ class RimWorldPlugin extends GamePlugin {
     throw new Error('RimWorldPlugin: getLauncherSettingsPath not yet implemented');
   }
 
-  getBackupDirectoryName(originalName) {
+  getBackupDirectoryName(_originalName) {
     throw new Error('RimWorldPlugin: getBackupDirectoryName not yet implemented');
   }
 
-  isBackupDirectory(dirName) {
+  isBackupDirectory(_dirName) {
     throw new Error('RimWorldPlugin: isBackupDirectory not yet implemented');
   }
 
-  isVersionDirectory(dirName) {
+  isVersionDirectory(_dirName) {
     throw new Error('RimWorldPlugin: isVersionDirectory not yet implemented');
   }
 
-  getOverrideHeader(versionDir) {
+  getOverrideHeader(_versionDir) {
     throw new Error('RimWorldPlugin: getOverrideHeader not yet implemented');
   }
 
-  formatPatchNotice(targetLanguage) {
+  formatPatchNotice(_targetLanguage) {
     throw new Error('RimWorldPlugin: formatPatchNotice not yet implemented');
   }
 
@@ -213,7 +213,7 @@ class RimWorldPlugin extends GamePlugin {
     return fileType === 'XML_FILE';
   }
 
-  async scanMod(modDir) {
+  async scanMod(_modDir) {
     throw new Error('RimWorldPlugin: scanMod not yet implemented');
   }
 

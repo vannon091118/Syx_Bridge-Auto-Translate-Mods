@@ -34,8 +34,8 @@ const fs = require('fs');
 const path = require('path');
 
 const {
-  ROOT, CORE, RELEASE_ROOT,
-  ROOT_SOURCE_FILES, MOD_ASSET_DIRS, CORE_RUNTIME_FILES,
+  _ROOT, _CORE, RELEASE_ROOT,
+  _ROOT_SOURCE_FILES, _MOD_ASSET_DIRS, _CORE_RUNTIME_FILES,
   computeSha256, readFileSafe,
   findLatestRelease, walkRelease, releaseToSource,
   collectMissingFromRelease, resolveAutoSyncDirection, generateBuildManifest,
@@ -394,7 +394,7 @@ function runVendorSync(targetRelease, direction, dryRun) {
     }
   }
 
-  const totalActions = forwardCount + reverseCount;
+  const _totalActions = forwardCount + reverseCount;
   if (failCount > 0 || (conflictCount > 0 && direction === 'auto')) {
     process.exit(1);
   }

@@ -19,7 +19,7 @@ function createRunMetricsDb(dbManager) {
     return result.lastInsertRowid;
   }
 
-  async function finishRun(id, status, message = '') {
+  async function finishRun(id, status, _message = '') {
     await dbManager.run(
       'UPDATE runs SET finished_at = CURRENT_TIMESTAMP, status = ? WHERE id = ?',
       [status, id]

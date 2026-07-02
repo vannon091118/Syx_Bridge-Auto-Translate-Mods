@@ -1,7 +1,7 @@
-# 📖 INDEX — core/Translation/ (34 Dateien, ~9.800 LOC)
+# 📖 INDEX — core/Translation/ (37 Dateien, ~10.300 LOC)
 
-> **Generiert:** 2026-07-01 | **Version:** v0.25.0-alpha
-> **Zuletzt verifiziert:** 2026-06-26 (config-wizard.js Extraktion, _ensureProviderModel/_fetchModels Deduplizierung)
+> **Generiert:** 2026-07-02 | **Version:** v0.25.0-alpha
+> **Zuletzt verifiziert:** 2026-07-02 (S-010 index.js Modularisierung: startup-wizard.js, file-ops.js, reset-ops.js)
 > **Zweck:** Referenzbuch — jeder Agent findet hier Funktionen + Zeilennummern OHNE den gesamten Code durchsuchen zu müssen.
 > **Format:** DATEI:ZEILE_START-ZEILE_ENDE: FUNKTION — Kurzbeschreibung
 > **CHANGELOG-Refs:** Jede Funktion die im CHANGELOG erwähnt wird, hat ein [CL:TAG] Verweis.
@@ -12,6 +12,9 @@
 
 | Datei | LOC | Funktionen | Beschreibung |
 |-------|-----|------------|--------------|
+| [startup-wizard.js](#startup-wizardjs) | ~120 | 1 | CLI-Startup-Wizard: Argos+Sprache+Ollama Check (S-010) |
+| [file-ops.js](#file-opsjs) | ~115 | 6 | File-Scan/Read/Write/Skip-Logic (S-010) |
+| [reset-ops.js](#reset-opsjs) | ~195 | 5 | Reset, Backup-Restore, Cleanup, Integrity, Polish (S-010) |
 | [cli-progress.js](#cli-progressjs) | 267 | 19 | ANSI-Progress-Box für Non-GUI-Mode |
 | [config-keys.js](#config-keysjs) | 82 | 12 | Key-Management, Env-Flags, Provider-URLs (S-006) |
 | [config-discovery.js](#config-discoveryjs) | 141 | 11 | Model-Metriken, Ranking, Filtering (S-004) |
@@ -728,5 +731,5 @@
 ---
 
 *📖 INDEX v0.25.0-alpha — 2026-07-02*
-*27 Dateien, ~10.089 LOC, 243 Function/Class-Definitionen (verifiziert via wc -l + grep).*
+*30 Dateien, ~10.500 LOC, 255 Function/Class-Definitionen (verifiziert via wc -l + grep).*
 *Generiert durch Buffy (Codebuff) — Built accidentally. Runs intentionally.*

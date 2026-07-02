@@ -42,40 +42,184 @@
 
 // ── Lifecycle: Always Active ──────────────────────────────────────────
 setInterval(fetchHealth, 5000);
-fetchHealth();
 
 // Preflight DB Warning: check every 30s
 setInterval(fetchPreflightStatus, 30000);
-fetchPreflightStatus();
 
 // Start main render loop
 requestAnimationFrame(tick);
-
-// Load config + initial DB data
-loadInitialConfig();
-searchDb('');
 
 // Keep session alive
 setInterval(function() {
   apiClient('/api/session', { body: { sessionId: sessionId } });
 }, 30000);
 
-// ── Backups: deferred load ───────────────────────────────────────────
-setTimeout(function() {
-  loadBackups();
-  setInterval(loadBackups, 15000);
-}, 2000);
+// ── Backups: periodic refresh (initial load deferred to _initApp) ──
+setInterval(loadBackups, 15000);
 
-// ── Runtime Score: initial + interval ────────────────────────────────
-setTimeout(fetchRuntimeScore, 2000);
+// ── Runtime Score: periodic refresh (initial load deferred to _initApp) ──
 setInterval(fetchRuntimeScore, 120000);
 
-// ── Run Self-Evaluation ──────────────────────────────────────────────
-setTimeout(fetchRunEvaluation, 5000);
+// ── Run Self-Evaluation: periodic refresh (initial load deferred to _initApp) ──
 setInterval(fetchRunEvaluation, 30000);
 
-// ── SSE Connection ───────────────────────────────────────────────────
-connectLogs();
+// ── Pipeline Stage Init ──────────────────────────────────────────────
+(function() {
+  var canvas = document.getElementById('pipeline-canvas');
+  if (canvas && typeof Pipeline !== 'undefined') {
+    Pipeline.init(canvas);
+  }
+  // Wire sound engine to pipeline
+  if (typeof Pipeline !== 'undefined' && typeof AudioEngine !== 'undefined') {
+    Pipeline.setSoundEngine(AudioEngine);
+  }
+  // Init minigame — try full-screen canvas first (Game tab), fallback to overlay
+  var mgFullCanvas = document.getElementById('minigame-full-canvas');
+  var mgOverlayCanvas = document.getElementById('minigame-canvas');
+  if (mgFullCanvas && typeof MiniGame !== 'undefined') {
+    MiniGame.init(mgFullCanvas);
+  } else if (mgOverlayCanvas && typeof MiniGame !== 'undefined') {
+    MiniGame.init(mgOverlayCanvas);
+  }
+  // Load leaderboard
+  if (typeof Leaderboard !== 'undefined') {
+    Leaderboard.load(function(entries) {
+      var container = document.getElementById('pipeline-leaderboard-overlay');
+      if (container) Leaderboard.renderOverlay(container);
+    });
+  }
+})();
+
+// ── Sound toggle (user opt-in) ────────────────────────────────────────
+window.toggleSound = function() {
+  if (typeof AudioEngine === 'undefined') return;
+  if (AudioEngine.isEnabled()) {
+    AudioEngine.disable();
+    var btn = document.getElementById('sound-toggle-btn');
+    if (btn) { btn.classList.remove('accent'); btn.textContent = '🔇'; }
+  } else {
+    var ok = AudioEngine.enable();
+    if (ok) {
+      btn = document.getElementById('sound-toggle-btn');
+      if (btn) { btn.classList.add('accent'); btn.textContent = '🔊'; }
+    }
+  }
+};
+
+// ── Sidebar overlay toggle ────────────────────────────────────────────
+window.toggleSidebarOverlay = function() {
+  var overlay = document.getElementById('sidebar-overlay');
+  if (overlay) overlay.classList.toggle('open');
+};
+
+// ── Game Tab Controls ─────────────────────────────────────────────────
+window.startGamePractice = function() {
+  if (typeof MiniGame === 'undefined') return;
+  ensureAudio();
+  // Resize canvas now that Game tab is visible (hidden tabs have 0 dimensions)
+  MiniGame.resize();
+  MiniGame.startPractice();
+  var btn = document.getElementById('game-start-btn');
+  if (btn) { btn.textContent = '⏹ Stop'; btn.onclick = function() { stopGamePractice(); }; }
+  // Reset submit button for new game
+  var submitBtn = document.getElementById('game-submit-btn');
+  if (submitBtn) { submitBtn.textContent = '🏆 Submit Score'; submitBtn.disabled = false; }
+};
+window.stopGamePractice = function() {
+  if (typeof MiniGame === 'undefined') return;
+  MiniGame.stopPractice();
+  var btn = document.getElementById('game-start-btn');
+  if (btn) { btn.textContent = '▶ Start Practice'; btn.onclick = function() { startGamePractice(); }; }
+};
+window.toggleGameSound = function() {
+  if (typeof MiniGame === 'undefined') return;
+  var enabled = !MiniGame.isSoundEnabled();
+  MiniGame.setSoundEnabled(enabled);
+  var btn = document.getElementById('game-sound-btn');
+  if (btn) btn.textContent = enabled ? '🔊' : '🔇';
+};
+window.submitGameScore = function() {
+  if (typeof MiniGame === 'undefined' || typeof Leaderboard === 'undefined') return;
+  var score = MiniGame.getScore();
+  if (!score || score.score === 0) return;
+  Leaderboard.submit(score, function(result) {
+    var btn = document.getElementById('game-submit-btn');
+    if (btn) { btn.textContent = '✓ Submitted'; btn.disabled = true; }
+    // Refresh leaderboard in dashboard
+    Leaderboard.load(function(entries) {
+      var container = document.getElementById('pipeline-leaderboard-overlay');
+      if (container) Leaderboard.renderOverlay(container);
+    });
+  });
+};
+// Ensure AudioContext is created on user gesture
+function ensureAudio() {
+  try { var ctx = new (window.AudioContext || window.webkitAudioContext)(); ctx.close(); } catch(e) {}
+}
+
+// ── Leaderboard submit flow ───────────────────────────────────────────
+window.openLeaderboardSubmit = function() {
+  if (typeof MiniGame === 'undefined' || typeof Leaderboard === 'undefined') return;
+  var score = MiniGame.getScore();
+  if (!score || score.score === 0) return;
+  var modal = document.getElementById('leaderboard-submit-modal');
+  if (modal) {
+    modal.style.display = 'flex';
+    modal.innerHTML = Leaderboard.renderSubmitDialog(score);
+  }
+};
+window.closeLeaderboardSubmit = function() {
+  var modal = document.getElementById('leaderboard-submit-modal');
+  if (modal) modal.style.display = 'none';
+};
+window.submitLeaderboardScore = function() {
+  if (typeof MiniGame === 'undefined' || typeof Leaderboard === 'undefined') return;
+  var score = MiniGame.getScore();
+  Leaderboard.submit(score, function(result) {
+    closeLeaderboardSubmit();
+    // Refresh leaderboard display
+    Leaderboard.load(function(entries) {
+      var container = document.getElementById('pipeline-leaderboard-overlay');
+      if (container) Leaderboard.renderOverlay(container);
+    });
+  });
+};
+
+// ── Progressive Loading: check if backend init is complete ──────
+function _initApp() {
+  if (window._appInitialized) return;
+  window._appInitialized = true;
+  fetchHealth();
+  searchDb('');
+  loadInitialConfig();
+  // connectLogs() already called when SSE was needed for init_progress.
+  // Only connect if not already connected (e.g. page refresh after init).
+  if (!evtSource) connectLogs();
+  setTimeout(loadBackups, 2000);
+  setTimeout(fetchRuntimeScore, 2000);
+  setTimeout(fetchRunEvaluation, 5000);
+}
+window._initApp = _initApp;
+
+// Check if backend is already ready (e.g. page refresh after init)
+fetch('/api/init-status').then(function(r) { return r.json(); }).then(function(data) {
+  if (data && data.complete) {
+    // Backend already ready — hide overlay and start immediately
+    var overlay = document.getElementById('init-overlay');
+    if (overlay) { overlay.style.display = 'none'; }
+    _initApp();
+  } else {
+    // Backend still initializing — SSE will handle init_complete event
+    connectLogs(); // Connect SSE now so we receive init_progress events
+  }
+}).catch(function() {
+  // Server not reachable yet — retry in 1s
+  setTimeout(function() {
+    var overlay = document.getElementById('init-overlay');
+    if (overlay) overlay.style.display = 'none';
+    _initApp();
+  }, 1000);
+});
 
 // ── Version Pill: hide if already seen ────────────────────────────────
 (function() {

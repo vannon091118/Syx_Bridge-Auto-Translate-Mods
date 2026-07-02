@@ -97,10 +97,10 @@ function startStatsBroadcast(ctx) {
  */
 function registerGuiHandlers(ctx) {
   const {
-    GuiServer, config, configRuntime, planner,
-    dbManager, dbGet, dbAll, dbAllReadOnly, dbRun,
+    config, configRuntime, planner,
+    dbManager, _dbGet, dbAll, _dbAllReadOnly, dbRun,
     filterLLMs,
-    parseSoSConfig, stringifySoSConfig, SETTINGS_PATH,
+    _parseSoSConfig, _stringifySoSConfig, _SETTINGS_PATH,
     MAX_PARALLEL_FILES,
     ensureArgos, startOllama, checkOllama, isArgosInstalled, argos,
     createModelRegistry,
@@ -116,9 +116,9 @@ function registerGuiHandlers(ctx) {
     };
   });
 
-  // ── Create and start GUI server ──
-  console.log('[INIT] Starte Dashboard-Komponenten...');
-  global.guiServer = new GuiServer({ port: 3000, config });
+  // ── GUI server is already started by index.js (Progressive Loading) ──
+  console.log('[INIT] Dashboard-Handler werden registriert...');
+  // guiServer passed via ctx — already running since index.js started it early
 
   // ── Initial DB statistics (via adminDb DAO — no raw SQL in GUI layer) ──
   const adminDb = global._adminDb || require('../DB/admin-db').createAdminDb(dbManager);
@@ -516,9 +516,8 @@ function registerGuiHandlers(ctx) {
     }, 500);
   });
 
-  // ── Start server ──
-  global.guiServer.start();
-  console.log('[GUI] Dashboard bereit.');
+  // ── Server already started by index.js (Progressive Loading) ──
+  console.log('[GUI] Dashboard-Handler registriert.');
 
   // ── Stats broadcast ──
   const broadcastTimer = startStatsBroadcast(ctx);

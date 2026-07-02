@@ -62,7 +62,7 @@ timeline
               : BU-025 Vendor-Sync bidirektional
               : P8-7 DB-Stats GUI-Sidebar
               : WAL-Checkpointing · FK-Cascades
-        v0.25 WIP : GUI Visual Polish (in Arbeit)
+        v0.25 DONE : GUI Visual Polish (erledigt)
               : Performante visuelle Highlights
               : Persistente Status-Darstellung
               : Mehr Kontrast · Kontrollfeld-Highlights
@@ -133,7 +133,7 @@ timeline
 
 **npm:** `vendor:check` · `vendor:sync` · `vendor:sync:dry`
 
-### 🟡 In Arbeit — GUI Visual Polish
+### ✅ Erledigt — GUI Visual Polish
 
 | ID | Was | Ziel |
 |----|-----|------|
@@ -152,7 +152,7 @@ timeline
 | 🏁 **CP-1** | v0.20 | ✅ | Plugin-Architektur, SQLite-Cache, erster Sync ohne Crash |
 | 🏁 **CP-2** | v0.22 | ✅ | 11 Provider, Vanilla-Texte nicht mehr zerstört |
 | 🏁 **CP-3** | v0.23 | ✅ | Code aufgeräumt, RimWorld Foundation, README professionell |
-| 🏁 **CP-4** | v0.25 | 🟣 | GUI-Rebuild, i18n, DB-Härtung, Vendor-Sync — Visual Polish offen |
+| 🏁 **CP-4** | v0.25 | ✅ | GUI-Rebuild, i18n, DB-Härtung, Vendor-Sync, Visual Polish, ESLint-Cleanup |
 | 🔄 **CP-5** | v0.30a | 🟡 | Erster RimWorld EN→DE Sync, Workshop-Upload |
 | 🔮 **CP-6** | v1.0 | 🔮 | Kenshi + Stardew Valley, Community-Glossare |
 
@@ -180,7 +180,7 @@ gantt
         WAL-Checkpointing (P8-6)        :done, p8c, 2026-07-02, 1d
         DB-Stats GUI (P8-7)             :done, p8d, 2026-07-02, 1d
         FK processed_files (P8-8)       :done, p8e, 2026-07-02, 1d
-        GUI Visual Polish               :active, guiv, 2026-07-02, 3d
+        GUI Visual Polish               :done, guiv, 2026-07-02, 3d
     
     section 🎯 v0.27–v0.30a · RimWorld
         Adapter-Hooks (13 Methoden)     :rw1, 2026-07-09, 4d

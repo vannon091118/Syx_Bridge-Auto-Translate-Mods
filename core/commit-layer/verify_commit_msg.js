@@ -19,10 +19,11 @@
 const { execSync } = require('child_process');
 const fs = require('fs');
 const path = require('path');
+const WIN_HIDE = process.platform === 'win32' ? { windowsHide: true, creationFlags: 0x08000000 } : {};
 
 // ─── Git-Repo + Commit-Message ────────────────────────────────────
 let repoRoot;
-try { repoRoot = execSync('git rev-parse --show-toplevel', { encoding: 'utf8' }).trim(); process.chdir(repoRoot); }
+try { repoRoot = execSync('git rev-parse --show-toplevel', { encoding: 'utf8', ...WIN_HIDE }).trim(); process.chdir(repoRoot); }
 catch (_) { console.error('BLOCKED: Git-Umgebung nicht verfuegbar.'); process.exit(1); }
 
 const msgFile = path.resolve(process.argv[2] || '');
@@ -36,7 +37,7 @@ if (!commitMsg.trim()) { console.error('BLOCKED: Commit-Message ist leer.'); pro
 
 // ─── Abhängigkeiten laden ─────────────────────────────────────────
 // Dynamische Pfad-Auflösung via __dirname (wie derive_composite.js)
-const { derive, parseComposite } = require('./commit_lore/rng');
+const { parseComposite } = require('./commit_lore/rng');
 
 const COMMIT_LORE_DIR     = path.join(__dirname, 'commit_lore');
 const compositeChainPath  = path.join(COMMIT_LORE_DIR, 'composite_chain.json');
@@ -60,7 +61,7 @@ try { if (fs.existsSync(writingRulesPath)) writingRules = JSON.parse(fs.readFile
 
 // ─── Staged Files ─────────────────────────────────────────────────
 let stagedFiles = [];
-try { stagedFiles = execSync('git diff --cached --name-only', { encoding: 'utf8' }).trim().split('\n').filter(Boolean); }
+try { stagedFiles = execSync('git diff --cached --name-only', { encoding: 'utf8', ...WIN_HIDE }).trim().split('\n').filter(Boolean); }
 catch (_) { console.error('BLOCKED: Konnte staged Files nicht lesen.'); process.exit(1); }
 if (stagedFiles.length === 0) { console.error('BLOCKED: Keine Dateien gestaged.'); process.exit(1); }
 
@@ -117,7 +118,7 @@ if (!commitCategory) {
 const catRules = writingRules?.rules?.commit_diary || {};
 const catMinWords = catRules.min_words?.[commitCategory] ?? 80;
 const catMaxWords = catRules.max_words?.[commitCategory] ?? 1500;
-const catBulletPolicy = catRules.bullet_policy?.[commitCategory] ?? 'allowed';
+const _catBulletPolicy = catRules.bullet_policy?.[commitCategory] ?? 'allowed';
 const catStoryRequired = catRules.storytelling_required?.[commitCategory] ?? false;
 const filesSkipThreshold = catRules.files_skip_threshold ?? 20;
 
@@ -276,7 +277,7 @@ if (compositeMatch) {
   const stagePaths = ['CHANGELOG.md', 'core/archive/docs/CHANGELOG.md'];
   for (const sp of stagePaths) {
     try {
-      changelogContent = execSync(`git show :${sp}`, { encoding: 'utf8', stdio: 'pipe' });
+      changelogContent = execSync(`git show :${sp}`, { encoding: 'utf8', stdio: 'pipe', ...WIN_HIDE });
       if (changelogContent) break;
     } catch (_) {}
   }
@@ -302,7 +303,7 @@ if (compositeMatch) {
 
   // Letzte 5 Commit-Hashes aus Git laden
   try {
-    const recentLog = execSync('git log -5 --format="%h" --no-merges', { encoding: 'utf8' }).trim();
+    const recentLog = execSync('git log -5 --format="%h" --no-merges', { encoding: 'utf8', ...WIN_HIDE }).trim();
     if (recentLog) {
       for (const h of recentLog.split('\n').filter(Boolean)) {
         causalityRefs.push(h.trim());
@@ -359,7 +360,7 @@ if (compositeMatch) {
 
 // Datei-Referenzen — [FILES:SKIP] bei >20 Dateien erlaubt
 // Automatisch verwaltete Narrative-Metadaten werden ausgeschlossen:
-  const AUTO_MANAGED_FILES = new Set(['CHANGELOG.md', 'plotchain.json', 'composite_chain.json', 'PLOT_LORE.md', 'plotlore.md', '.body_text.txt']);
+const AUTO_MANAGED_FILES = new Set(['CHANGELOG.md', 'plotchain.json', 'composite_chain.json', 'PLOT_LORE.md', 'plotlore.md', '.body_text.txt']);
 const missingFiles = stagedFiles.filter(f => {
   const name = f.replace(/\\/g, '/').split('/').pop();
   if (AUTO_MANAGED_FILES.has(name)) return false; // author_system auto-fügt diese hinzu
@@ -392,12 +393,12 @@ if (phMatch) errors.push(`[PLACEHOLDER] Unaufgelöst: ${[...new Set(phMatch)].jo
   let bugReportContent = '';
 
   // Staged Content zuerst (wie CHANGELOG-Check)
-  try { planContent = execSync('git show :PLAN.md', { encoding: 'utf8', stdio: 'pipe' }); } catch (_) {}
+  try { planContent = execSync('git show :PLAN.md', { encoding: 'utf8', stdio: 'pipe', ...WIN_HIDE }); } catch (_) {}
   if (!planContent && fs.existsSync(planPath)) {
     try { planContent = fs.readFileSync(planPath, 'utf8'); } catch (_) {}
   }
 
-  try { bugReportContent = execSync('git show :core/archive/docs/KNOWN_BUGS_REPORT.md', { encoding: 'utf8', stdio: 'pipe' }); } catch (_) {}
+  try { bugReportContent = execSync('git show :core/archive/docs/KNOWN_BUGS_REPORT.md', { encoding: 'utf8', stdio: 'pipe', ...WIN_HIDE }); } catch (_) {}
   if (!bugReportContent && fs.existsSync(bugReportPath)) {
     try { bugReportContent = fs.readFileSync(bugReportPath, 'utf8'); } catch (_) {}
   }

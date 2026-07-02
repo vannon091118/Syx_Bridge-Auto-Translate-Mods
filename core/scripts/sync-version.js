@@ -43,9 +43,7 @@ if (dryRun) {
 // Each entry: { file, replacements: [{ pattern, replacement }] }
 // _Info.txt is EXCLUDED by design — only touched on explicit user request.
 
-const v = NEW_VERSION;
-const vShort = v.replace(/^0\./, ''); // 0.19.05b -> 19.05b
-const today = new Date().toISOString().split('T')[0]; // 2026-06-17
+const v = NEW_VERSION;  const _vShort = v.replace(/^0\./, ''); // 0.19.05b -> 19.05b  const _today = new Date().toISOString().split('T')[0]; // 2026-06-17
 
 const SYNC_TARGETS = [
   {

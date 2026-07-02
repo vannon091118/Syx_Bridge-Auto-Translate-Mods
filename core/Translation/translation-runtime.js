@@ -5,7 +5,7 @@ const { createDispatcher } = require('./dispatcher');
 const { createPolishArbiter } = require('./polish-arbiter');
 const cli = require('./cli-progress');
 const { createProviderClients } = require('./providers/client-factory');
-const { createTranslationQuality, NATIVE_RUNTIME_DEFAULT_QUALITY } = require('./translation-quality');
+const { createTranslationQuality } = require('./translation-quality');
 const { createTranslationDb } = require('./translation-db');
 // S-008: DNT Double-Shielding extrahiert in separates Modul
 const { dntShieldEntries, dntRestoreTranslations } = require('./translation-dnt');

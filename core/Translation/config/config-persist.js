@@ -11,7 +11,7 @@
  */
 
 const fs = require('fs');
-const { ENV_PATH, firstDefined, OLLAMA_DEFAULT_URL, OPENAI_DEFAULT_URL, CUSTOM_API_DEFAULT_URL } = require('./config-keys');
+const { ENV_PATH, firstDefined, OLLAMA_DEFAULT_URL, OPENAI_DEFAULT_URL, PUTER_DEFAULT_URL, CUSTOM_API_DEFAULT_URL } = require('./config-keys');
 
 /**
  * Factory: erstellt die Persistenz-Funktionen mit injected defaultGame.
@@ -49,6 +49,10 @@ function createConfigPersist(defaultGame) {
     ['OPENAI_KEY',            (c) => (c.OPENAI_KEYS || []).join(',')],
     ['OPENAI_URL',            (c) => firstDefined(c.OPENAI_URL, OPENAI_DEFAULT_URL)],
     ['OPENAI_ENABLED',        (c) => String(c.OPENAI_ENABLED !== false)],
+    ['PUTER_KEY',             (c) => (c.PUTER_KEYS || []).join(',')],
+    ['PUTER_URL',             (c) => firstDefined(c.PUTER_URL, PUTER_DEFAULT_URL)],
+    ['PUTER_MODEL',           (c) => firstDefined(c.PUTER_MODEL)],
+    ['PUTER_ENABLED',         (c) => String(c.PUTER_ENABLED !== false)],
     ['CUSTOM_API_KEY',        (c) => (c.CUSTOM_API_KEYS || []).join(',')],
     ['CUSTOM_API_URL',        (c) => firstDefined(c.CUSTOM_API_URL, CUSTOM_API_DEFAULT_URL)],
     ['CUSTOM_API_MODEL',      (c) => firstDefined(c.CUSTOM_API_MODEL)],

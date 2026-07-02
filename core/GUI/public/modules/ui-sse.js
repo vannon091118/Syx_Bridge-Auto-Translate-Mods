@@ -16,6 +16,30 @@ function connectLogs() {
     var data;
     try { data = JSON.parse(e.data); } catch (err) { return; }
 
+    if (data.type === 'init_progress') {
+      var overlay = document.getElementById('init-overlay');
+      if (!overlay || overlay.style.display === 'none') return;
+      var bar = document.getElementById('init-progress-bar');
+      var txt = document.getElementById('init-status-text');
+      if (bar && data.percent) bar.style.width = data.percent + '%';
+      if (txt && data.message) txt.textContent = data.message;
+      return;
+    }
+
+    if (data.type === 'init_complete') {
+      var overlay2 = document.getElementById('init-overlay');
+      if (overlay2) {
+        var bar2 = document.getElementById('init-progress-bar');
+        if (bar2) bar2.style.width = '100%';
+        setTimeout(function() {
+          overlay2.style.opacity = '0';
+          setTimeout(function() { overlay2.style.display = 'none'; }, 600);
+          if (window._initApp) window._initApp();
+        }, 400);
+      }
+      return;
+    }
+
     if (data.type === 'log') {
       var text = data.text;
       // Extract provider stats from log if possible
@@ -49,6 +73,15 @@ function connectLogs() {
       liveStats = Object.assign({}, liveStats, data.stats);
       updatePipeline(liveStats.activePhase || 'Idle');
       if (data.stats && data.stats.lastHeartbeat) liveStats.lastHeartbeat = data.stats.lastHeartbeat;
+      // Forward to pipeline and minigame
+      if (typeof Pipeline !== 'undefined') Pipeline.handleEvent(data);
+      if (typeof MiniGame !== 'undefined') MiniGame.handlePipelineEvent(data);
+    }
+
+    // ── Pipeline Events → Pipeline Engine + Minigame ──────────────
+    if (data.type === 'batch_sent' || data.type === 'batch_received' || data.type === 'batch_garbage' || data.type === 'item' || data.type === 'item_saved') {
+      if (typeof Pipeline !== 'undefined') Pipeline.handleEvent(data);
+      if (typeof MiniGame !== 'undefined') MiniGame.handlePipelineEvent(data);
     }
 
     if (data.type === 'payload') {

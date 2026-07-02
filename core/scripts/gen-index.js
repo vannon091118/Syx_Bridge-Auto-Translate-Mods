@@ -106,7 +106,7 @@ function findFunctions(content) {
   return funcs;
 }
 
-function getDescription(funcName, fileName) {
+function getDescription(funcName, _fileName) {
   // Generate a short description from function name
   const name = funcName.replace(/_/g, ' ').replace(/([A-Z])/g, ' $1').trim();
   return name.charAt(0).toUpperCase() + name.slice(1);

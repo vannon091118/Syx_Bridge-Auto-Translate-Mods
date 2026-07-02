@@ -26,7 +26,7 @@ export default [
     }
   },
   {
-    files: ['GUI/public/**/*.js'],
+    files: ['GUI/public/**/*.js', 'GUI/GAME/**/*.js'],
     languageOptions: {
       sourceType: 'script',
       globals: {

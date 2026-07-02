@@ -94,7 +94,7 @@ class GameAdapter {
    * @param {string} filePath  Absolute or relative file path
    * @returns {string} Format identifier (e.g. 'sos', 'raw', 'json')
    */
-  getParserFormat(filePath) { throw new Error('Not implemented: getParserFormat'); }
+  getParserFormat(_filePath) { throw new Error('Not implemented: getParserFormat'); }
 
   /**
    * Classify a file based on its relative path within a mod.

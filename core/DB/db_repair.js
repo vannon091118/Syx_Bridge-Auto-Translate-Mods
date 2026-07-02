@@ -43,7 +43,7 @@ async function main() {
   await dbManager.init();
   const db = dbManager.db();
   const q = (sql, params) => db.prepare(sql).all(...(params || []));
-  const q1 = (sql, params) => db.prepare(sql).get(...(params || []));
+  const _q1 = (sql, params) => db.prepare(sql).get(...(params || []));
 
   let totalFixed = 0;
   const runRepair = async (label, countQuery, repairFn, dryMsg) => {

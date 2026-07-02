@@ -73,7 +73,7 @@ console.log('\n═══ Test 2: persistConfig URL-Verifikation ═══');
 (async () => {
   // Temporäre .env für den Test erstellen
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'syx-cloud-test-'));
-  const tmpEnv = path.join(tmpDir, '.env');
+  const _tmpEnv = path.join(tmpDir, '.env');
 
   // Monkey-patch: ENV_PATH auf temporäre Datei umleiten
   const configKeys = require('../Translation/config/config-keys');
@@ -113,7 +113,7 @@ console.log('\n═══ Test 2: persistConfig URL-Verifikation ═══');
 
   // Schreibe in die echte .env (die persist-Funktion nutzt ENV_PATH)
   // Wir sichern die originale .env zuerst
-  const origEnvContent = fs.existsSync(origEnvPath) ? fs.readFileSync(origEnvPath, 'utf-8') : '';
+  const _origEnvContent = fs.existsSync(origEnvPath) ? fs.readFileSync(origEnvPath, 'utf-8') : '';
 
   try {
     await persistConfigToEnv(testConfig);

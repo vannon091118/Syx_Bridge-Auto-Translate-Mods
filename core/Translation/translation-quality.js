@@ -5,7 +5,7 @@
  * Pure logic (mostly synchronous) — geändert wenn sich Scoring/Validation ändert.
  */
 
-const { normalizeTranslationEntry } = require('./context-packets');
+
 
 // QUAL-OFFENSIVE: Single Source of Truth für native_runtime Quality-Score.
 // classifyNativeDecision('native_runtime', reason != 'glossary_exact') liefert q=94.

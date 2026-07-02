@@ -182,6 +182,23 @@ class GuiServer extends EventEmitter {
     this.lastStats = stats;
     this.broadcast({ type: 'status', stats });
   }
+
+  // ── Pipeline Event Broadcasting ────────────────────────────────────
+  broadcastBatchSent(batchId, provider, model, itemCount, itemIds) {
+    this.broadcast({ type: 'batch_sent', batchId, provider, model, itemCount, itemIds: itemIds || [] });
+  }
+
+  broadcastBatchReceived(batchId, provider, model, results) {
+    this.broadcast({ type: 'batch_received', batchId, provider, model, results: results || [] });
+  }
+
+  broadcastBatchGarbage(batchId, provider) {
+    this.broadcast({ type: 'batch_garbage', batchId, provider });
+  }
+
+  broadcastItemSaved(id, source, target, qualityScore, provider) {
+    this.broadcast({ type: 'item_saved', id, source, target, qualityScore, provider });
+  }
 }
 
 module.exports = GuiServer;

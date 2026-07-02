@@ -12,10 +12,12 @@ const path = require('path');
 // ── Provider-URL-Konstanten ─────────────────────────────────────────
 const OLLAMA_DEFAULT_URL      = 'http://localhost:11434';
 const OPENAI_DEFAULT_URL      = 'https://api.openai.com/v1';
+const PUTER_DEFAULT_URL       = 'https://api.puter.com/puterai/openai/v1';
 const CUSTOM_API_DEFAULT_URL  = 'http://localhost:8080/v1';
 
 // P5 Fix: Resolve .env path relative to project root (core/), not process.cwd().
-const ENV_PATH = path.join(__dirname, '..', '.env');
+// __dirname = core/Translation/config/ → ../.. = core/
+const ENV_PATH = path.join(__dirname, '..', '..', '.env');
 
 // ── Value Helpers ───────────────────────────────────────────────────
 
@@ -85,6 +87,7 @@ module.exports = {
   ENV_PATH,
   OLLAMA_DEFAULT_URL,
   OPENAI_DEFAULT_URL,
+  PUTER_DEFAULT_URL,
   CUSTOM_API_DEFAULT_URL,
   firstDefined,
   parseEnvFlag,

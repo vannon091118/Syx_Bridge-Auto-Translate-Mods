@@ -56,6 +56,9 @@ function createTranslationPhases(deps) {
     _recoveryDoneRef
   } = deps;
 
+  // Pipeline GUI: deterministic batch counter for SSE event IDs
+  let _pipelineBatchCounter = 0;
+
   // ── M-1: withTransaction — Konsolidiertes Transaction-Handling ────────
   // Begin → Block → Commit. Bei Fehler: Rollback + Re-Throw (Caller kann fangen).
   async function withTransaction(block) {
@@ -225,9 +228,18 @@ function createTranslationPhases(deps) {
         ctx.options.onProgress({ newTranslations: currentBatch.length, filesScanned: ctx.translations.size + currentBatch.length, subPhase: 'translating', batchN: batchNumber, totalBatches });
       }
 
+      // Pipeline GUI: batchId declared outside try so catch block can access it
+      const _batchId = 'b-' + (++_pipelineBatchCounter);
       try {
+        // Pipeline GUI: broadcast batch_sent event
+        const _batchItemIds = currentBatch.map(function(e) { return e.source; });
+        if (global.guiServer) global.guiServer.broadcastBatchSent(_batchId, logRoute.provider, logRoute.model || 'default', currentBatch.length, _batchItemIds);
+
         const result = await translateBatchWithRouting(currentBatch);
         const batchMeta = result._meta || [];
+
+        // Pipeline GUI: broadcast batch_received event
+        if (global.guiServer) global.guiServer.broadcastBatchReceived(_batchId, result.provider || logRoute.provider, result.model || logRoute.model, result.translations ? result.translations.length : currentBatch.length);
 
         // ── Collect shield restoration results for validateFileMarkers ────
         if (!ctx.translations.__shieldResults) ctx.translations.__shieldResults = new Map();
@@ -272,6 +284,8 @@ function createTranslationPhases(deps) {
             // das den Eintrag als terminal, sodass Deep-Polish-SELECT ihn ueberspringt.
             // SQLITE_BUSY-Fix: Sequenzielle Writes statt Promise.all (better-sqlite3 ist synchron).
             await saveTranslation(entry, translated, properNounOverride ? 2 : 0, saveMeta);
+            // Pipeline GUI: broadcast item_saved event
+            if (global.guiServer) global.guiServer.broadcastItemSaved(entry.source, entry.source, translated, saveMeta.qualityScore, saveProvider);
             if (ctx.missing.length <= 50) {
               const isFallback = translated === source && saveProvider !== 'native_runtime';
               console.log(`[DEBUG-SAVE] ${isFallback ? 'FALLBACK' : 'OK'} source="${source.substring(0, 50)}" → "${(translated||'').substring(0, 50)}" provider=${saveProvider} q=${saveMeta.qualityScore}`);
@@ -295,6 +309,10 @@ function createTranslationPhases(deps) {
       } catch (e) {
         // withTransaction rolled back automatically
         if (e.message === 'ABORTED' || axios.isCancel(e) || e.code === 'ERR_CANCELED' || e.name === 'CanceledError') break;
+        // Pipeline GUI: broadcast garbage batch if provider returned unusable translations
+        if (e.message && e.message.includes('keine brauchbaren Uebersetzungen') && global.guiServer) {
+          global.guiServer.broadcastBatchGarbage(_batchId, logRoute.provider);
+        }
         console.error(`[!] Batch fehlgeschlagen: ${extractErrorMessage(e)}`);
         console.log(`[DEBUG-FAIL] Batch #${batchNumber} mit ${currentBatch.length} Strings fehlgeschlagen. Fallback-Pfad wird genutzt.`);
 

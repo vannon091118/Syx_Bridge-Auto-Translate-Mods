@@ -9,8 +9,7 @@
  * or a sensible default on error. Callers can treat errors as soft failures.
  */
 
-const { execSync } = require('child_process');
-const path = require('path');
+
 
 const argos = require('../scripts/check_argos');
 const ollama = require('../scripts/start_ollama');

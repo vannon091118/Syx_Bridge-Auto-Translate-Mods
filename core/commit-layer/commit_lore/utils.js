@@ -8,11 +8,12 @@
 const fs = require('fs');
 const path = require('path');
 const { execSync } = require('child_process');
+const WIN_HIDE = process.platform === 'win32' ? { windowsHide: true, creationFlags: 0x08000000 } : {};
 
 // --- 1. Repo Root Helpers ---
 function findRepoRoot() {
   try {
-    return execSync('git rev-parse --show-toplevel', { encoding: 'utf8' }).trim();
+    return execSync('git rev-parse --show-toplevel', { encoding: 'utf8', ...WIN_HIDE }).trim();
   } catch (e) {
     const fallback = path.resolve(__dirname, '../../..');
     console.warn(`WARN: Kein Git-Repo. Fallback: ${fallback}`);
@@ -55,12 +56,12 @@ function saveJSON(pathToFile, data) {
 
 // --- 4. Commit & Git Helpers ---
 function getShortHeadHash() {
-  return execSync('git rev-parse --short HEAD', { encoding: 'utf8' }).trim();
+  return execSync('git rev-parse --short HEAD', { encoding: 'utf8', ...WIN_HIDE }).trim();
 }
 
 function getStagedFiles() {
   try {
-    return execSync('git diff --cached --name-only', { encoding: 'utf8' })
+    return execSync('git diff --cached --name-only', { encoding: 'utf8', ...WIN_HIDE })
       .trim().split('\n').filter(Boolean);
   } catch (_) {
     return [];
@@ -72,14 +73,14 @@ function getRecentCommits(count = 5) {
   try {
     const logOutput = execSync(
       `git log -${count} --format="%h|||%s|||%ai|||%an" --no-merges`,
-      { encoding: 'utf8' }
+      { encoding: 'utf8', ...WIN_HIDE }
     ).trim();
     for (const line of logOutput.split('\n').filter(Boolean)) {
       const [hash, subject, date, author] = line.split('|||');
       if (!hash || !subject) continue;
       let files = [];
       try {
-        files = execSync(`git diff-tree --no-commit-id --name-only -r ${hash}`, { encoding: 'utf8' })
+        files = execSync(`git diff-tree --no-commit-id --name-only -r ${hash}`, { encoding: 'utf8', ...WIN_HIDE })
           .trim().split('\n').filter(Boolean);
       } catch (_) { /* ignore */ }
       commits.push({
@@ -98,7 +99,7 @@ function getDiffStats() {
   const stats = [];
   const tryCmd = (cmd) => {
     try {
-      return execSync(cmd, { encoding: 'utf8' }).trim();
+      return execSync(cmd, { encoding: 'utf8', ...WIN_HIDE }).trim();
     } catch (_) { return null; }
   };
   let diffStat = tryCmd('git diff --cached --numstat');

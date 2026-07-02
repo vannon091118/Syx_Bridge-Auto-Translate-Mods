@@ -15,7 +15,7 @@
  */
 
 const path = require('path');
-const fs = require('fs');
+
 
 // ──────────────────────────────────────────────────────────────────────────────
 // Ensure CWD is core/ so relative paths (log.txt, debug_payloads.txt) resolve
@@ -54,9 +54,9 @@ console.log('');
 console.log('=== Step 0: Module Imports ===');
 
 let dbManager, Router, ConfigRuntime, createTranslationRuntime;
-let textCore, contextPackets, extractor, logger;
+let textCore, _contextPackets, extractor, logger;
 let isArgosInstalledFn;
-let parseKeysFn, parseEnvFlagFn;
+let _parseKeysFn, _parseEnvFlagFn;
 let gateCounter;
 
 try { dbManager = require('../DB/db'); console.log('  [OK]   db.js'); }
@@ -68,15 +68,15 @@ catch (e) { console.error('  [FAIL] router.js: ' + e.message); process.exit(1); 
 try {
   const cr = require('../Translation/config/config-runtime');
   ConfigRuntime = cr.ConfigRuntime;
-  parseKeysFn = cr.parseKeys;
-  parseEnvFlagFn = cr.parseEnvFlag;
+  _parseKeysFn = cr.parseKeys;
+  _parseEnvFlagFn = cr.parseEnvFlag;
   console.log('  [OK]   config-runtime.js');
 } catch (e) { console.error('  [FAIL] config-runtime.js: ' + e.message); process.exit(1); }
 
 try { textCore = require('../Translation/text-core'); console.log('  [OK]   text-core.js'); }
 catch (e) { console.error('  [FAIL] text-core.js: ' + e.message); process.exit(1); }
 
-try { contextPackets = require('../Translation/context-packets'); console.log('  [OK]   context-packets.js'); }
+try {  _contextPackets = require('../Translation/context-packets'); console.log('  [OK]   context-packets.js'); }
 catch (e) { console.error('  [FAIL] context-packets.js: ' + e.message); process.exit(1); }
 
 try { extractor = require('../Translation/extractor'); console.log('  [OK]   extractor.js'); }
@@ -415,7 +415,7 @@ console.log('=== Step 5: Verify DB Persistence ===');
 async function step5(dbAll, items) {
   try {
     // Count how many of our test items made it into the DB
-    const testPrefixes = items.slice(0, 5).map(t => t.split(' [#')[0]);
+    const _testPrefixes = items.slice(0, 5).map(t => t.split(' [#')[0]);
     const countRow = await dbAll(
       'SELECT COUNT(*) as cnt FROM translations WHERE target_lang = ? AND source_text LIKE ?',
       ['German', '%[#%]%']

@@ -48,6 +48,15 @@ function getProviderChatConfig(config) {
       markKeyStatus: true,
       jsonRetry: true
     },
+    puter: {
+      getUrl: () => `${config.PUTER_URL || 'https://api.puter.com/puterai/openai/v1'}/chat/completions`,
+      timeout: 90000,
+      requiresKey: true,
+      authType: 'bearer',
+      handleRateLimits: false,
+      markKeyStatus: true,
+      jsonRetry: true
+    },
     custom_api: {
       getUrl: () => `${config.CUSTOM_API_URL || 'http://localhost:8080/v1'}/chat/completions`,
       timeout: 60000,

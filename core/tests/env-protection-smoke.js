@@ -4,7 +4,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const os = require('os');
+
 
 let failures = 0;
 let passes = 0;
@@ -77,7 +77,7 @@ async function main() {
   // Wir pruefen nur, ob das Backup-Pattern im Code existiert
   // (Integrationstest wuerde ENV_PATH patchen muessen)
   // S-005: Persistenz-Logik ist jetzt in config-persist.js extrahiert
-  const persistSource = fs.readFileSync(path.join(__dirname, '..', 'src', 'config-persist.js'), 'utf-8');
+  const persistSource = fs.readFileSync(path.join(__dirname, '..', 'Translation', 'config', 'config-persist.js'), 'utf-8');
   const hasCopyFileSync = persistSource.includes('fs.copyFileSync(ENV_PATH, backupPath)');
   const hasBackupPath = persistSource.includes('ENV_PATH + \'.backup\'');
   assert(hasCopyFileSync, 'fs.copyFileSync(ENV_PATH, backupPath) existiert im Code');
