@@ -187,12 +187,12 @@ Alle Punkte müssen erfüllt sein:
 
 ### 1.6 Verifikation Phase 1
 
-- [ ] `stages`, `connectors`, `tickDomCache` — alle Nodes non-null
-- [ ] `loadBackups()` findet Backup-Liste
-- [ ] `fetchHealth()` setzt alle drei Service-Dots
-- [ ] `updateDbRepairButton()` findet `#db-repair-btn`
-- [ ] Pipeline nur im Footer sichtbar
-- [ ] `node core/scripts/check_syntax.js` grün
+- [x] `stages`, `connectors`, `tickDomCache` — alle Nodes non-null
+- [x] `loadBackups()` findet Backup-Liste
+- [x] `fetchHealth()` setzt alle drei Service-Dots
+- [x] `updateDbRepairButton()` findet `#db-repair-btn`
+- [x] Pipeline nur im Footer sichtbar
+- [x] `node core/scripts/check_syntax.js` grün
 
 ---
 
@@ -202,23 +202,23 @@ Alle Punkte müssen erfüllt sein:
 
 ### 2.1 `setBackgroundState()` / `updateBackgroundStatus()`
 
-- [ ] `#bridge-status-badge` einzige Status-Oberfläche
-- [ ] Klassen: `state-idle | state-running | state-success | state-error`
-- [ ] Text aus `liveStats` / i18n
-- [ ] Success persistiert 5s, Error 8s **am Badge** (bestehende `duration` in `setBackgroundState`)
-- [ ] `tick()` setzt nur `.active` bei `isRunning` — kein Überschreiben von success/error
+- [x] `#bridge-status-badge` einzige Status-Oberfläche
+- [x] Klassen: `state-idle | state-running | state-success | state-error`
+- [x] Text aus `liveStats` / i18n
+- [x] Success persistiert 5s, Error 8s **am Badge** (bestehende `duration` in `setBackgroundState`)
+- [x] `tick()` setzt nur `.active` bei `isRunning` — kein Überschreiben von success/error
 
 ### 2.2 `updatePipeline()`
 
-- [ ] Klassen-Toggle auf bestehenden `stages`/`connectors` (kein DOM-Rebuild)
-- [ ] `pulse-pipe` nur auf `.pipeline-stage.active`
-- [ ] SSE `data.type === 'status'` → `updatePipeline(liveStats.activePhase)` unverändert
+- [x] Klassen-Toggle auf bestehenden `stages`/`connectors` (kein DOM-Rebuild)
+- [x] `pulse-pipe` nur auf `.pipeline-stage.active`
+- [x] SSE `data.type === 'status'` → `updatePipeline(liveStats.activePhase)` unverändert
 
 ### 2.3 `tick()` Optimierung
 
-- [ ] Neon-Progress-Throttle (siehe Phase 0.8)
-- [ ] `#btn-sync` Styling über `runBtn`-Pfad
-- [ ] Settings-Input-Lock bei `isRunning` (bestehend)
+- [x] Neon-Progress-Throttle (siehe Phase 0.8)
+- [x] `#btn-sync` Styling über `runBtn`-Pfad
+- [x] Settings-Input-Lock bei `isRunning` (bestehend)
 
 ### 2.4 Animations-Indikator-Matrix (Governance)
 
@@ -244,11 +244,11 @@ Jede Animation braucht Matrix-Zeile **vor** Merge:
 
 ### 2.5 Verifikation Phase 2
 
-- [ ] Idle: kein neon/pulse ohne `isRunning`
-- [ ] Running: Badge active, Pipeline pulse, Progress animiert
-- [ ] Sync-Ende: success/error 5s/8s am Badge sichtbar
-- [ ] SSE-Error: ein Surface blinkt (nicht ganzer Body)
-- [ ] Subjektiv: Idle ≥30fps, Running akzeptabel auf 1280px
+- [x] Idle: kein neon/pulse ohne `isRunning`
+- [x] Running: Badge active, Pipeline pulse, Progress animiert
+- [x] Sync-Ende: success/error 5s/8s am Badge sichtbar
+- [x] SSE-Error: ein Surface blinkt (nicht ganzer Body)
+- [x] Subjektiv: Idle ≥30fps, Running akzeptabel auf 1280px
 
 ---
 
@@ -277,25 +277,25 @@ Jede Animation braucht Matrix-Zeile **vor** Merge:
 | `syxbridge-insight-open` | Insight-Panel Toggle auf `#app-body` |
 | `syxbridge-version-seen-v0.25.0-alpha` | Semver-Suffix im Key; bei Version-Bump alle Keys aktualisieren |
 
-- [ ] `switchTab()` liest/schreibt Tab-Persist (heute: nur `body[data-active-tab="dashboard"]`, kein localStorage)
-- [ ] Während `body.state-running`: Terminal-Override hat Vorrang — kein Persist-Override
-- [ ] Nach Sync-Ende: klares Verhalten dokumentiert (zurück zu gespeichertem Tab oder Terminal bleiben)
-- [ ] `app.js` Load: Tab + Insight + version-seen initialisieren
+- [x] `switchTab()` liest/schreibt Tab-Persist
+- [x] Während `body.state-running`: Terminal-Override hat Vorrang — kein Persist-Override
+- [x] Nach Sync-Ende: `data-active-tab` bleibt erhalten, CSS stellt Sichtbarkeit wieder her; Behavior dokumentiert
+- [x] `app.js` Load: Tab + Insight + version-seen initialisieren
 
 ### 4.2 Module-Anpassungen (minimal)
 
-- [ ] `state.js`: `runBtn` → `#btn-sync`; ggf. `insightPanel` Ref; keine Placeholder-State-Objekte
-- [ ] `ui-core.js`: Badge in `setBackgroundState`; dirty `renderProviderStats`; neon throttle
-- [ ] `ui-sse.js`: Error → zentrale `setBackgroundState`-Umleitung
-- [ ] `ui-settings.js`: `#mode-warning` nach Umzug erreichbar
-- [ ] `ui-data.js`: Backup-Container-Ref; `updateDbRepairButton()` DOM-Check
-- [ ] Keine Backend-Änderungen
+- [x] `state.js`: `runBtn` → `#btn-sync`; ggf. `insightPanel` Ref; keine Placeholder-State-Objekte
+- [x] `ui-core.js`: Badge in `setBackgroundState`; dirty `renderProviderStats`; neon throttle
+- [x] `ui-sse.js`: Error → zentrale `setBackgroundState`-Umleitung
+- [x] `ui-settings.js`: `#mode-warning` nach Umzug erreichbar
+- [x] `ui-data.js`: Backup-Container-Ref; `updateDbRepairButton()` DOM-Check
+- [x] Keine Backend-Änderungen
 
 ### 4.3 Verifikation Phase 4
 
-- [ ] Reload idle: gespeicherter Tab + Insight-Zustand wiederhergestellt
-- [ ] Reload mid-run / Tab während Run: Terminal erzwungen, kein Tab-Snap-Bug
-- [ ] Version-Pill: Pulse stoppt nach `openVersionHighlights()`
+- [x] Reload idle: gespeicherter Tab + Insight-Zustand wiederhergestellt
+- [x] Reload mid-run / Tab während Run: Terminal erzwungen, kein Tab-Snap-Bug
+- [x] Version-Pill: Pulse stoppt nach `openVersionHighlights()`
 
 ---
 
@@ -306,7 +306,7 @@ Jede Animation braucht Matrix-Zeile **vor** Merge:
 - [x] `core/archive/docs/PLOT_LORE.md`: v0.26-Scope-Text auf v0.25 alignen (keine v0.26-Referenzen vorhanden)
 - [x] `plotchain.json`: GUI_REWORK-Summary ohne v0.26-Bump (keine v0.26-Referenzen vorhanden)
 - [x] `ROADMAP.md` GUI-V1..V3: Ops Rail / Insight Panel / Animations-Matrix referenzieren (ROADMAP L114 bestätigt v0.25 Scope)
-- [ ] `HANDSHAKE.md`: GUI Enterprise Phase + Checkpoint nach Abschluss aktualisieren
+- [x] `HANDSHAKE.md`: GUI Enterprise Phase + Checkpoint nach Abschluss aktualisieren
 - [x] `AGENTS.md` §13.3: Responsive-Claim an echten Code angepasst
 - [x] Root-SSoT: diese Checkliste bei Phasenabschluss abhaken
 

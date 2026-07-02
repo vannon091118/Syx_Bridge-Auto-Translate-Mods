@@ -1773,11 +1773,21 @@
             var s = document.getElementById('db-search');
             if (s) setTimeout(function(){ s.focus(); }, 100);
         }
+        try {
+            if (liveStats && !liveStats.isRunning) {
+                localStorage.setItem('syxbridge-active-tab', tabId);
+            }
+        } catch (e) {}
     }
 
     document.addEventListener('DOMContentLoaded', function() {
-        var saved = document.body.getAttribute('data-active-tab') || 'dashboard';
-        switchTab(saved);
+        try {
+            var saved = localStorage.getItem('syxbridge-active-tab');
+            if (!saved) saved = 'dashboard';
+            switchTab(saved);
+        } catch (e) {
+            switchTab('dashboard');
+        }
     });
 </script>
 

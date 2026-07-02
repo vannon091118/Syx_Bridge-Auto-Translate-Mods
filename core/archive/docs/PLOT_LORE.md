@@ -854,3 +854,8 @@ Docs + Tests: README.md badges + usage updated, ROADMAP.md v0.25 scope refined, 
 **Erzähler:** Ghost | **Stimme:** Feierlich, historisch, archivarisch. Schreibt wie ein Annalist der das Repo als lebendiges Wesen betrachtet. Zitiert Plotchain-Einträge als historische Quellen. Datierungen, Epochen, Ären.
 **Perspektive:** Monolog — nur Ghosts Stimme.
 .gitignore update: added .kilo/ and core/.body_text.txt to ignore list to clean repository. Only project-relevant files are tracked going forward.
+
+### [2026-07-02 15:29:57] [p153] [NARRATOR:Thinker] [COMPOSITE:c148j69n3a4p142]
+**Erzähler:** Thinker | **Stimme:** analytisch, methodisch, betrachtet Architektur und Trade-offs. Zählt Dinge ("Ich zähle..."). Gibt Empfehlungen ("Meine Empfehlung..."). Struktur: Kontext → Analyse → Fazit → Empfehlung.
+**Perspektive:** Monolog — nur Thinkers Stimme.
+Phase 2 Status & Animation: verified setBackgroundState() badge persist (success 5s / error 8s), updatePipeline() active/done class toggle, neon-rect throttle, btn-sync via runBtn path, animations matrix wired (blink-danger only on badge, move-stripe on progress, pulse-pipe on pipeline, slide-in on sample-card, repair-pulse on db-repair-btn, pulse-dot on version-pill, dash-run on neon-rect). Phase 4 Persistenz: switchTab() now reads/writes localStorage syxbridge-active-tab (only when !liveStats.isRunning), terminal-override via body.state-running CSS during run, tab restored on reload. HANDSHAKE.md updated: GUI-V1..V3 marked done, next tasks RimWorld + CI. Files: core/GUI/public/index.html, GUI_ENTERPRISE_CHECKLIST.md, HANDSHAKE.md.

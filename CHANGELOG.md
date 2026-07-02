@@ -1,5 +1,9 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-02 15:29:57] Phase 2 Status & Animation: verified setBackgroundState() badge persist (success 5s / error 8s), updatePipeline() active/done class toggle, neon-rect throttle, btn-sync via runBtn path, animations matrix wired (blink-danger only on badge, move-stripe on progress, pulse-pipe on pipeline, slide-in on sample-card, repair-pulse on db-repair-btn, pulse-dot on version-pill, dash-run on neon-rect). Phase 4 Persistenz: switchTab() now reads/writes localStorage syxbridge-active-tab (only when !liveStats.isRunning), terminal-override via body.state-running CSS during run, tab restored on reload. HANDSHAKE.md updated: GUI-V1..V3 marked done, next tasks RimWorld + CI. Files: core/GUI/public/index.html, GUI_ENTERPRISE_CHECKLIST.md, HANDSHAKE.md
+**Narrator:** Thinker | **Model:** deepseek-v4-pro | **Composite:** `c148j69n3a4p142`
+- 4 Datei(en) geändert.
+
 ### [2026-07-02 15:14:44] .gitignore update: added .kilo/ and core/.body_text.txt to ignore list to clean repository. Only project-relevant files are tracked going forward.
 **Narrator:** Ghost | **Model:** deepseek-v4-pro | **Composite:** `c147j56n8a1p123`
 - 1 Datei(en) geändert.
