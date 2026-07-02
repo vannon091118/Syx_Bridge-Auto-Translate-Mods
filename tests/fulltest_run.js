@@ -214,7 +214,6 @@ async function main() {
       REVIEW_RECOVERY_HOURS: Number(process.env.REVIEW_RECOVERY_HOURS || 24),
       BATCH_SIZE: Number(process.env.BATCH_SIZE || 8),
       GOOGLE_FREE_ENABLED: process.env.GOOGLE_FREE_ENABLED !== 'false',
-      FCM_ENABLED: process.env.FCM_ENABLED !== 'false',
       PLAYER2_ENABLED: false,
       LOCAL_MODELS_ENABLED: false,
       NATIVE_MODE: false,
@@ -234,7 +233,6 @@ async function main() {
     CONFIG.PLAYER2_KEYS = parseKeys(process.env.PLAYER2_KEY || process.env.PLAYER2_KEYS || '');
     CONFIG.KEY_INDICES = { gemini: 0, groq: 0, openrouter: 0, nvidia: 0, ollama: 0 };
     CONFIG.OLLAMA_URL = process.env.OLLAMA_URL || 'http://localhost:11434';
-    CONFIG.FCM_URL = process.env.FCM_URL || 'http://localhost:19280/v1';
 
     const configRuntime = new ConfigRuntime(CONFIG);
     const routingEngine = new Router(CONFIG, {

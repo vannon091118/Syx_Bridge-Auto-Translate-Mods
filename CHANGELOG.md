@@ -1,5 +1,13 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-02 19:41:05] FCM+Player2 Zombie-Referenzen komplett entfernt: 14 i18n-Dateien, README.md, TUTORIAL.txt, tests/fulltest_run.js
+**Narrator:** Glitch | **Model:** deepseek-v4-pro | **Composite:** `c162j85n10a5p47`
+- 23 Datei(en) geändert.
+
+### [2026-07-02 19:39:38] FCM+Player2 Zombie-Referenzen komplett entfernt: 14 i18n-Dateien, README.md, TUTORIAL.txt, tests/fulltest_run.js
+**Narrator:** Argos | **Model:** deepseek-v4-pro | **Composite:** `c161j69n7a1p83`
+- 19 Datei(en) geändert.
+
 ### [2026-07-02 19:26:50] Zombie-Bugs + Geister-Keys bereinigt: BU-019 und BU-025 im Code laengst resolved, FCM+Player2 Keys aus .env.example entfernt
 **Narrator:** Devin | **Model:** deepseek-v4-pro | **Composite:** `c160j73n6a4p141`
 - 3 Datei(en) geändert.

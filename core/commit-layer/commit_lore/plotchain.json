@@ -12427,5 +12427,408 @@
       "e645212: Spark entdeckt: jest.config.js Kommentar korrigiert: Migration zu…",
       "5fed355: Devin sagt: Archive-Cleanup: PLOT_LORE nach commit-layer,…"
     ]
+  },
+  {
+    "p_id": "p166",
+    "id": "plot-2026-07-02T19:39:38",
+    "timestamp": "2026-07-02 19:39:38",
+    "summary": "FCM+Player2 Zombie-Referenzen komplett entfernt: 14 i18n-Dateien, README.md, TUTORIAL.txt, tests/fulltest_run.js",
+    "narrator": "Argos",
+    "model_id": "deepseek-v4-pro",
+    "composite": "c161j69n7a1p83",
+    "ref_to": "plot-2026-07-02T19:26:50",
+    "prev_narrator": "Devin",
+    "data_changes": [
+      {
+        "file": "CHANGELOG.md",
+        "insertions": 4,
+        "deletions": 0
+      },
+      {
+        "file": "README.md",
+        "insertions": 2,
+        "deletions": 4
+      },
+      {
+        "file": "TUTORIAL.txt",
+        "insertions": 0,
+        "deletions": 2
+      },
+      {
+        "file": "core/.body_text.txt",
+        "insertions": 1,
+        "deletions": 7
+      },
+      {
+        "file": "core/GUI/public/modules/lang/de.js",
+        "insertions": 1,
+        "deletions": 16
+      },
+      {
+        "file": "core/GUI/public/modules/lang/en.js",
+        "insertions": 1,
+        "deletions": 16
+      },
+      {
+        "file": "core/GUI/public/modules/lang/es.js",
+        "insertions": 1,
+        "deletions": 16
+      },
+      {
+        "file": "core/GUI/public/modules/lang/fr.js",
+        "insertions": 1,
+        "deletions": 16
+      },
+      {
+        "file": "core/GUI/public/modules/lang/it.js",
+        "insertions": 1,
+        "deletions": 16
+      },
+      {
+        "file": "core/GUI/public/modules/lang/ja.js",
+        "insertions": 1,
+        "deletions": 16
+      },
+      {
+        "file": "core/GUI/public/modules/lang/ko.js",
+        "insertions": 1,
+        "deletions": 16
+      },
+      {
+        "file": "core/GUI/public/modules/lang/nl.js",
+        "insertions": 1,
+        "deletions": 16
+      },
+      {
+        "file": "core/GUI/public/modules/lang/pl.js",
+        "insertions": 1,
+        "deletions": 16
+      },
+      {
+        "file": "core/GUI/public/modules/lang/pt.js",
+        "insertions": 1,
+        "deletions": 16
+      },
+      {
+        "file": "core/GUI/public/modules/lang/ru.js",
+        "insertions": 1,
+        "deletions": 16
+      },
+      {
+        "file": "core/GUI/public/modules/lang/sv.js",
+        "insertions": 1,
+        "deletions": 16
+      },
+      {
+        "file": "core/GUI/public/modules/lang/tr.js",
+        "insertions": 1,
+        "deletions": 16
+      },
+      {
+        "file": "core/GUI/public/modules/lang/uk.js",
+        "insertions": 1,
+        "deletions": 16
+      },
+      {
+        "file": "core/GUI/public/modules/lang/zh.js",
+        "insertions": 1,
+        "deletions": 16
+      },
+      {
+        "file": "tests/fulltest_run.js",
+        "insertions": 0,
+        "deletions": 2
+      }
+    ],
+    "recent_commits": [
+      {
+        "hash": "8814b57",
+        "subject": "Devin sagt: Zombie-Bugs + Geister-Keys bereinigt: BU-019 und…",
+        "date": "2026-07-02 21:26:51 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          ".env.example",
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/archive/docs/KNOWN_BUGS_REPORT.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "d41441a",
+        "subject": "Flux — also — ROADMAP.md + PLAN.md aktualisiert: AGENTS-Ref…",
+        "date": "2026-07-02 21:23:24 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "PLAN.md",
+          "ROADMAP.md",
+          "core/.body_text.txt",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "ea18206",
+        "subject": "Ghost verzeichnet: jest.config.js testMatch erweitert: von 1/14 auf…",
+        "date": "2026-07-02 21:18:33 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/jest.config.js"
+        ]
+      },
+      {
+        "hash": "ae96ee9",
+        "subject": "Null: INDEX.md LOC-Angaben gegen tatsächliche…",
+        "date": "2026-07-02 21:13:22 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "INDEX.md",
+          "core/.body_text.txt",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "e645212",
+        "subject": "Spark entdeckt: jest.config.js Kommentar korrigiert: Migration zu…",
+        "date": "2026-07-02 21:10:32 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/jest.config.js"
+        ]
+      }
+    ],
+    "causal_chain_summary": [
+      "8814b57: Devin sagt: Zombie-Bugs + Geister-Keys bereinigt: BU-019 und…",
+      "d41441a: Flux — also — ROADMAP.md + PLAN.md aktualisiert: AGENTS-Ref…",
+      "ea18206: Ghost verzeichnet: jest.config.js testMatch erweitert: von 1/14 auf…",
+      "ae96ee9: Null: INDEX.md LOC-Angaben gegen tatsächliche…",
+      "e645212: Spark entdeckt: jest.config.js Kommentar korrigiert: Migration zu…"
+    ]
+  },
+  {
+    "p_id": "p167",
+    "id": "plot-2026-07-02T19:41:05",
+    "timestamp": "2026-07-02 19:41:05",
+    "summary": "FCM+Player2 Zombie-Referenzen komplett entfernt: 14 i18n-Dateien, README.md, TUTORIAL.txt, tests/fulltest_run.js",
+    "narrator": "Glitch",
+    "model_id": "deepseek-v4-pro",
+    "composite": "c162j85n10a5p47",
+    "ref_to": "plot-2026-07-02T19:39:38",
+    "prev_narrator": "Argos",
+    "data_changes": [
+      {
+        "file": "CHANGELOG.md",
+        "insertions": 8,
+        "deletions": 0
+      },
+      {
+        "file": "README.md",
+        "insertions": 2,
+        "deletions": 4
+      },
+      {
+        "file": "TUTORIAL.txt",
+        "insertions": 0,
+        "deletions": 2
+      },
+      {
+        "file": "core/.body_text.txt",
+        "insertions": 1,
+        "deletions": 7
+      },
+      {
+        "file": "core/GUI/public/modules/lang/de.js",
+        "insertions": 1,
+        "deletions": 16
+      },
+      {
+        "file": "core/GUI/public/modules/lang/en.js",
+        "insertions": 1,
+        "deletions": 16
+      },
+      {
+        "file": "core/GUI/public/modules/lang/es.js",
+        "insertions": 1,
+        "deletions": 16
+      },
+      {
+        "file": "core/GUI/public/modules/lang/fr.js",
+        "insertions": 1,
+        "deletions": 16
+      },
+      {
+        "file": "core/GUI/public/modules/lang/it.js",
+        "insertions": 1,
+        "deletions": 16
+      },
+      {
+        "file": "core/GUI/public/modules/lang/ja.js",
+        "insertions": 1,
+        "deletions": 16
+      },
+      {
+        "file": "core/GUI/public/modules/lang/ko.js",
+        "insertions": 1,
+        "deletions": 16
+      },
+      {
+        "file": "core/GUI/public/modules/lang/nl.js",
+        "insertions": 1,
+        "deletions": 16
+      },
+      {
+        "file": "core/GUI/public/modules/lang/pl.js",
+        "insertions": 1,
+        "deletions": 16
+      },
+      {
+        "file": "core/GUI/public/modules/lang/pt.js",
+        "insertions": 1,
+        "deletions": 16
+      },
+      {
+        "file": "core/GUI/public/modules/lang/ru.js",
+        "insertions": 1,
+        "deletions": 16
+      },
+      {
+        "file": "core/GUI/public/modules/lang/sv.js",
+        "insertions": 1,
+        "deletions": 16
+      },
+      {
+        "file": "core/GUI/public/modules/lang/tr.js",
+        "insertions": 1,
+        "deletions": 16
+      },
+      {
+        "file": "core/GUI/public/modules/lang/uk.js",
+        "insertions": 1,
+        "deletions": 16
+      },
+      {
+        "file": "core/GUI/public/modules/lang/zh.js",
+        "insertions": 1,
+        "deletions": 16
+      },
+      {
+        "file": "core/commit-layer/PLOT_LORE.md",
+        "insertions": 5,
+        "deletions": 0
+      },
+      {
+        "file": "core/commit-layer/commit_lore/composite_chain.json",
+        "insertions": 9,
+        "deletions": 0
+      },
+      {
+        "file": "core/commit-layer/commit_lore/plotchain.json",
+        "insertions": 194,
+        "deletions": 0
+      },
+      {
+        "file": "tests/fulltest_run.js",
+        "insertions": 0,
+        "deletions": 2
+      }
+    ],
+    "recent_commits": [
+      {
+        "hash": "8814b57",
+        "subject": "Devin sagt: Zombie-Bugs + Geister-Keys bereinigt: BU-019 und…",
+        "date": "2026-07-02 21:26:51 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          ".env.example",
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/archive/docs/KNOWN_BUGS_REPORT.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "d41441a",
+        "subject": "Flux — also — ROADMAP.md + PLAN.md aktualisiert: AGENTS-Ref…",
+        "date": "2026-07-02 21:23:24 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "PLAN.md",
+          "ROADMAP.md",
+          "core/.body_text.txt",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "ea18206",
+        "subject": "Ghost verzeichnet: jest.config.js testMatch erweitert: von 1/14 auf…",
+        "date": "2026-07-02 21:18:33 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/jest.config.js"
+        ]
+      },
+      {
+        "hash": "ae96ee9",
+        "subject": "Null: INDEX.md LOC-Angaben gegen tatsächliche…",
+        "date": "2026-07-02 21:13:22 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "INDEX.md",
+          "core/.body_text.txt",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "e645212",
+        "subject": "Spark entdeckt: jest.config.js Kommentar korrigiert: Migration zu…",
+        "date": "2026-07-02 21:10:32 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/jest.config.js"
+        ]
+      }
+    ],
+    "causal_chain_summary": [
+      "8814b57: Devin sagt: Zombie-Bugs + Geister-Keys bereinigt: BU-019 und…",
+      "d41441a: Flux — also — ROADMAP.md + PLAN.md aktualisiert: AGENTS-Ref…",
+      "ea18206: Ghost verzeichnet: jest.config.js testMatch erweitert: von 1/14 auf…",
+      "ae96ee9: Null: INDEX.md LOC-Angaben gegen tatsächliche…",
+      "e645212: Spark entdeckt: jest.config.js Kommentar korrigiert: Migration zu…"
+    ]
   }
 ]

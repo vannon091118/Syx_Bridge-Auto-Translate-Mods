@@ -40,21 +40,10 @@
       'title': 'Обозреватель Базы Данных (DB Browser)',
       'translationCol': 'Перевод'
     },
-    'fcm': {
-      'cli': 'CLI',
-      'live': 'LIVE',
-      'loading': 'Загрузка данных FCM...',
-      'noData': 'Данные FCM отсутствуют.',
-      'noModels': 'Модели не найдены',
-      'offline': 'ОФФЛАЙН',
-      'startHint': 'Запустите демон FCM с помощью:',
-      'title': '⚡ Рейтинги FCM в прямом эфире',
-      'unreachable': 'FCM недоступен'
-    },
     'footer': {
       'contact': 'Контакты и Баг-Репорты:',
       'untested': 'Не протестировано',
-      'versionLabel': 'Syx-Bridge v0.25.0-alpha · V71 Ready · NVIDIA NIM + FCM Live ·'
+      'versionLabel': 'Syx-Bridge v0.25.0-alpha · V71 Ready · NVIDIA NIM ·'
     },
     'header': {
       'brandByline': 'by Vannon',
@@ -67,8 +56,6 @@
       'versionBtn': 'v0.25.0-alpha'
     },
     'health': {
-      'fcmActive': 'Демон FCM активен (localhost:19280)',
-      'fcmOffline': 'Демон FCM не в сети',
       'idle': 'Ожидает',
       'ready': 'ГОТОВ',
       'running': 'Работает'
@@ -119,7 +106,6 @@
     },
     'providerDescs': {
       'custom_api': 'Пользовательское API — Любой эндпоинт, совместимый с OpenAI (LM Studio, vLLM и т.д.).',
-      'fcm': 'FCM (free-coding-models) — Живой рейтинг бесплатных API для искусственного интеллекта.',
       'gemini': 'Google Gemini — Распознавание текста и перевод. Лимит по тарифу 429.',
       'groq': 'Groq Cloud — Быстрая генерация с моделями Llama. Бесплатно при регистрации.',
       'nvidia': 'NVIDIA NIM — Модели NeMo и Nemotron. Ключ nvapi с build.nvidia.com.',
@@ -185,7 +171,6 @@
       'currentNative': 'Текущий: НАТИВНЫЙ (Перезапись)',
       'currentPatch': 'Текущий: ПАТЧ (⚠️ ЭКСПЕРИМЕНТАЛЬНЫЙ)',
       'deactivatedStandard': '⛔ ОТКЛЮЧЕН (По умолчанию)',
-      'fcmProxyHint': '⚡ Режим FCM Proxy: Переводы идут через локальный демон FCM (localhost:19280/v1). API-ключ не требуется — демон автоматически маршрутизирует к лучшим бесплатным моделям.',
       'liveConfig': 'Конфигурация в реальном времени',
       'loadError': 'Ошибка загрузки',
       'loadModels': 'Загрузка моделей...',

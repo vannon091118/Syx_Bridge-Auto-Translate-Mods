@@ -40,21 +40,10 @@
       'title': 'Veritabanı Tarayıcısı',
       'translationCol': 'Çeviri'
     },
-    'fcm': {
-      'cli': 'CLI',
-      'live': 'CANLI',
-      'loading': 'FCM verileri yükleniyor...',
-      'noData': 'FCM verisi bulunamadı.',
-      'noModels': 'Model bulunamadı',
-      'offline': 'ÇEVRİMDIŞI',
-      'startHint': 'FCM process\'ini başlatmak için şunu kullanın:',
-      'title': '⚡ FCM Canlı Sıralamaları',
-      'unreachable': 'FCM ulaşılamaz durumda'
-    },
     'footer': {
       'contact': 'İletişim ve Hata Bildirimleri:',
       'untested': 'Test Edilmedi',
-      'versionLabel': 'Syx-Bridge v0.25.0-alpha · V71 Ready · NVIDIA NIM + FCM Live ·'
+      'versionLabel': 'Syx-Bridge v0.25.0-alpha · V71 Ready · NVIDIA NIM ·'
     },
     'header': {
       'brandByline': 'by Vannon',
@@ -67,8 +56,6 @@
       'versionBtn': 'v0.25.0-alpha'
     },
     'health': {
-      'fcmActive': 'FCM Arka Plan Process\'i Aktif (localhost:19280)',
-      'fcmOffline': 'FCM Çevrimdışı',
       'idle': 'Boşta (Idle)',
       'ready': 'HAZIR',
       'running': 'Çalışıyor'
@@ -119,7 +106,6 @@
     },
     'providerDescs': {
       'custom_api': 'Özel API — Oobabooga, LM Studio, vLLM gibi herhangi bir OpenAI uyumlu uç nokta (endpoint).',
-      'fcm': 'FCM (free-coding-models) — Ücretsiz AI API\'lerinin canlı sıralamaları.',
       'gemini': 'Google Gemini — Metin tanıma ve çeviri. 429 hata oranından hız sınırı kısıtlamasına sahip.',
       'groq': 'Groq Cloud — Llama modelleri ile hızlı çıkarım. Bir hesap ile ücretsiz.',
       'nvidia': 'NVIDIA NIM — NeMo & Nemotron modelleri. build.nvidia.com üzerinden edinilen nvapi anahtarı.',
@@ -185,7 +171,6 @@
       'currentNative': 'Mevcut: YEREL MOD (Yerinde üzerine yazma)',
       'currentPatch': 'Mevcut: YAMA MODU (⚠️ DENEYSEL)',
       'deactivatedStandard': '⛔ DEVRE DIŞI (Varsayılan)',
-      'fcmProxyHint': '⚡ FCM Proxy Modu: Çeviriler yerel FCM arka plan process programı üzerinden geçer (localhost:19280/v1). API anahtarı gerekmez — FCM en iyi ücretsiz modellere otomatik yönlendirir.',
       'liveConfig': 'Canlı Yapılandırma',
       'loadError': 'Yükleme hatası',
       'loadModels': 'Modeller yükleniyor...',

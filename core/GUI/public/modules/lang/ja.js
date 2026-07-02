@@ -40,21 +40,10 @@
       'title': 'データベースブラウザ',
       'translationCol': '翻訳文'
     },
-    'fcm': {
-      'cli': 'CLI',
-      'live': 'ライブ (LIVE)',
-      'loading': 'FCM データ読み込み中...',
-      'noData': 'FCM データがありません。',
-      'noModels': 'モデルが見つかりません',
-      'offline': 'オフライン (OFFLINE)',
-      'startHint': '次のコマンドで FCM デーモンを起動:',
-      'title': '⚡ FCM ライブランキング',
-      'unreachable': 'FCM に到達できません'
-    },
     'footer': {
       'contact': 'お問い合わせとバグ報告：',
       'untested': '未テスト (Untested)',
-      'versionLabel': 'Syx-Bridge v0.25.0-alpha · V71 対応 · NVIDIA NIM + FCM Live ·'
+      'versionLabel': 'Syx-Bridge v0.25.0-alpha · V71 対応 · NVIDIA NIM ·'
     },
     'header': {
       'brandByline': 'by Vannon',
@@ -67,8 +56,6 @@
       'versionBtn': 'v0.25.0-alpha'
     },
     'health': {
-      'fcmActive': 'FCM デーモン 有効 (localhost:19280)',
-      'fcmOffline': 'FCM デーモン オフライン',
       'idle': 'アイドル (Idle)',
       'ready': '準備完了 (READY)',
       'running': '実行中 (Running)'
@@ -119,7 +106,6 @@
     },
     'providerDescs': {
       'custom_api': 'カスタムAPI — 任意の OpenAI 互換エンドポイント (LM Studio、vLLM、Oobaboogaなど)。',
-      'fcm': 'FCM (free-coding-models) — 無料AI APIのライブ ランキング。',
       'gemini': 'Google Gemini — テキスト認識と翻訳。429エラーでレート制限あり。',
       'groq': 'Groq Cloud — Llamaモデルによる高速推論。アカウント登録で無料。',
       'nvidia': 'NVIDIA NIM — NeMo & Nemotron モデル。build.nvidia.com 提供の nvapi-... キー。',
@@ -185,7 +171,6 @@
       'currentNative': '現在：NATIVE モード（上書き）',
       'currentPatch': '現在：PATCH モード（⚠️ 試験的機能）',
       'deactivatedStandard': '⛔ 無効 (デフォルト)',
-      'fcmProxyHint': '⚡ FCM プロキシモード：翻訳はローカルのFCMデーモン(localhost:19280/v1)を経由して実行されます。APIキーは不要で、最適な無料モデルへ自動ルーティングされます。',
       'liveConfig': 'ライブ設定',
       'loadError': '読み込みエラー',
       'loadModels': 'モデル読み込み中...',

@@ -40,21 +40,10 @@
       'title': 'Databasläsare',
       'translationCol': 'Översättning'
     },
-    'fcm': {
-      'cli': 'CLI',
-      'live': 'LIVE',
-      'loading': 'Laddar FCM-data...',
-      'noData': 'FCM-data finns inte.',
-      'noModels': 'Inga modeller hittades',
-      'offline': 'OFFLINE',
-      'startHint': 'Starta service-processen (FCM-daemon) med:',
-      'title': '⚡ FCM Live Rankings',
-      'unreachable': 'FCM otillgänglig'
-    },
     'footer': {
       'contact': 'Kontakt & Felrapportering:',
       'untested': 'Otestat',
-      'versionLabel': 'Syx-Bridge v0.25.0-alpha · V71 Ready · NVIDIA NIM + FCM Live ·'
+      'versionLabel': 'Syx-Bridge v0.25.0-alpha · V71 Ready · NVIDIA NIM ·'
     },
     'header': {
       'brandByline': 'by Vannon',
@@ -67,8 +56,6 @@
       'versionBtn': 'v0.25.0-alpha'
     },
     'health': {
-      'fcmActive': 'FCM-daemon aktiv (localhost:19280)',
-      'fcmOffline': 'FCM-daemon är offline',
       'idle': 'Väntar (Idle)',
       'ready': 'REDO',
       'running': 'Körs'
@@ -119,7 +106,6 @@
     },
     'providerDescs': {
       'custom_api': 'Egen anpassad API — Vilken OpenAI-kompatibel endpoint som helst (LM Studio, vLLM, Oobabooga, etc.).',
-      'fcm': 'FCM (free-coding-models) — Realtidsranking av gratis AI API:er.',
       'gemini': 'Google Gemini — Textigenkänning och översättning. Begränsning via 429.',
       'groq': 'Groq Cloud — Snabb bearbetning via Llama-modeller. Gratis med konto.',
       'nvidia': 'NVIDIA NIM — NeMo & Nemotron modeller. nvapi från build.nvidia.com.',
@@ -185,7 +171,6 @@
       'currentNative': 'Nuvarande: NATIVE LÄGE (Överskrivning)',
       'currentPatch': 'Nuvarande: PATCH LÄGE (⚠️ EXPERIMENTELL)',
       'deactivatedStandard': '⛔ INAKTIVERAD (Standard)',
-      'fcmProxyHint': '⚡ FCM Proxy Mode: Översättningar körs via den lokala FCM-tjänsten (localhost:19280/v1). Ingen API-nyckel behövs — tjänsten dirigerar automatiskt till de bästa gratismodellerna.',
       'liveConfig': 'Livekonfiguration',
       'loadError': 'Laddningsfel',
       'loadModels': 'Laddar modeller...',

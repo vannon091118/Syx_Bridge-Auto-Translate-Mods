@@ -40,21 +40,10 @@
       'title': 'Navegador da Base de Dados',
       'translationCol': 'Tradução'
     },
-    'fcm': {
-      'cli': 'CLI',
-      'live': 'AO VIVO',
-      'loading': 'A carregar dados FCM...',
-      'noData': 'Sem dados FCM disponíveis.',
-      'noModels': 'Nenhum modelo encontrado',
-      'offline': 'OFFLINE',
-      'startHint': 'Inicie o daemon FCM com:',
-      'title': '⚡ Classificações FCM em Direto',
-      'unreachable': 'FCM inalcançável'
-    },
     'footer': {
       'contact': 'Contacto e Relatório de Bugs:',
       'untested': 'Não testado',
-      'versionLabel': 'Syx-Bridge v0.25.0-alpha · Pronto para V71 · NVIDIA NIM + FCM Live ·'
+      'versionLabel': 'Syx-Bridge v0.25.0-alpha · Pronto para V71 · NVIDIA NIM ·'
     },
     'header': {
       'brandByline': 'by Vannon',
@@ -67,8 +56,6 @@
       'versionBtn': 'v0.25.0-alpha'
     },
     'health': {
-      'fcmActive': 'Daemon FCM ativo (localhost:19280)',
-      'fcmOffline': 'Daemon FCM offline',
       'idle': 'Inativo',
       'ready': 'PRONTO',
       'running': 'Em Execução'
@@ -119,7 +106,6 @@
     },
     'providerDescs': {
       'custom_api': 'API Personalizada — Qualquer endpoint compatível com OpenAI (LM Studio, vLLM, Oobabooga, etc.).',
-      'fcm': 'FCM (free-coding-models) — Classificações em direto de APIs IA gratuitas.',
       'gemini': 'Google Gemini — Reconhecimento de texto e tradução. Limitado a 429.',
       'groq': 'Groq Cloud — Inferência rápida com modelos Llama. Grátis com conta.',
       'nvidia': 'NVIDIA NIM — Modelos NeMo e Nemotron. Chave nvapi de build.nvidia.com.',
@@ -185,7 +171,6 @@
       'currentNative': 'Atual: MODO NATIVO (No Local)',
       'currentPatch': 'Atual: MODO PATCH (⚠️ EXPERIMENTAL)',
       'deactivatedStandard': '⛔ DESATIVADO (Padrão)',
-      'fcmProxyHint': '⚡ Modo Proxy FCM: As traduções passam pelo daemon FCM local (localhost:19280/v1). Sem necessidade de chave API — o daemon encaminha automaticamente para os melhores modelos gratuitos.',
       'liveConfig': 'Configuração em Direto',
       'loadError': 'Erro ao carregar',
       'loadModels': 'Carregando modelos...',

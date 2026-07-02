@@ -40,21 +40,10 @@
       'title': 'Datenbank Browser',
       'translationCol': 'Übersetzung'
     },
-    'fcm': {
-      'cli': 'CLI',
-      'live': 'LIVE',
-      'loading': 'Lade FCM-Daten...',
-      'noData': 'Keine FCM-Daten verfügbar.',
-      'noModels': 'Keine Modelle gefunden',
-      'offline': 'OFFLINE',
-      'startHint': 'Starte den FCM-Daemon mit:',
-      'title': '⚡ FCM Live Rankings',
-      'unreachable': 'FCM nicht erreichbar'
-    },
     'footer': {
       'contact': 'Kontakt & Bug-Reports:',
       'untested': 'Untested',
-      'versionLabel': 'Syx-Bridge v0.25.0-alpha · V71 Ready · NVIDIA NIM + FCM Live ·'
+      'versionLabel': 'Syx-Bridge v0.25.0-alpha · V71 Ready · NVIDIA NIM ·'
     },
     'header': {
       'brandByline': 'by Vannon',
@@ -67,8 +56,6 @@
       'versionBtn': 'v0.25.0-alpha'
     },
     'health': {
-      'fcmActive': 'FCM Daemon aktiv (localhost:19280)',
-      'fcmOffline': 'FCM Daemon offline',
       'idle': 'Idle',
       'ready': 'BEREIT',
       'running': 'Running'
@@ -119,7 +106,6 @@
     },
     'providerDescs': {
       'custom_api': 'Custom API — Beliebiger OpenAI-kompatibler Endpoint (LM Studio, vLLM, Oobabooga, etc.).',
-      'fcm': 'FCM (free-coding-models) — Live-Rankings von kostenlosen AI-APIs.',
       'gemini': 'Google Gemini — Texterkennung & Übersetzung. Rate-Limit bei 429.',
       'groq': 'Groq Cloud — schnelle Inferenz mit Llama-Modellen. Kostenlos mit Account.',
       'nvidia': 'NVIDIA NIM — NeMo & Nemotron Modelle. nvapi-Key von build.nvidia.com.',
@@ -185,7 +171,6 @@
       'currentNative': 'Aktuell: NATIVE MODE (Inplace)',
       'currentPatch': 'Aktuell: PATCH MODE (⚠️ EXPERIMENTELL)',
       'deactivatedStandard': '⛔ DEAKTIVIERT (Standard)',
-      'fcmProxyHint': '⚡ FCM Proxy-Modus: Übersetzungen laufen über den lokalen FCM-Daemon (localhost:19280/v1). Kein API-Key nötig — der Daemon routed automatisch zu den besten kostenlosen Modellen.',
       'liveConfig': 'Live Config',
       'loadError': 'Fehler beim Laden',
       'loadModels': 'Lade Modelle...',

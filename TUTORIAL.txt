@@ -117,9 +117,7 @@ Phase 6: Export
 | OpenRouter        | Cloud Multi    | Polish/Audit, Free-Tier fallback       |
 | Gemini            | Cloud Google   | Translation, multimodal                |
 | NVIDIA NIM        | Cloud NVIDIA   | Unlimited (key only)                   |
-| FCM               | Local Proxy    | Free router daemon                     |
 | Ollama            | Local          | Fallback/Offline (Opt-in)              |
-| Player2           | Local Desktop  | Optional (Opt-in)                      |
 | Argos Translate   | Local Offline  | UI strings, low risk                   |
 | Google Free       | Cloud Free     | UI strings, no key needed              |
 

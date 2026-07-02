@@ -111,7 +111,6 @@ Das System hat eine interne Capability-Matrix. Du gibst Strings rein, es wählt 
 - **Pipeline-Visualizer** — 4 Phasen live sichtbar: `SCAN → LLM → QA → SAVE`
 - **DB-Browser** — SQLite-Cache direkt durchsuchen und manuell editieren
 - **Revisionshistorie** — jeder String hat eine vollständige Änderungshistorie
-- **FCM Live Rankings** — Modell-Tiers, Ping, Stabilität, One-Click Switch (ENTFERNT v0.25)
 - **API-Key-Manager** — Keys verwalten und live testen direkt aus dem UI
 - **Runtime Score Panel** — Echtzeit-Qualitätsmetriken nach jedem Sync
 - **DB-Repair** — automatische Integritätsprüfung mit visuellen Warnstufen
@@ -309,7 +308,6 @@ start.bat
 - **`plugin-registry.js`:** `createPlugin(gameName)` Factory -- neues Spiel in 4 Schritten
 - **Commit-Layer RNG Phase 1–4:** `rng.js` (XorShift128 + djb2), `composite_chain.json`, `verify_commit_msg.js` mit 5 Checks, `derive_composite.js` -- deterministisch reproduzierbar
 - **Causality-System:** Commit-Narrative referenzieren letzte 5 Commits + Diff-Statistiken
-- **FCM Live-Rankings:** Modell-Tiers, Ping, Stabilität im Dashboard
 - **API-Key-Manager:** Keys verwalten und testen direkt aus dem UI
 - **Revisionshistorie:** Jeder String hat vollständige Änderungshistorie
 - **DB-Repair:** Automatische Integritätsprüfung mit visuellen Warnstufen
@@ -329,7 +327,7 @@ start.bat
 - **Erster vollständiger Übersetzungslauf:** Songs of Syx Mod komplett auf Deutsch -- Pipeline Ende-zu-Ende
 - **SQLite-Cache** (`better-sqlite3`, WAL-Mode, 12 Tabellen) -- zweiter Run nutzt Cache, API-Kosten gegen Null
 - **Placeholder-Shield System:** `{NAME}`, `{VAR}` werden vor LLM ausgeblendet, nach Übersetzung wiederhergestellt
-- **7 Provider:** Groq, OpenRouter, Gemini, NVIDIA NIM, FCM, Argos, Google Translate
+- **7 Provider:** Groq, OpenRouter, Gemini, NVIDIA NIM, Argos, Google Translate
 - **Smart Routing:** Capability-Matrix + automatische Key-Rotation
 - **Native Mode:** Direkt in Mod-Dateien schreiben + Backup automatisch
 - **Patch Mode:** Separater Übersetzungsmod-Ordner (Workshop-kompatibel)
@@ -600,7 +598,7 @@ start.bat
 - **First complete translation run:** Songs of Syx mod fully translated to German — pipeline end-to-end
 - **SQLite Cache** (`better-sqlite3`, WAL mode, 12 tables) — second run hits cache, API costs near zero
 - **Placeholder Shield System:** `{NAME}`, `{VAR}` hidden from LLM, correctly restored after translation
-- **7 Providers:** Groq, OpenRouter, Gemini, NVIDIA NIM, FCM, Argos, Google Translate
+- **7 Providers:** Groq, OpenRouter, Gemini, NVIDIA NIM, Argos, Google Translate
 - **Smart Routing:** Capability matrix + automatic key rotation
 - **Native Mode:** Write directly to mod files + automatic backup
 - **Patch Mode:** Separate translation mod folder (Workshop compatible)

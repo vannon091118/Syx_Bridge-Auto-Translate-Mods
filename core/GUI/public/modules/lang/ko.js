@@ -40,21 +40,10 @@
       'title': '데이터베이스 브라우저',
       'translationCol': '번역'
     },
-    'fcm': {
-      'cli': 'CLI',
-      'live': '라이브(LIVE)',
-      'loading': 'FCM 데이터 불러오는 중...',
-      'noData': 'FCM 데이터가 없습니다.',
-      'noModels': '모델을 찾을 수 없음',
-      'offline': '오프라인(OFFLINE)',
-      'startHint': 'FCM 데몬을 다음 명령어로 시작하세요:',
-      'title': '⚡ FCM 라이브 순위',
-      'unreachable': 'FCM에 도달할 수 없음'
-    },
     'footer': {
       'contact': '연락처 및 버그 신고:',
       'untested': '미테스트(Untested)',
-      'versionLabel': 'Syx-Bridge v0.25.0-alpha · V71 Ready · NVIDIA NIM + FCM Live ·'
+      'versionLabel': 'Syx-Bridge v0.25.0-alpha · V71 Ready · NVIDIA NIM ·'
     },
     'header': {
       'brandByline': 'by Vannon',
@@ -67,8 +56,6 @@
       'versionBtn': 'v0.25.0-alpha'
     },
     'health': {
-      'fcmActive': 'FCM 데몬 활성화됨 (localhost:19280)',
-      'fcmOffline': 'FCM 데몬 오프라인',
       'idle': '대기 중(Idle)',
       'ready': '준비 완료(READY)',
       'running': '실행 중(Running)'
@@ -119,7 +106,6 @@
     },
     'providerDescs': {
       'custom_api': '커스텀 API — OpenAI 호환 엔드포인트 누구나 (LM Studio, vLLM, Oobabooga 등).',
-      'fcm': 'FCM (free-coding-models) — 무료 AI API들의 실시간 랭킹 순위.',
       'gemini': 'Google Gemini — 텍스트 인식 및 번역. 429 속도 제한이 있습니다.',
       'groq': 'Groq Cloud — Llama 모델을 통한 빠른 추론. 계정 가입 시 무료.',
       'nvidia': 'NVIDIA NIM — NeMo 및 Nemotron 모델. build.nvidia.com 제공 nvapi 키.',
@@ -185,7 +171,6 @@
       'currentNative': '현재: NATIVE 모드 (덮어쓰기)',
       'currentPatch': '현재: PATCH 모드 (⚠️ 실험적 기능)',
       'deactivatedStandard': '⛔ 비활성화됨 (기본값)',
-      'fcmProxyHint': '⚡ FCM Proxy 모드: 번역이 로컬 FCM 데몬(localhost:19280/v1)을 통해 실행됩니다. API 키가 필요 없으며, 데몬이 가장 적합한 무료 모델로 자동 라우팅합니다.',
       'liveConfig': '라이브 설정',
       'loadError': '불러오기 오류',
       'loadModels': '모델 불러오는 중...',

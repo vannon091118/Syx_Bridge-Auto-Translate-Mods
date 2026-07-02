@@ -40,21 +40,10 @@
       'title': 'Navigateur de base de données',
       'translationCol': 'Traduction'
     },
-    'fcm': {
-      'cli': 'CLI',
-      'live': 'EN DIRECT',
-      'loading': 'Chargement des données FCM...',
-      'noData': 'Aucune donnée FCM disponible.',
-      'noModels': 'Aucun modèle trouvé',
-      'offline': 'HORS LIGNE',
-      'startHint': 'Démarrez le démon FCM avec :',
-      'title': '⚡ Classements en direct FCM',
-      'unreachable': 'FCM inaccessible'
-    },
     'footer': {
       'contact': 'Contact & Rapports de bugs :',
       'untested': 'Non testé',
-      'versionLabel': 'Syx-Bridge v0.25.0-alpha · Compatible V71 · NVIDIA NIM + FCM Live ·'
+      'versionLabel': 'Syx-Bridge v0.25.0-alpha · Compatible V71 · NVIDIA NIM ·'
     },
     'header': {
       'brandByline': 'by Vannon',
@@ -67,8 +56,6 @@
       'versionBtn': 'v0.25.0-alpha'
     },
     'health': {
-      'fcmActive': 'Démon FCM actif (localhost:19280)',
-      'fcmOffline': 'Démon FCM hors ligne',
       'idle': 'Inactif',
       'ready': 'PRÊT',
       'running': 'En cours'
@@ -119,7 +106,6 @@
     },
     'providerDescs': {
       'custom_api': 'API Personnalisée — Tout point de terminaison compatible OpenAI (LM Studio, vLLM, Oobabooga, etc.).',
-      'fcm': 'FCM (free-coding-models) — Classements en direct des API IA gratuites.',
       'gemini': 'Google Gemini — Reconnaissance de texte et traduction. Limite de taux à 429.',
       'groq': 'Groq Cloud — Inférence rapide avec les modèles Llama. Gratuit avec un compte.',
       'nvidia': 'NVIDIA NIM — Modèles NeMo & Nemotron. Clé nvapi depuis build.nvidia.com.',
@@ -185,7 +171,6 @@
       'currentNative': 'Actuel : MODE NATIVE (Remplacement)',
       'currentPatch': 'Actuel : MODE PATCH (⚠️ EXPÉRIMENTAL)',
       'deactivatedStandard': '⛔ DÉSACTIVÉ (Par défaut)',
-      'fcmProxyHint': '⚡ Mode FCM Proxy : Les traductions passent par le démon FCM local (localhost:19280/v1). Aucune clé API nécessaire — le démon redirige automatiquement vers les meilleurs modèles gratuits.',
       'liveConfig': 'Configuration en direct',
       'loadError': 'Erreur de chargement',
       'loadModels': 'Chargement des modèles...',

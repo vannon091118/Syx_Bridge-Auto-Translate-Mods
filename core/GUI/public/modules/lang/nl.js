@@ -40,21 +40,10 @@
       'title': 'Database Browser',
       'translationCol': 'Vertaling'
     },
-    'fcm': {
-      'cli': 'CLI',
-      'live': 'LIVE',
-      'loading': 'FCM-gegevens laden...',
-      'noData': 'Geen FCM-gegevens beschikbaar.',
-      'noModels': 'Geen modellen gevonden',
-      'offline': 'OFFLINE',
-      'startHint': 'Start de FCM-daemon met:',
-      'title': '⚡ FCM Live Rankings',
-      'unreachable': 'FCM onbereikbaar'
-    },
     'footer': {
       'contact': 'Contact & Foutmeldingen:',
       'untested': 'Niet getest',
-      'versionLabel': 'Syx-Bridge v0.25.0-alpha · V71 Ready · NVIDIA NIM + FCM Live ·'
+      'versionLabel': 'Syx-Bridge v0.25.0-alpha · V71 Ready · NVIDIA NIM ·'
     },
     'header': {
       'brandByline': 'by Vannon',
@@ -67,8 +56,6 @@
       'versionBtn': 'v0.25.0-alpha'
     },
     'health': {
-      'fcmActive': 'FCM-daemon actief (localhost:19280)',
-      'fcmOffline': 'FCM-daemon offline',
       'idle': 'Inactief',
       'ready': 'KLAAR',
       'running': 'Wordt uitgevoerd'
@@ -119,7 +106,6 @@
     },
     'providerDescs': {
       'custom_api': 'Custom API — Elk OpenAI-compatibel eindpunt (LM Studio, vLLM, Oobabooga, etc.).',
-      'fcm': 'FCM (free-coding-models) — Live rangschikking van gratis AI API\'s.',
       'gemini': 'Google Gemini — Tekstherkenning & vertaling. Snelheidslimiet bij 429.',
       'groq': 'Groq Cloud — Snelle inferentie met Llama-modellen. Gratis met account.',
       'nvidia': 'NVIDIA NIM — NeMo & Nemotron modellen. nvapi sleutel afkomstig van build.nvidia.com.',
@@ -185,7 +171,6 @@
       'currentNative': 'Huidig: NATIVE MODE (Overschrijven)',
       'currentPatch': 'Huidig: PATCH MODE (⚠️ EXPERIMENTEEL)',
       'deactivatedStandard': '⛔ UITGESCHAKELD (Standaard)',
-      'fcmProxyHint': '⚡ FCM Proxy Modus: Vertalingen verlopen via de lokale FCM-daemon (localhost:19280/v1). Geen API-sleutel nodig — de daemon routeert automatisch naar de beste gratis modellen.',
       'liveConfig': 'Live Configuratie',
       'loadError': 'Laadfout',
       'loadModels': 'Modellen laden...',

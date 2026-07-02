@@ -40,21 +40,10 @@
       'title': 'Оглядач бази даних',
       'translationCol': 'Переклад'
     },
-    'fcm': {
-      'cli': 'CLI',
-      'live': 'НАЖИВО (LIVE)',
-      'loading': 'Завантаження даних FCM...',
-      'noData': 'Дані FCM відсутні.',
-      'noModels': 'Моделі не знайдено',
-      'offline': 'ОФЛАЙН',
-      'startHint': 'Запустіть демон FCM за допомогою:',
-      'title': '⚡ FCM Рейтинги Наживо',
-      'unreachable': 'FCM недоступний'
-    },
     'footer': {
       'contact': 'Контакти та Звіти про помилки:',
       'untested': 'Не протестовано',
-      'versionLabel': 'Syx-Bridge v0.25.0-alpha · V71 Ready · NVIDIA NIM + FCM Live ·'
+      'versionLabel': 'Syx-Bridge v0.25.0-alpha · V71 Ready · NVIDIA NIM ·'
     },
     'header': {
       'brandByline': 'by Vannon',
@@ -67,8 +56,6 @@
       'versionBtn': 'v0.25.0-alpha'
     },
     'health': {
-      'fcmActive': 'Демон FCM активний (localhost:19280)',
-      'fcmOffline': 'Демон FCM офлайн',
       'idle': 'В очікуванні',
       'ready': 'ГОТОВО',
       'running': 'Працює'
@@ -119,7 +106,6 @@
     },
     'providerDescs': {
       'custom_api': 'Кастомний API — Будь-який сумісний з OpenAI едпоінт (LM Studio, vLLM, Oobabooga тощо).',
-      'fcm': 'FCM (free-coding-models) — Живі рейтинги безкоштовних API для ШІ.',
       'gemini': 'Google Gemini — Розпізнавання тексту та переклад. Ліміт швидкості на 429.',
       'groq': 'Groq Cloud — швидке виведення з моделями Llama. Безкоштовно з обліковим записом.',
       'nvidia': 'NVIDIA NIM — Моделі NeMo та Nemotron. Ключ nvapi від build.nvidia.com.',
@@ -185,7 +171,6 @@
       'currentNative': 'Поточний: НАТИВНИЙ (Перезапис)',
       'currentPatch': 'Поточний: PATCH РЕЖИМ (⚠️ ЕКСПЕРИМЕНТАЛЬНИЙ)',
       'deactivatedStandard': '⛔ ВИМКНЕНО (За замовчуванням)',
-      'fcmProxyHint': '⚡ Режим FCM Proxy: Переклади проходять через локальний демон FCM (localhost:19280/v1). API ключ не потрібен — демон автоматично направляє до кращих безкоштовних моделей.',
       'liveConfig': 'Жива конфігурація',
       'loadError': 'Помилка завантаження',
       'loadModels': 'Завантаження моделей...',

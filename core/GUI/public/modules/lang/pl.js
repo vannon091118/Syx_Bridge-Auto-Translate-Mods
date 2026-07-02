@@ -40,21 +40,10 @@
       'title': 'Przeglądarka Bazy Danych',
       'translationCol': 'Tłumaczenie'
     },
-    'fcm': {
-      'cli': 'CLI',
-      'live': 'NA ŻYWO',
-      'loading': 'Ładowanie danych FCM...',
-      'noData': 'Brak danych FCM.',
-      'noModels': 'Nie znaleziono modeli',
-      'offline': 'OFFLINE',
-      'startHint': 'Uruchom demona FCM za pomocą:',
-      'title': '⚡ Rankingi FCM na żywo',
-      'unreachable': 'FCM niedostępny'
-    },
     'footer': {
       'contact': 'Kontakt i Zgłaszanie Błędów:',
       'untested': 'Nietestowane',
-      'versionLabel': 'Syx-Bridge v0.25.0-alpha · Gotowy na V71 · NVIDIA NIM + FCM Live ·'
+      'versionLabel': 'Syx-Bridge v0.25.0-alpha · Gotowy na V71 · NVIDIA NIM ·'
     },
     'header': {
       'brandByline': 'by Vannon',
@@ -67,8 +56,6 @@
       'versionBtn': 'v0.25.0-alpha'
     },
     'health': {
-      'fcmActive': 'Demon FCM aktywny (localhost:19280)',
-      'fcmOffline': 'Demon FCM wyłączony (offline)',
       'idle': 'Bezczynny',
       'ready': 'GOTOWY',
       'running': 'Działa'
@@ -119,7 +106,6 @@
     },
     'providerDescs': {
       'custom_api': 'Niestandardowe API — Dowolny zgodny z OpenAI endpoint (LM Studio, vLLM, Oobabooga).',
-      'fcm': 'FCM (free-coding-models) — Ranking żywych darmowych interfejsów API AI.',
       'gemini': 'Google Gemini — Rozpoznawanie tekstu i tłumaczenia. Limit 429 błędów rate-limit.',
       'groq': 'Groq Cloud — Błyskawiczna inferencja dla modeli Llama. Konto darmowe.',
       'nvidia': 'NVIDIA NIM — Modele NeMo & Nemotron. Klucz nvapi ze strony build.nvidia.com.',
@@ -185,7 +171,6 @@
       'currentNative': 'Obecnie: TRYB NATYWNY (Nadpisywanie)',
       'currentPatch': 'Obecnie: TRYB PATCH (⚠️ EKSPERYMENTALNY)',
       'deactivatedStandard': '⛔ WYŁĄCZONY (Domyślny)',
-      'fcmProxyHint': '⚡ Tryb Proxy FCM: Tłumaczenia przechodzą przez lokalnego demona FCM (localhost:19280/v1). Klucz API nie jest wymagany — demon sam dobiera najlepsze darmowe modele.',
       'liveConfig': 'Konfiguracja na żywo',
       'loadError': 'Błąd ładowania',
       'loadModels': 'Ładowanie modeli...',

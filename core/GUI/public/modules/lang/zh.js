@@ -40,21 +40,10 @@
       'title': '数据库浏览器',
       'translationCol': '译文'
     },
-    'fcm': {
-      'cli': '命令行',
-      'live': '在线',
-      'loading': '正在加载 FCM 数据…',
-      'noData': '无 FCM 数据。',
-      'noModels': '未找到模型',
-      'offline': '离线',
-      'startHint': '使用以下命令启动 FCM 守护进程：',
-      'title': '⚡ FCM 实时排名',
-      'unreachable': 'FCM 无法访问'
-    },
     'footer': {
       'contact': '联系方式与 Bug 反馈：',
       'untested': '未经测试',
-      'versionLabel': 'Syx-Bridge v0.25.0-alpha · 适配 V71 · NVIDIA NIM + FCM Live ·'
+      'versionLabel': 'Syx-Bridge v0.25.0-alpha · 适配 V71 · NVIDIA NIM ·'
     },
     'header': {
       'brandByline': 'by Vannon',
@@ -67,8 +56,6 @@
       'versionBtn': 'v0.25.0-alpha'
     },
     'health': {
-      'fcmActive': 'FCM 守护进程已激活 (localhost:19280)',
-      'fcmOffline': 'FCM 守护进程离线',
       'idle': '空闲',
       'ready': '就绪',
       'running': '运行中'
@@ -119,7 +106,6 @@
     },
     'providerDescs': {
       'custom_api': '自定义 API — 任何 OpenAI 兼容端点（LM Studio、vLLM、Oobabooga 等）。',
-      'fcm': 'FCM (free-coding-models) — 免费 AI API 实时排名。',
       'gemini': 'Google Gemini — 文本识别与翻译。触发 429 时受到速率限制。',
       'groq': 'Groq Cloud — 配合 Llama 模型进行快速推理。注册账户即可免费使用。',
       'nvidia': 'NVIDIA NIM — NeMo 与 Nemotron 模型。从 build.nvidia.com 获取 nvapi 密钥。',
@@ -185,7 +171,6 @@
       'currentNative': '当前：原生模式（直接覆写）',
       'currentPatch': '当前：补丁模式（⚠️ 实验性功能）',
       'deactivatedStandard': '⛔ 已停用（默认）',
-      'fcmProxyHint': '⚡ FCM 代理模式：翻译通过本地 FCM 守护进程 (localhost:19280/v1) 运行。无需 API 密钥 — 守护进程自动切换至最佳免费模型。',
       'liveConfig': '实时配置',
       'loadError': '加载错误',
       'loadModels': '正在加载模型…',

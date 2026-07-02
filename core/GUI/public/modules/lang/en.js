@@ -40,21 +40,10 @@
       'title': 'Database Browser',
       'translationCol': 'Translation'
     },
-    'fcm': {
-      'cli': 'CLI',
-      'live': 'LIVE',
-      'loading': 'Loading FCM data...',
-      'noData': 'No FCM data available.',
-      'noModels': 'No models found',
-      'offline': 'OFFLINE',
-      'startHint': 'Start the FCM daemon with:',
-      'title': '⚡ FCM Live Rankings',
-      'unreachable': 'FCM unreachable'
-    },
     'footer': {
       'contact': 'Contact & Bug Reports:',
       'untested': 'Untested',
-      'versionLabel': 'Syx-Bridge v0.25.0-alpha · V71 Ready · NVIDIA NIM + FCM Live ·'
+      'versionLabel': 'Syx-Bridge v0.25.0-alpha · V71 Ready · NVIDIA NIM ·'
     },
     'header': {
       'brandByline': 'by Vannon',
@@ -67,8 +56,6 @@
       'versionBtn': 'v0.25.0-alpha'
     },
     'health': {
-      'fcmActive': 'FCM Daemon active (localhost:19280)',
-      'fcmOffline': 'FCM Daemon offline',
       'idle': 'Idle',
       'ready': 'READY',
       'running': 'Running'
@@ -119,7 +106,6 @@
     },
     'providerDescs': {
       'custom_api': 'Custom API — Any OpenAI-compatible endpoint (LM Studio, vLLM, Oobabooga, etc.).',
-      'fcm': 'FCM (free-coding-models) — Live rankings of free AI APIs.',
       'gemini': 'Google Gemini — text recognition & translation. Rate-limited at 429.',
       'groq': 'Groq Cloud — fast inference with Llama models. Free with account.',
       'nvidia': 'NVIDIA NIM — NeMo & Nemotron models. nvapi key from build.nvidia.com.',
@@ -185,7 +171,6 @@
       'currentNative': 'Current: NATIVE MODE (Inplace)',
       'currentPatch': 'Current: PATCH MODE (⚠️ EXPERIMENTAL)',
       'deactivatedStandard': '⛔ DISABLED (Default)',
-      'fcmProxyHint': '⚡ FCM Proxy Mode: Translations run through the local FCM daemon (localhost:19280/v1). No API key needed — the daemon auto-routes to the best free models.',
       'liveConfig': 'Live Config',
       'loadError': 'Load error',
       'loadModels': 'Loading models...',
