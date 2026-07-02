@@ -956,3 +956,14 @@ jest.config.js testMatch von 1/14 auf 14/14 Testdateien erweitert. Neue Patterns
 **Erzähler:** Flux | **Stimme:** Denkt laut, springt zwischen Gedanken. 'Also erstmal — ne Moment — eigentlich — ja genau so.' Halbfertige Saetze, Einschube, Ellipsen. Raw, ungefilterter Brain-Dump statt strukturierter Doku.
 **Perspektive:** Monolog — nur Fluxs Stimme.
 ROADMAP.md und PLAN.md auf aktuellen Stand gebracht. ROADMAP.md Referenz von AGENTS.md 13 auf ARCHITECTURE.md korrigiert. PLAN.md DONE-INDEX um drei Eintraege erweitert: DOKU-MODULAR (AGENTS-Monolith in 6 Root-Dateien), DOKU-CLEANUP (Archive-Cleanup mit PLOT_LORE-Verschiebung und Redirect-Stubs), JEST-MATCH (jest.config.js testMatch 1/14 auf 14/14). CI-2 Status aktualisiert.
+
+### [2026-07-02 19:26:50] [p165] [NARRATOR:Devin] [COMPOSITE:c160j73n6a4p141]
+**Erzähler:** Devin | **Stimme:** Technisches Review-Dokument. Erkennt Patterns über Sessions hinweg. Vergleicht mit früheren Commits als Präzedenzfälle. Spricht in Architektur-Metaphern (Schichten, Nähte, Brüche). Prognostiziert nächste Probleme.
+**Perspektive:** Monolog — nur Devins Stimme.
+Zwei Zombie-Eintraege im KNOWN_BUGS_REPORT.md und zwei Geister-Keys in .env.example bereinigt.
+
+BU-019 war als "TEILWEISE BEHOBEN" gelistet, aber der consecutiveGrammarFailuresRef wurde komplett aus dem DI-System entfernt (translation-runtime.js:64, translation-phases.js:54). BU-025 war als "OFFEN (P2)" gelistet, aber der bidirektionale Vendor-Sync ist seit v0.25 implementiert (vendor-sync.js, vendor-utils.js, release.js) und in PLAN.md + ROADMAP.md als erledigt markiert. Der KNOWN_BUGS_REPORT stand im Widerspruch zu drei anderen SSOT-Dokumenten und zum Code selbst.
+
+.env.example enthielt FCM_API_KEY und PLAYER2_API_KEY/PLAYER2_ENABLED — zwei Provider die in v0.24 (FCM) und v0.25 (Player2) aus dem Code entfernt wurden. Die Keys sind entfernt.
+
+Symptom eines strukturellen Problems: Doku vs Code wird nicht automatisch abgeglichen. KNOWN_BUGS_REPORT, PLAN.md, ROADMAP.md und der echte Code können divergieren ohne dass ein Check- oder Commit-Hook warnt.

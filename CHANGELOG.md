@@ -1,5 +1,9 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-02 19:26:50] Zombie-Bugs + Geister-Keys bereinigt: BU-019 und BU-025 im Code laengst resolved, FCM+Player2 Keys aus .env.example entfernt
+**Narrator:** Devin | **Model:** deepseek-v4-pro | **Composite:** `c160j73n6a4p141`
+- 3 Datei(en) geändert.
+
 ### [2026-07-02 19:23:22] ROADMAP.md + PLAN.md aktualisiert: AGENTS-Ref korrigiert, Doku-Modularisierung und Archive-Cleanup in DONE-INDEX, Jest testMatch Status
 **Narrator:** Flux | **Model:** deepseek-v4-pro | **Composite:** `c159j85n13a5p102`
 - 3 Datei(en) geändert.

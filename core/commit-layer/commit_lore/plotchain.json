@@ -12305,5 +12305,127 @@
       "5fed355: Devin sagt: Archive-Cleanup: PLOT_LORE nach commit-layer,…",
       "f849950: Ghost verzeichnet: Doku-Widersprüche behoben: AGENTS.md…"
     ]
+  },
+  {
+    "p_id": "p165",
+    "id": "plot-2026-07-02T19:26:50",
+    "timestamp": "2026-07-02 19:26:50",
+    "summary": "Zombie-Bugs + Geister-Keys bereinigt: BU-019 und BU-025 im Code laengst resolved, FCM+Player2 Keys aus .env.example entfernt",
+    "narrator": "Devin",
+    "model_id": "deepseek-v4-pro",
+    "composite": "c160j73n6a4p141",
+    "ref_to": "plot-2026-07-02T19:23:22",
+    "prev_narrator": "Flux",
+    "data_changes": [
+      {
+        "file": ".env.example",
+        "insertions": 0,
+        "deletions": 3
+      },
+      {
+        "file": "CHANGELOG.md",
+        "insertions": 4,
+        "deletions": 0
+      },
+      {
+        "file": "core/.body_text.txt",
+        "insertions": 7,
+        "deletions": 1
+      },
+      {
+        "file": "core/archive/docs/KNOWN_BUGS_REPORT.md",
+        "insertions": 5,
+        "deletions": 12
+      }
+    ],
+    "recent_commits": [
+      {
+        "hash": "d41441a",
+        "subject": "Flux — also — ROADMAP.md + PLAN.md aktualisiert: AGENTS-Ref…",
+        "date": "2026-07-02 21:23:24 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "PLAN.md",
+          "ROADMAP.md",
+          "core/.body_text.txt",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "ea18206",
+        "subject": "Ghost verzeichnet: jest.config.js testMatch erweitert: von 1/14 auf…",
+        "date": "2026-07-02 21:18:33 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/jest.config.js"
+        ]
+      },
+      {
+        "hash": "ae96ee9",
+        "subject": "Null: INDEX.md LOC-Angaben gegen tatsächliche…",
+        "date": "2026-07-02 21:13:22 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "INDEX.md",
+          "core/.body_text.txt",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "e645212",
+        "subject": "Spark entdeckt: jest.config.js Kommentar korrigiert: Migration zu…",
+        "date": "2026-07-02 21:10:32 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/jest.config.js"
+        ]
+      },
+      {
+        "hash": "5fed355",
+        "subject": "Devin sagt: Archive-Cleanup: PLOT_LORE nach commit-layer,…",
+        "date": "2026-07-02 21:07:31 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "ARCHITECTURE.md",
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/archive/docs/AGENTS.md",
+          "core/archive/docs/KNOWN_BUGS_REPORT.md",
+          "core/archive/docs/LIVE_INDEX.md",
+          "core/archive/docs/MASTER_DOC.md",
+          "core/archive/docs/PLOT_LORE.md",
+          "core/archive/docs/TREE.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/annotate_plot_lore.js",
+          "core/commit-layer/commit_lore/build_pool.js",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/commit-layer/commit_lore/utils.js"
+        ]
+      }
+    ],
+    "causal_chain_summary": [
+      "d41441a: Flux — also — ROADMAP.md + PLAN.md aktualisiert: AGENTS-Ref…",
+      "ea18206: Ghost verzeichnet: jest.config.js testMatch erweitert: von 1/14 auf…",
+      "ae96ee9: Null: INDEX.md LOC-Angaben gegen tatsächliche…",
+      "e645212: Spark entdeckt: jest.config.js Kommentar korrigiert: Migration zu…",
+      "5fed355: Devin sagt: Archive-Cleanup: PLOT_LORE nach commit-layer,…"
+    ]
   }
 ]
