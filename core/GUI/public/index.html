@@ -13,46 +13,51 @@
            DESIGN TOKENS
         ═══════════════════════════════════════════════════════════ */
         :root {
-            /* Aurora Design System — warmer, deeper, more alive */
-            --bg:           #0c0d12;
-            --surface:      #13141b;
-            --surface-2:    #1a1b24;
-            --surface-3:    #22232e;
-            --border:       rgba(255,255,255,0.07);
-            --border-hi:    rgba(255,255,255,0.14);
-            --text:         #e8e8f0;
-            --muted:        #6e7191;
-            --accent:       #e09b3d;
-            --accent-dim:   rgba(224,155,61,0.12);
-            --accent-glow:  rgba(224,155,61,0.28);
-            --accent2:      #6c8cff;
-            --accent2-dim:  rgba(108,140,255,0.10);
-            --accent2-glow: rgba(108,140,255,0.22);
-            --text-label:   #a0a4c0;
-            --success:      #34d399;
-            --success-dim:  rgba(52,211,153,0.10);
-            --danger:       #f87171;
-            --danger-dim:   rgba(248,113,113,0.10);
-            --warning:      #fbbf24;
-            --warning-dim:  rgba(251,191,36,0.10);
-            --text-hi:      #f4f4fb;
-            --surface-raised: #171821;
-            --blue:         #6c8cff;
-            --blue-dim:     rgba(108,140,255,0.10);
+            /* SyxBridge Neon Design System — high contrast, alive */
+            --bg:           #08090f;
+            --surface:      #0f1018;
+            --surface-2:    #151620;
+            --surface-3:    #1c1d2a;
+            --border:       rgba(255,255,255,0.08);
+            --border-hi:    rgba(255,255,255,0.18);
+            --text:         #e8e8f4;
+            --muted:        #686888;
+            --accent:       #ff9f1a;
+            --accent-dim:   rgba(255,159,26,0.14);
+            --accent-glow:  rgba(255,159,26,0.35);
+            --accent2:      #7c6eff;
+            --accent2-dim:  rgba(124,110,255,0.12);
+            --accent2-glow: rgba(124,110,255,0.28);
+            --text-label:   #9898c0;
+            --success:      #00f5a0;
+            --success-dim:  rgba(0,245,160,0.11);
+            --danger:       #ff4757;
+            --danger-dim:   rgba(255,71,87,0.12);
+            --warning:      #ffd32a;
+            --warning-dim:  rgba(255,211,42,0.12);
+            --text-hi:      #f8f8ff;
+            --surface-raised: #12131e;
+            --blue:         #7c6eff;
+            --blue-dim:     rgba(124,110,255,0.12);
+            /* Game lane colors */
+            --game-pink:    #ff4da6;
+            --game-purple:  #c471f5;
+            --game-cyan:    #12cde8;
+            --game-yellow:  #ffd32a;
             --font:         'Inter', sans-serif;
             --mono:         'JetBrains Mono', monospace;
             --radius:       10px;
             --radius-lg:    14px;
             --sidebar-w:    260px;
             --insight-w:    300px;
-            --header-h:     52px;
+            --header-h:     56px;
             --footer-h:     36px;
-            --shadow-sm:    0 1px 3px rgba(0,0,0,0.3), 0 1px 2px rgba(0,0,0,0.2);
-            --shadow-md:    0 4px 12px rgba(0,0,0,0.4), 0 2px 4px rgba(0,0,0,0.2);
-            --shadow-lg:    0 12px 40px rgba(0,0,0,0.5), 0 4px 12px rgba(0,0,0,0.3);
-            --shadow-glow:  0 0 20px var(--accent-dim);
-            --glass-bg:     rgba(19,20,27,0.85);
-            --glass-border: rgba(255,255,255,0.08);
+            --shadow-sm:    0 1px 3px rgba(0,0,0,0.4), 0 1px 2px rgba(0,0,0,0.3);
+            --shadow-md:    0 4px 16px rgba(0,0,0,0.5), 0 2px 4px rgba(0,0,0,0.3);
+            --shadow-lg:    0 16px 48px rgba(0,0,0,0.6), 0 4px 16px rgba(0,0,0,0.4);
+            --shadow-glow:  0 0 24px var(--accent-dim);
+            --glass-bg:     rgba(15,16,24,0.88);
+            --glass-border: rgba(255,255,255,0.09);
         }
 
         /* ═══════════════════════════════════════════════════════════
@@ -60,12 +65,12 @@
         ═══════════════════════════════════════════════════════════ */
         #brand-bar {
             height: 3px;
-            background: linear-gradient(90deg, var(--accent), var(--accent2), var(--success), var(--accent));
-            background-size: 300% 100%;
-            animation: brand-shift 6s ease infinite;
+            background: linear-gradient(90deg, var(--accent), var(--game-purple), var(--game-cyan), var(--success), var(--accent));
+            background-size: 400% 100%;
+            animation: brand-shift 4s ease infinite;
             flex-shrink: 0;
             z-index: 300;
-            box-shadow: 0 0 12px rgba(224,155,61,0.3);
+            box-shadow: 0 0 16px rgba(255,159,26,0.5);
         }
         @keyframes brand-shift {
             0%,100% { background-position: 0% 50%; }
@@ -189,22 +194,37 @@
         .tab-pill {
             background: transparent;
             border: 1px solid transparent;
+            border-bottom: 2px solid transparent;
             color: var(--muted);
-            padding: 6px 16px;
-            border-radius: 20px;
-            font-size: 0.75rem;
+            padding: 6px 18px;
+            border-radius: 8px 8px 0 0;
+            font-size: 0.76rem;
             font-weight: 500;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: all 0.18s ease;
             white-space: nowrap;
+            position: relative;
         }
-        .tab-pill:hover { color: var(--text); background: rgba(255,255,255,0.05); }
+        .tab-pill:hover { color: var(--text-hi); background: rgba(255,255,255,0.04); border-color: var(--border); border-bottom-color: transparent; }
         .tab-pill.active {
-            background: linear-gradient(135deg, rgba(224,155,61,0.15), rgba(108,140,255,0.08));
-            border-color: var(--accent-glow);
-            color: var(--text-hi);
-            font-weight: 600;
-            box-shadow: 0 0 8px rgba(224,155,61,0.15);
+            background: rgba(255,159,26,0.08);
+            border-color: var(--border-hi);
+            border-bottom: 2px solid var(--accent);
+            color: var(--accent);
+            font-weight: 700;
+            box-shadow: 0 2px 12px rgba(255,159,26,0.18), inset 0 1px 0 rgba(255,159,26,0.1);
+        }
+        /* Game tab pulse dot */
+        #tab-btn-game::after {
+            content: '';
+            display: inline-block;
+            width: 6px; height: 6px;
+            background: var(--game-pink);
+            border-radius: 50%;
+            margin-left: 5px;
+            vertical-align: middle;
+            animation: pulse-dot 2s ease-in-out infinite;
+            box-shadow: 0 0 6px var(--game-pink);
         }
         .header-right {
             display: flex;
@@ -220,12 +240,32 @@
             font-size: 0.72rem;
             font-weight: 500;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: all 0.18s ease;
             white-space: nowrap;
         }
-        .hdr-btn:hover { border-color: var(--border-hi); color: var(--text); background: rgba(255,255,255,0.04); }
+        .hdr-btn:hover { border-color: var(--border-hi); color: var(--text-hi); background: rgba(255,255,255,0.05); }
         .hdr-btn.accent { border-color: var(--accent-glow); color: var(--accent); background: var(--accent-dim); }
-        .hdr-btn.accent:hover { background: rgba(224,155,61,0.18); }
+        .hdr-btn.accent:hover { background: rgba(255,159,26,0.2); }
+
+        /* Header primary SYNC CTA */
+        #hdr-sync-btn {
+            background: linear-gradient(135deg, #00c97a 0%, #00a865 100%);
+            border: none;
+            color: #001a0d;
+            padding: 7px 18px;
+            border-radius: 8px;
+            font-size: 0.78rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            white-space: nowrap;
+            box-shadow: 0 2px 16px rgba(0,201,122,0.35);
+            letter-spacing: 0.3px;
+        }
+        #hdr-sync-btn:hover { filter: brightness(1.12); transform: translateY(-1px); box-shadow: 0 6px 22px rgba(0,201,122,0.5); }
+        #hdr-sync-btn:active { transform: none; }
+        #hdr-sync-btn.stop-mode { background: linear-gradient(135deg, #ff4757 0%, #c0392b 100%); color: #1a0000; box-shadow: 0 2px 16px rgba(255,71,87,0.35); }
+        #hdr-sync-btn.stop-mode:hover { box-shadow: 0 6px 22px rgba(255,71,87,0.5); }
 
         /* Version pill */
         .version-highlight-btn {
@@ -461,48 +501,44 @@
             flex-shrink: 0;
         }
         .metric-hero-card {
-            padding: 18px 22px;
-            border-right: 1px solid var(--border-hi);
+            padding: 16px 20px;
+            border-right: 1px solid var(--border);
             background: var(--surface-raised);
             display: flex;
             flex-direction: column;
             gap: 4px;
-            transition: all 0.25s ease;
+            transition: all 0.22s ease;
             position: relative;
-        }
-        .metric-hero-card::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; right: 0;
-            height: 2px;
-            background: linear-gradient(90deg, transparent, var(--accent), transparent);
-            opacity: 0;
-            transition: opacity 0.3s;
+            border-left: 3px solid transparent;
         }
         .metric-hero-card:last-child { border-right: none; }
-        .metric-hero-card:hover { background: rgba(255,255,255,0.02); }
-        .metric-hero-card:hover::before { opacity: 0.5; }
+        .metric-hero-card:hover { background: rgba(255,255,255,0.025); }
+        /* Color-coded left stripe per card type */
+        .metric-hero-card.card-accent  { border-left-color: var(--accent); }
+        .metric-hero-card.card-success { border-left-color: var(--success); }
+        .metric-hero-card.card-danger  { border-left-color: var(--danger); }
+        .metric-hero-card.card-blue    { border-left-color: var(--accent2); }
         .metric-hero-val {
-            font-size: 2rem;
-            font-weight: 700;
+            font-size: 2.1rem;
+            font-weight: 800;
             color: var(--text-hi);
             font-family: var(--mono);
-            letter-spacing: -0.5px;
+            letter-spacing: -1px;
             line-height: 1;
         }
-        .metric-hero-val.accent  { color: var(--accent); }
-        .metric-hero-val.success { color: var(--success); }
-        .metric-hero-val.danger  { color: var(--danger); }
+        .metric-hero-val.accent  { color: var(--accent); text-shadow: 0 0 12px rgba(255,159,26,0.4); }
+        .metric-hero-val.success { color: var(--success); text-shadow: 0 0 12px rgba(0,245,160,0.4); }
+        .metric-hero-val.danger  { color: var(--danger); text-shadow: 0 0 12px rgba(255,71,87,0.4); }
         .metric-hero-label {
-            font-size: 0.62rem;
-            font-weight: 600;
+            font-size: 0.6rem;
+            font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 1.2px;
             color: var(--muted);
-            margin-top: 4px;
+            margin-top: 6px;
         }
         .metric-hero-sub {
-            font-size: 0.65rem;
+            font-size: 0.63rem;
             color: var(--muted);
             font-family: var(--mono);
         }
@@ -517,7 +553,7 @@
         }
 
         .dash-panel {
-            border-right: 1px solid var(--border-hi);
+            border-right: 1px solid var(--border);
             background: var(--surface-raised);
             position: relative;
             display: flex;
@@ -527,19 +563,20 @@
         .dash-panel:last-child { border-right: none; }
 
         .dash-panel-header {
-            padding: 12px 16px;
+            padding: 10px 16px;
             border-bottom: 1px solid var(--border);
             display: flex;
             align-items: center;
             justify-content: space-between;
             flex-shrink: 0;
+            background: rgba(255,255,255,0.015);
         }
         .dash-panel-title {
-            font-size: 0.68rem;
-            font-weight: 700;
+            font-size: 0.65rem;
+            font-weight: 800;
             text-transform: uppercase;
-            letter-spacing: 0.8px;
-            color: var(--text-hi);
+            letter-spacing: 1px;
+            color: var(--accent);
             display: flex;
             align-items: center;
             gap: 6px;
@@ -1200,11 +1237,11 @@
         }
 
         /* ═══════════════════════════════════════════════════════════
-           MINIGAME TAB
+           MINIGAME TAB — Fully Integrated
         ═══════════════════════════════════════════════════════════ */
         #minigame-view-container {
             flex-direction: column;
-            background: var(--bg);
+            background: #050509;
             position: relative;
             overflow: hidden;
         }
@@ -1214,10 +1251,11 @@
             height: 100%;
             cursor: crosshair;
         }
+        /* ─ HUD ─ */
         .game-hud {
             position: absolute;
-            top: 16px;
-            left: 16px;
+            top: 14px;
+            left: 14px;
             display: flex;
             flex-direction: column;
             gap: 8px;
@@ -1225,52 +1263,57 @@
             pointer-events: none;
         }
         .game-hud-card {
-            background: var(--glass-bg);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid var(--glass-border);
+            background: rgba(8,9,20,0.88);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255,255,255,0.1);
             border-radius: var(--radius);
-            padding: 12px 16px;
-            min-width: 160px;
+            padding: 10px 14px;
+            min-width: 148px;
             pointer-events: auto;
         }
         .game-hud-score {
-            font-size: 2.2rem;
-            font-weight: 700;
+            font-size: 2.6rem;
+            font-weight: 800;
             font-family: var(--mono);
-            color: #fbbf24;
+            color: var(--game-yellow);
             line-height: 1;
-            letter-spacing: -1px;
+            letter-spacing: -2px;
+            text-shadow: 0 0 20px rgba(255,211,42,0.6);
         }
         .game-hud-label {
-            font-size: 0.55rem;
-            font-weight: 700;
+            font-size: 0.52rem;
+            font-weight: 800;
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 1.5px;
             color: var(--muted);
-            margin-top: 2px;
+            margin-top: 3px;
         }
         .game-hud-stat {
             display: flex;
             justify-content: space-between;
             align-items: center;
             font-size: 0.72rem;
-            padding: 2px 0;
+            padding: 3px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.04);
         }
+        .game-hud-stat:last-child { border-bottom: none; }
         .game-hud-stat .stat-k { color: var(--muted); }
-        .game-hud-stat .stat-v { font-family: var(--mono); font-weight: 600; color: var(--text); }
+        .game-hud-stat .stat-v { font-family: var(--mono); font-weight: 700; color: var(--text-hi); }
+        /* ─ Controls top-right ─ */
         .game-controls {
             position: absolute;
-            top: 16px;
-            right: 16px;
+            top: 14px;
+            right: 14px;
             display: flex;
             flex-direction: column;
             gap: 8px;
             z-index: 20;
         }
+        /* ─ Lane Key Labels — always visible during game ─ */
         .game-lane-label {
             position: absolute;
-            bottom: 60px;
+            bottom: 48px;
             display: flex;
             justify-content: center;
             gap: 0;
@@ -1282,15 +1325,21 @@
             width: 25%;
             text-align: center;
             font-family: var(--mono);
-            font-size: 1.2rem;
-            font-weight: 700;
-            color: rgba(255,255,255,0.15);
-            transition: color 0.1s, text-shadow 0.1s;
+            font-size: 1.6rem;
+            font-weight: 800;
+            opacity: 0.28;
+            transition: opacity 0.1s, text-shadow 0.1s, transform 0.08s;
         }
+        #lane-key-d { color: var(--game-pink); }
+        #lane-key-f { color: var(--game-purple); }
+        #lane-key-j { color: var(--game-cyan); }
+        #lane-key-k { color: var(--game-yellow); }
         .game-lane-key.flash {
-            color: rgba(255,255,255,0.8);
-            text-shadow: 0 0 12px currentColor;
+            opacity: 1;
+            text-shadow: 0 0 20px currentColor;
+            transform: scale(1.15);
         }
+        /* ─ Start Overlay — Premium Game Screen ─ */
         .game-start-overlay {
             position: absolute;
             inset: 0;
@@ -1298,37 +1347,64 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 16px;
+            gap: 20px;
             z-index: 25;
-            background: rgba(12,13,18,0.85);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
+            background: rgba(5,5,9,0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
         }
         .game-start-overlay h2 {
-            font-size: 1.4rem;
-            font-weight: 700;
-            color: var(--accent);
-            letter-spacing: 0.5px;
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--game-yellow);
+            letter-spacing: 1px;
+            text-shadow: 0 0 30px rgba(255,211,42,0.7), 0 0 60px rgba(255,211,42,0.3);
+            text-transform: uppercase;
         }
-        .game-start-overlay .game-keys-hint {
-            font-family: var(--mono);
-            font-size: 0.85rem;
-            color: var(--text);
+        .game-start-overlay .game-subtitle {
+            font-size: 0.8rem;
+            color: var(--muted);
+            max-width: 380px;
+            text-align: center;
+            line-height: 1.6;
+        }
+        /* Neon key cards for game start overlay */
+        .game-key-cards {
             display: flex;
-            gap: 12px;
-            margin: 8px 0;
+            gap: 16px;
+            margin: 4px 0;
         }
-        .game-keys-hint span {
-            display: inline-flex;
+        .game-key-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+        .game-key-box {
+            width: 62px;
+            height: 62px;
+            border-radius: 10px;
+            display: flex;
             align-items: center;
             justify-content: center;
-            width: 36px;
-            height: 36px;
-            border: 1px solid var(--border-hi);
-            border-radius: 6px;
-            background: var(--surface-3);
-            font-weight: 700;
+            font-family: var(--mono);
+            font-size: 1.6rem;
+            font-weight: 900;
+            transition: transform 0.1s;
+            border: 2px solid;
         }
+        .game-key-box.key-d { background: rgba(255,77,166,0.15); border-color: var(--game-pink); color: var(--game-pink); box-shadow: 0 0 20px rgba(255,77,166,0.3); }
+        .game-key-box.key-f { background: rgba(196,113,245,0.15); border-color: var(--game-purple); color: var(--game-purple); box-shadow: 0 0 20px rgba(196,113,245,0.3); }
+        .game-key-box.key-j { background: rgba(18,205,232,0.15); border-color: var(--game-cyan); color: var(--game-cyan); box-shadow: 0 0 20px rgba(18,205,232,0.3); }
+        .game-key-box.key-k { background: rgba(255,211,42,0.15); border-color: var(--game-yellow); color: var(--game-yellow); box-shadow: 0 0 20px rgba(255,211,42,0.3); }
+        .game-key-hint {
+            font-size: 0.55rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--muted);
+        }
+        /* ─ End Overlay ─ */
         .game-end-overlay {
             position: absolute;
             inset: 0;
@@ -1336,32 +1412,38 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 12px;
+            gap: 14px;
             z-index: 25;
-            background: rgba(12,13,18,0.9);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
+            background: rgba(5,5,9,0.94);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
         }
         .game-end-score {
-            font-size: 3rem;
-            font-weight: 700;
+            font-size: 4rem;
+            font-weight: 900;
             font-family: var(--mono);
-            color: #fbbf24;
+            color: var(--game-yellow);
             line-height: 1;
+            text-shadow: 0 0 40px rgba(255,211,42,0.7);
+            letter-spacing: -2px;
         }
         .game-end-label {
-            font-size: 0.65rem;
-            font-weight: 700;
+            font-size: 0.62rem;
+            font-weight: 800;
             text-transform: uppercase;
-            letter-spacing: 1.5px;
+            letter-spacing: 2px;
             color: var(--muted);
         }
         .game-end-stats {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 6px 24px;
-            font-size: 0.75rem;
+            gap: 8px 32px;
+            font-size: 0.78rem;
             margin: 8px 0;
+            background: rgba(255,255,255,0.03);
+            padding: 12px 24px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
         }
         .game-end-actions {
             display: flex;
@@ -1466,9 +1548,9 @@
 <header id="app-header">
     <!-- Brand -->
     <div class="brand">
-        <div class="brand-logo">🎮</div>
+        <div class="brand-logo" style="background:linear-gradient(135deg,var(--accent),var(--game-purple));box-shadow:0 0 18px rgba(255,159,26,0.5);">🎮</div>
         <div>
-            <div class="brand-name">SyxBridge</div>
+            <div class="brand-name" style="font-size:1rem;letter-spacing:0.5px;">SyxBridge</div>
             <div class="brand-byline">AI Mod Translator · by Vannon</div>
         </div>
     </div>
@@ -1483,6 +1565,8 @@
 
     <!-- Right Controls -->
     <div class="header-right">
+        <!-- PRIMARY CTA — always visible -->
+        <button id="hdr-sync-btn" onclick="triggerAction('sync')" title="Übersetzungs-Pipeline starten">▶ SYNC</button>
         <select id="ui-lang-select" onchange="onUiLangChange(this.value)" title="Dashboard-Sprache wechseln">
             <option value="German">🇩🇪 DE</option>
             <option value="English">🇬🇧 EN</option>
@@ -1500,12 +1584,11 @@
             <option value="Dutch">🇳🇱 NL</option>
             <option value="Swedish">🇸🇪 SV</option>
         </select>
-        <button id="insight-toggle-btn" class="hdr-btn" onclick="toggleInsightPanel()" title="Insight Panel umschalten">📊 Insight</button>
         <button class="version-highlight-btn" onclick="openVersionHighlights()" title="Was ist neu">
             <span class="new-dot"></span>
             <span id="version-btn-text" data-i18n="header.versionBtn">v0.25.0-alpha</span>
         </button>
-        <button id="settings-toggle-btn" class="hdr-btn accent" onclick="toggleSettings()" title="API & Settings">
+        <button id="settings-toggle-btn" class="hdr-btn accent" onclick="toggleSettings()" title="API &amp; Settings">
             ⚙️ Settings
         </button>
         <button id="sound-toggle-btn" class="hdr-btn" onclick="toggleSound()" title="Sound an/aus">🔇</button>
@@ -1745,71 +1828,83 @@
         </div>
 
         <!-- ════════════════════════════════════════
-             GAME TAB
+             GAME TAB — Fully Integrated
         ════════════════════════════════════════ -->
         <div id="minigame-view-container" class="tab-pane" style="flex-direction:column;position:relative;">
             <canvas id="minigame-full-canvas"></canvas>
 
             <!-- HUD (top-left) -->
             <div class="game-hud" id="game-hud">
-                <div class="game-hud-card">
+                <div class="game-hud-card" style="border-left:3px solid var(--game-yellow);">
                     <div class="game-hud-score" id="game-score-val">0</div>
                     <div class="game-hud-label">Score</div>
                 </div>
                 <div class="game-hud-card" style="min-width:auto;">
-                    <div class="game-hud-stat"><span class="stat-k">Hits</span><span class="stat-v txt-success" id="game-hits">0</span></div>
-                    <div class="game-hud-stat"><span class="stat-k">Misses</span><span class="stat-v txt-danger" id="game-misses">0</span></div>
+                    <div class="game-hud-stat"><span class="stat-k">Hits</span><span class="stat-v" style="color:var(--success);text-shadow:0 0 8px rgba(0,245,160,0.5);" id="game-hits">0</span></div>
+                    <div class="game-hud-stat"><span class="stat-k">Misses</span><span class="stat-v" style="color:var(--danger);" id="game-misses">0</span></div>
                     <div class="game-hud-stat"><span class="stat-k">Accuracy</span><span class="stat-v" id="game-accuracy">—</span></div>
-                    <div class="game-hud-stat"><span class="stat-k">Multi</span><span class="stat-v txt-accent" id="game-multi">x1</span></div>
+                    <div class="game-hud-stat"><span class="stat-k">Multi</span><span class="stat-v" style="color:var(--game-cyan);" id="game-multi">x1</span></div>
                 </div>
             </div>
 
             <!-- Controls (top-right) -->
             <div class="game-controls" id="game-controls">
-                <button class="btn-secondary accent" id="game-start-btn" onclick="startGamePractice()" style="width:auto;padding:8px 16px;">▶ Start Practice</button>
+                <button class="btn-primary" id="game-start-btn" onclick="startGamePractice()" style="width:auto;padding:9px 20px;font-size:0.8rem;">▶ Start Practice</button>
                 <button class="hdr-btn" id="game-sound-btn" onclick="toggleGameSound()" title="Sound an/aus">🔊</button>
             </div>
 
-            <!-- Lane key labels -->
-            <div class="game-lane-label" id="game-lane-labels" style="display:none;">
+            <!-- Lane key labels — always present, shown during game -->
+            <div class="game-lane-label" id="game-lane-labels">
                 <div class="game-lane-key" id="lane-key-d">D</div>
                 <div class="game-lane-key" id="lane-key-f">F</div>
                 <div class="game-lane-key" id="lane-key-j">J</div>
                 <div class="game-lane-key" id="lane-key-k">K</div>
             </div>
 
-            <!-- Start overlay -->
+            <!-- Start overlay — Premium Game Screen -->
             <div class="game-start-overlay" id="game-start-overlay">
-                <h2>🎮 Pipeline Rhythm Game</h2>
-                <p style="font-size:0.78rem;color:var(--muted);max-width:360px;text-align:center;line-height:1.5;">
-                    Notes fallen — hit them at the line!<br>
-                    During translation runs, difficulty scales automatically.
+                <h2>🎮 Pipeline Rhythm</h2>
+                <p class="game-subtitle">
+                    Notes fallen in 4 Lanes — triff sie genau an der Linie!<br>
+                    <span style="font-size:0.72rem;color:rgba(255,255,255,0.3);">During translation runs, difficulty scales automatically.</span>
                 </p>
-                <div class="game-keys-hint">
-                    <span style="color:#ff6b9d;">D</span>
-                    <span style="color:#c084fc;">F</span>
-                    <span style="color:#67e8f9;">J</span>
-                    <span style="color:#fbbf24;">K</span>
+                <!-- Neon key cards -->
+                <div class="game-key-cards">
+                    <div class="game-key-card">
+                        <div class="game-key-box key-d">D</div>
+                        <div class="game-key-hint" style="color:var(--game-pink);">Lane 1</div>
+                    </div>
+                    <div class="game-key-card">
+                        <div class="game-key-box key-f">F</div>
+                        <div class="game-key-hint" style="color:var(--game-purple);">Lane 2</div>
+                    </div>
+                    <div class="game-key-card">
+                        <div class="game-key-box key-j">J</div>
+                        <div class="game-key-hint" style="color:var(--game-cyan);">Lane 3</div>
+                    </div>
+                    <div class="game-key-card">
+                        <div class="game-key-box key-k">K</div>
+                        <div class="game-key-hint" style="color:var(--game-yellow);">Lane 4</div>
+                    </div>
                 </div>
-                <p style="font-size:0.65rem;color:var(--muted);">Hit D / F / J / K when notes cross the line</p>
-                <button class="btn-primary" onclick="startGamePractice()" style="width:auto;padding:10px 28px;margin-top:4px;">▶ Start Practice</button>
-                <p style="font-size:0.58rem;color:var(--muted);margin-top:4px;">Or start a translation run — the game activates automatically!</p>
+                <button class="btn-primary" onclick="startGamePractice()" style="width:auto;padding:12px 36px;font-size:0.9rem;font-weight:800;margin-top:4px;box-shadow:0 4px 24px rgba(0,201,122,0.5);">▶ START PRACTICE</button>
+                <p style="font-size:0.6rem;color:var(--muted);margin-top:2px;">Or start a translation run — game activates automatically!</p>
             </div>
 
-            <!-- End overlay (hidden by default) -->
+            <!-- End overlay -->
             <div class="game-end-overlay" id="game-end-overlay" style="display:none;">
                 <div class="game-end-label">FINAL SCORE</div>
                 <div class="game-end-score" id="game-end-score">0</div>
                 <div class="game-end-stats">
-                    <span class="txt-muted">Hits:</span><span class="txt-success" id="game-end-hits">0</span>
-                    <span class="txt-muted">Misses:</span><span class="txt-danger" id="game-end-misses">0</span>
-                    <span class="txt-muted">Accuracy:</span><span id="game-end-accuracy">—</span>
-                    <span class="txt-muted">Duration:</span><span id="game-end-duration">—</span>
+                    <span class="txt-muted">Hits</span><span style="color:var(--success);font-weight:700;font-family:var(--mono);" id="game-end-hits">0</span>
+                    <span class="txt-muted">Misses</span><span style="color:var(--danger);font-weight:700;font-family:var(--mono);" id="game-end-misses">0</span>
+                    <span class="txt-muted">Accuracy</span><span style="font-weight:700;font-family:var(--mono);" id="game-end-accuracy">—</span>
+                    <span class="txt-muted">Duration</span><span style="font-family:var(--mono);" id="game-end-duration">—</span>
                 </div>
                 <div class="game-end-actions">
-                    <button class="btn-primary" onclick="startGamePractice()" style="width:auto;padding:8px 20px;">🔄 Play Again</button>
-                    <button class="btn-secondary accent" id="game-submit-btn" onclick="submitGameScore()" style="width:auto;padding:8px 16px;">🏆 Submit Score</button>
-                    <button class="btn-secondary" onclick="switchTab('dashboard')" style="width:auto;padding:8px 16px;">← Dashboard</button>
+                    <button class="btn-primary" onclick="startGamePractice()" style="width:auto;padding:10px 24px;">🔄 Play Again</button>
+                    <button class="btn-secondary accent" id="game-submit-btn" onclick="submitGameScore()" style="width:auto;padding:10px 18px;">🏆 Submit Score</button>
+                    <button class="btn-secondary" onclick="switchTab('dashboard')" style="width:auto;padding:10px 18px;">← Dashboard</button>
                 </div>
             </div>
         </div>
@@ -2235,6 +2330,7 @@
 ═══════════════════════════════════════════════════════════ -->
 <script>
     // Tab switching — also highlight sidebar tab pills
+    var _gameInited = false;
     function switchTab(tabId) {
         document.body.setAttribute('data-active-tab', tabId);
         document.querySelectorAll('.tab-pill').forEach(function(btn) {
@@ -2244,6 +2340,28 @@
             var s = document.getElementById('db-search');
             if (s) setTimeout(function(){ s.focus(); }, 100);
         }
+        // Auto-init minigame canvas when switching to game tab
+        if (tabId === 'game' && typeof MiniGame !== 'undefined') {
+            setTimeout(function() {
+                var canvas = document.getElementById('minigame-full-canvas');
+                if (canvas && !_gameInited) {
+                    MiniGame.init(canvas);
+                    _gameInited = true;
+                } else if (canvas && _gameInited) {
+                    MiniGame.resize();
+                }
+            }, 80);
+        }
+        // Mirror SYNC button stop state
+        try {
+            var syncBtn = document.getElementById('hdr-sync-btn');
+            if (syncBtn) {
+                var running = (typeof liveStats !== 'undefined' && liveStats && liveStats.isRunning);
+                syncBtn.textContent = running ? '⏹ STOP' : '▶ SYNC';
+                syncBtn.onclick = running ? function(){ triggerAction('stop'); } : function(){ triggerAction('sync'); };
+                syncBtn.classList.toggle('stop-mode', !!running);
+            }
+        } catch(e) {}
         try {
             if (liveStats && !liveStats.isRunning) {
                 localStorage.setItem('syxbridge-active-tab', tabId);

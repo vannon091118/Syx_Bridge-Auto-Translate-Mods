@@ -1,5 +1,23 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-02 23:21:15] GUI ist halbfertig, sieht nach Template aus — kontrastreich, Minispiel volleinbinden, UX instinktiv
+**Narrator:** Spark | **Model:** claude-sonnet-4.6 | **Composite:** `c164j1n9a3p61`
+- 2 Datei(en) geändert.
+
+### [2026-07-03] GUI-Overhaul: Neon Design System, Minigame-Vollintegration, instinktives UX
+**Task-ID:** GUI-OV-001 | **Warum:** GUI wirkte template-artig, Minigame nicht vollständig eingebunden, primärer CTA hinter Sidebar versteckt, zu wenig visueller Kontrast.
+- **index.html (CSS Design Tokens):** `--accent` #ff9f1a (neon-orange), `--success` #00f5a0 (neon-grün), `--danger` #ff4757 (knall-rot), `--accent2` #7c6eff — Neon Design System. Neue Lane-Farb-Tokens: `--game-pink`, `--game-purple`, `--game-cyan`, `--game-yellow`.
+- **index.html (Header):** Primärer CTA `#hdr-sync-btn` (▶ SYNC) direkt im Header sichtbar — kein Sidebar-Klick mehr nötig. Wechselt zu ⏹ STOP + rotem Gradient wenn Run aktiv. Brand-Logo mit Gradient-Glow. Brand-Name größer/tracking.
+- **index.html (Tab-Pills):** Aktiver Tab: `border-bottom: 2px solid var(--accent)` statt Bubble. Hover: brightere Text-Hi-Farbe. Game-Tab-Pill: pulsierender `::after` Neon-Dot (game-pink).
+- **index.html (Game-Tab CSS):** Vollständige CSS-Überarbeitung — Minigame-Container `#050509`, Score-Glow text-shadow, Lane-Labels immer sichtbar (28% opacity, flash auf 100% + scale 1.15 + glow). Lane-Key-IDs in korrekter Lane-Farbe eingefärbt.
+- **index.html (Game Start-Overlay):** Neon-Titel (`text-shadow` gelb-glow, uppercase), 4× 62×62px `game-key-box` Neon-Cards mit farbigem Hintergrund + Neon-Border + Glow je Lane. Beschriftung: Lane 1–4. CTA-Button größer (36px).
+- **index.html (Game End-Overlay):** Score 4rem + gelber Glow, End-Stats in Glassmorphism-Box mit Border.
+- **index.html (Game HUD):** Score-Card: gelb-neon text-shadow, `border-left: 3px solid var(--game-yellow)`. Hits: success-neon, Multi: cyan. HUD-Stats haben Trennlinien.
+- **index.html (Metric Cards):** Farbige `border-left: 3px solid` je Card-Typ via `.card-accent / .card-success / .card-danger / .card-blue`. Metric-Werte mit Neon-Glow text-shadow.
+- **index.html (Dashboard Panel Headers):** Leicht erhöhter `rgba`-Hintergrund, Panel-Titel in `var(--accent)` statt `var(--text-hi)`.
+- **index.html (switchTab Inline-Script):** Auto-Init Minigame-Canvas beim Tab-Wechsel zu 'game' (80ms Delay für Layout-Settle). `_gameInited` Flag verhindert doppelte Init. `MiniGame.resize()` bei erneutem Tab-Wechsel.
+- 1 Datei(en) geaendert: `core/GUI/public/index.html`
+
 ### [2026-07-03] Puter "Free Premium" Provider: $0/Monat Claude Sonnet 5 + DeepSeek + Gemini Flash + GPT-4o-mini
 **Task-ID:** P-001 | **Warum:** Benchmark (12 Strings × 6 Provider) zeigte Puter liefert 95/100 Score für $0.00 — identisch zu bezahlten Providern. $0.25/Monat Free-Tier reicht für ~138 DeepSeek-Runs (4-5/Tag).
 - **router.js:** `puter` in PROVIDER_REGISTRY (costClass:2, defaultModel:'deepseek-chat'), hasAccess-Check, Position 3 in buildRoutePlan translate/audit/polish
