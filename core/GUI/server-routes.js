@@ -491,6 +491,38 @@ function registerRoutes(server) {
       return;
     }
 
+    // ── 18. Game Strings (Minigame DB Pool) ──────────────────────────
+    // Returns random translated strings from the local DB for the typing minigame.
+    // No provider/API dependency — reads only what's already cached in the DB.
+    if (url.pathname === '/api/game/strings' && req.method === 'GET') {
+      const limit = Math.min(parseInt(url.searchParams.get('limit') || '200', 10) || 200, 500);
+      let handled = false;
+      server.emit('db-search', '', (results) => {
+        if (handled) return;
+        handled = true;
+        const pool = (Array.isArray(results) ? results : [])
+          .filter(r => r.source_text && r.translation)
+          .sort(() => Math.random() - 0.5)
+          .slice(0, limit)
+          .map(r => ({
+            source: r.source_text || '',
+            target: r.translation || '',
+            provider: r.provider || ''
+          }));
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ strings: pool }));
+      });
+      // Fallback if no DB handler responds within 3s
+      setTimeout(() => {
+        if (!handled) {
+          handled = true;
+          res.writeHead(200, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ strings: [] }));
+        }
+      }, 3000);
+      return;
+    }
+
     // ── 404 ───────────────────────────────────────────────────────────
     res.writeHead(404);
     res.end('Not Found');

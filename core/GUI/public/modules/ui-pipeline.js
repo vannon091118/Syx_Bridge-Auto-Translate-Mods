@@ -91,8 +91,16 @@ var Pipeline = (function() {
   var minigameRunDuration = 0;
   var minigameDifficulty = 1; // 1-10, scales with run progress
   var minigameLanes = 6; // 3x2 grid
-  var minigameWords = [];
+  var minigameDbPool = []; // Loaded from /api/game/strings on game start
+  var minigamePoolLoaded = false;
   var minigameSpawnTimer = 0;
+
+  // Fallback word list — only used if DB returns nothing
+  var MINIGAME_FALLBACK = [
+    'Schwert', 'Schild', 'Drachen', 'Festung', 'Ritter', 'Wald', 'Fluss',
+    'Händler', 'König', 'Königin', 'Ernte', 'Handel', 'Bau', 'Markt',
+    'Hafen', 'Turm', 'Mauer', 'Tor', 'Bündnis', 'Vertrag'
+  ];
 
   // ── Sound ──
   var audioCtx = null;
@@ -366,39 +374,45 @@ var Pipeline = (function() {
   }
 
   // ── MINIGAME ──────────────────────────────────────────────
-  var MINIGAME_WORD_LIST = [
-    'sword', 'shield', 'dragon', 'castle', 'knight', 'forest', 'river', 'mountain',
-    'village', 'soldier', 'farmer', 'merchant', 'king', 'queen', 'battle', 'victory',
-    'harvest', 'trade', 'build', 'research', 'defend', 'attack', 'retreat', 'explore',
-    'mine', 'forge', 'temple', 'market', 'harbor', 'tower', 'wall', 'gate',
-    'plague', 'famine', 'drought', 'storm', 'flood', 'fire', 'earthquake',
-    'alliance', 'treaty', 'war', 'peace', 'rebellion', 'revolution'
-  ];
+
+  // ── String complexity helpers ────────────────────────────
+  // Maps string length to pentatonic pitch index
+  // Short strings (len<8) = high pitch, long (len>40) = low pitch
+  function pitchFromString(text) {
+    var len = (text || '').length;
+    // Clamp to [0, PENTA.length-1], inverted: short=high index, long=low index
+    var maxLen = 60;
+    var ratio = Math.min(len / maxLen, 1);
+    var idx = Math.round((1 - ratio) * (PENTA.length - 1));
+    return PENTA[idx];
+  }
+
+  // Complexity score: word count + special chars / numbers determine fall speed
+  function complexityFromString(text) {
+    if (!text) return 0;
+    var wordCount = (text.match(/\S+/g) || []).length;
+    var specialChars = (text.match(/[^\w\s]/g) || []).length;
+    var hasNumbers = /\d/.test(text) ? 2 : 0;
+    // Normalize to [0, 1]: longer/harder = higher
+    return Math.min(1, (wordCount * 0.08) + (specialChars * 0.05) + (hasNumbers * 0.1));
+  }
 
   function updateMinigame(dt) {
     if (!minigameActive) return;
 
-    // Scale difficulty with run progress
-    if (liveStats && liveStats.isRunning) {
-      var total = liveStats.totalFiles || 1;
-      var scanned = liveStats.filesScanned || 0;
-      minigameDifficulty = 1 + Math.floor((scanned / total) * 9);
-      minigameRunDuration += dt;
-    }
-
-    // Spawn timer
+    // Spawn timer — no pipeline dependency, always runs independently
     minigameSpawnTimer += dt;
-    var spawnInterval = Math.max(0.4, 2.0 - minigameDifficulty * 0.15);
+    // Spawn interval: base 2s, speeds up with difficulty (1-10)
+    var spawnInterval = Math.max(0.35, 2.0 - minigameDifficulty * 0.14);
     if (minigameSpawnTimer >= spawnInterval) {
       minigameSpawnTimer = 0;
       spawnMinigameNote();
     }
 
     // Update notes
-    var speed = 60 + minigameDifficulty * 15;
     for (var i = minigameNotes.length - 1; i >= 0; i--) {
       var n = minigameNotes[i];
-      n.y += speed * dt;
+      n.y += n.vy * dt;
       if (n.y > H * ZONE_TOP_H - 20 && !n.scored) {
         // Missed
         n.scored = true;
@@ -412,7 +426,15 @@ var Pipeline = (function() {
   }
 
   function spawnMinigameNote() {
-    var word = MINIGAME_WORD_LIST[Math.floor(Math.random() * MINIGAME_WORD_LIST.length)];
+    // Pick a string from the DB pool, fallback to hardcoded
+    var pool = minigameDbPool.length > 0 ? minigameDbPool : MINIGAME_FALLBACK.map(function(w) { return { source: w, target: w, provider: '' }; });
+    var entry = pool[Math.floor(Math.random() * pool.length)];
+    // Use the target (translated) string as the display/typing text
+    var word = entry.target || entry.source || 'text';
+    // Clamp display text for readability
+    var display = word.substring(0, 40).trim();
+    if (!display) return;
+
     var laneIdx = Math.floor(Math.random() * minigameLanes);
     var z = zones.translate;
     var laneW = z.w / 3;
@@ -420,16 +442,29 @@ var Pipeline = (function() {
     var row = Math.floor(laneIdx / 3);
     var col = laneIdx % 3;
     var x = z.x + col * laneW + row * subLaneW + subLaneW / 2;
+
+    // Pitch from string length (short=high, long=low)
+    var pitch = pitchFromString(word);
+    // Speed from complexity (more words/special chars = faster)
+    var complexity = complexityFromString(word);
+    var baseSpeed = 55 + minigameDifficulty * 12;
+    var vy = baseSpeed * (1 + complexity * 0.8);
+
     minigameNotes.push({
       x: x,
       y: z.y,
-      text: word,
+      text: display,
+      fullText: word,
       lane: laneIdx,
       w: 0,
       h: 0,
+      vy: vy,
+      pitch: pitch,
       alpha: 1,
       born: performance.now(),
-      scored: false
+      scored: false,
+      source: entry.source || '',
+      target: entry.target || ''
     });
   }
 
@@ -447,18 +482,19 @@ var Pipeline = (function() {
     for (var i = 0; i < minigameNotes.length; i++) {
       var n = minigameNotes[i];
       if (n.scored) continue;
-      if (n.text === minigameInput) {
+      if (n.text.toLowerCase() === minigameInput) {
         // Hit!
         n.scored = true;
         n.alpha = 0;
+        // Points: base + difficulty bonus + length bonus
         var points = 100 + Math.floor(minigameDifficulty * 25);
-        // Longer words = more points
-        points += n.text.length * 10;
+        points += Math.floor(n.text.length * 8);
         minigameScore += points;
         minigameHits++;
         totalScore += points;
         hitCount++;
-        playMinigameHit();
+        // Play pitch tied to the string
+        playMinigameHitPitched(n.pitch);
         minigameInput = '';
         return;
       }
@@ -466,7 +502,7 @@ var Pipeline = (function() {
 
     // Auto-clear if no partial match possible
     var hasPartial = minigameNotes.some(function(n) {
-      return !n.scored && n.text.startsWith(minigameInput);
+      return !n.scored && n.text.toLowerCase().startsWith(minigameInput);
     });
     if (!hasPartial) {
       minigameInput = '';
@@ -487,6 +523,26 @@ var Pipeline = (function() {
     totalScore = 0;
     hitCount = 0;
     totalNotes = 0;
+    // Load DB strings in background — game starts immediately with fallback
+    if (!minigamePoolLoaded) {
+      fetchDbStrings();
+    }
+  }
+
+  // Fetch real translated strings from the local DB
+  function fetchDbStrings() {
+    try {
+      fetch('/api/game/strings?limit=200')
+        .then(function(r) { return r.ok ? r.json() : { strings: [] }; })
+        .then(function(data) {
+          var pool = (data.strings || []).filter(function(s) { return s.target && s.target.trim().length >= 2; });
+          if (pool.length > 0) {
+            minigameDbPool = pool;
+            minigamePoolLoaded = true;
+          }
+        })
+        .catch(function() {}); // silent fail — fallback stays active
+    } catch (e) {}
   }
 
   function stopMinigame() {
@@ -862,9 +918,19 @@ var Pipeline = (function() {
 
   function playMinigameHit() {
     ensureAudio();
-    // Minigame hit = bright pluck
+    // Minigame hit = bright pluck (random pentatonic pitch)
     var idx = Math.floor(Math.random() * PENTA.length);
     playTone(PENTA[idx], 0.12, 'triangle', 0.07);
+  }
+
+  function playMinigameHitPitched(freq) {
+    ensureAudio();
+    // Minigame hit — pitch derived from the typed string's length
+    // Short string = high pitch, long string = low pitch
+    var f = freq || PENTA[4];
+    playTone(f, 0.14, 'triangle', 0.07);
+    // Slight harmonic shimmer at 1.5x frequency
+    setTimeout(function() { playTone(f * 1.5, 0.08, 'sine', 0.025); }, 30);
   }
 
   // Garbage reject = descending dissonance (outside scale)
@@ -905,19 +971,56 @@ var Pipeline = (function() {
     var my = e.clientY - rect.top;
     hoveredNote = null;
     canvas.style.cursor = 'default';
+    // Check pipeline notes
     for (var i = 0; i < notes.length; i++) {
       var n = notes[i];
       if (n.phase !== 'falling') continue;
       if (Math.abs(mx - n.x - n.w/2) < 12 && Math.abs(my - n.y - n.h/2) < 12) {
         hoveredNote = n;
         canvas.style.cursor = 'pointer';
-        break;
+        return;
+      }
+    }
+    // Check minigame notes — show grab cursor when hoverable
+    if (minigameActive) {
+      for (var j = 0; j < minigameNotes.length; j++) {
+        var mn = minigameNotes[j];
+        if (mn.scored) continue;
+        // Hit area: ±20px around the text center
+        var textW = mn.text.length * 7;
+        if (Math.abs(mx - mn.x) < textW / 2 + 10 && Math.abs(my - mn.y) < 18) {
+          canvas.style.cursor = 'grab';
+          return;
+        }
       }
     }
   }
 
   function onCanvasClick(e) {
     ensureAudio(); // Unlock audio on first interaction
+    if (!minigameActive) return;
+    var rect = canvas.getBoundingClientRect();
+    var mx = e.clientX - rect.left;
+    var my = e.clientY - rect.top;
+    // Mouse-catch: clicking a falling minigame note scores it as a hit
+    for (var i = 0; i < minigameNotes.length; i++) {
+      var mn = minigameNotes[i];
+      if (mn.scored) continue;
+      var textW = mn.text.length * 7;
+      if (Math.abs(mx - mn.x) < textW / 2 + 10 && Math.abs(my - mn.y) < 18) {
+        mn.scored = true;
+        mn.alpha = 0;
+        var points = 80 + Math.floor(minigameDifficulty * 20); // Slightly lower than keyboard (skill gap)
+        points += Math.floor(mn.text.length * 6);
+        minigameScore += points;
+        minigameHits++;
+        totalScore += points;
+        hitCount++;
+        playMinigameHitPitched(mn.pitch);
+        canvas.style.cursor = 'default';
+        break;
+      }
+    }
   }
 
   // ═══════════════════════════════════════════════════════════
