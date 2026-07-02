@@ -10328,5 +10328,134 @@
       "666c4c3: Squizzles Fall: Core infrastructure: package.json scripts…",
       "a593485: Sage lehrt: GUI Enterprise Phase 1+3: 3-Spalten-CSS-Grid…"
     ]
+  },
+  {
+    "p_id": "p154",
+    "id": "plot-2026-07-02T16:07:22",
+    "timestamp": "2026-07-02 16:07:22",
+    "summary": "Fixed Windows terminal popup from Python scripts: argos-client.js warm-worker spawn + check_argos.js spawnSync calls now set creationFlags 0x08000000 (CREATE_NO_WINDOW) on win32; removed temp check_ids.py; extended check_syntax.js with GUI UX contract (animation matrix wiring, persist pattern, localStorage keys, terminal override) so all falsification runs in Node with zero Python popups.",
+    "narrator": "Glitch",
+    "model_id": "deepseek-v4-pro",
+    "composite": "c149j98n10a1p144",
+    "ref_to": "plot-2026-07-02T15:29:57",
+    "prev_narrator": "Thinker",
+    "data_changes": [
+      {
+        "file": "CHANGELOG.md",
+        "insertions": 4,
+        "deletions": 0
+      },
+      {
+        "file": "core/Translation/providers/argos-client.js",
+        "insertions": 2,
+        "deletions": 1
+      },
+      {
+        "file": "core/scripts/check_argos.js",
+        "insertions": 4,
+        "deletions": 4
+      },
+      {
+        "file": "core/scripts/check_syntax.js",
+        "insertions": 81,
+        "deletions": 0
+      }
+    ],
+    "recent_commits": [
+      {
+        "hash": "74293fe",
+        "subject": "Phase 2 Status & Animation: verified… [Analyse: Thinker]",
+        "date": "2026-07-02 17:29:59 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "GUI_ENTERPRISE_CHECKLIST.md",
+          "HANDSHAKE.md",
+          "core/.body_text.txt",
+          "core/GUI/public/index.html",
+          "core/archive/docs/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "0136026",
+        "subject": "Ghost verzeichnet: .gitignore update: added .kilo/ and…",
+        "date": "2026-07-02 17:14:46 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          ".gitignore",
+          "CHANGELOG.md",
+          "core/archive/docs/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "16b02dd",
+        "subject": "Basher (6 files): Docs + Tests: README.md badges + usage updated,…",
+        "date": "2026-07-02 17:10:39 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "README.md",
+          "ROADMAP.md",
+          "core/.body_text.txt",
+          "core/archive/docs/FREEZE/GUI_REWORK.md",
+          "core/archive/docs/PLOT_LORE.md",
+          "core/archive/docs/PREFLIGHT_LATEST.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/tests/INDEX.md"
+        ]
+      },
+      {
+        "hash": "b5e548c",
+        "subject": "Spark entdeckt: DB + Translation + Scripts: db_query.js reduced…",
+        "date": "2026-07-02 17:09:08 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          ".github/workflows/ci.yml",
+          "CHANGELOG.md",
+          "core/DB/db_query.js",
+          "core/DB/db_stats.js",
+          "core/DB/preflight.js",
+          "core/Translation/translation-db.js",
+          "core/archive/docs/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/scripts/check_vendor_drift.js",
+          "core/scripts/release.js",
+          "core/scripts/vendor-sync.js"
+        ]
+      },
+      {
+        "hash": "666c4c3",
+        "subject": "Squizzles Fall: Core infrastructure: package.json scripts…",
+        "date": "2026-07-02 17:07:55 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/GUI/gui-handlers.js",
+          "core/archive/docs/PLOT_LORE.md",
+          "core/commit-layer/author_system.js",
+          "core/commit-layer/commit_lore/character_sheets.json",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/commit-layer/commit_lore/story_generator.js",
+          "core/index.js",
+          "core/package.json",
+          "core/scripts/vendor-utils.js"
+        ]
+      }
+    ],
+    "causal_chain_summary": [
+      "74293fe: Phase 2 Status & Animation: verified… [Analyse: Thinker]",
+      "0136026: Ghost verzeichnet: .gitignore update: added .kilo/ and…",
+      "16b02dd: Basher (6 files): Docs + Tests: README.md badges + usage updated,…",
+      "b5e548c: Spark entdeckt: DB + Translation + Scripts: db_query.js reduced…",
+      "666c4c3: Squizzles Fall: Core infrastructure: package.json scripts…"
+    ]
   }
 ]

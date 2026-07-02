@@ -1,5 +1,9 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-02 16:07:22] Fixed Windows terminal popup from Python scripts: argos-client.js warm-worker spawn + check_argos.js spawnSync calls now set creationFlags 0x08000000 (CREATE_NO_WINDOW) on win32; removed temp check_ids.py; extended check_syntax.js with GUI UX contract (animation matrix wiring, persist pattern, localStorage keys, terminal override) so all falsification runs in Node with zero Python popups.
+**Narrator:** Glitch | **Model:** deepseek-v4-pro | **Composite:** `c149j98n10a1p144`
+- 3 Datei(en) geändert.
+
 ### [2026-07-02 15:29:57] Phase 2 Status & Animation: verified setBackgroundState() badge persist (success 5s / error 8s), updatePipeline() active/done class toggle, neon-rect throttle, btn-sync via runBtn path, animations matrix wired (blink-danger only on badge, move-stripe on progress, pulse-pipe on pipeline, slide-in on sample-card, repair-pulse on db-repair-btn, pulse-dot on version-pill, dash-run on neon-rect). Phase 4 Persistenz: switchTab() now reads/writes localStorage syxbridge-active-tab (only when !liveStats.isRunning), terminal-override via body.state-running CSS during run, tab restored on reload. HANDSHAKE.md updated: GUI-V1..V3 marked done, next tasks RimWorld + CI. Files: core/GUI/public/index.html, GUI_ENTERPRISE_CHECKLIST.md, HANDSHAKE.md
 **Narrator:** Thinker | **Model:** deepseek-v4-pro | **Composite:** `c148j69n3a4p142`
 - 4 Datei(en) geändert.

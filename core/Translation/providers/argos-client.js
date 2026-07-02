@@ -73,7 +73,8 @@ function createArgosClient({ targetLang, langCodes, getAbortSignal }) {
     // -u flag: unbuffered stdin/stdout — critical on Windows where pipe I/O
     // is block-buffered by default, causing readline() to hang indefinitely.
     worker = spawn('python', ['-u', '-c', WARM_WORKER_SCRIPT], {
-      stdio: ['pipe', 'pipe', 'pipe']
+      stdio: ['pipe', 'pipe', 'pipe'],
+      ...(process.platform === 'win32' ? { creationFlags: 0x08000000 } : {})
     });
     workerReady = false;
 

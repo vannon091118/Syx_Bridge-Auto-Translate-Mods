@@ -57,7 +57,7 @@ function getPython() {
       execSync(`${cmd} --version`, { stdio: 'ignore', timeout: 3000 });
       // Step 2: REAL code execution check (filters out Windows Store stub)
       // The Store stub passes --version but hangs on spawnSync with stdin
-      const probe = spawnSync(cmd, ['-c', 'print("ok")'], { encoding: 'utf-8', timeout: 3000 });
+      const probe = spawnSync(cmd, ['-c', 'print("ok")'], { encoding: 'utf-8', timeout: 3000, ...(process.platform === 'win32' ? { creationFlags: 0x08000000 } : {}) });
       if (probe.status === 0 && probe.stdout && probe.stdout.includes('ok')) {
         _pythonCache = cmd;
         console.log(`[PYTHON] Detected: ${cmd}`);
@@ -159,7 +159,7 @@ async function getAvailableArgosLanguages() {
     '  print(json.dumps({"error": str(e)}))'
   ].join('\n');
   try {
-    const result = spawnSync(python, ['-'], { input: script, encoding: 'utf-8', timeout: 5000 });
+    const result = spawnSync(python, ['-'], { input: script, encoding: 'utf-8', timeout: 5000, ...(process.platform === 'win32' ? { creationFlags: 0x08000000 } : {}) });
     if (result.error) throw result.error;
     if (result.status !== 0) throw new Error(result.stderr || `Python exited with code ${result.status}`);
     const out = result.stdout;
@@ -234,7 +234,7 @@ async function checkArgosLanguages(targetLangs) {
     // Inline codesJson directly into the script to avoid sys.argv + shell escaping issues on Windows.
     // codesJson is already a valid Python literal (e.g. ["de"]). Replace BOTH sys.argv[1] references.
     const fullScript = script.replace(/json\.loads\(sys\.argv\[1\]\)/g, codesJson);
-    const result = spawnSync(python, ['-'], { input: fullScript, encoding: 'utf-8', timeout: 20000 });
+    const result = spawnSync(python, ['-'], { input: fullScript, encoding: 'utf-8', timeout: 20000, ...(process.platform === 'win32' ? { creationFlags: 0x08000000 } : {}) });
     if (result.error) throw result.error;
     if (result.status !== 0) throw new Error(result.stderr || `Python exited with code ${result.status}`);
     const out = result.stdout;
@@ -294,7 +294,7 @@ async function installArgosLanguage(langCode) {
     'print("OK")'
   ].join('\n');
   try {
-    const result = spawnSync(python, ['-'], { input: script, stdio: 'inherit', timeout: 180000 });
+    const result = spawnSync(python, ['-'], { input: script, stdio: 'inherit', timeout: 180000, ...(process.platform === 'win32' ? { creationFlags: 0x08000000 } : {}) });
     if (result.error) throw result.error;
     if (result.status !== 0) throw new Error(`Python exited with code ${result.status}`);
     console.log(`[OK] Argos-Sprachmodell en -> ${langCode} installiert (Fallback-Methode).`);
