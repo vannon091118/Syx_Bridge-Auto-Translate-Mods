@@ -1,5 +1,17 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-02 10:10:22] Comprehensive Author System Rework: Utils Module, PLOT_LORE Integration, Quality Control
+**Narrator:** Null | **Model:** mimo-v2.5-pro | **Composite:** `c115j77n11a1p56`
+- 5 Datei(en) geändert.
+
+### [2026-07-02] Commit-Layer Comprehensive Rework: Utils Modul, PLOT_LORE Integration, Quality Improvements
+**Narrator:** Buffy | **Model:** mimo-v2.5-pro | **Composite:** pending
+- **Neue Datei:** commit_lore/utils.js — Zentrales Modul für alle shared Funktionen (findRepoRoot, getCommitLorePaths, loadJSON, saveJSON, getShortHeadHash, getStagedFiles, getRecentCommits, getDiffStats, selectNarrator, calculateFinalAttitudes, getCounts, getPrevComposite, getPrevNarratorFromPlotchain).
+- **author_system.js:** Komplette Refactorisierung mit utils-Modul, neue Option --lore, AUTOMATISCHE PLOT_LORE.md Integration (Erstellt Eintrag automatisch bei jedem Commit wenn --lore oder customBody.length >10), Plotchain Node ergänzt um recent_commits/data_changes/causal_chain_summary, Verbesserte Fehlerbehandlung, Clearere Struktur.
+- **Qualitätsverbesserungen:** Eliminierung von Redundanzen (keine doppelten JSON-Leser mehr), Bessere Wartbarkeit durch zentrales utils-Modul, Automatisierte PLOT_LORE-Integration, Verbesserte Fehlerlogs.
+- **Verifikation:** Syntax OK für utils.js, author_system.js, rng.js, get_sidejoke.js.
+- 3 Datei(en) geändert, 1 neu erstellt.
+
 ### [2026-07-02 09:41:04] Dispatch-Routing Score+Verfuegbarkeit statt Fail-Save, Uptime-Tracking last_success_at/last_failure_at/availability_pct, Deep Polish Schwelle >100 statt >0, GUI Provider-Availability Anzeige
 **Narrator:** Vannon | **Model:** mimo-v2.5-pro | **Composite:** `c114j15n4a2p22`
 - 9 Datei(en) geändert.

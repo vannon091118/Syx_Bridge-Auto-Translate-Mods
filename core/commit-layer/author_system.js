@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /**
- * author_system.js — Unified Narrative Commit Layer (v0.24.1)
+ * author_system.js — Unified Narrative Commit Layer (v0.26.0)
  *
  * Das Autoren-System. Ein Aufruf ersetzt den gesamten manuellen Workflow.
- * Technisch korrekt: Composite-Derivation, Narrator aus Chain, CHANGELOG-Sync, Cross-Narrator.
+ * Technisch korrekt: Composite-Derivation, Narrator aus Chain, CHANGELOG-Sync, Cross-Narrator, AUTOMATIC PLOT_LORE INTEGRATION!
  *
  * USAGE:
  *   node core/commit-layer/author_system.js \
@@ -12,6 +12,7 @@
  *     --bodyfile="core/.body_text.txt" \
  *     [--narrator=Buffy]  (optional, sonst deterministisch aus Hash)
  *     [--category=HOTFIX]
+ *     [--lore="Zusätzlicher Plot-Lore-Text (optional)]
  */
 
 'use strict';
@@ -19,44 +20,57 @@ const fs   = require('fs');
 const path = require('path');
 const { execSync } = require('child_process');
 
-// ─── Repo Root ─────────────────────────────────────────────────────────────
-const REPO_ROOT = execSync('git rev-parse --show-toplevel', { encoding: 'utf8' }).trim();
+// Import our new utils module
+const {
+  findRepoRoot,
+  getCommitLorePaths,
+  loadJSON,
+  saveJSON,
+  getShortHeadHash,
+  getStagedFiles,
+  getRecentCommits,
+  getDiffStats,
+  selectNarrator,
+  calculateFinalAttitudes,
+  getCounts,
+  getPrevComposite,
+  getPrevNarratorFromPlotchain,
+  validateCommitInput,
+  checkConsistency,
+  logAccess
+} = require('./commit_lore/utils');
+
+// Import RNG module
+const LORE_DIR = path.join(__dirname, 'commit_lore');
+const { derive, decodeJ, parseComposite, XorShift128, djb2 } = require(path.join(LORE_DIR, 'rng'));
+
+// ─── Repo Root & Paths ─────────────────────────────────────────────────────────
+const REPO_ROOT = findRepoRoot();
 process.chdir(REPO_ROOT);
-
-const LORE_DIR = path.join(REPO_ROOT, 'core/commit-layer/commit_lore');
-
-const { derive, decodeJ, parseComposite } = require(path.join(LORE_DIR, 'rng'));
-
-// ─── Paths ──────────────────────────────────────────────────────────────────
-const PATHS = {
-  plotchain:      path.join(LORE_DIR, 'plotchain.json'),
-  charSheets:     path.join(LORE_DIR, 'character_sheets.json'),
-  narrativeParams:path.join(LORE_DIR, 'narrative_params.json'),
-  compositeChain: path.join(LORE_DIR, 'composite_chain.json'),
-  sidejokes:      path.join(LORE_DIR, 'sidejoke_pool.json'),
-  loreArcs:       path.join(LORE_DIR, 'lore_arcs.json'),
-  // CHANGELOG SSoT: Root hat IMMER Vorrang (AGENTS.md Regel #4 + #11)
-  changelog:      path.join(REPO_ROOT, 'CHANGELOG.md'),
-  commitMsg:      path.join(REPO_ROOT, 'core/.commit_msg.txt'),
-};
+const PATHS = getCommitLorePaths(REPO_ROOT);
 
 // ─── Args ────────────────────────────────────────────────────────────────────
 const args = process.argv.slice(2);
-let impulse = null, model = null, forceNarrator = null, category = 'STANDARD', bodyFile = null;
+let impulse = null, model = null, forceNarrator = null, category = 'STANDARD', bodyFile = null, loreText = null;
 
 for (const arg of args) {
   if (arg.startsWith('--impulse='))   impulse       = arg.slice(10);
   else if (arg.startsWith('--model='))      model         = arg.slice(8);
   else if (arg.startsWith('--narrator='))   forceNarrator = arg.slice(11);
-  else if (arg.startsWith('--category='))   category      = arg.slice(11).toUpperCase();
+  else if (arg.startsWith('--category='))   category       = arg.slice(11).toUpperCase();
   else if (arg.startsWith('--bodyfile='))   bodyFile      = arg.slice(11);
+  else if (arg.startsWith('--lore='))   loreText      = arg.slice(7);
 }
 
-if (!impulse || !model || !bodyFile) {
-  console.error('FEHLER: --impulse, --model und --bodyfile sind Pflicht.');
+const validationErrors = validateCommitInput({ impulse, model, bodyFile });
+if (validationErrors.length > 0) {
+  console.error('FEHLER: Ungültige Eingaben:');
+  validationErrors.forEach(err => console.error(`  - ${err}`));
   console.error('USAGE: node core/commit-layer/author_system.js --impulse="..." --model="..." --bodyfile="core/.body_text.txt"');
   process.exit(1);
 }
+
+logAccess('START', { impulse, model, bodyFile, forceNarrator, category });
 
 if (!fs.existsSync(bodyFile)) {
   console.error(`FEHLER: bodyfile nicht gefunden: ${bodyFile}`);
@@ -64,55 +78,33 @@ if (!fs.existsSync(bodyFile)) {
 }
 
 // ─── 1. Staged Files prüfen ────────────────────────────────────────────────
-let stagedFiles = [];
-try {
-  stagedFiles = execSync('git diff --cached --name-only', { encoding: 'utf8' }).trim().split('\n').filter(Boolean);
-} catch (_) {}
+const stagedFiles = getStagedFiles();
 if (stagedFiles.length === 0) {
   console.error('FEHLER: Keine Dateien gestaged. Bitte vorher `git add` ausführen.');
   process.exit(1);
 }
 console.log(`📂 ${stagedFiles.length} Datei(en) gestaged.`);
 
-// ─── 2. State laden ─────────────────────────────────────────────────────────
-const load = (p, fallback) => {
-  try { return JSON.parse(fs.readFileSync(p, 'utf8')); } catch (_) { return fallback; }
-};
-
-const plotchain      = load(PATHS.plotchain, []);
-const charSheets     = load(PATHS.charSheets, { characters: {} });
-const narrativeParams= load(PATHS.narrativeParams, { mood_pool: [] });
-const compositeChain = load(PATHS.compositeChain, { chain: [], genesis_composite: 'c0j0n0a0p0', genesis_mood: 'genesis' });
-const sidejokePool   = load(PATHS.sidejokes, { general: [] });
-const loreArcs       = load(PATHS.loreArcs, { arcs: {} });
+// ─── 2. State laden (using utils) ────────────────────────────────────────────
+const plotchain      = loadJSON(PATHS.plotchain, []);
+const charSheets     = loadJSON(PATHS.charSheets, { characters: {} });
+const narrativeParams= loadJSON(PATHS.narrativeParams, { mood_pool: [] });
+const compositeChain = loadJSON(PATHS.compositeChain, { chain: [], genesis_composite: 'c0j0n0a0p0', genesis_mood: 'genesis' });
+const sidejokePool   = loadJSON(PATHS.sidejokes, { general: [] });
+const loreArcs       = loadJSON(PATHS.loreArcs, { arcs: {} });
 
 // ─── 3. Composite deterministisch berechnen ────────────────────────────────
-const commitHash = execSync('git rev-parse --short HEAD', { encoding: 'utf8' }).trim();
-
-const chainEntries = compositeChain.chain || [];
-let prevComposite = compositeChain.genesis_composite || 'c0j0n0a0p0';
-let prevMood      = compositeChain.genesis_mood      || 'genesis';
-if (chainEntries.length > 0) {
-  const last = chainEntries[chainEntries.length - 1];
-  prevComposite = last.composite || prevComposite;
-  prevMood      = last.mood      || prevMood;
-}
-
-// Arc und Plot Count für Composite — exakt wie verify_commit_msg.js
-let arcCount  = 1;
-let plotCount = 1;
-try { arcCount = Object.keys(loreArcs.arcs || {}).length || 1; } catch (_) {}
-try { plotCount = Array.isArray(plotchain) ? plotchain.length : 1; } catch (_) {}
-
-const derived       = derive(prevComposite, commitHash, { a: arcCount, p: plotCount, moodPool: narrativeParams.mood_pool }, undefined, prevMood);
+const commitHash = getShortHeadHash();
+const { composite: prevComposite, mood: prevMood } = getPrevComposite(compositeChain);
+const { arcCount, plotCount } = getCounts(loreArcs, plotchain);
+const seed = djb2(prevComposite + commitHash);
+const derived = derive(prevComposite, commitHash, { a: arcCount, p: plotCount, moodPool: narrativeParams.mood_pool }, undefined, prevMood);
 const compositeHash = derived.composite;
-
+const rng = new XorShift128(seed);
 console.log(`🔑 Composite: ${compositeHash} (n=${derived.n}, mood=${derived.mood})`);
 
 // ─── 4. Narrator deterministisch auswählen ─────────────────────────────────
 let selectedNarrator = null;
-
-// Erst: forced narrator
 if (forceNarrator) {
   for (const [, char] of Object.entries(charSheets.characters)) {
     if (char.name.toLowerCase() === forceNarrator.toLowerCase()) {
@@ -121,31 +113,21 @@ if (forceNarrator) {
     }
   }
 }
-
-// Dann: deterministisch aus n-Feld des Composites
 if (!selectedNarrator) {
   const parsed = parseComposite(compositeHash);
   const nKey   = String(parsed ? parsed.n : derived.n);
   selectedNarrator = charSheets.characters[nKey] || charSheets.characters['2']; // fallback Basher
 }
-
 console.log(`🎭 Narrator: ${selectedNarrator.name} (${selectedNarrator.role})`);
 
-// ─── 4b. Finale Attitudes berechnen (Basis + Mood-Modifier → 0-10) ────────
-// Dieselbe Logik wie derive_composite.js — Basis-Attitudes aus character_sheets,
-// Mood-Deltas aus narrative_params.attitude_modifiers, geclampt 0-10.
+// ─── 4b. Finale Attitudes berechnen (using utils) ───────────────────────────
 const baseAtts = selectedNarrator.attitudes || {};
 const moodMods = narrativeParams?.attitude_modifiers?.[derived.mood] || {};
-const finalAttitudes = {};
-for (const [key, val] of Object.entries(baseAtts)) {
-  finalAttitudes[key] = Math.max(0, Math.min(10, val + (moodMods[key] || 0)));
-}
+const finalAttitudes = calculateFinalAttitudes(baseAtts, moodMods);
 const moodNarratorKey = `${selectedNarrator.name}+${derived.mood}`;
 const moodNarratorCombo = narrativeParams?.narrator_mood_combination?.examples?.[moodNarratorKey] || '';
 
-// ─── 4c. Narrator-Voice-Intro generieren (template-basiert, kein LLM-Call) ──
-// Jeder Narrator bekommt eine individuelle Eröffnung basierend auf seinen Attitudes.
-// Dies ist DAS Element, das Commit-Nachrichten unterscheidbar macht.
+// ─── 4c. Narrator-Voice-Intro generieren ─────────────────────────────────
 function buildVoiceIntro(narrator, att, mood, combo, impulse) {
   const name = narrator.name;
   const brief = narrator.tone_brief || '';
@@ -157,106 +139,44 @@ function buildVoiceIntro(narrator, att, mood, combo, impulse) {
   const verbose = att.verbosity_bias || 5;
   const optimist = att.optimism || 5;
 
-  // Attitude-getriebene Sätze — jeder Narrator pickt max 2 extremste (Abweichung von 5)
   const candidates = [];
-  const rpick = arr => arr[Math.floor(Math.random() * arr.length)];
+  const rpick = arr => arr[rng.nextInt(0, arr.length)];
 
-  // Code-Liebe / Code-Frust (2–3 Varianten pro Trigger)
-  if (codeLove >= 8) candidates.push({ dev: codeLove - 5, text: rpick([
-    'Genau mein Ding. ',
-    'Endlich wieder Code. ',
-    'Das hier — das ist, wofür ich lebe. ',
-  ]) });
-  else if (codeLove <= 2) candidates.push({ dev: 5 - codeLove, text: rpick([
-    'Code. Egal. ',
-    'Syntax, Semantik — who cares. ',
-  ]) });
+  if (codeLove >= 8) candidates.push({ dev: codeLove - 5, text: rpick(['Genau mein Ding. ', 'Endlich wieder Code. ', 'Das hier — das ist, wofür ich lebe. ', ]) });
+  else if (codeLove <= 2) candidates.push({ dev: 5 - codeLove, text: rpick(['Code. Egal. ', 'Syntax, Semantik — who cares. ', ]) });
 
-  // Aufräum-Frust (2–3 Varianten pro Trigger)
-  if (cleanup >= 8) candidates.push({ dev: cleanup - 5, text: rpick([
-    'Schon wieder hinterherräumen. ',
-    'Jedes Mal dasselbe: jemand macht Dreck, ich wisch auf. ',
-    'Aufräumen. Immer ich. ',
-  ]) });
-  else if (cleanup <= 2) candidates.push({ dev: 5 - cleanup, text: rpick([
-    'Sauber. Aufgeräumt. ',
-    'Kein Dreck. So mag ich das. ',
-  ]) });
+  if (cleanup >= 8) candidates.push({ dev: cleanup - 5, text: rpick(['Schon wieder hinterherräumen. ', 'Jedes Mal dasselbe: jemand macht Dreck, ich wisch auf. ', 'Aufräumen. Immer ich. ', ]) });
+  else if (cleanup <= 2) candidates.push({ dev: 5 - cleanup, text: rpick(['Sauber. Aufgeräumt. ', 'Kein Dreck. So mag ich das. ', ]) });
 
-  // Doku-Genervtheit (2–3 Varianten pro Trigger)
-  if (doku >= 8) candidates.push({ dev: doku - 5, text: rpick([
-    'Und jetzt auch noch Doku. Na toll. ',
-    'Dokumentieren. Weil Code allein ja nicht reicht. ',
-    'Papierkram. Hasse ich. ',
-  ]) });
-  else if (doku <= 1) candidates.push({ dev: 5 - doku, text: rpick([
-    'Dokumentiert. Nachvollziehbar. ',
-    'Sauber dokumentiert — wie es sich gehört. ',
-  ]) });
+  if (doku >= 8) candidates.push({ dev: doku - 5, text: rpick(['Und jetzt auch noch Doku. Na toll. ', 'Dokumentieren. Weil Code allein ja nicht reicht. ', 'Papierkram. Hasse ich. ', ]) });
+  else if (doku <= 1) candidates.push({ dev: 5 - doku, text: rpick(['Dokumentiert. Nachvollziehbar. ', 'Sauber dokumentiert — wie es sich gehört. ', ]) });
 
-  // Kritik-Neigung (3 Varianten)
-  if (critic >= 8) candidates.push({ dev: critic - 5, text: rpick([
-    'Das hätte man auch gleich richtig machen können. ',
-    'Nicht schlecht. Aber auch nicht gut. ',
-    'Ich seh was, das kaputtgehen wird. ',
-  ]) });
+  if (critic >= 8) candidates.push({ dev: critic - 5, text: rpick(['Das hätte man auch gleich richtig machen können. ', 'Nicht schlecht. Aber auch nicht gut. ', 'Ich seh was, das kaputtgehen wird. ', ]) });
 
-  // Lob-Neigung (2 Varianten)
-  if (praise >= 8) candidates.push({ dev: praise - 5, text: rpick([
-    'Richtig gut geworden! ',
-    'Das ist saubere Arbeit — Respekt. ',
-  ]) });
+  if (praise >= 8) candidates.push({ dev: praise - 5, text: rpick(['Richtig gut geworden! ', 'Das ist saubere Arbeit — Respekt. ', ]) });
 
-  // Optimismus (2–3 Varianten pro Trigger)
-  if (optimist >= 8) candidates.push({ dev: optimist - 5, text: rpick([
-    'Wird schon halten. ',
-    'Läuft. Und wenn nicht — läuft\'s auch. ',
-    'Guter Commit. Keine Sorgen. ',
-  ]) });
-  else if (optimist <= 1) candidates.push({ dev: 5 - optimist, text: rpick([
-    'Wird eh wieder kaputtgehen. ',
-    'Optimismus ist nur aufgeschobene Enttäuschung. ',
-    'Ich sag\'s ungern: das hält nicht. ',
-  ]) });
+  if (optimist >= 8) candidates.push({ dev: optimist - 5, text: rpick(['Wird schon halten. ', 'Läuft. Und wenn nicht — läuft\'s auch. ', 'Guter Commit. Keine Sorgen. ', ]) });
+  else if (optimist <= 1) candidates.push({ dev: 5 - optimist, text: rpick(['Wird eh wieder kaputtgehen. ', 'Optimismus ist nur aufgeschobene Enttäuschung. ', 'Ich sag\'s ungern: das hält nicht. ', ]) });
 
-  // Nur die 2 extremsten Attitude-Abweichungen behalten
   candidates.sort((a, b) => b.dev - a.dev);
   const lines = candidates.slice(0, 2).map(c => c.text);
-
-  // Verbosity — kurze vs. lange Variante
   const introShort = lines.join('');
   const introLong = `${name} (${narrator.role}) — ${brief} Mood: ${mood}. ${introShort}`;
 
-  // Basher (verbosity_bias=0): Nur Fakten, kein Intro
   if (verbose <= 0) return '';
-
-  // Vannon (verbosity_bias=1): Ein knapper Satz
   if (verbose <= 2) return `${introShort.trim()}\n\n`;
-
-  // Normal: kurzes Intro
   if (verbose <= 5) return introShort ? `_${introShort.trim()}_\n\n` : '';
-
-  // Ghost/Sage/Flux (verbose 8-9): Ausführliches Intro mit Mood-Kombo
   const comboLine = combo ? ` ${combo}` : '';
   return `_${introLong.trim()}${comboLine}_\n\n`;
 }
-
 const voiceIntro = buildVoiceIntro(selectedNarrator, finalAttitudes, derived.mood, moodNarratorCombo, impulse);
 
-// ─── 5. Cross-Narrator aus Plotchain ─────────────────────────────────────── 
-let prevNarratorName = null;
-for (let i = plotchain.length - 1; i >= 0; i--) {
-  const node = plotchain[i];
-  if (node.narrator && node.narrator !== selectedNarrator.name) {
-    prevNarratorName = node.narrator;
-    break;
-  }
-}
+// ─── 5. Cross-Narrator aus Plotchain (using utils) ───────────────────────────
+const prevNarrator = getPrevNarratorFromPlotchain(plotchain, selectedNarrator.name);
+const prevNarratorName = prevNarrator?.name;
 if (prevNarratorName) console.log(`🔗 Cross-Narrator: ${prevNarratorName} → ${selectedNarrator.name}`);
 
 // ─── 5b. Richtungswechsel-Detection ──────────────────────────────────────────
-// Vergleicht den Impulse des neuen Commits mit dem letzten Plotchain-Node.
-// Erkennt thematische Schwenks (Code↔Doku, Fix↔Refactor, etc.).
 const lastPlotNode_prev = plotchain.length > 0 ? plotchain[plotchain.length - 1] : null;
 const prevSummary = lastPlotNode_prev?.summary || '';
 const isDocu     = t => /\b(doku|archiv|changelog|readme|plan|comment|docs)\b/i.test(t);
@@ -270,14 +190,10 @@ const isDirectionChange = prevSummary && prevClass !== currClass;
 if (isDirectionChange) console.log(`↩️  Richtungswechsel: ${prevClass} → ${currClass} (${prevNarratorName || 'kein Vorgänger'} → ${selectedNarrator.name})`);
 
 // ─── 6. Sidejoke auswählen ────────────────────────────────────────────────
-// Platzhalter-Auflösung VOR der Prüfung: {FILE}, {COUNT}, {HASH} etc.
-// werden mit echten Werten befüllt. Erst DANACH wird auf unresolved
-// Placeholder geprüft — so werden auch Template-Einträge nutzbar.
 function resolvePlaceholders(text, ctx) {
   const file0 = ctx.stagedFiles.length > 0 ? path.basename(ctx.stagedFiles[0]) : 'dieser Datei';
   const count = ctx.stagedFiles.length;
   const hash  = ctx.commitHash || 'abc1234';
-  // Konkrete Werte — ersetze erst die präzisen, dann die generischen
   return text
     .replace(/\{FILE\}/g, file0)
     .replace(/\{COUNT2?\}/g, String(count))
@@ -290,42 +206,25 @@ function resolvePlaceholders(text, ctx) {
     .replace(/\{ROWS\}/g, String(count))
     .replace(/\{LOC\}/g, '?')
     .replace(/\{TIME2?\}/g, new Date().toISOString().substring(11, 16))
-    // Einzelbuchstaben-Platzhalter: {N}, {M}, {H} etc. (häufig in Sidejokes)
     .replace(/\{([A-Z])\}/g, (_, c) => {
       const map = { N: String(count), M: '?', H: '?' };
       return map[c] || '?';
     })
-    // Generische Platzhalter → neutrale Wörter
     .replace(/\{[A-Z][A-Z0-9_]*\}/g, 'X');
 }
-
-// v0.25.1-FIX: [A-Z][A-Z0-9_]* statt [A-Z][A-Z0-9_]+ —
-// Einzelbuchstaben-Platzhalter wie {N}, {M}, {H} müssen ebenfalls erkannt werden.
 const HAS_PLACEHOLDER = /\{[A-Z][A-Z0-9_]*\}/;
 const jokeKey  = selectedNarrator.name.toLowerCase();
-const rawList = (sidejokePool[jokeKey] && sidejokePool[jokeKey].length > 0)
-  ? sidejokePool[jokeKey]
-  : (sidejokePool.general || []);
-// Erst auflösen, DANN filtern — nur noch wirklich unresolvede Placeholder blocken
+const rawList = (sidejokePool[jokeKey] && sidejokePool[jokeKey].length > 0) ? sidejokePool[jokeKey] : (sidejokePool.general || []);
 const resolvedList = rawList.map(j => resolvePlaceholders(j, { stagedFiles, commitHash }));
 const jokeList = resolvedList.filter(j => !HAS_PLACEHOLDER.test(j));
-const joke = jokeList.length > 0
-  ? jokeList[Math.floor(Math.random() * jokeList.length)]
-  : '';
+const joke = jokeList.length > 0 ? jokeList[rng.nextInt(0, jokeList.length)] : '';
 
 // ─── 7. Commit-Body zusammenbauen ─────────────────────────────────────────
 const customBody = fs.readFileSync(bodyFile, 'utf8').trim();
-
 let commitBody = '';
-
-// Sidejoke — erste Zeile (nur wenn nicht leer)
 if (joke) commitBody += `${joke}\n\n`;
-
-// Narrator-Voice-Intro (NEU v0.25 — macht Commits unterscheidbar)
 if (voiceIntro) commitBody += voiceIntro;
 
-// Cross-Narrator-Referenz einweben (Pflicht für verify_commit_msg.js Check 6)
-// Pool variabler Übergangsphrasen — kein generisches "Nachdem X die Grundlagen..." mehr.
 const TRANSITION_POOL = [
   (prev) => `An der Stelle wo ${prev} aufgehört hat, setz ich an.`,
   (prev) => `${prev}s Arbeit war die Vorlage. Hier ist die Ausführung.`,
@@ -353,16 +252,13 @@ if (prevNarratorName) {
   if (rel) {
     commitBody += `*(Weil ${prevNarratorName} beteiligt war: ${rel})*\n\n`;
   } else {
-    // Zufällige Übergangsphrase aus dem Pool — nie zweimal dieselbe
-    const pick = TRANSITION_POOL[Math.floor(Math.random() * TRANSITION_POOL.length)];
+    const pick = TRANSITION_POOL[rng.nextInt(0, TRANSITION_POOL.length)];
     commitBody += `${pick(prevNarratorName)}\n\n`;
   }
 }
 
-// Haupttext aus bodyfile
 commitBody += customBody;
 
-// Kausalitäts-Anker (Pflicht) — variiert je nach Mood des Narrators
 const CAUSALITY_ANCHORS = [
   () => `Der Grund war der Impuls "${impulse}". Die Konsequenz: dieser Commit.`,
   () => `Weil der User "${impulse.substring(0, 40)}${impulse.length > 40 ? '…' : ''}" gesagt hat, wurde hier gehandelt.`,
@@ -371,15 +267,13 @@ const CAUSALITY_ANCHORS = [
   () => `"${impulse.substring(0, 50)}${impulse.length > 50 ? '…' : ''}" — Grund genug für diese Änderung.`,
   () => `Was der User wollte ("${impulse}") — deshalb wurde es dieser Commit.`,
 ];
-const anchor = CAUSALITY_ANCHORS[Math.floor(Math.random() * CAUSALITY_ANCHORS.length)];
+const anchor = CAUSALITY_ANCHORS[rng.nextInt(0, CAUSALITY_ANCHORS.length)];
 commitBody += `\n\n${anchor()}\n\n`;
 
-// Richtungswechsel narrativ einweben (P3) — jeder Erzähler hat eigene Stimme
 if (isDirectionChange) {
   const prevShort = prevSummary.length > 60 ? prevSummary.substring(0, 60) + '…' : prevSummary;
   const prevName = prevNarratorName || 'der Vorgänger';
-  const rpick = arr => arr[Math.floor(Math.random() * arr.length)];
-  // Narrator-spezifische Richtungswechsel-Templates (2–3 Varianten pro Erzähler)
+  const rpick = arr => arr[rng.nextInt(0, arr.length)];
   const DC_TEMPLATES = {
     Basher: () => rpick([
       `${prevClass} → ${currClass}. ${prevName} hat ${prevClass} gemacht, ich mach ${currClass}. Umschaltung.`,
@@ -444,7 +338,6 @@ if (isDirectionChange) {
   commitBody += `\n\n${dcFn()}`;
 }
 
-// Files als Prosa einweben (P1) — keine Bullet-Liste
 const filesToMention = stagedFiles.slice(0, 15);
 const fileNames = filesToMention.map(f => path.basename(f));
 const fileStr = fileNames.length === 1
@@ -455,24 +348,15 @@ const fileStr = fileNames.length === 1
 commitBody += `\n\nBetroffen: ${fileStr}.`;
 if (stagedFiles.length > 15) commitBody += ` (+ ${stagedFiles.length - 15} nicht gelistet)`;
 
-// ─── 8. Tokens + Subject ───────────────────────────────────────────────
-const skipToken = stagedFiles.length > 20 ? '\n[FILES:SKIP]' : '';
-const catToken  = category !== 'STANDARD' ? ` [CATEGORY:${category}]` : '';
-
-// Subject: Kurzer, narratorspezifischer Titel (max ~72 Zeichen)
-// Jeder Erzähler hat einen eigenen Titelstil — kein generisches "Name: Impulse" mehr.
 function buildSubject(narrator, impulseText, mood, files) {
   const name = narrator.name;
   const nFiles = files.length;
-  // Impulse auf erste sinnvolle Phrase kürzen (max ~50 chars)
   let short = impulseText.replace(/[:;,]\s*$/, '').trim();
   if (short.length > 55) {
-    // Ab ersten Satzzeichen oder bei ~50 chars abschneiden
     const cut = short.substring(0, 50);
     const lastSpace = cut.lastIndexOf(' ');
     short = (lastSpace > 30 ? cut.substring(0, lastSpace) : cut) + '…';
   }
-  // Erzählerspezifische Titel-Phrasen
   const styles = {
     Buffy:   () => `[${name}] ${short}`,
     Basher:  () => `${name} (${nFiles} files): ${short}`,
@@ -497,20 +381,15 @@ function buildSubject(narrator, impulseText, mood, files) {
 }
 const subjectLine = buildSubject(selectedNarrator, impulse, derived.mood, stagedFiles);
 
-// Metadata-Footer: Tokens für verify_commit_msg.js (CHECK 1–5)
+const skipToken = stagedFiles.length > 20 ? '\n[FILES:SKIP]' : '';
+const catToken  = category !== 'STANDARD' ? ` [CATEGORY:${category}]` : '';
+
 const metadataFooter = `\n---\n[NARRATOR:${selectedNarrator.name}] [MODEL:${model}] [IMPULSE:${impulse}] [COMPOSITE:${compositeHash}]${catToken}${skipToken}`;
 
 const fullCommitMessage = `${subjectLine}\n\n${commitBody}${metadataFooter}\n`;
 
-// ─── Timestamp für CHANGELOG + Plotchain ───────────────────────────────────
 const isoTimestamp = new Date().toISOString().substring(0, 19).replace('T', ' ');
 
-// ─── 9. CHANGELOG SSoT schreiben (VOR dem Commit) ──────────────────────
-// Der CHANGELOG enthält KEINE arc/plot-Counts — beeinflusst den Composite-Check nicht.
-// Er muss VOR dem Commit gestaged sein, damit verify_commit_msg.js den Composite-Anker prüfen kann.
-// plotchain.json und composite_chain.json bleiben post-commit (sie bestimmen den nächsten Composite).
-
-// Duplikat-Prüfung: Composite-Hash darf nicht bereits im CHANGELOG stehen
 let changelog;
 let isDuplicate = false;
 if (fs.existsSync(PATHS.changelog)) {
@@ -523,7 +402,6 @@ if (fs.existsSync(PATHS.changelog)) {
 
 if (!isDuplicate) {
   const changelogEntry = `### [${isoTimestamp}] ${impulse}\n**Narrator:** ${selectedNarrator.name} | **Model:** ${model} | **Composite:** \`${compositeHash}\`\n- ${stagedFiles.length} Datei(en) geändert.\n\n`;
-
   if (fs.existsSync(PATHS.changelog)) {
     changelog = changelog.replace(/^(# .+?\n\n)/s, `$1${changelogEntry}`);
   } else {
@@ -533,11 +411,9 @@ if (!isDuplicate) {
   execSync(`git add "${PATHS.changelog}"`, { stdio: 'inherit' });
   console.log(`📋 CHANGELOG aktualisiert + gestaged (SSoT: ${path.relative(REPO_ROOT, PATHS.changelog)})`);
 } else {
-  // Duplikat — CHANGELOG unverändert, aber trotzdem für Commit stagen
   execSync(`git add "${PATHS.changelog}"`, { stdio: 'inherit' });
 }
 
-// ─── 10. Commit Message schreiben ─────────────────────────────────────────
 fs.writeFileSync(PATHS.commitMsg, fullCommitMessage, 'utf8');
 console.log(`📝 Commit-Message: ${PATHS.commitMsg}`);
 
@@ -545,9 +421,6 @@ console.log('\n═════════════════════�
 console.log('  COMMITTING...');
 console.log('═══════════════════════════════════════════\n');
 
-// ─── 11. Commit durchführen (Verifier sieht alte Chain-Daten, neuen CHANGELOG) ───
-// plotchain.json + composite_chain.json sind noch NICHT gestaged — der Verifier
-// berechnet damit denselben Composite wie author_system.js. Kette ist geschlossen.
 try {
   execSync(`git commit -F "${PATHS.commitMsg}"`, { stdio: 'inherit' });
 } catch (e) {
@@ -555,11 +428,12 @@ try {
   process.exit(1);
 }
 
-// ─── 12. Plotchain Node schreiben (NACH erfolgreichem Commit) ─────────────
 const lastPlotNode = plotchain.length > 0 ? plotchain[plotchain.length - 1] : null;
-const pId = lastPlotNode && lastPlotNode.p_id
-  ? `p${parseInt(lastPlotNode.p_id.slice(1)) + 1}`
-  : 'p1';
+const pId = lastPlotNode && lastPlotNode.p_id ? `p${parseInt(lastPlotNode.p_id.slice(1)) + 1}` : 'p1';
+
+const recentCommits = getRecentCommits(5);
+const dataChanges = getDiffStats();
+const causalSummary = recentCommits.map(rc => `${rc.hash}: ${rc.subject}`);
 
 const newPlotNode = {
   p_id:      pId,
@@ -571,13 +445,15 @@ const newPlotNode = {
   composite: compositeHash,
   ref_to:    lastPlotNode ? lastPlotNode.id : 'none',
   prev_narrator: prevNarratorName || null,
-  data_changes:  stagedFiles.map(f => ({ file: f })),
+  data_changes:  dataChanges,
+  recent_commits: recentCommits,
+  causal_chain_summary: causalSummary
 };
 plotchain.push(newPlotNode);
-fs.writeFileSync(PATHS.plotchain, JSON.stringify(plotchain, null, 2), 'utf8');
+saveJSON(PATHS.plotchain, plotchain);
 console.log(`📖 Plotchain: ${pId} hinzugefügt.`);
 
-// ─── 13. Composite Chain fortschreiben (NACH erfolgreichem Commit) ─────────
+const chainEntries = compositeChain.chain || [];
 compositeChain.chain.push({
   seq:       chainEntries.length + 1,
   hash:      commitHash,
@@ -587,16 +463,49 @@ compositeChain.chain.push({
   model_id:  model,
   date:      isoTimestamp,
 });
-fs.writeFileSync(PATHS.compositeChain, JSON.stringify(compositeChain, null, 2), 'utf8');
+saveJSON(PATHS.compositeChain, compositeChain);
 console.log(`🔗 Composite Chain: seq ${chainEntries.length + 1} gespeichert.`);
 
-// ─── 14. Chain-Dateien per Amend in denselben Commit aufnehmen ────────────
-// --no-verify: Narrative Metadaten — kein Verifier-Lauf benötigt.
+const consistencyIssues = checkConsistency(compositeChain, plotchain);
+if (consistencyIssues.length >0) {
+  console.warn('⚠️ CONSISTENCY WARNINGS:');
+  consistencyIssues.forEach(warn => console.warn(`  - ${warn}`));
+}
+
+// ─── AUTOMATIC PLOT_LORE INTEGRATION (NEW!)
+if (loreText || customBody.length > 10) {
+  const plotLoreEntry = loreText || customBody;
+  if (!fs.existsSync(PATHS.plotLore)) {
+    const header = '# PLOT LORE — SyxBridge\n\nPersistenter Dokumentations-Layer. Jeder Commit kann einen Eintrag erzeugen.\n\n---\n';
+    fs.writeFileSync(PATHS.plotLore, header, 'utf8');
+  }
+  let narratorTag = `[NARRATOR:${selectedNarrator.name}]`;
+  let narratorVoice = '';
+  if (charSheets && charSheets.characters) {
+    for (const [, char] of Object.entries(charSheets.characters)) {
+      if (char.name === selectedNarrator.name) {
+        narratorVoice = char.voice_traits;
+        break;
+      }
+    }
+  }
+  const headerParts = [`[${pId}]`, narratorTag, `[COMPOSITE:${compositeHash}]`];
+  const headerLine = headerParts.join(' ');
+  let entry;
+  entry = `\n### [${isoTimestamp}] ${headerLine}\n**Erzähler:** ${selectedNarrator.name} | **Stimme:** ${narratorVoice || 'Siehe character_sheets.json'}\n**Perspektive:** Monolog — nur ${selectedNarrator.name}s Stimme.\n${plotLoreEntry}\n`;
+  fs.appendFileSync(PATHS.plotLore, entry, 'utf8');
+  console.log(`📜 PLOT_LORE: Eintrag hinzugefügt (${pId}).`);
+}
+
 try {
-  execSync(`git add "${PATHS.plotchain}" "${PATHS.compositeChain}"`, { stdio: 'inherit' });
+  const filesToAdd = [PATHS.plotchain, PATHS.compositeChain];
+  if (fs.existsSync(PATHS.plotLore)) filesToAdd.push(PATHS.plotLore);
+  execSync(`git add ${filesToAdd.map(f => `"${f}"`).join(' ')}`, { stdio: 'inherit' });
   execSync('git commit --amend --no-edit --no-verify', { stdio: 'inherit' });
+  logAccess('SUCCESS', { impulse, model, compositeHash, narrator: selectedNarrator.name });
   console.log('\n✅ AUTHOR SYSTEM: Commit erfolgreich. Narrative aktualisiert.');
 } catch (e) {
+  logAccess('ERROR', { impulse, model, error: e.message });
   console.warn('⚠️  AUTHOR SYSTEM: Amend für Chain-Dateien fehlgeschlagen — Haupt-Commit ist aber korrekt committed.');
-  console.warn('   Manuell: git add core/commit-layer/commit_lore/plotchain.json core/commit-layer/commit_lore/composite_chain.json && git commit -m "chore: chain sync" --no-verify');
+  console.warn('   Manuell: git add core/commit-layer/commit_lore/plotchain.json core/commit-layer/commit_lore/composite_chain.json core/archive/docs/PLOT_LORE.md && git commit -m "chore: chain sync" --no-verify');
 }

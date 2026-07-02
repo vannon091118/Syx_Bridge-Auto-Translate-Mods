@@ -1,5 +1,5 @@
-# 🤝 HANDSHAKE — Session 2026-07-02 (Performance + GUI + DB-HÄRTUNG + CI)
-> **Zweck:** Performance-Fixes, GUI-Refactoring, DB-Härtung, CI-CD Setup
+# 🤝 HANDSHAKE — Session 2026-07-02 (Dispatch-Routing + Uptime-Tracking + Deep Polish + GUI Availability)
+> **Zweck:** Dispatch-Routing Fix, Uptime-Tracking, Deep Polish Schwelle, GUI Provider-Availability
 > **Letzte Aktualisierung:** 2026-07-02
 > **Aktiver Branch:** main
 
@@ -7,9 +7,9 @@
 
 ## 🎯 AKTIVER TASK
 
-**MAX-EFFORT-SPRINT — DB-HÄRTUNG + GUI + CI**
-**Plan-Datei:** `PLAN.md` (Phase 1 DB-HÄRTUNG 5/8, Phase 4 CI-1 done)
-**Status:** ✅ ABGESCHLOSSEN — P8-1, P8-2, CI-1, GUI-Refactoring alles committed + gepusht
+**DISPATCH-ROUTING + UPTIME-TRACKING + DEEP POLISH + GUI AVAILABILITY**
+**Plan-Datei:** `PLAN.md` (DB-HÄRTUNG erweitert)
+**Status:** ✅ ABGESCHLOSSEN — 4 Fixes committed + gepusht
 
 ---
 
@@ -17,8 +17,8 @@
 
 ```
 Branch:    main
-Letzter Commit: 2c40b32 — Argos: P8-2 Foreign Key Cascades
-Working tree: DIRTY (.gitignore, HANDSHAKE.md modified; VISION.md untracked)
+Letzter Commit: da53473 — Vannon: Dispatch-Routing Score+Verfuegbarkeit (c114j15n4a2p22)
+Working tree: CLEAN
 ```
 
 ---
@@ -27,19 +27,12 @@ Working tree: DIRTY (.gitignore, HANDSHAKE.md modified; VISION.md untracked)
 
 | Was | Commit | Status |
 |-----|--------|--------|
-| PERF-1: cleanupLegacyFolders parallelisiert (Promise.allSettled) | 935dd97 | ✅ |
-| PERF-2: saveStressTestResult Batching | 935dd97 | ✅ |
-| PERF-3: Argos Warm-Server (60x Speedup) | 935dd97 | ✅ |
-| PERF-3b: Windows stdin-Buffering Fix (-u Flag) | 935dd97 | ✅ |
-| Benchmark-Datei entfernt nach Verifikation | 70178d5 | ✅ |
-| P8-1: Transaktionsgrenzen saveTranslation() via SAVEPOINT | 91ce7a4 | ✅ |
-| GUI-Analyse: 16 Dateien, Semantic Mismatches, Consolidation Blueprint | — | ✅ |
-| apiClient: 24 fetch→apiClient, 10 tote .catch entfernt, 2 POST-Bugs gefixt | de138ca | ✅ |
-| DOM-Cache: tickDomCache — ~540 DOM-Lookups/Sekunde eingespart | 95c330a | ✅ |
-| checkAllKeys: DOM-Polling eliminiert, Promise-basiert | 3cd4d09 | ✅ |
-| CI-1: GitHub Actions Workflow (.github/workflows/ci.yml) | da546d9 | ✅ |
-| P8-2: Foreign Key Cascades (CASCADE + Triggers, Schema v7→v8) | 2c40b32 | ✅ |
-| PLAN.md Phase 4 Backlog (CI-1 bis CI-7) | — | ✅ (in P8-2 commit) |
+| Dispatch-Routing: audit/polish nutzen jetzt DB-Score + Verfügbarkeit statt hardgecodeter Provider | da53473 | ✅ |
+| Uptime-Tracking: recordModelTaskMetric() schreibt last_success_at, last_failure_at, availability_pct (CASE WHEN Fix) | da53473 | ✅ |
+| Deep Polish Schwelle: Guard cnt>0 → cnt>100, doppelte dbGet entfernt | da53473 | ✅ |
+| GUI Availability: config-runtime + index + ui-core zeigen availability_pct pro Provider an | da53473 | ✅ |
+| CHANGELOG.md aktualisiert mit 4 Fixes | da53473 | ✅ |
+| Commit via author_system.js (Vannon, müde-zufrieden) | da53473 | ✅ |
 
 ---
 
@@ -79,22 +72,15 @@ Working tree: DIRTY (.gitignore, HANDSHAKE.md modified; VISION.md untracked)
 
 ### Geänderte Dateien (diese Session):
 ```
-core/index.js                              — cleanupLegacyFolders: Promise.allSettled
-core/Translation/translation-runtime.js    — saveStressTestResult: await Promise.allSettled
-core/Translation/providers/argos-client.js — Warm-Server: -u Flag, workerRef Guard
-core/Translation/translation-db.js         — P8-1: SAVEPOINT sp_save_translation
-core/DB/db.js                              — P8-2: ON DELETE CASCADE + Triggers, Schema v8
-core/GUI/public/modules/state.js           — apiClient + tickDomCache
-core/GUI/public/modules/ui-core.js         — fetch→apiClient, tickDomCache refs
-core/GUI/public/modules/ui-data.js         — fetch→apiClient, checkSingleKey→Promise
-core/GUI/public/modules/ui-settings.js     — fetch→apiClient
-core/GUI/public/app.js                     — fetch→apiClient (session keepalive)
-core/eslint.config.mjs                     — reverted (no changes)
-.github/workflows/ci.yml                   — NEU: GitHub Actions CI
-core/package.json                          — lint:check script hinzugefügt
-CHANGELOG.md                               — alle Session-Einträge
-PLAN.md                                    — P8-1/P8-2 DONE, Phase 4 Backlog
-HANDSHAKE.md                               — diese Datei
+core/Translation/dispatcher.js               — getMetricsSnapshot() für alle Stages in runRoute()
+core/Translation/router.js                   — isUserPriority Bool → +50 Score-Boost in buildRoutePlan()
+core/Translation/translation-db.js           — recordModelTaskMetric() CASE WHEN + availability_pct
+core/Translation/translation-phases.js       — Deep Polish Guard: forcePolish || runDeepPolish || pendingCount > 100
+core/Translation/config/config-runtime.js    — setMetricsSnapshotProvider(), availability_pct in getProviderStatus()
+core/index.js                                — configRuntime.setMetricsSnapshotProvider(() => dbManager.getMetricsSnapshot())
+core/GUI/public/modules/ui-core.js           — renderProviderStats() mit ↑XX% availability Anzeige
+CHANGELOG.md                                 — Neuer Eintrag mit 4 Fixes
+core/.body_text.txt                          — Narrative für den Commit
 ```
 
 ### Test-Commands:
@@ -117,8 +103,9 @@ node core/commit-layer/author_system.js --impulse="..." --model="mimo-v2.5-pro" 
 2. `HANDSHAKE.md` lesen (diese Datei)
 3. Nächster Task: **P8-6 WAL-Checkpointing** oder **BU-025 Vendor-Sync Drift**
 4. NIEMALS ohne Output-Analyse Code anfassen (REGEL 0.5)
-5. CI-2 (ESLint Error-Cleanup) ist Voraussetzung für CI als blocking step
+5. Dispatch-Routing Fix wird erst richtig wirksam wenn audit/polish Metriken akkumulieren (Cold-Start nutzt Cost-Fallback + User-Boost)
+6. CI-2 (ESLint Error-Cleanup) ist Voraussetzung für CI als blocking step
 
 ---
 
-*HANDSHAKE v3 | Session 2026-07-02 | Orchestrator: mimo-v2.5-pro*
+*HANDSHAKE v4 | Session 2026-07-02 | Orchestrator: mimo-v2.5-pro*

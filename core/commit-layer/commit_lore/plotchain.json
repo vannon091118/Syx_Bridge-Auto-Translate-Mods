@@ -5035,5 +5035,118 @@
         "file": "core/index.js"
       }
     ]
+  },
+  {
+    "p_id": "p120",
+    "id": "plot-2026-07-02T10:10:22",
+    "timestamp": "2026-07-02 10:10:22",
+    "summary": "Comprehensive Author System Rework: Utils Module, PLOT_LORE Integration, Quality Control",
+    "narrator": "Null",
+    "model_id": "mimo-v2.5-pro",
+    "composite": "c115j77n11a1p56",
+    "ref_to": "plot-2026-07-02T09:42:54",
+    "prev_narrator": "Vannon",
+    "data_changes": [
+      {
+        "file": "core/.body_text.txt",
+        "insertions": 7,
+        "deletions": 7
+      }
+    ],
+    "recent_commits": [
+      {
+        "hash": "e44d0fa",
+        "subject": "Null: Comprehensive Author System Rework: Util…",
+        "date": "2026-07-02 12:10:23 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "HANDSHAKE.md",
+          "core/commit-layer/author_system.js",
+          "core/commit-layer/commit_lore/get_sidejoke.js",
+          "core/commit-layer/commit_lore/utils.js"
+        ]
+      },
+      {
+        "hash": "da53473",
+        "subject": "Dispatch-Routing Score+Verfuegbarkeit statt…",
+        "date": "2026-07-02 11:42:54 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/GUI/public/modules/ui-core.js",
+          "core/Translation/config/config-runtime.js",
+          "core/Translation/dispatcher.js",
+          "core/Translation/router.js",
+          "core/Translation/translation-db.js",
+          "core/Translation/translation-phases.js",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/index.js"
+        ]
+      },
+      {
+        "hash": "adea9ca",
+        "subject": "Ghost verzeichnet: Provider-Status 8 Fixes: markKeyStatus Sets,…",
+        "date": "2026-07-02 11:08:39 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/DB/db.js",
+          "core/DB/preflight.js",
+          "core/GUI/gui-handlers.js",
+          "core/GUI/public/modules/ui-settings.js",
+          "core/Translation/config/config-runtime.js",
+          "core/Translation/providers/client-factory.js",
+          "core/Translation/translation-phases.js",
+          "core/archive/docs/PREFLIGHT_LATEST.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/index.js",
+          "core/scripts/check_argos.js"
+        ]
+      },
+      {
+        "hash": "a052e10",
+        "subject": "Devin sagt: Provider-Auto-Detect: ensurePrimaryModel prueft…",
+        "date": "2026-07-02 10:08:46 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/GUI/gui-handlers.js",
+          "core/GUI/public/modules/ui-data.js",
+          "core/Translation/config/config-runtime.js",
+          "core/archive/docs/PREFLIGHT_LATEST.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "2a2482b",
+        "subject": "Doku-Audit 9 BROKEN 1…",
+        "date": "2026-07-02 09:01:09 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "AGENTS.md",
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/GUI/INDEX.md",
+          "core/Translation/INDEX.md",
+          "core/archive/docs/AGENTS.md",
+          "core/archive/docs/MASTER_DOC.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/commit-layer/commit_lore/writing_rules.json"
+        ]
+      }
+    ],
+    "causal_chain_summary": [
+      "e44d0fa: Null: Comprehensive Author System Rework: Util…",
+      "da53473: Dispatch-Routing Score+Verfuegbarkeit statt…",
+      "adea9ca: Ghost verzeichnet: Provider-Status 8 Fixes: markKeyStatus Sets,…",
+      "a052e10: Devin sagt: Provider-Auto-Detect: ensurePrimaryModel prueft…",
+      "2a2482b: Doku-Audit 9 BROKEN 1…"
+    ]
   }
 ]

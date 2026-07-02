@@ -14,6 +14,7 @@
 const fs = require('fs');
 const path = require('path');
 const { execSync } = require('child_process');
+const crypto = require('crypto');
 
 // ─── Locate repo root (Standalone) ─────────────────────────────────
 let repoRoot;
@@ -87,8 +88,15 @@ if (arcFilter && fs.existsSync(loreArcsPath)) {
   }
 }
 
+// Helper: Secure random index using crypto module
+function secureRandomIndex(max) {
+  const buf = crypto.randomBytes(4);
+  const num = buf.readUInt32LE(0);
+  return num % max;
+}
+
 // ─── Sidejoke auswaehlen ────────────────────────────────────────────
-const randomJoke = filteredPool[Math.floor(Math.random() * filteredPool.length)];
+const randomJoke = filteredPool[secureRandomIndex(filteredPool.length)];
 
 // ─── Ausgabe Arc-Info ───────────────────────────────────────────────-
 if (arcFilter) {
