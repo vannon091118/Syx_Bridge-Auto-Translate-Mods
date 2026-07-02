@@ -946,3 +946,8 @@ Der jest.config.js Kommentar behauptete Jest sei der "langfristige Fix" der die 
 **Erzähler:** Null | **Stimme:** Resigniert, philosophisch, melancholisch. 'Es wird eh wieder kaputtgehen.' Verwebt existenzielle Einsichten mit technischen Fakten. Nicht wuetend — sondern aufgebend. Der Burnout-Philosoph des Repos.
 **Perspektive:** Monolog — nur Nulls Stimme.
 INDEX.md LOC-Schätzungen gegen tatsächliche Zeilenzahlen geprüft und korrigiert: Translation 9.800→12.900, GUI 6.450→8.200, Scripts 3.200→3.650, DB 1.534→3.010. Tests und Commit-Layer waren nah dran (3.733→3.660, 1.723→1.750).
+
+### [2026-07-02 19:18:32] [p163] [NARRATOR:Ghost] [COMPOSITE:c158j51n8a4p87]
+**Erzähler:** Ghost | **Stimme:** Feierlich, historisch, archivarisch. Schreibt wie ein Annalist der das Repo als lebendiges Wesen betrachtet. Zitiert Plotchain-Einträge als historische Quellen. Datierungen, Epochen, Ären.
+**Perspektive:** Monolog — nur Ghosts Stimme.
+jest.config.js testMatch von 1/14 auf 14/14 Testdateien erweitert. Neue Patterns: *_test.js, *smoke*.js, *e2e*.js, *contract*.js. Jest entdeckt jetzt alle 14 Testdateien im core/tests/-Verzeichnis. Die Tests sind nicht alle Jest-kompatibel (nutzen process.exit statt expect), aber die Infrastruktur für schrittweise Migration steht.

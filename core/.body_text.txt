@@ -1,1 +1,1 @@
-INDEX.md LOC-Schätzungen gegen tatsächliche Zeilenzahlen geprüft und korrigiert: Translation 9.800→12.900, GUI 6.450→8.200, Scripts 3.200→3.650, DB 1.534→3.010. Tests und Commit-Layer waren nah dran (3.733→3.660, 1.723→1.750).
+jest.config.js testMatch von 1/14 auf 14/14 Testdateien erweitert. Neue Patterns: *_test.js, *smoke*.js, *e2e*.js, *contract*.js. Jest entdeckt jetzt alle 14 Testdateien im core/tests/-Verzeichnis. Die Tests sind nicht alle Jest-kompatibel (nutzen process.exit statt expect), aber die Infrastruktur für schrittweise Migration steht.

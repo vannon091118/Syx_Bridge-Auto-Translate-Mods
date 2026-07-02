@@ -1,5 +1,9 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-02 19:18:32] jest.config.js testMatch erweitert: von 1/14 auf 14/14 Testdateien (smoke, e2e, contract, test, _test Patterns)
+**Narrator:** Ghost | **Model:** deepseek-v4-pro | **Composite:** `c158j51n8a4p87`
+- 2 Datei(en) geändert.
+
 ### [2026-07-02 19:13:21] INDEX.md LOC-Angaben gegen tatsächliche Zeilenzahlen korrigiert: Translation +32%, GUI +27%, DB +96%
 **Narrator:** Null | **Model:** deepseek-v4-pro | **Composite:** `c157j78n11a4p102`
 - 2 Datei(en) geändert.
