@@ -14,6 +14,9 @@ const ARGOS_COOLDOWN_CAP_MS = 300000; // Cap: 5min
 // Languages don't change between polls, so cache for 60s (matching GUI poll intervals).
 let _langCheckCache = {};        // { [targetLangs_key]: { result, timestamp } }
 const LANG_CHECK_CACHE_TTL_MS = 60000; // 60s
+// Result cache for getAvailableArgosLanguages — same rationale.
+let _availableLangsCache = null; // { result, timestamp }
+const AVAILABLE_LANGS_CACHE_TTL_MS = 60000; // 60s
 
 /**
  * Checks if Argos is in failure cooldown. If cooldown has expired,
@@ -43,6 +46,7 @@ function markArgosFailure() {
   argosInstalledCache = null;
   _pythonCache = null;
   _langCheckCache = {};
+  _availableLangsCache = null;
   console.warn(`[ARGOS] In cooldown für ${Math.round(_argosCooldownMs / 1000)}s — nächster Versuch in ${Math.round(_argosCooldownMs / 1000)}s`);
 }
 
@@ -101,6 +105,7 @@ function isArgosInstalled() {
 function clearArgosCache() {
   argosInstalledCache = null;
   _langCheckCache = {};
+  _availableLangsCache = null;
 }
 
 async function ensureArgos() {
@@ -148,6 +153,11 @@ async function ensureArgos() {
  * @returns {Promise<Array<{code: string, name: string}>>} Installed languages, empty on error
  */
 async function getAvailableArgosLanguages() {
+  // Result cache: installed languages don't change between GUI polls.
+  // Cache for 60s to prevent spawning Python on every settings/status panel poll.
+  if (_availableLangsCache && (Date.now() - _availableLangsCache.timestamp) < AVAILABLE_LANGS_CACHE_TTL_MS) {
+    return _availableLangsCache.result;
+  }
   // Skip if in failure cooldown (prevents 23× ETIMEDOUT from GUI polling)
   if (isArgosOnCooldown()) {
     return [];
@@ -174,7 +184,9 @@ async function getAvailableArgosLanguages() {
       console.warn(`[WARN] getAvailableArgosLanguages: ${parsed.error}`);
       return [];
     }
-    return Array.isArray(parsed) ? parsed : [];
+    const langList = Array.isArray(parsed) ? parsed : [];
+    _availableLangsCache = { result: langList, timestamp: Date.now() };
+    return langList;
   } catch (e) {
     console.warn(`[WARN] getAvailableArgosLanguages fehlgeschlagen: ${e.message}`);
     // ETIMEDOUT → cooldown einleiten (verhindert 23× Wiederholungen)
@@ -282,8 +294,9 @@ async function installArgosLanguage(langCode) {
     console.warn('[WARN] installArgosLanguage: argostranslate nicht installiert. Bitte zuerst ensureArgos() aufrufen.');
     return false;
   }
-  // Invalidate language cache so next GUI poll sees the newly installed language
+  // Invalidate language caches so next GUI poll sees the newly installed language
   _langCheckCache = {};
+  _availableLangsCache = null;
   const python = getPython();
   console.log(`[INFO] Installiere Argos-Sprachmodell: en -> ${langCode}...`);
 
