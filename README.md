@@ -42,7 +42,7 @@
 SyxBridge ist eine vollautomatische Mod-Übersetzungs-Pipeline für Strategiespiele. Du wirfst einen Mod-Ordner rein — raus kommt dieselbe Mod, auf Deutsch (oder jede andere Sprache). Keine manuelle Arbeit, keine zerstörten Lore-Begriffe, kein API-Rätselraten.
 
 > [!IMPORTANT]
-> **Das hier ist kein Wrapper um Google Translate.** Es ist eine vollständige Pipeline mit Placeholder-Schutz, Glossar-System, LLM-Audit-Pass, SQLite-Cache, Smart-Routing über 11 Provider und einem Web-Dashboard das live zeigt was passiert.
+> **Das hier ist kein Wrapper um Google Translate.** Es ist eine vollständige Pipeline mit Placeholder-Schutz, Glossar-System, LLM-Audit-Pass, SQLite-Cache, Smart-Routing über 9 Provider und einem Web-Dashboard das live zeigt was passiert.
 
 <details>
 <summary><b>🎯 Drei reale Use-Cases</b></summary>
@@ -73,7 +73,7 @@ Keine Black Box. Das Dashboard zeigt live welcher String gerade läuft, welcher 
 
 ---
 
-## ⚡ Smart Routing — 11 Provider
+## ⚡ Smart Routing — 9 Provider
 
 Das System hat eine interne Capability-Matrix. Du gibst Strings rein, es wählt automatisch den besten verfügbaren Provider. Automatische Key-Rotation gegen Rate-Limits. Keys liegen nur lokal in deiner `.env`.
 
@@ -84,7 +84,7 @@ Das System hat eine interne Capability-Matrix. Du gibst Strings rein, es wählt 
 | 🟢 **Free** | Google Translate *(Built-in)* | Nix — läuft sofort |
 | 🟡 **Offline** | Argos Translate | Nix — lokale Modelle, kein Internet |
 | 🔵 **API** | Groq, OpenRouter, Gemini, NVIDIA NIM, OpenAI, Custom API | API-Key in `.env` |
-| ⚡ **Local AI** | Ollama, Player2 | Lokale KI + GPU |
+| ⚡ **Local AI** | Ollama | Lokale KI + GPU |
 
 </div>
 
@@ -241,7 +241,7 @@ start.bat
 *Der Plan war: RimWorld fertig machen. Stattdessen hab ich vier Wochen lang den Commit-Layer zu einem Autoren-System mit 14 fiktiven Charakteren ausgebaut. Priorities.*
 
 **Was trotzdem fertig wurde:**
-- **OpenAI + Custom API** vollständig integriert (11 Provider total)
+- **OpenAI + Custom API** vollständig integriert (9 Provider total)
 - **Ollama Cloud-Mode** mit Remote-URL + `_OLLAMA_URL_RAW` Bugfix
 - **Code-Refactoring M-1..M-4:** `withTransaction()`, `parseJsonBody()`, `_testOpenAiChat()`, Export-Block — 4 Duplizierungs-Patterns beseitigt
 - **RimWorld Plugin Foundation:** 11 Format-Hooks fertig (XML-Escaping, Tag-Validation, Placeholder-Regex), 13 Adapter-Stubs bereit
@@ -267,7 +267,7 @@ start.bat
 
 **Was danach nicht mehr kaputt war:**
 - **P0 -- `__OVERWRITE`-Crash:** `getFileHeader()` hat `__OVERWRITE: true` in JEDE Datei geschrieben → alle Vanilla-DE-Texte weg. Fix: Zeile leer lassen. Dauer der Diagnose: zu lang.
-- **P0 -- Basis-Fallback:** Wenn alle 11 Provider gleichzeitig versagen, wird die letzte bekannte Übersetzung genutzt statt gar nix
+- **P0 -- Basis-Fallback:** Wenn alle Provider gleichzeitig versagen, wird die letzte bekannte Übersetzung genutzt statt gar nix
 - **P1 -- Groq Garbage-Detection:** Groq hat nach Key-Rotation `[1, 2, 3, ...]` zurückgegeben. HTTP 200. Als ob alles gut wäre. Counter zählt jetzt mit.
 - **P1 -- SHIELD-Preservation:** Placeholder haben die LLM-Reise nicht immer überlebt. Jetzt schon.
 - **P2 -- Path-Validation:** Jemand hat einen Pfad eingegeben der nicht existiert. Das Programm hat das geglaubt.
@@ -384,7 +384,7 @@ SyxBridge is a fully automated mod translation pipeline for strategy games. Drop
 
 ---
 
-## ⚡ Smart Routing — 11 Providers
+## ⚡ Smart Routing — 9 Providers
 
 The system has an internal capability matrix. Feed it strings, it automatically picks the best available provider. Automatic key rotation against rate limits. Keys live only locally in your `.env`.
 
@@ -395,7 +395,7 @@ The system has an internal capability matrix. Feed it strings, it automatically 
 | 🟢 **Free** | Google Translate *(Built-in)* | Nothing — works immediately |
 | 🟡 **Offline** | Argos Translate | Nothing — local models, no internet |
 | 🔵 **API** | Groq, OpenRouter, Gemini, NVIDIA NIM, OpenAI, Custom API | API key in `.env` |
-| ⚡ **Local AI** | Ollama, Player2 | Local AI + GPU |
+| ⚡ **Local AI** | Ollama | Local AI + GPU |
 
 </div>
 

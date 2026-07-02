@@ -54,7 +54,7 @@ function getPython() {
   for (const cmd of commands) {
     try {
       // Step 1: Quick version check (filters out non-existent commands)
-      execSync(`${cmd} --version`, { stdio: 'ignore', timeout: 3000 });
+      execSync(`${cmd} --version`, { stdio: 'ignore', timeout: 3000, ...(process.platform === 'win32' ? { creationFlags: 0x08000000 } : {}) });
       // Step 2: REAL code execution check (filters out Windows Store stub)
       // The Store stub passes --version but hangs on spawnSync with stdin
       const probe = spawnSync(cmd, ['-c', 'print("ok")'], { encoding: 'utf-8', timeout: 3000, ...(process.platform === 'win32' ? { creationFlags: 0x08000000 } : {}) });
@@ -79,7 +79,7 @@ function isArgosInstalled() {
   if (argosInstalledCache !== null) return argosInstalledCache;
   const python = getPython();
   try {
-    execSync(`${python} -c "import argostranslate"`, { stdio: 'ignore' });
+    execSync(`${python} -c "import argostranslate"`, { stdio: 'ignore', ...(process.platform === 'win32' ? { creationFlags: 0x08000000 } : {}) });
     argosInstalledCache = true;
     return true;
   } catch (e) {
@@ -122,8 +122,8 @@ async function ensureArgos() {
     const python = getPython();
     try {
       console.log(`[INFO] Installiere Argos Translate via ${python} -m pip...`);
-      execSync(`${python} -m pip install --upgrade pip`, { stdio: 'ignore' });
-      execSync(`${python} -m pip install argostranslate`, { stdio: 'inherit' });
+      execSync(`${python} -m pip install --upgrade pip`, { stdio: 'ignore', ...(process.platform === 'win32' ? { creationFlags: 0x08000000 } : {}) });
+      execSync(`${python} -m pip install argostranslate`, { stdio: 'inherit', ...(process.platform === 'win32' ? { creationFlags: 0x08000000 } : {}) });
       argosInstalledCache = true;
       console.log('[OK] Argos Translate erfolgreich installiert.');
       return true;
@@ -273,7 +273,7 @@ async function installArgosLanguage(langCode) {
 
   // Primary: Modern CLI
   try {
-    execSync(`${python} -m argostranslate.cli download en ${langCode}`, { stdio: 'inherit', timeout: 180000 });
+    execSync(`${python} -m argostranslate.cli download en ${langCode}`, { stdio: 'inherit', timeout: 180000, ...(process.platform === 'win32' ? { creationFlags: 0x08000000 } : {}) });
     console.log(`[OK] Argos-Sprachmodell en -> ${langCode} installiert.`);
     return true;
   } catch (e) {

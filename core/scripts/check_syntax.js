@@ -36,7 +36,7 @@ function checkSyntax(coreDir) {
   const failedFiles = [];
   files.forEach(file => {
     try {
-      execSync(`node --check "${file}"`, { stdio: 'ignore' });
+      execSync(`node --check "${file}"`, { stdio: 'ignore', ...(process.platform === 'win32' ? { windowsHide: true, creationFlags: 0x08000000 } : {}) });
     } catch (e) {
       failedFiles.push(file);
     }

@@ -3,8 +3,10 @@ const fs = require('fs');
 const path = require('path');
 
 function resolveRunsPath() {
-  try { var cwdP = path.join(process.cwd(), 'runs.jsonl'); if (fs.existsSync(path.dirname(cwdP))) return cwdP; } catch (_) {}
-  return path.resolve(__dirname, '..', 'runs.jsonl');
+  // All runtime logs in core/logs/ — keeps core/ root clean.
+  const logsDir = path.join(__dirname, '..', 'logs');
+  try { if (!fs.existsSync(logsDir)) fs.mkdirSync(logsDir, { recursive: true }); } catch (_) {}
+  return path.join(logsDir, 'runs.jsonl');
 }
 const RUNS_PATH = resolveRunsPath();
 

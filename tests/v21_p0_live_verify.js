@@ -124,7 +124,7 @@ try {
   assert('better-sqlite3 is available', !!better_sqlite3);
   
   // Open a test connection
-  const testDb = new better_sqlite3(path.join(__dirname, '..', 'core', 'translations.db'), { readonly: true });
+  const testDb = new better_sqlite3(path.join(__dirname, '..', 'core', 'DB', 'translations.db'), { readonly: true });
   
   // Check polish_status column exists (needed for G1)
   const cols = testDb.prepare("PRAGMA table_info(translations)").all();

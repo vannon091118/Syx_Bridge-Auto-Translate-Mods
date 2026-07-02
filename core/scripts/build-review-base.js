@@ -264,7 +264,7 @@ console.log(`  ✓ .build-manifest.json (${manifestEntries.length} Dateien gehas
 console.log('[6/6] Komprimiere zu ZIP...');
 try {
   const psCommand = `powershell.exe -NoProfile -Command "Compress-Archive -Path '${stageDir}' -DestinationPath '${zipPath}' -Force"`;
-  execSync(psCommand, { stdio: 'pipe' });
+  execSync(psCommand, { stdio: 'pipe', ...(process.platform === 'win32' ? { windowsHide: true, creationFlags: 0x08000000 } : {}) });
   const zipSize = (fs.statSync(zipPath).size / 1024).toFixed(0);
   console.log(`  ✓ ${zipName} (${zipSize} KB)`);
 } catch (e) {

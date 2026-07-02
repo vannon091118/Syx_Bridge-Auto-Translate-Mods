@@ -18,7 +18,7 @@
 
 const path = require('path');
 const { getDbStats } = require('./db_stats');
-const dbPath = path.join(__dirname, '..', 'translations.db');
+const dbPath = path.join(__dirname, 'translations.db');
 
 // ── CLI Argument Parsing ────────────────────────────────────────────────────
 const args = process.argv.slice(2);

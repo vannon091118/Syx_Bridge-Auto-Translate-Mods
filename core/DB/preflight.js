@@ -265,7 +265,7 @@ function createPreflight(dbManager) {
       .replace(/\.\d+Z/, '');
     const name = `translations_${ts}_preflight.db`;
     const dest = path.join(DBOLD_DIR, name);
-    const src = path.join(__dirname, '..', 'translations.db');
+    const src = path.join(__dirname, 'translations.db');
 
     if (!fs.existsSync(src)) return null;
 

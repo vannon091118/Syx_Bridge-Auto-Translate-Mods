@@ -137,7 +137,7 @@ async function main() {
   let dbBefore = null;
   try {
     const better_sqlite3 = require('better-sqlite3');
-    const dbPath = path.join(__dirname, '..', 'core', 'translations.db');
+    const dbPath = path.join(__dirname, '..', 'core', 'DB', 'translations.db');
     
     if (fs.existsSync(dbPath)) {
       const db = new better_sqlite3(dbPath, { readonly: true });
@@ -385,7 +385,7 @@ async function main() {
   let dbAfter = null;
   try {
     const better_sqlite3 = require('better-sqlite3');
-    const dbPath = path.join(__dirname, '..', 'core', 'translations.db');
+    const dbPath = path.join(__dirname, '..', 'core', 'DB', 'translations.db');
     
     if (fs.existsSync(dbPath)) {
       const db = new better_sqlite3(dbPath, { readonly: true });

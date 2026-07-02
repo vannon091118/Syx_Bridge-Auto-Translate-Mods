@@ -14,7 +14,7 @@ class GuiServer extends EventEmitter {
     super();
     this.port = options.port || 3000;
     this.config = options.config || {};
-    this.logFile = path.join(process.cwd(), 'log.txt');
+    this.logFile = path.join(__dirname, '..', 'logs', 'log.txt');
     this.clients = new Set();
     this.sessions = new Map();
     this.server = null;

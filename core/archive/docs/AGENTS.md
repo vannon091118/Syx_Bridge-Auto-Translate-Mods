@@ -1,5 +1,6 @@
 # AGENTS.md — SyxBridge Agenten-Regelwerk
 > **Version:** v0.25.0-alpha | **Stand:** 2026-07-02
+> **HISTORICAL FREEZE** — Diese Datei ist der V0.25.0-alpha Stand als Referenz. Der aktive Agenten-Regelwerk-Pointer liegt in Root/AGENTS.md.
 > **LIES DIE DOKUMENTATION:** core/archive/docs/ — IMMER zuerst lesen.
 > **Roadmap:** ROADMAP.md — Zentrale Projekt-Roadmap (SSOT)
 > **Regel:** Keine Dependencies die wir selbst mit Code lösen können.
@@ -330,13 +331,13 @@ Launcher-Settings-Pfad (Steam-Installation), _Info.txt-Äquivalent (About.xml?).
 
 **Frontend — `GUI/public/index.html`:**
 - Dark-Theme mit CSS-Variablen (--bg, --accent, --success, --danger)
-- 3-Spalten-Layout: Sidebar (Status + Pipeline + Aktionen) | Center (Terminal/DB-Browser + Logs) | Right (Stats + Backups + DB-Stream)
+- 3-Spalten-Layout: Ops Rail (Status + Aktionen) | Main Canvas (KPIs + Activity Stream + Terminal/DB) | Insight Panel (Diagnostics + Services + Provider Stats + Backups + Danger)
 - Neon-Progress-Border via SVG (animiert bei laufendem Sync)
 - State-abhängige Hintergründe (running=Gelb, success=Grün, error=Rot-Blink)
 - Version-Highlights-Modal (v0.25.0-alpha, 10 Einträge)
-- Responsive: Sidebar 300px | Center flex | Right 350px
-
----
+- Responsive: Ops Rail 280px | Center flex | Insight Panel 320px; Insight-Toggle in Header, localStorage-Persist, @media (max-width: 1280px) mit insight-collapsed
 
 *Restructuriert 2026-06-23 — User-Vorgaben getrennt von Agent-Regeln.*
 *Synchronisiert 2026-06-26 — Root↔Archive SSOT via Doku-Divergenz-Audit (DD-002).*
+
+*📖 ARCHIV v0.25.0-alpha — Historical Freeze (2026-07-02). Root-Version (Pointer) ist Single Source of Truth. Dieses Archiv enthält den vollständigen historischen Stand.*

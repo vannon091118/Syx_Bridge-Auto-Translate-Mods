@@ -1,14 +1,31 @@
 const { execSync } = require('child_process');
 
+// Windows: suppress terminal popups
+const WIN_HIDE = process.platform === 'win32' ? { windowsHide: true, creationFlags: 0x08000000 } : {};
+
 function cleanup() {
   console.log('[CLEANUP] Suche nach hängenden Syx-Bridge Instanzen...');
   const isWin = process.platform === 'win32';
-  
+
+  // ── Kill global process registry (Argos Python worker, Ollama, etc.) ──
+  if (global.processRegistry && global.processRegistry.size > 0) {
+    console.log(`[CLEANUP] Kill ${global.processRegistry.size} registrierte(r) Hintergrundprozess(se)...`);
+    for (const childProc of global.processRegistry) {
+      try {
+        if (!childProc.killed && childProc.exitCode === null) {
+          childProc.kill('SIGKILL');
+          console.log(`[CLEANUP]   PID ${childProc.pid} gekillt.`);
+        }
+      } catch (e) {}
+    }
+    global.processRegistry.clear();
+  }
+
   try {
     if (isWin) {
       // Use PowerShell as it's more modern than wmic
       const psCmd = 'powershell "Get-CimInstance Win32_Process -Filter \\"name=\'node.exe\'\\" | Select-Object CommandLine, ProcessId | ConvertTo-Json"';
-      const output = execSync(psCmd).toString();
+      const output = execSync(psCmd, WIN_HIDE).toString();
       if (!output || output.trim() === '') {
         console.log('[INFO] Keine alten Instanzen gefunden.');
         return;
@@ -23,7 +40,7 @@ function cleanup() {
         const pid = p.ProcessId;
         if ((cmdLine.includes('core/index.js') || cmdLine.includes('core\\index.js')) && pid !== process.pid) {
           try {
-            execSync(`taskkill /F /PID ${pid}`);
+            execSync(`taskkill /F /T /PID ${pid}`, WIN_HIDE);
             killed++;
           } catch (e) {}
         }
@@ -31,9 +48,12 @@ function cleanup() {
       if (killed > 0) console.log(`[OK] ${killed} alte Instanz(en) beendet.`);
       else console.log('[INFO] Keine relevanten Instanzen gefunden.');
     } else {
-      // Linux/SteamDeck cleanup
+      // Linux/SteamDeck cleanup — also kill orphaned python (Argos) workers
       try {
         execSync('pkill -f "core/index.js"');
+      } catch (e) {}
+      try {
+        execSync('pkill -f "argostranslate"');
         console.log('[OK] Alte Instanzen beendet.');
       } catch (e) {}
     }

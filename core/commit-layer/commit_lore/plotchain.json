@@ -10457,5 +10457,688 @@
       "b5e548c: Spark entdeckt: DB + Translation + Scripts: db_query.js reduced…",
       "666c4c3: Squizzles Fall: Core infrastructure: package.json scripts…"
     ]
+  },
+  {
+    "p_id": "p155",
+    "id": "plot-2026-07-02T18:37:20",
+    "timestamp": "2026-07-02 18:37:20",
+    "summary": "AGENTS Modularisierung + CHANGELOG Freeze + Domain-INDEX: Monolith in 6 Dateien zerlegt (RULES/WORKFLOWS/ARCHITECTURE/ROUTING/INDEX/Pointer), Changelog von 1980 auf 47 Zeilen gekürzt, 3 Domain-INDEX erstellt (DB/Commit-Layer/Data), Archive Freeze AGENTS",
+    "narrator": "Null",
+    "model_id": "deepseek-v4-pro",
+    "composite": "c150j37n11a1p152",
+    "ref_to": "plot-2026-07-02T16:07:22",
+    "prev_narrator": "Glitch",
+    "data_changes": [
+      {
+        "file": ".gitignore",
+        "insertions": 1,
+        "deletions": 1
+      },
+      {
+        "file": "AGENTS.md",
+        "insertions": 16,
+        "deletions": 334
+      },
+      {
+        "file": "ARCHITECTURE.md",
+        "insertions": 100,
+        "deletions": 0
+      },
+      {
+        "file": "CHANGELOG.md",
+        "insertions": 16,
+        "deletions": 1933
+      },
+      {
+        "file": "INDEX.md",
+        "insertions": 37,
+        "deletions": 0
+      },
+      {
+        "file": "README.md",
+        "insertions": 7,
+        "deletions": 7
+      },
+      {
+        "file": "ROUTING.md",
+        "insertions": 43,
+        "deletions": 0
+      },
+      {
+        "file": "RULES.md",
+        "insertions": 54,
+        "deletions": 0
+      },
+      {
+        "file": "WORKFLOWS.md",
+        "insertions": 120,
+        "deletions": 0
+      },
+      {
+        "file": "core/.body_text.txt",
+        "insertions": 15,
+        "deletions": 1
+      },
+      {
+        "file": "core/.last_test_output.txt",
+        "insertions": 0,
+        "deletions": 608
+      },
+      {
+        "file": "core/DB/INDEX.md",
+        "insertions": 75,
+        "deletions": 0
+      },
+      {
+        "file": "core/DB/db.js",
+        "insertions": 1,
+        "deletions": 1
+      },
+      {
+        "file": "core/DB/db_audit.js",
+        "insertions": 1,
+        "deletions": 1
+      },
+      {
+        "file": "core/DB/db_query.js",
+        "insertions": 1,
+        "deletions": 1
+      },
+      {
+        "file": "core/DB/db_snapshot.js",
+        "insertions": 6,
+        "deletions": 4
+      },
+      {
+        "file": "core/DB/db_stats.js",
+        "insertions": 1,
+        "deletions": 1
+      },
+      {
+        "file": "core/DB/preflight.js",
+        "insertions": 1,
+        "deletions": 1
+      },
+      {
+        "file": "core/GUI/gui-handlers.js",
+        "insertions": 21,
+        "deletions": 0
+      },
+      {
+        "file": "core/GUI/public/index.html",
+        "insertions": 183,
+        "deletions": 137
+      },
+      {
+        "file": "core/GUI/server-routes.js",
+        "insertions": 8,
+        "deletions": 1
+      },
+      {
+        "file": "core/GUI/server.js",
+        "insertions": 1,
+        "deletions": 1
+      },
+      {
+        "file": "core/Translation/calibrate_runtime.js",
+        "insertions": 1,
+        "deletions": 1
+      },
+      {
+        "file": "core/Translation/export_stage2.js",
+        "insertions": 1,
+        "deletions": 1
+      },
+      {
+        "file": "core/Translation/gate-counter.js",
+        "insertions": 4,
+        "deletions": 2
+      },
+      {
+        "file": "core/Translation/logger.js",
+        "insertions": 4,
+        "deletions": 4
+      },
+      {
+        "file": "core/Translation/providers/argos-client.js",
+        "insertions": 7,
+        "deletions": 1
+      },
+      {
+        "file": "core/Translation/runtime_score.js",
+        "insertions": 1,
+        "deletions": 1
+      },
+      {
+        "file": "core/archive/docs/AGENTS.md",
+        "insertions": 5,
+        "deletions": 4
+      },
+      {
+        "file": "core/archive/docs/FREEZE/CHANGELOG_FREEZE_2026-06-20_to_2026-06-30.md",
+        "insertions": 216,
+        "deletions": 0
+      },
+      {
+        "file": "core/archive/docs/PREFLIGHT_LATEST.md",
+        "insertions": 3,
+        "deletions": 3
+      },
+      {
+        "file": "core/{ => archive/docs}/TREE.md",
+        "insertions": 0,
+        "deletions": 0
+      },
+      {
+        "file": "core/commit-layer/INDEX.md",
+        "insertions": 50,
+        "deletions": 0
+      },
+      {
+        "file": "core/data/INDEX.md",
+        "insertions": 27,
+        "deletions": 0
+      },
+      {
+        "file": "core/scripts/build-review-base.js",
+        "insertions": 1,
+        "deletions": 1
+      },
+      {
+        "file": "core/scripts/check_argos.js",
+        "insertions": 5,
+        "deletions": 5
+      },
+      {
+        "file": "core/scripts/check_syntax.js",
+        "insertions": 1,
+        "deletions": 1
+      },
+      {
+        "file": "core/scripts/cleanup_zombies.js",
+        "insertions": 24,
+        "deletions": 4
+      },
+      {
+        "file": "core/scripts/log_sorter.js",
+        "insertions": 5,
+        "deletions": 4
+      },
+      {
+        "file": "core/scripts/package.js",
+        "insertions": 1,
+        "deletions": 1
+      },
+      {
+        "file": "core/scripts/release.js",
+        "insertions": 2,
+        "deletions": 2
+      },
+      {
+        "file": "core/scripts/start_ollama.js",
+        "insertions": 8,
+        "deletions": 1
+      },
+      {
+        "file": "core/scripts/update-badges.js",
+        "insertions": 1,
+        "deletions": 1
+      },
+      {
+        "file": "start.js",
+        "insertions": 9,
+        "deletions": 3
+      },
+      {
+        "file": "tests/fulltest_run.js",
+        "insertions": 2,
+        "deletions": 2
+      },
+      {
+        "file": "tests/v21_p0_live_verify.js",
+        "insertions": 1,
+        "deletions": 1
+      }
+    ],
+    "recent_commits": [
+      {
+        "hash": "16516c9",
+        "subject": "Glitch ermittelt: Fixed Windows terminal popup from Python scripts:…",
+        "date": "2026-07-02 18:07:24 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/Translation/providers/argos-client.js",
+          "core/archive/docs/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/scripts/check_argos.js",
+          "core/scripts/check_syntax.js"
+        ]
+      },
+      {
+        "hash": "74293fe",
+        "subject": "Phase 2 Status & Animation: verified… [Analyse: Thinker]",
+        "date": "2026-07-02 17:29:59 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "GUI_ENTERPRISE_CHECKLIST.md",
+          "HANDSHAKE.md",
+          "core/.body_text.txt",
+          "core/GUI/public/index.html",
+          "core/archive/docs/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "0136026",
+        "subject": "Ghost verzeichnet: .gitignore update: added .kilo/ and…",
+        "date": "2026-07-02 17:14:46 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          ".gitignore",
+          "CHANGELOG.md",
+          "core/archive/docs/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "16b02dd",
+        "subject": "Basher (6 files): Docs + Tests: README.md badges + usage updated,…",
+        "date": "2026-07-02 17:10:39 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "README.md",
+          "ROADMAP.md",
+          "core/.body_text.txt",
+          "core/archive/docs/FREEZE/GUI_REWORK.md",
+          "core/archive/docs/PLOT_LORE.md",
+          "core/archive/docs/PREFLIGHT_LATEST.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/tests/INDEX.md"
+        ]
+      },
+      {
+        "hash": "b5e548c",
+        "subject": "Spark entdeckt: DB + Translation + Scripts: db_query.js reduced…",
+        "date": "2026-07-02 17:09:08 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          ".github/workflows/ci.yml",
+          "CHANGELOG.md",
+          "core/DB/db_query.js",
+          "core/DB/db_stats.js",
+          "core/DB/preflight.js",
+          "core/Translation/translation-db.js",
+          "core/archive/docs/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/scripts/check_vendor_drift.js",
+          "core/scripts/release.js",
+          "core/scripts/vendor-sync.js"
+        ]
+      }
+    ],
+    "causal_chain_summary": [
+      "16516c9: Glitch ermittelt: Fixed Windows terminal popup from Python scripts:…",
+      "74293fe: Phase 2 Status & Animation: verified… [Analyse: Thinker]",
+      "0136026: Ghost verzeichnet: .gitignore update: added .kilo/ and…",
+      "16b02dd: Basher (6 files): Docs + Tests: README.md badges + usage updated,…",
+      "b5e548c: Spark entdeckt: DB + Translation + Scripts: db_query.js reduced…"
+    ]
+  },
+  {
+    "p_id": "p156",
+    "id": "plot-2026-07-02T18:39:02",
+    "timestamp": "2026-07-02 18:39:02",
+    "summary": "AGENTS Modularisierung + CHANGELOG Freeze + Domain-INDEX: Monolith in 6 Dateien zerlegt (RULES/WORKFLOWS/ARCHITECTURE/ROUTING/INDEX/Pointer), Changelog von 1980 auf 47 Zeilen gekürzt, 3 Domain-INDEX erstellt (DB/Commit-Layer/Data), Archive Freeze AGENTS",
+    "narrator": "Spark",
+    "model_id": "deepseek-v4-pro",
+    "composite": "c151j3n9a4p148",
+    "ref_to": "plot-2026-07-02T18:37:20",
+    "prev_narrator": "Null",
+    "data_changes": [
+      {
+        "file": ".gitignore",
+        "insertions": 1,
+        "deletions": 1
+      },
+      {
+        "file": "AGENTS.md",
+        "insertions": 16,
+        "deletions": 334
+      },
+      {
+        "file": "ARCHITECTURE.md",
+        "insertions": 100,
+        "deletions": 0
+      },
+      {
+        "file": "CHANGELOG.md",
+        "insertions": 20,
+        "deletions": 1933
+      },
+      {
+        "file": "INDEX.md",
+        "insertions": 37,
+        "deletions": 0
+      },
+      {
+        "file": "README.md",
+        "insertions": 7,
+        "deletions": 7
+      },
+      {
+        "file": "ROUTING.md",
+        "insertions": 43,
+        "deletions": 0
+      },
+      {
+        "file": "RULES.md",
+        "insertions": 54,
+        "deletions": 0
+      },
+      {
+        "file": "WORKFLOWS.md",
+        "insertions": 120,
+        "deletions": 0
+      },
+      {
+        "file": "core/.body_text.txt",
+        "insertions": 5,
+        "deletions": 1
+      },
+      {
+        "file": "core/.last_test_output.txt",
+        "insertions": 0,
+        "deletions": 608
+      },
+      {
+        "file": "core/DB/INDEX.md",
+        "insertions": 75,
+        "deletions": 0
+      },
+      {
+        "file": "core/DB/db.js",
+        "insertions": 1,
+        "deletions": 1
+      },
+      {
+        "file": "core/DB/db_audit.js",
+        "insertions": 1,
+        "deletions": 1
+      },
+      {
+        "file": "core/DB/db_query.js",
+        "insertions": 1,
+        "deletions": 1
+      },
+      {
+        "file": "core/DB/db_snapshot.js",
+        "insertions": 6,
+        "deletions": 4
+      },
+      {
+        "file": "core/DB/db_stats.js",
+        "insertions": 1,
+        "deletions": 1
+      },
+      {
+        "file": "core/DB/preflight.js",
+        "insertions": 1,
+        "deletions": 1
+      },
+      {
+        "file": "core/GUI/gui-handlers.js",
+        "insertions": 21,
+        "deletions": 0
+      },
+      {
+        "file": "core/GUI/public/index.html",
+        "insertions": 183,
+        "deletions": 137
+      },
+      {
+        "file": "core/GUI/server-routes.js",
+        "insertions": 8,
+        "deletions": 1
+      },
+      {
+        "file": "core/GUI/server.js",
+        "insertions": 1,
+        "deletions": 1
+      },
+      {
+        "file": "core/Translation/calibrate_runtime.js",
+        "insertions": 1,
+        "deletions": 1
+      },
+      {
+        "file": "core/Translation/export_stage2.js",
+        "insertions": 1,
+        "deletions": 1
+      },
+      {
+        "file": "core/Translation/gate-counter.js",
+        "insertions": 4,
+        "deletions": 2
+      },
+      {
+        "file": "core/Translation/logger.js",
+        "insertions": 4,
+        "deletions": 4
+      },
+      {
+        "file": "core/Translation/providers/argos-client.js",
+        "insertions": 7,
+        "deletions": 1
+      },
+      {
+        "file": "core/Translation/runtime_score.js",
+        "insertions": 1,
+        "deletions": 1
+      },
+      {
+        "file": "core/archive/docs/AGENTS.md",
+        "insertions": 5,
+        "deletions": 4
+      },
+      {
+        "file": "core/archive/docs/FREEZE/CHANGELOG_FREEZE_2026-06-20_to_2026-06-30.md",
+        "insertions": 216,
+        "deletions": 0
+      },
+      {
+        "file": "core/archive/docs/PLOT_LORE.md",
+        "insertions": 19,
+        "deletions": 0
+      },
+      {
+        "file": "core/archive/docs/PREFLIGHT_LATEST.md",
+        "insertions": 3,
+        "deletions": 3
+      },
+      {
+        "file": "core/{ => archive/docs}/TREE.md",
+        "insertions": 0,
+        "deletions": 0
+      },
+      {
+        "file": "core/commit-layer/INDEX.md",
+        "insertions": 50,
+        "deletions": 0
+      },
+      {
+        "file": "core/commit-layer/commit_lore/composite_chain.json",
+        "insertions": 9,
+        "deletions": 0
+      },
+      {
+        "file": "core/commit-layer/commit_lore/plotchain.json",
+        "insertions": 334,
+        "deletions": 0
+      },
+      {
+        "file": "core/data/INDEX.md",
+        "insertions": 27,
+        "deletions": 0
+      },
+      {
+        "file": "core/scripts/build-review-base.js",
+        "insertions": 1,
+        "deletions": 1
+      },
+      {
+        "file": "core/scripts/check_argos.js",
+        "insertions": 5,
+        "deletions": 5
+      },
+      {
+        "file": "core/scripts/check_syntax.js",
+        "insertions": 1,
+        "deletions": 1
+      },
+      {
+        "file": "core/scripts/cleanup_zombies.js",
+        "insertions": 24,
+        "deletions": 4
+      },
+      {
+        "file": "core/scripts/log_sorter.js",
+        "insertions": 5,
+        "deletions": 4
+      },
+      {
+        "file": "core/scripts/package.js",
+        "insertions": 1,
+        "deletions": 1
+      },
+      {
+        "file": "core/scripts/release.js",
+        "insertions": 2,
+        "deletions": 2
+      },
+      {
+        "file": "core/scripts/start_ollama.js",
+        "insertions": 8,
+        "deletions": 1
+      },
+      {
+        "file": "core/scripts/update-badges.js",
+        "insertions": 1,
+        "deletions": 1
+      },
+      {
+        "file": "start.js",
+        "insertions": 9,
+        "deletions": 3
+      },
+      {
+        "file": "tests/fulltest_run.js",
+        "insertions": 2,
+        "deletions": 2
+      },
+      {
+        "file": "tests/v21_p0_live_verify.js",
+        "insertions": 1,
+        "deletions": 1
+      }
+    ],
+    "recent_commits": [
+      {
+        "hash": "16516c9",
+        "subject": "Glitch ermittelt: Fixed Windows terminal popup from Python scripts:…",
+        "date": "2026-07-02 18:07:24 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/Translation/providers/argos-client.js",
+          "core/archive/docs/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/scripts/check_argos.js",
+          "core/scripts/check_syntax.js"
+        ]
+      },
+      {
+        "hash": "74293fe",
+        "subject": "Phase 2 Status & Animation: verified… [Analyse: Thinker]",
+        "date": "2026-07-02 17:29:59 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "GUI_ENTERPRISE_CHECKLIST.md",
+          "HANDSHAKE.md",
+          "core/.body_text.txt",
+          "core/GUI/public/index.html",
+          "core/archive/docs/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "0136026",
+        "subject": "Ghost verzeichnet: .gitignore update: added .kilo/ and…",
+        "date": "2026-07-02 17:14:46 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          ".gitignore",
+          "CHANGELOG.md",
+          "core/archive/docs/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "16b02dd",
+        "subject": "Basher (6 files): Docs + Tests: README.md badges + usage updated,…",
+        "date": "2026-07-02 17:10:39 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "README.md",
+          "ROADMAP.md",
+          "core/.body_text.txt",
+          "core/archive/docs/FREEZE/GUI_REWORK.md",
+          "core/archive/docs/PLOT_LORE.md",
+          "core/archive/docs/PREFLIGHT_LATEST.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/tests/INDEX.md"
+        ]
+      },
+      {
+        "hash": "b5e548c",
+        "subject": "Spark entdeckt: DB + Translation + Scripts: db_query.js reduced…",
+        "date": "2026-07-02 17:09:08 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          ".github/workflows/ci.yml",
+          "CHANGELOG.md",
+          "core/DB/db_query.js",
+          "core/DB/db_stats.js",
+          "core/DB/preflight.js",
+          "core/Translation/translation-db.js",
+          "core/archive/docs/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/scripts/check_vendor_drift.js",
+          "core/scripts/release.js",
+          "core/scripts/vendor-sync.js"
+        ]
+      }
+    ],
+    "causal_chain_summary": [
+      "16516c9: Glitch ermittelt: Fixed Windows terminal popup from Python scripts:…",
+      "74293fe: Phase 2 Status & Animation: verified… [Analyse: Thinker]",
+      "0136026: Ghost verzeichnet: .gitignore update: added .kilo/ and…",
+      "16b02dd: Basher (6 files): Docs + Tests: README.md badges + usage updated,…",
+      "b5e548c: Spark entdeckt: DB + Translation + Scripts: db_query.js reduced…"
+    ]
   }
 ]

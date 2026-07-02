@@ -27,7 +27,7 @@ const MOD_ROOT = process.env.MOD_PATH || process.env.MOD_ROOT
 
 const PATCH_ROOT = path.join(__dirname, '..', 'patches');
 const BACKUP_ROOT = path.join(__dirname, '..', 'backups');
-const DB_PATH = path.join(__dirname, '..', 'translations.db');
+const DB_PATH = path.join(__dirname, '..', 'DB', 'translations.db');
 const DRY_RUN = process.argv.includes('--dry-run');
 
 // ── Imports ──────────────────────────────────────────────────────────────

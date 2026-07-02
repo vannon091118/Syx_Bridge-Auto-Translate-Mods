@@ -313,7 +313,7 @@ function writeCurrentScoreJson(result, weightsSource, formulaExplicit) {
   const ts = new Date().toISOString();
   let gitCommit = 'unknown';
   try {
-    gitCommit = require('child_process').execSync('git rev-parse HEAD', { cwd: REPO_ROOT, encoding: 'utf8' }).trim();
+    gitCommit = require('child_process').execSync('git rev-parse HEAD', { cwd: REPO_ROOT, encoding: 'utf8', ...(process.platform === 'win32' ? { windowsHide: true, creationFlags: 0x08000000 } : {}) }).trim();
   } catch (e) { /* ignore */ }
   const payload = {
     globalScore: result.globalScore,

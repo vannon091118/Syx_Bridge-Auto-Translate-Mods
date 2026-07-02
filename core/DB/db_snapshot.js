@@ -18,7 +18,7 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
-const DB_SRC = path.join(ROOT, 'translations.db');
+const DB_SRC = path.join(__dirname, 'translations.db');
 const DBOLD_DIR = path.join(ROOT, 'archive', 'dbold');
 const TREND_REPORT = path.join(DBOLD_DIR, 'DB_TREND_REPORT.md');
 
@@ -120,7 +120,8 @@ BEISPIELE:
         const queryScript = path.join(__dirname, 'db_query.js');
         const raw = execSync(`node "${queryScript}" --report full`, {
           cwd: ROOT, timeout: 10000, encoding: 'utf8',
-          stdio: ['ignore', 'pipe', 'pipe']
+          stdio: ['ignore', 'pipe', 'pipe'],
+          ...(process.platform === 'win32' ? { windowsHide: true, creationFlags: 0x08000000 } : {})
         });
         metrics = JSON.parse(raw);
       } catch (_) {}
@@ -159,8 +160,9 @@ BEISPIELE:
       const queryScript = path.join(__dirname, 'db_query.js');
       const raw = execSync(`node "${queryScript}" --report full`, {
         cwd: ROOT,
-        timeout: 10000,        encoding: 'utf8',
-        stdio: ['ignore', 'pipe', 'pipe']
+        timeout: 10000, encoding: 'utf8',
+        stdio: ['ignore', 'pipe', 'pipe'],
+        ...(process.platform === 'win32' ? { windowsHide: true, creationFlags: 0x08000000 } : {})
       });
       metrics = JSON.parse(raw);
     } catch (e) {

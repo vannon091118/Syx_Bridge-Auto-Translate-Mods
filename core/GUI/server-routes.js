@@ -50,7 +50,14 @@ function registerRoutes(server) {
           '.json': 'application/json', '.png': 'image/png'
         }[ext] || 'text/plain';
 
-        res.writeHead(200, { 'Content-Type': contentType });
+        const headers = { 'Content-Type': contentType };
+        // Cache-busting for HTML (always fresh), short cache for assets
+        if (ext === '.html') {
+          headers['Cache-Control'] = 'no-cache, no-store, must-revalidate';
+        } else {
+          headers['Cache-Control'] = 'public, max-age=30';
+        }
+        res.writeHead(200, headers);
         const stream = fs.createReadStream(fullPath);
         stream.pipe(res);
         req.on('close', () => { try { stream.destroy(); } catch (e) {} });

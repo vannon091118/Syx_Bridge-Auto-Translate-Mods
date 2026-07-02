@@ -133,7 +133,7 @@ function runProbe(timeoutMs) {
   const startMs = Date.now();
   let stdout, stderr, exitCode = 0;
   try {
-    stdout = execSync(`node "${PROBE_SCRIPT}"`, { stdio: 'pipe', timeout: timeoutMs, encoding: 'utf8' });
+    stdout = execSync(`node "${PROBE_SCRIPT}"`, { stdio: 'pipe', timeout: timeoutMs, encoding: 'utf8', ...(process.platform === 'win32' ? { windowsHide: true, creationFlags: 0x08000000 } : {}) });
   } catch (e) {
     exitCode = e.status ?? 1;
     stdout = e.stdout ? e.stdout.toString() : '';

@@ -16,7 +16,7 @@ try {
   const checkScript = path.join(__dirname, 'check_vendor_drift.js');
   if (fs.existsSync(checkScript)) {
     console.log('[RELEASE] Pre-Release Drift Check...');
-    execSync(`node "${checkScript}"`, { cwd: CORE, stdio: 'pipe', timeout: 15000 });
+    execSync(`node "${checkScript}"`, { cwd: CORE, stdio: 'pipe', timeout: 15000, ...(process.platform === 'win32' ? { windowsHide: true, creationFlags: 0x08000000 } : {}) });
     console.log('[RELEASE] ✓ Kein Drift — Release kann gebaut werden.');
   }
 } catch (e) {
@@ -96,7 +96,7 @@ console.log('  📋 .build-manifest.json erstellt');
 
 // ── 3. Zip ───────────────────────────────────────────────────────────
 try {
-  execSync(`powershell.exe -NoProfile -Command "Compress-Archive -Path '${STAGE_DIR}' -DestinationPath '${ZIP}' -Force"`, { stdio: 'pipe' });
+  execSync(`powershell.exe -NoProfile -Command "Compress-Archive -Path '${STAGE_DIR}' -DestinationPath '${ZIP}' -Force"`, { stdio: 'pipe', ...(process.platform === 'win32' ? { windowsHide: true, creationFlags: 0x08000000 } : {}) });
   const kb = (fs.statSync(ZIP).size / 1024).toFixed(0);
   console.log(`  ✅ ${STAGE}.zip (${kb} KB, ${files} Dateien)`);
 } catch (e) {

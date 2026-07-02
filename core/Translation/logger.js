@@ -1,10 +1,10 @@
 const fs = require('fs');
 const path = require('path');
 
-const LOG_PATH = path.join(process.cwd(), 'log.txt');
-const RUNS_PATH = path.join(process.cwd(), 'runs.jsonl');
-// BU-027 Fix: debug_payloads.txt nach logs/ verlagern statt CWD.
-const LOGS_DIR = path.join(process.cwd(), 'logs');
+// All runtime logs in core/logs/ — keeps core/ root clean.
+const LOGS_DIR = path.join(__dirname, '..', 'logs');
+const LOG_PATH = path.join(LOGS_DIR, 'log.txt');
+const RUNS_PATH = path.join(LOGS_DIR, 'runs.jsonl');
 try { fs.mkdirSync(LOGS_DIR, { recursive: true }); } catch (e) {}
 const DEBUG_PATH = path.join(LOGS_DIR, 'debug_payloads.txt');
 

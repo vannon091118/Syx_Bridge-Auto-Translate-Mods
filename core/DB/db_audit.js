@@ -344,7 +344,7 @@ async function createSnapshot() {
     fs.mkdirSync(DBOLD_DIR, { recursive: true });
   }
 
-  const dbSrc = path.join(CORE_DIR, 'translations.db');
+  const dbSrc = path.join(__dirname, 'translations.db');
   if (!fs.existsSync(dbSrc)) {
     console.log('  ⚠ translations.db nicht gefunden — kein Snapshot erstellt.');
     return null;

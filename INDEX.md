@@ -1,0 +1,37 @@
+# 📖 INDEX — Master-Index
+
+> **Version:** v0.25.0-alpha | **Stand:** 2026-07-02
+> **Zweck:** Schnelle Navigation zu allen Domain-INDEX-Dateien. Jeder Agent findet hier die Referenz für seinen Task.
+> **CL-Refs:** Kanonische Quelle ist `CHANGELOG.md` (Root).
+
+---
+
+## Domains
+
+| Domain | Pfad | Dateien | LOC | Beschreibung |
+|--------|------|---------|-----|--------------|
+| Translation | `core/Translation/` | 34 | ~9.800 | Pipelines, Plugins, Adapter, Provider, Text-Core |
+| Translation/Plugins | `core/Translation/plugins/` | 3 | ~911 | GameAdapter, GamePlugin, SongsOfSyx, RimWorld |
+| Translation/Adapters | `core/Translation/adapters/` | 1 | 124 | GameAdapter abstract base |
+| Translation/Providers | `core/Translation/providers/` | 4 | ~690 | Provider-Client-Factory, Argos, Gemini, Chat-Config |
+| GUI | `core/GUI/` | 30 | ~6.450 | HTTP-Server, SSE, REST, Client-Module, i18n |
+| Scripts | `core/scripts/` | 17 | ~3.200 | Release, Vendor, Quality, Operations, Dev-Tools |
+| Tests | `core/tests/` | 14 | ~3.733 | Static, Unit, Smoke, E2E, Remote |
+| DB | `core/DB/` | 5 | 1.534 | SQLite Connection, Init, Migration, Stats |
+| Commit-Layer | `core/commit-layer/` | 16 | ~1.723 | Narrative Commit System, Author, RNG, Lore |
+| Data | `core/data/` | 4 | — | Runtime data, runs.jsonl, scores, debug payloads |
+
+---
+
+## Routing-Kurzinfo
+
+- **Pointer:** `AGENTS.md` — Pflichtlese-Reihenfolge
+- **Regeln:** `RULES.md` — User-Vorgaben + Globale Regeln
+- **Workflows:** `WORKFLOWS.md` — Task-Abarbeitung
+- **Architektur:** `ARCHITECTURE.md` — Plugin, GUI, System
+- **Canary:** `ROUTING.md` — LLM Routing + Selbst-Bestätigung
+
+---
+
+*📖 Master-INDEX v0.25.0-alpha — 10 Domains, 83+ Dateien.*
+*Generiert: 2026-07-02*

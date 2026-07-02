@@ -6,7 +6,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const DB_PATH = path.join(__dirname, '..', 'translations.db');
+const DB_PATH = path.join(__dirname, 'translations.db');
 
 function openReadonlyDb() {
   return require('better-sqlite3')(DB_PATH, { readonly: true });

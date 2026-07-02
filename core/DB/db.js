@@ -19,7 +19,7 @@ try {
 
 const path = require('path');
 
-const DB_PATH = path.join(__dirname, '..', 'translations.db');
+const DB_PATH = path.join(__dirname, 'translations.db');
 let db;
 
 /**

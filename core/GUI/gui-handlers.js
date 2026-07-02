@@ -460,6 +460,27 @@ function registerGuiHandlers(ctx) {
       console.log('[GUI] Beende ALLE Bridge-Prozesse (auch alte Instanzen)...');
       ctx.setIsAborting(true);
       await stopOllama();
+
+      // Force kill all registered background processes (Argos Python worker, Ollama, etc.)
+      if (global.processRegistry && global.processRegistry.size > 0) {
+        console.log(`[GUI] Kill ${global.processRegistry.size} registrierte Hintergrundprozesse...`);
+        for (const childProc of global.processRegistry) {
+          try {
+            if (!childProc.killed && childProc.exitCode === null) {
+              if (process.platform === 'win32') {
+                require('child_process').execSync(
+                  `taskkill /F /T /PID ${childProc.pid}`,
+                  { windowsHide: true, creationFlags: 0x08000000, timeout: 3000 }
+                );
+              } else {
+                childProc.kill('SIGKILL');
+              }
+            }
+          } catch (e) {}
+        }
+        global.processRegistry.clear();
+      }
+
       if (global.guiServer) {
         try { await global.guiServer.stop(); } catch (e) {}
       }

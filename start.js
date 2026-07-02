@@ -16,6 +16,9 @@ const fs = require('fs');
 const path = require('path');
 const os = require('os');
 
+// Windows: suppress terminal popups for all child processes
+const WIN_HIDE = os.platform() === 'win32' ? { windowsHide: true, creationFlags: 0x08000000 } : {};
+
 // ─── Constants ────────────────────────────────────────────────────────────────
 const ROOT = __dirname;
 const CORE = path.join(ROOT, 'core');
@@ -40,7 +43,7 @@ async function killPortProcess() {
   try {
     if (platform === 'win32') {
       // netstat -ano | findstr ":3000" | findstr "LISTENING"
-      const out = execSync('netstat -ano', { encoding: 'utf-8', timeout: 5000 });
+      const out = execSync('netstat -ano', { encoding: 'utf-8', timeout: 5000, ...WIN_HIDE });
       const lines = out.split(/\r?\n/);
       for (const line of lines) {
         if (line.includes(`:${GUI_PORT}`) && line.includes('LISTENING')) {
@@ -70,7 +73,7 @@ async function killPortProcess() {
         } catch {
           // On Windows, use taskkill for forceful termination
           if (platform === 'win32') {
-            try { execSync(`taskkill /F /PID ${pid}`, { timeout: 3000 }); } catch { /* already dead */ }
+            try { execSync(`taskkill /F /T /PID ${pid}`, { timeout: 3000, ...WIN_HIDE }); } catch { /* already dead */ }
           } else {
             try { process.kill(Number(pid), 'SIGKILL'); } catch { /* already dead */ }
           }
@@ -125,6 +128,7 @@ async function ensureDependencies() {
         cwd: CORE,
         stdio: 'inherit',
         timeout: 120000,
+        ...WIN_HIDE,
       });
       log('OK', 'Einrichtung abgeschlossen.');
     } catch (e) {
@@ -201,6 +205,7 @@ async function main() {
       cwd: CORE,
       stdio: 'ignore',
       detached: true,
+      ...WIN_HIDE,
     });
     child.unref();
 
@@ -212,7 +217,7 @@ async function main() {
     const url = `http://localhost:${GUI_PORT}`;
     try {
       if (platform === 'win32') {
-        execSync(`start "" "${url}"`, { timeout: 3000 });
+        execSync(`start "" "${url}"`, { timeout: 3000, ...WIN_HIDE });
       } else if (platform === 'darwin') {
         execSync(`open "${url}"`, { timeout: 3000 });
       } else {
@@ -242,6 +247,7 @@ async function main() {
       cwd: CORE,
       stdio: 'inherit',
       shell: true,
+      ...WIN_HIDE,
     });
 
     if (result.error) {

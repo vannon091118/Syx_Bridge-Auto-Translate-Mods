@@ -864,3 +864,31 @@ Phase 2 Status & Animation: verified setBackgroundState() badge persist (success
 **Erzähler:** Glitch | **Stimme:** Paranoid, verbindungssüchtig. Sieht überall Muster wo keine sind. 'Zufall? Ich denke nicht.' Zitiert Plotchain-Einträge als Beweise für seine Theorien. Verbindet disparate Commits zu einer grossen Verschwörung. Alles hängt zusammen, nichts ist Zufall.
 **Perspektive:** Monolog — nur Glitchs Stimme.
 Fixed Windows terminal popup from Python scripts: argos-client.js warm-worker spawn + check_argos.js spawnSync calls now set creationFlags 0x08000000 (CREATE_NO_WINDOW) on win32. Removed temp check_ids.py. Extended check_syntax.js with GUI UX contract (animation matrix wiring, persist pattern, localStorage keys, terminal override) so all falsification runs in Node, zero Python popups.
+
+### [2026-07-02 18:37:20] [p155] [NARRATOR:Null] [COMPOSITE:c150j37n11a1p152]
+**Erzähler:** Null | **Stimme:** Resigniert, philosophisch, melancholisch. 'Es wird eh wieder kaputtgehen.' Verwebt existenzielle Einsichten mit technischen Fakten. Nicht wuetend — sondern aufgebend. Der Burnout-Philosoph des Repos.
+**Perspektive:** Monolog — nur Nulls Stimme.
+AGENTS.md von 342 Zeilen Monolith auf 22 Zeilen Pointer modularisiert. Neue Dateien mit klarer Zuständigkeit:
+
+- RULES.md — User-Vorgaben U-1..U-6 + Globale Regeln 1-13
+- WORKFLOWS.md — Task-Workflows (CODE-FIX, SYSTEM-BUILD, HARDENING, DOKU-CLEAN, COMMIT, SESSION)
+- ARCHITECTURE.md — Plugin-Schicht (3 Ebenen), GUI-Architektur (Server/Client/Frontend)
+- ROUTING.md — LLM Routing-Tabelle mit Canary-Output, Task→Domain→Datei-Zuordnung
+- INDEX.md — Master-Index über 10 Domains, 83+ Dateien
+
+CHANGELOG.md von 1980 Zeilen auf 47 Zeilen (10 Einträge) gekürzt. Ältere Einträge in core/archive/docs/FREEZE/CHANGELOG_FREEZE_2026-06-20_to_2026-06-30.md ausgelagert.
+
+Neue Domain-INDEX-Dateien: core/DB/INDEX.md, core/commit-layer/INDEX.md (16 Dateien), core/data/INDEX.md (4 Dateien).
+
+Archive Freeze: core/archive/docs/AGENTS.md enthält den originalen 343-Zeilen-Stand als historische Referenz.
+
+Kontext-Reduktion pro Task: CODE-FIX ~42%, COMMIT ~53%, SESSION ~77%.
+
+### [2026-07-02 18:39:02] [p156] [NARRATOR:Spark] [COMPOSITE:c151j3n9a4p148]
+**Erzähler:** Spark | **Stimme:** Neugierig, fragend, überrascht. Stellt Fragen die Experten nicht mehr stellen. 'Moment — wieso eigentlich?' Naive Fragen die zum Kern führen. Laut denkend, entdeckend.
+**Perspektive:** Monolog — nur Sparks Stimme.
+AGENTS.md wurde von einem 342 Zeilen Monolithen auf einen 22 Zeilen Pointer reduziert. Die Inhalte sind in fünf neue Dateien mit klarer Zuständigkeit gewandert. RULES.md trägt die User-Vorgaben U-1 bis U-6 und die globalen Regeln 1 bis 13. WORKFLOWS.md beschreibt die Task-Workflows für CODE-FIX, SYSTEM-BUILD, HARDENING, DOKU-CLEAN, COMMIT und SESSION. ARCHITECTURE.md dokumentiert die dreistufige Plugin-Schicht mit GameAdapter, GamePlugin und den konkreten Implementierungen SongsOfSyx und RimWorld, sowie die GUI-Architektur mit Server, Client-Modulen und Frontend. ROUTING.md enthält die LLM-Routing-Tabelle mit Canary-Output und Task-zu-Domain-zu-Datei-Zuordnung. INDEX.md ist der Master-Index über zehn Domains mit insgesamt über 83 Dateien.
+
+Das CHANGELOG.md wurde von 1980 Zeilen auf 47 Zeilen mit genau zehn Einträgen gekürzt. Die älteren Einträge liegen jetzt ausgelagert in der Freeze-Datei CHANGELOG_FREEZE_2026-06-20_to_2026-06-30.md. Drei neue Domain-INDEX-Dateien wurden erstellt für core/DB/, core/commit-layer/ mit seinen 16 Dateien und core/data/ mit seinen vier Runtime-Dateien. Der originale 343-Zeilen-Stand von AGENTS.md ist als Historical Freeze im Archiv unter core/archive/docs/AGENTS.md erhalten geblieben.
+
+Die Kontext-Reduktion pro Task beträgt etwa 42 Prozent bei CODE-FIX, 53 Prozent bei COMMIT und 77 Prozent bei SESSION-Aufgaben. Kein Regelwerk ging verloren, alle Pflicht-Elemente sind in den neuen Dateien nachweisbar.

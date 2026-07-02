@@ -43,7 +43,7 @@ if (!useCache || !testOutput) {
   sourceLabel = 'LIVE';
   if (!useCache) console.log('▶ npm test wird ausgeführt...\n');
   try {
-    testOutput = execSync('npm test', { cwd: coreDir, encoding: 'utf-8', stdio: ['pipe', 'pipe', 'pipe'] });
+    testOutput = execSync('npm test', { cwd: coreDir, encoding: 'utf-8', stdio: ['pipe', 'pipe', 'pipe'], ...(process.platform === 'win32' ? { windowsHide: true, creationFlags: 0x08000000 } : {}) });
   } catch (e) {
     // npm test kann mit Exit-Code >0 enden (z.B. bei ESLint-Warnings), Output trotzdem parsen
     testOutput = e.stdout || '';

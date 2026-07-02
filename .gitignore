@@ -10,7 +10,7 @@ log.txt
 logs/log_*.txt
 core/backups/
 core/patches/
-core/translations.db*
+core/DB/translations.db*
 debug_payloads.txt
 server_output.txt
 # Personal test scripts (Vannon)

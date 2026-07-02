@@ -68,7 +68,7 @@ try {
     
   // Use PowerShell Compress-Archive for cross-platform compatibility on Windows without extra dependencies
   const psCommand = `powershell.exe -NoProfile -Command "Compress-Archive -Path '${stageDir}' -DestinationPath '${zipPath}' -Force"`;
-  execSync(psCommand, { stdio: 'inherit' });
+  execSync(psCommand, { stdio: 'inherit', ...(process.platform === 'win32' ? { windowsHide: true, creationFlags: 0x08000000 } : {}) });
 
   console.log(`\n[FERTIG] Release-Paket erstellt: ${zipPath}`);
 } catch (e) {

@@ -50,8 +50,15 @@ async function startOllama() {
     // Use spawn for detached process to ensure it stays running
     const subprocess = spawn('ollama', ['serve'], {
       detached: true,
-      stdio: 'ignore'
+      stdio: 'ignore',
+      ...(process.platform === 'win32' ? { windowsHide: true, creationFlags: 0x08000000 } : {})
     });
+
+    // Register for 'kill-all' cleanup
+    if (!global.processRegistry) global.processRegistry = new Set();
+    global.processRegistry.add(subprocess);
+    subprocess.on('exit', () => { if (global.processRegistry) global.processRegistry.delete(subprocess); });
+
     subprocess.unref();
 
     // Kurzes Warten zum Hochfahren

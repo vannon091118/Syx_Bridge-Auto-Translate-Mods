@@ -74,8 +74,14 @@ function createArgosClient({ targetLang, langCodes, getAbortSignal }) {
     // is block-buffered by default, causing readline() to hang indefinitely.
     worker = spawn('python', ['-u', '-c', WARM_WORKER_SCRIPT], {
       stdio: ['pipe', 'pipe', 'pipe'],
-      ...(process.platform === 'win32' ? { creationFlags: 0x08000000 } : {})
+      ...(process.platform === 'win32' ? { windowsHide: true, creationFlags: 0x08000000 } : {})
     });
+
+    // Register worker globally for 'kill-all' cleanup
+    if (!global.processRegistry) global.processRegistry = new Set();
+    global.processRegistry.add(worker);
+    worker.on('exit', () => { if (global.processRegistry) global.processRegistry.delete(worker); });
+
     workerReady = false;
 
     // Line-based response parsing

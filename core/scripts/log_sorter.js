@@ -25,11 +25,12 @@
 const fs = require('fs');
 const path = require('path');
 
-const CWD = process.cwd();
+// All runtime logs in core/logs/ — keeps core/ root clean.
+const LOGS_DIR = path.join(__dirname, '..', 'logs');
 const LOG_PATHS = {
-  1: path.join(CWD, 'log.txt'),           // aktuell
-  2: path.join(CWD, 'logs', 'log_1.txt'), // vorheriger
-  3: path.join(CWD, 'logs', 'log_2.txt'), // davor
+  1: path.join(LOGS_DIR, 'log.txt'),       // aktuell
+  2: path.join(LOGS_DIR, 'log_1.txt'),     // vorheriger
+  3: path.join(LOGS_DIR, 'log_2.txt'),     // davor
 };
 
 // ── CLI-Argumente parsen ──────────────────────────────────────────────
