@@ -936,3 +936,8 @@ Das Archiv wurde von redundanten Duplikaten befreit. AGENTS.md im Archive war ei
 KNOWN_BUGS_REPORT.md wurde von 95 Zeilen Ballast befreit. Die 29 archivierten Bugs und die Root-Cause-Cluster-Tabellen hatten keinen diagnostischen Mehrwert mehr, da alle behobenen Bugs bereits in FREEZE_INDEX_2 Section 16 dokumentiert sind. Geblieben sind nur die zwei tatsächlich offenen Bugs — BU-019 mit dem per-Call-Scoping das noch fehlt und BU-025 mit dem bidirektionalen Vendor-Sync der auf Release-Blocker-Niveau wartet. Weniger ist mehr wenn es um Bug-Triage geht.
 
 LIVE_INDEX.md spiegelt jetzt die neue Realität: fünf echte LIVE-Dokumente, zwei Auto-gen-Dateien, drei Redirect-Stubs und der klare Hinweis dass PLOT_LORE ins Commit-Layer gewandert ist. MASTER_DOC.md Section 9 bekam entsprechende Pfad-Aktualisierungen damit niemand mehr den alten PLOT_LORE-Pfad oder die "Root-Sync-Kopie"-Lüge für bare Münze nimmt. verify_commit_msg.js wurde um .body_text.txt in den AUTO_MANAGED_FILES ergänzt, damit der Author-System-Input nicht fälschlich als ungenannte Datei blockiert wird.
+
+### [2026-07-02 19:10:29] [p161] [NARRATOR:Spark] [COMPOSITE:c156j10n9a3p160]
+**Erzähler:** Spark | **Stimme:** Neugierig, fragend, überrascht. Stellt Fragen die Experten nicht mehr stellen. 'Moment — wieso eigentlich?' Naive Fragen die zum Kern führen. Laut denkend, entdeckend.
+**Perspektive:** Monolog — nur Sparks Stimme.
+Der jest.config.js Kommentar behauptete Jest sei der "langfristige Fix" der die manuellen pass/fail-Zähler ersetzt, aber testMatch erfasst nur runtime_score.test.js — eine von 14 Testdateien. Die Migration ist zu 6.6% vollzogen, nicht abgeschlossen. Der Kommentar wurde auf den ehrlichen Stand korrigiert.

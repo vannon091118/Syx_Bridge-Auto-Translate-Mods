@@ -1,5 +1,9 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-02 19:10:29] jest.config.js Kommentar korrigiert: Migration zu 6.6% statt 'langfristiger Fix', ehrlicher Status im Kommentar
+**Narrator:** Spark | **Model:** deepseek-v4-pro | **Composite:** `c156j10n9a3p160`
+- 2 Datei(en) geändert.
+
 ### [2026-07-02 19:07:30] Archive-Cleanup: PLOT_LORE nach commit-layer, AGENTS/TREE/CHANGELOG auf Redirect-Stubs, KNOWN_BUGS auf 2 aktive Bugs, LIVE_INDEX/MASTER_DOC aktualisiert
 **Narrator:** Devin | **Model:** deepseek-v4-pro | **Composite:** `c155j54n6a4p128`
 - 15 Datei(en) geändert.
