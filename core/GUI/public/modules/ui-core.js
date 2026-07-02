@@ -4,7 +4,23 @@
 // =============================================================================
  
 /* global frameCount:writable, lastFrameTime:writable, _fps:writable, uiPhase:writable, liveStats:writable, uiModName:writable, statScanned:writable, statCached:writable, statTranslated:writable, statFailed:writable, uiProgress:writable, displayPercent:writable, lastTickTarget:writable, dbSamplesContainer:writable, lastSampleRotation:writable, lastRunningState:writable, statusTimeout:writable, providerStats:writable, apiProviderStatus:writable, currentConfig:writable, stages:writable, connectors:writable, dotArgos:writable, dotOllama:writable, logContainer:writable, _streamViewIsLLM:writable, tickDomCache:writable */
-/* exported tick, setBackgroundState, updatePipeline, renderProviderStats, fetchProviderStatus, triggerAction, fetchHealth, toggleStreamView */
+/* exported tick, setBackgroundState, updatePipeline, renderProviderStats, fetchProviderStatus, triggerAction, fetchHealth, toggleStreamView, updateSyncButtonLabel */
+
+// Status-owner persist window — #bridge-status-badge owns success/error display (GUI Phase 0.3)
+var _badgePersistState = null;
+var _lastProviderStatsHash = '';
+var _lastNeonOpacity = null;
+var _lastNeonRunning = null;
+
+// i18n contract: idle → sidebar.fullAutoSync, running → sidebar.stopBtn (no data-i18n on #btn-sync)
+function updateSyncButtonLabel() {
+  var runBtn = tickDomCache.runBtn;
+  if (!runBtn) return;
+  var tk = (window.t || function(k) { return k; });
+  var labelKey = liveStats.isRunning ? 'sidebar.stopBtn' : 'sidebar.fullAutoSync';
+  runBtn.textContent = tk(labelKey);
+  runBtn.className = liveStats.isRunning ? 'btn-primary stop-btn is-running' : 'btn-primary';
+}
 
 function tick(now) {
   frameCount++;
@@ -29,18 +45,19 @@ function tick(now) {
     tickDomCache.sysLoad.textContent = 'CPU: ' + liveStats.sysLoad.cpu + '% | RAM: ' + liveStats.sysLoad.ram + '%';
   }
 
-  // Status Badge & Button Sync
+  // Status Badge — #bridge-status-badge owned by setBackgroundState during persist; tick only updates idle/running
   var badge = tickDomCache.badge;
-  var runBtn = tickDomCache.runBtn;
-  var tk = (window.t || function(k){return k;});
-  if (badge) {
-    badge.textContent = liveStats.isRunning ? tk('health.running') : tk('health.idle');
-    badge.className = liveStats.isRunning ? 'status-badge active' : 'status-badge';
+  if (badge && !_badgePersistState) {
+    var tk = (window.t || function(k) { return k; });
+    if (liveStats.isRunning) {
+      badge.textContent = tk('health.running');
+      badge.className = 'status-badge active';
+    } else {
+      badge.textContent = tk('health.idle');
+      badge.className = 'status-badge';
+    }
   }
-  if (runBtn) {
-    runBtn.textContent = liveStats.isRunning ? tk('sidebar.stopBtn') : tk('sidebar.startBtn');
-    runBtn.className = liveStats.isRunning ? 'stop-btn' : '';
-  }
+  updateSyncButtonLabel();
 
   // SubPhase indicator
   var subPhaseEl = tickDomCache.subPhase;
@@ -69,7 +86,7 @@ function tick(now) {
     tickDomCache.settingsInputs = document.querySelectorAll('#settings-dropdown input, #settings-dropdown select, #settings-dropdown button');
   }
   tickDomCache.settingsInputs.forEach(function(el) {
-    if (el.id === 'main-run-btn') return;
+    if (el.id === 'btn-sync') return;
     el.disabled = liveStats.isRunning;
     el.style.opacity = liveStats.isRunning ? '0.4' : '1';
   });
@@ -125,10 +142,13 @@ function tick(now) {
 
     var neonRect = tickDomCache.neonRect;
     if (neonRect) {
-      if (liveStats.isRunning) {
-        neonRect.style.opacity = Math.max(0.2, displayPercent / 100);
-      } else {
-        neonRect.style.opacity = '0';
+      var targetOpacity = liveStats.isRunning ? Math.max(0.2, displayPercent / 100) : 0;
+      var runningChanged = _lastNeonRunning !== liveStats.isRunning;
+      var opacityChanged = _lastNeonOpacity === null || Math.abs(targetOpacity - _lastNeonOpacity) > 0.05;
+      if (runningChanged || opacityChanged) {
+        neonRect.style.opacity = String(targetOpacity);
+        _lastNeonOpacity = targetOpacity;
+        _lastNeonRunning = liveStats.isRunning;
       }
     }
   }
@@ -158,6 +178,7 @@ function tick(now) {
 }
 
 // ── Background States ─────────────────────────────────────────────────
+// Status-owner: #bridge-status-badge (classes + text); body.state-* = subtle tint only
 function setBackgroundState(state, duration) {
   if (statusTimeout) {
     clearTimeout(statusTimeout);
@@ -167,9 +188,39 @@ function setBackgroundState(state, duration) {
   if (state) {
     document.body.classList.add('state-' + state);
   }
+
+  var badge = tickDomCache.badge;
+  var tk = (window.t || function(k) { return k; });
+  if (badge) {
+    badge.classList.remove('active', 'state-success', 'state-error', 'blink-danger');
+    if (state === 'running') {
+      _badgePersistState = null;
+      badge.textContent = tk('health.running');
+      badge.classList.add('active');
+    } else if (state === 'success') {
+      _badgePersistState = 'success';
+      badge.textContent = tk('health.success') || 'OK';
+      badge.classList.add('state-success');
+    } else if (state === 'error') {
+      _badgePersistState = 'error';
+      badge.textContent = tk('health.error') || 'ERROR';
+      badge.classList.add('state-error', 'blink-danger');
+    } else {
+      _badgePersistState = null;
+      badge.textContent = tk('health.idle');
+    }
+  }
+
   if (duration) {
+    var persistState = state;
     statusTimeout = setTimeout(function() {
-      document.body.classList.remove('state-' + state);
+      document.body.classList.remove('state-' + persistState);
+      _badgePersistState = null;
+      if (!liveStats.isRunning && badge) {
+        badge.classList.remove('state-success', 'state-error', 'blink-danger', 'active');
+        badge.textContent = tk('health.idle');
+        badge.className = 'status-badge';
+      }
       statusTimeout = null;
     }, duration);
   }
@@ -212,9 +263,21 @@ function updatePipeline(phase) {
 }
 
 // ── Provider Stats ────────────────────────────────────────────────────
+function _hashProviderStats() {
+  return JSON.stringify({
+    ps: providerStats,
+    api: apiProviderStatus,
+    googleFree: !!currentConfig.GOOGLE_FREE_ENABLED
+  });
+}
+
 function renderProviderStats() {
   var container = tickDomCache.providerContainer;
   if (!container) return;
+
+  var hash = _hashProviderStats();
+  if (hash === _lastProviderStatsHash && container.innerHTML !== '') return;
+  _lastProviderStatsHash = hash;
     
   var html = '';
   var providers = new Set();
@@ -296,6 +359,19 @@ function fetchHealth() {
       var dbTotalEl = document.getElementById('stat-db-total');
       if (dbTotalEl) dbTotalEl.textContent = health.dbTotal || 0;
     });
+
+  apiClient('/api/db/stats?mode=live')
+    .then(function(stats) {
+      if (!stats || stats.error || !stats.meta) return;
+      var flaggedEl = document.getElementById('stat-db-flagged');
+      var avgEl = document.getElementById('stat-db-avg-score');
+      var processedEl = document.getElementById('stat-db-processed');
+      var dbTotalEl = document.getElementById('stat-db-total');
+      if (dbTotalEl && stats.meta.total != null) dbTotalEl.textContent = stats.meta.total;
+      if (flaggedEl) flaggedEl.textContent = stats.meta.flagged != null ? stats.meta.flagged : '-';
+      if (avgEl) avgEl.textContent = stats.meta.avg_score != null ? stats.meta.avg_score : '-';
+      if (processedEl) processedEl.textContent = stats.processed_files != null ? stats.processed_files : '-';
+    });
 }
 
 // ── Stream View Toggle ────────────────────────────────────────────────
@@ -318,3 +394,30 @@ function toggleStreamView() {
   }
 }
 window.toggleStreamView = toggleStreamView;
+
+function toggleInsightPanel() {
+  var appBody = document.getElementById('app-body');
+  var btn = document.getElementById('insight-toggle-btn');
+  if (!appBody) return;
+  var isCollapsed = appBody.classList.contains('insight-collapsed');
+  if (isCollapsed) {
+    appBody.classList.remove('insight-collapsed');
+    try { localStorage.setItem('syxbridge-insight-open', 'true'); } catch (e) {}
+    if (btn) { btn.classList.add('accent'); btn.style.borderColor = 'var(--accent-glow)'; btn.style.color = 'var(--accent)'; btn.style.background = 'var(--accent-dim)'; }
+  } else {
+    appBody.classList.add('insight-collapsed');
+    try { localStorage.removeItem('syxbridge-insight-open'); } catch (e) {}
+    if (btn) { btn.classList.remove('accent'); btn.style.borderColor = ''; btn.style.color = ''; btn.style.background = ''; }
+  }
+}
+window.toggleInsightPanel = toggleInsightPanel;
+
+if (typeof window !== 'undefined') {
+  window.addEventListener('uilangchange', function() {
+    updateSyncButtonLabel();
+    if (!_badgePersistState && tickDomCache.badge) {
+      var tk = (window.t || function(k) { return k; });
+      tickDomCache.badge.textContent = liveStats.isRunning ? tk('health.running') : tk('health.idle');
+    }
+  });
+}

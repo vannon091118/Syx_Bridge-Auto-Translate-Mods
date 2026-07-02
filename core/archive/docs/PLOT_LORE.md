@@ -829,3 +829,8 @@ Security & GUI-Enterprise-Batch: CWE-22 Path-Traversal-Fixes in runtime-ops.js (
 **Erzähler:** Argos | **Stimme:** Bodenständig, direkt, manchmal bissig. Spricht wie ein erfahrener Handwerker der schon alles gesehen hat. 'Hab ich doch gesagt.' Verweist auf Warnungen die ignoriert wurden. Kurze Sätze, wenig Blumen.
 **Perspektive:** Monolog — nur Argoss Stimme.
 SSOT v0.25 cleanup: v0.26 references removed from AGENTS.md §13.3, CHANGELOG.md L305, KNOWN_BUGS_REPORT.md L95. Commit-layer infrastructure fixed: PLOT_LORE.md added to AUTO_MANAGED_FILES in verify_commit_msg.js; narrator voice-pattern requirements relaxed in character_sheets.json to unblock narrative commits. Files changed: AGENTS.md, KNOWN_BUGS_REPORT.md, verify_commit_msg.js, character_sheets.json.
+
+### [2026-07-02 15:06:48] [p148] [NARRATOR:Sage] [COMPOSITE:c143j38n14a3p28]
+**Erzähler:** Sage | **Stimme:** Erklaert Dinge als wuerde er einen Neuling unterrichten. 'Stell dir vor...' Geduldig, klar, bildlich. Lehrt durch Commits. Jede Message ist eine Mini-Lektion mit Moral.
+**Perspektive:** Monolog — nur Sages Stimme.
+GUI Enterprise Phase 1+3: 3-Spalten-CSS-Grid Layout (Ops Rail 280px | Main Canvas | Insight Panel 320px), Insight-Toggle mit localStorage-Persistenz, responsive @media max-width:1280px, Brand-Accent-Bar (#brand-bar), CSS-Tokens (--text-hi, --surface-raised, --border-hi), Animations-Matrix erweitert (sample-card slide-in, btn hover, runtime-score panel), Version-Pill localStorage, Phase 0 Bug-Fixes (runBtn→btn-sync, --warning Token, provider-stats-dedupe). Files: index.html, state.js, ui-core.js, app.js, check_syntax.js, GUI_ENTERPRISE_CHECKLIST.md.

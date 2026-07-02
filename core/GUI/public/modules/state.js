@@ -32,7 +32,7 @@ var tickDomCache = {
   threads:     document.getElementById('ui-threads'),
   sysLoad:     document.getElementById('sys-load'),
   badge:       document.getElementById('bridge-status-badge'),
-  runBtn:      document.getElementById('main-run-btn'),
+  runBtn:      document.getElementById('btn-sync'),
   subPhase:    document.getElementById('ui-sub-phase'),
   progressText: document.getElementById('ui-progress-text'),
   neonRect:    document.getElementById('neon-rect'),

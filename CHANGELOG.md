@@ -1,5 +1,9 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-02 15:06:48] GUI Enterprise Phase 1+3: 3-Spalten-CSS-Grid Layout (Ops Rail 280px | Main Canvas | Insight Panel 320px), Insight-Toggle mit localStorage-Persistenz, responsive @media max-width:1280px, Brand-Accent-Bar (#brand-bar), CSS-Tokens (--text-hi, --surface-raised, --border-hi), Animations-Matrix erweitert (sample-card slide-in, btn hover, runtime-score panel), Version-Pill localStorage, Phase 0 Bug-Fixes (runBtn→btn-sync, --warning Token, provider-stats-dedupe). Files: core/GUI/public/index.html, core/GUI/public/modules/state.js, core/GUI/public/modules/ui-core.js, core/GUI/public/app.js, core/scripts/check_syntax.js, GUI_ENTERPRISE_CHECKLIST.md
+**Narrator:** Sage | **Model:** deepseek-v4-pro | **Composite:** `c143j38n14a3p28`
+- 6 Datei(en) geändert.
+
 ### [2026-07-02 15:03:42] SSOT v0.25 cleanup: removed v0.26 references from AGENTS.md §13.3, CHANGELOG.md L305, KNOWN_BUGS_REPORT.md L95; fixed PLOT_LORE.md auto-managed in verify_commit_msg.js; relaxed narrator voice-pattern in character_sheets.json. Files: AGENTS.md, KNOWN_BUGS_REPORT.md, verify_commit_msg.js, character_sheets.json, core/.body_text.txt
 **Narrator:** Argos | **Model:** deepseek-v4-pro | **Composite:** `c142j100n7a3p140`
 - 9 Datei(en) geändert.

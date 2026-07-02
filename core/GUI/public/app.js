@@ -25,6 +25,21 @@
   } catch (e) {}
 })();
 
+// ── Insight Panel: restore localStorage state ──────────────────────────
+(function() {
+  try {
+    var insightOpen = localStorage.getItem('syxbridge-insight-open');
+    var appBody = document.getElementById('app-body');
+    var btn = document.getElementById('insight-toggle-btn');
+    if (insightOpen === 'true') {
+      if (appBody) appBody.classList.remove('insight-collapsed');
+      if (btn) { btn.classList.add('accent'); btn.style.borderColor = 'var(--accent-glow)'; btn.style.color = 'var(--accent)'; btn.style.background = 'var(--accent-dim)'; }
+    } else {
+      if (appBody) appBody.classList.add('insight-collapsed');
+    }
+  } catch (e) {}
+})();
+
 // ── Lifecycle: Always Active ──────────────────────────────────────────
 setInterval(fetchHealth, 5000);
 fetchHealth();
@@ -62,6 +77,15 @@ setInterval(fetchRunEvaluation, 30000);
 // ── SSE Connection ───────────────────────────────────────────────────
 connectLogs();
 
+// ── Version Pill: hide if already seen ────────────────────────────────
+(function() {
+  try {
+    var seen = localStorage.getItem('syxbridge-version-seen-v0.25.0-alpha');
+    var dot = document.querySelector('.new-dot');
+    if (seen && dot) dot.style.display = 'none';
+  } catch (e) {}
+})();
+
 // ── Window Exports (for HTML onclick handlers) ───────────────────────
 // (Most are set in their respective modules; these are the remaining ones)
 window.toggleSettings = function() {
@@ -81,9 +105,15 @@ window.searchDb = searchDb;
 window.updateBatchRecommendation = updateBatchRecommendation;
 window.openVersionHighlights = function() {
   document.getElementById('version-modal').classList.add('open');
+  try { localStorage.setItem('syxbridge-version-seen-v0.25.0-alpha', 'true'); } catch (e) {}
+  var dot = document.querySelector('.new-dot');
+  if (dot) dot.style.display = 'none';
 };
 window.closeVersionHighlights = function() {
   document.getElementById('version-modal').classList.remove('open');
+  try { localStorage.setItem('syxbridge-version-seen-v0.25.0-alpha', 'true'); } catch (e) {}
+  var dot = document.querySelector('.new-dot');
+  if (dot) dot.style.display = 'none';
 };
 
 // ESC key handler
