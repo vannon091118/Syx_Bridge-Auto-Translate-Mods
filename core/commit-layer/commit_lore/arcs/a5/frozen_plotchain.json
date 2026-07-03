@@ -108,5 +108,71 @@
     "composite": "c178j27n6a2p1",
     "ref_to": "plot-2026-07-03T06:38:34",
     "prev_narrator": "Glitch"
+  },
+  {
+    "p_id": "p184",
+    "id": "plot-2026-07-03T07:38:43",
+    "timestamp": "2026-07-03 07:38:43",
+    "summary": "v0.25 GUI Polish and Bootscreen with Jest test coverage for syxhl and sortTable and _adaptRuntimeInterval",
+    "narrator": "Vannon",
+    "model_id": "minimax-m3",
+    "composite": "c179j72n4a5p5",
+    "ref_to": "plot-2026-07-03T06:50:57",
+    "prev_narrator": "Devin"
+  },
+  {
+    "p_id": "p185",
+    "id": "plot-2026-07-03T07:40:27",
+    "timestamp": "2026-07-03 07:40:27",
+    "summary": "v0.25 GUI Polish and Bootscreen with Jest test coverage for syxhl and sortTable and _adaptRuntimeInterval",
+    "narrator": "Null",
+    "model_id": "minimax-m3",
+    "composite": "c180j67n11a1p22",
+    "ref_to": "plot-2026-07-03T07:38:43",
+    "prev_narrator": "Vannon"
+  },
+  {
+    "p_id": "p186",
+    "id": "plot-2026-07-03T11:40:21",
+    "timestamp": "2026-07-03 11:40:21",
+    "summary": "Multi-Bug-Fix: Modloader, Minigame-Dashboard, Keybindings, Performance, CSS",
+    "narrator": "Basher",
+    "model_id": "claude-sonnet-4-6-thinking",
+    "composite": "c181j94n2a4p7",
+    "ref_to": "plot-2026-07-03T07:40:27",
+    "prev_narrator": "Null"
+  },
+  {
+    "p_id": "p187",
+    "id": "plot-2026-07-03T11:47:44",
+    "timestamp": "2026-07-03 11:47:44",
+    "summary": "DB Schema Recovery Fix: mods table enabled/load_order columns",
+    "narrator": "Basher",
+    "model_id": "claude-sonnet-4-6-thinking",
+    "composite": "c182j29n2a2p4",
+    "ref_to": "plot-2026-07-03T11:40:21",
+    "prev_narrator": "Null"
+  },
+  {
+    "p_id": "p188",
+    "id": "plot-2026-07-03T11:48:14",
+    "timestamp": "2026-07-03 11:48:14",
+    "summary": "Server Features: Audio Static Route + Session Pruning",
+    "narrator": "Vannon",
+    "model_id": "claude-sonnet-4-6-thinking",
+    "composite": "c183j89n4a3p5",
+    "ref_to": "plot-2026-07-03T11:47:44",
+    "prev_narrator": "Basher"
+  },
+  {
+    "p_id": "p189",
+    "id": "plot-2026-07-03T11:48:51",
+    "timestamp": "2026-07-03 11:48:51",
+    "summary": "Backup System: Single .bak-latest + Config Guard",
+    "narrator": "Devin",
+    "model_id": "claude-sonnet-4-6-thinking",
+    "composite": "c184j86n6a3p22",
+    "ref_to": "plot-2026-07-03T11:48:14",
+    "prev_narrator": "Vannon"
   }
 ]

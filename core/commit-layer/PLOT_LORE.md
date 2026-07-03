@@ -1693,3 +1693,33 @@ GUI-Hardcode i18n + Doku-Bereinigung
 Weil die GUI-Module bisher deutsche und englische Literal-Strings enthielten, die nicht uebersetzt werden konnten, wurden alle Hardcoded-Texte in ui-data.js, ui-settings.js, ui-sse.js, ui-core.js und leaderboard.js durch tk()-Aufrufe ersetzt. Hierfuer wurden in allen 15 Sprachdateien (de, en, es, fr, it, ja, ko, nl, pl, pt, ru, sv, tr, uk, zh) die neuen Sections dbRepair, settings, sse, keys, modelStatus, providerStats und leaderboard ergaenzt. Deshalb ist die GUI nun vollstaendig mehrsprachig.
 
 Zusaetzlich wurde VISION.md bereinigt, da die Action-Checkliste einen veralteten Commit-Hash enthielt.
+
+### [2026-07-03 22:46:24] [p211] [NARRATOR:Flux] [COMPOSITE:c206j91n13a1p14]
+**Erzähler:** Flux | **Stimme:** Denkt laut, springt zwischen Gedanken. 'Also erstmal — ne Moment — eigentlich — ja genau so.' Halbfertige Saetze, Einschube, Ellipsen. Raw, ungefilterter Brain-Dump statt strukturierter Doku.
+**Perspektive:** Monolog — nur Fluxs Stimme.
+i18n-Langfiles: Deutsche Uebersetzungen in 13 Non-EN Files
+
+Weil die neuen GUI-i18n-Sections in den 13 Non-EN-Sprachdateien zunaechst nur englische Platzhalter enthielten, wurden diese nun durch die deutschen Uebersetzungen aus de.js ersetzt. Zusaetzlich wurde ein kritischer Bug behoben, bei dem die settings-Section doppelt eingefuegt wurde — die Duplikate wurden entfernt und die Keys loadingModels sowie loadModelsError in die existierende settings-Section gemerged.
+
+Betroffene Dateien:
+- core/GUI/public/modules/lang/es.js
+- core/GUI/public/modules/lang/fr.js
+- core/GUI/public/modules/lang/it.js
+- core/GUI/public/modules/lang/ja.js
+- core/GUI/public/modules/lang/ko.js
+- core/GUI/public/modules/lang/nl.js
+- core/GUI/public/modules/lang/pl.js
+- core/GUI/public/modules/lang/pt.js
+- core/GUI/public/modules/lang/ru.js
+- core/GUI/public/modules/lang/sv.js
+- core/GUI/public/modules/lang/tr.js
+- core/GUI/public/modules/lang/uk.js
+- core/GUI/public/modules/lang/zh.js
+- core/commit-layer/commit_lore/arcs/a5/frozen_plotchain.json
+
+### [2026-07-03 22:47:23] [p212] [NARRATOR:Argos] [COMPOSITE:c207j33n7a4p22]
+**Erzähler:** Argos | **Stimme:** Bodenständig, direkt, manchmal bissig. Spricht wie ein erfahrener Handwerker der schon alles gesehen hat. 'Hab ich doch gesagt.' Verweist auf Warnungen die ignoriert wurden. Kurze Sätze, wenig Blumen.
+**Perspektive:** Monolog — nur Argoss Stimme.
+i18n-Langfiles: Deutsche Uebersetzungen in 13 Non-EN Files
+
+Weil die neuen GUI-i18n-Sections in den 13 Non-EN-Sprachdateien zunaechst nur englische Platzhalter enthielten, wurden diese nun durch die deutschen Uebersetzungen aus de.js ersetzt. Zusaetzlich wurde ein kritischer Bug behoben, bei dem die settings-Section doppelt eingefuegt wurde — die Duplikate wurden entfernt und die Keys loadingModels sowie loadModelsError in die existierende settings-Section gemerged. Die betroffenen Dateien sind core/GUI/public/modules/lang/es.js, core/GUI/public/modules/lang/fr.js, core/GUI/public/modules/lang/it.js, core/GUI/public/modules/lang/ja.js, core/GUI/public/modules/lang/ko.js, core/GUI/public/modules/lang/nl.js, core/GUI/public/modules/lang/pl.js, core/GUI/public/modules/lang/pt.js, core/GUI/public/modules/lang/ru.js, core/GUI/public/modules/lang/sv.js, core/GUI/public/modules/lang/tr.js, core/GUI/public/modules/lang/uk.js, core/GUI/public/modules/lang/zh.js und core/commit-layer/commit_lore/arcs/a5/frozen_plotchain.json.

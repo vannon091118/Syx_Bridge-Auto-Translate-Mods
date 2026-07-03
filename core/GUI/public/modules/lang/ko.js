@@ -36,52 +36,48 @@
       'networkError': '백업 생성 중 네트워크 오류가 발생했습니다.'
     },
     'dbRepair': {
-        'confirmTitle': '🔧 DATABASE REPAIR',
-        'confirmBody': '{criticalIssues} entries will be marked for re-translation.\nNo translations will be lost!\n\n• {unflaggedStale} unflagged stale\n• {lowScore} low score\n• {nativeStale} native stale\n\nProceed?',
-        'busyLabel': '⏳ REPAIRING...',
-        'networkError': '❌ Repair failed: Network error',
-        'btnLabel': '🔧 DB REPAIR',
-        'successTitle': '✅ Repair successful!',
-        'successBody': '{totalFixed} entries marked:\n• {nativeStale} native stale\n• {unflaggedStale} unflagged stale\n• {lowScore} low score\n\nThese entries will be re-translated on the next sync.',
-        'errorTitle': '❌ Repair failed: {error}',
-        'unknownError': 'Unknown error'
-    },
-    'settings': {
-        'loadingModels': 'Loading models...',
-        'loadModelsError': 'Error loading'
+        'confirmTitle': '🔧 DATENBANK-REPARATUR',
+        'confirmBody': '{criticalIssues} Einträge werden für Re-Translation markiert.\nKeine Übersetzungen gehen verloren!\n\n• {unflaggedStale} ungeflaggte Stale\n• {lowScore} Low-Score\n• {nativeStale} Native Stale\n\nFortfahren?',
+        'busyLabel': '⏳ REPARIERE...',
+        'networkError': '❌ Reparatur fehlgeschlagen: Netzwerkfehler',
+        'btnLabel': '🔧 DB-REPARATUR',
+        'successTitle': '✅ Reparatur erfolgreich!',
+        'successBody': '{totalFixed} Einträge markiert:\n• {nativeStale} Native Stale\n• {unflaggedStale} Ungeflaggte Stale\n• {lowScore} Low-Score\n\nBeim nächsten Sync werden diese Einträge neu übersetzt.',
+        'errorTitle': '❌ Reparatur fehlgeschlagen: {error}',
+        'unknownError': 'Unbekannter Fehler'
     },
     'sse': {
-        'waitingForResponse': 'Waiting for response...'
+        'waitingForResponse': 'Warte auf Antwort...'
     },
     'keys': {
-        'noKeys': 'No keys entered.',
-        'checking': 'Checking all keys...',
-        'result': 'Result: {passed}/{total} keys valid',
+        'noKeys': 'Keine Keys eingetragen.',
+        'checking': 'Prüfe alle Keys...',
+        'result': 'Ergebnis: {passed}/{total} Keys gültig',
         'testBtn': 'TEST',
         'testAllBtn': 'TEST ALL',
         'addKeyBtn': '+ Key',
         'keyPlaceholder': 'Key {n}',
-        'namePlaceholder': 'Name',
-        'apiKeyPlaceholder': 'API Key — e.g. sk-or-v1-...'
+        'namePlaceholder': 'Bezeichnung',
+        'apiKeyPlaceholder': 'API Key — z.B. sk-or-v1-...'
     },
     'modelStatus': {
-        'unavailable': 'Model status unavailable.',
-        'errorPrefix': 'Error: '
+        'unavailable': 'Modell-Status nicht abrufbar.',
+        'errorPrefix': 'Fehler: '
     },
     'providerStats': {
-        'empty': 'No provider data'
+        'empty': 'Keine Provider-Daten'
     },
     'leaderboard': {
         'networkError': 'Network error',
         'hallOfFame': '🏆 Hall of Fame',
         'top10': 'Top 10',
-        'noEntries': 'No entries yet. Start a run!',
-        'hits': 'Hits',
-        'accuracy': 'Accuracy',
-        'duration': 'Duration',
-        'submitScore': 'Submit score',
-        'cancel': 'Cancel',
-        'submitAnon': 'Submit score (anonymized metrics)'
+        'noEntries': 'Noch keine Einträge. Starte einen Run!',
+        'hits': 'Treffer',
+        'accuracy': 'Genauigkeit',
+        'duration': 'Dauer',
+        'submitScore': 'Score einsenden',
+        'cancel': 'Abbrechen',
+        'submitAnon': 'Score einsenden (anonymisierte Metriken)'
     },
     'dbBrowser': {
       'actionCol': '작업',
@@ -217,6 +213,8 @@
       'title': '런타임 점수(Runtime Score)'
     },
     'settings': {
+      'loadingModels': 'Lade Modelle...',
+      'loadModelsError': 'Fehler beim Laden',
       'activeModel': '활성 모델',
       'applyChanges': '변경 사항 적용',
       'autoRefresh': '자동 새로고침:',

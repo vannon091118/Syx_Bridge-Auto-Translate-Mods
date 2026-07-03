@@ -1,5 +1,13 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-03 22:47:23] i18n-Langfiles: Deutsche Uebersetzungen in 13 Non-EN Files
+**Narrator:** Argos | **Model:** minimax-m3 | **Composite:** `c207j33n7a4p22`
+- 18 Datei(en) geändert.
+
+### [2026-07-03 22:46:24] i18n-Langfiles: Deutsche Uebersetzungen in 13 Non-EN Files
+**Narrator:** Flux | **Model:** minimax-m3 | **Composite:** `c206j91n13a1p14`
+- 14 Datei(en) geändert.
+
 ### [2026-07-03 22:29:33] GUI-Hardcode i18n + Doku-Bereinigung
 **Narrator:** Ghost | **Model:** minimax-m3 | **Composite:** `c205j2n8a5p20`
 - 26 Datei(en) geändert.
