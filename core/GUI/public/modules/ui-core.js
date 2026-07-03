@@ -297,20 +297,48 @@ function _hashProviderStats() {
     api: apiProviderStatus,
     googleFree: !!currentConfig.GOOGLE_FREE_ENABLED
   });
+}function renderProviderStats() {
+  return renderProviderStatsSorted('success', 'desc');
 }
-
-function renderProviderStats() {
+window.renderProviderStatsSorted = function(sortKey, sortDir) {
   var container = tickDomCache.providerContainer;
   if (!container) return;
+  var direction = sortDir === 'asc' ? 'asc' : 'desc';
 
   var hash = _hashProviderStats();
   if (hash === _lastProviderStatsHash && container.innerHTML !== '') return;
   _lastProviderStatsHash = hash;
-    
+
   var html = '';
   var providers = new Set();
   Object.keys(providerStats).forEach(function(p) { providers.add(p); });
   Object.keys(apiProviderStatus).forEach(function(p) { providers.add(p); });
+
+  // Cluster D: build sortable provider rows array, sort, then render.
+  // Note: still iterates `providers` set; sorting here is opt-in via explicit sortKey/dir.
+  // Default behavior in tick() restores the original ordering for the next render.
+  var providerItems = [];
+  providers.forEach(function(provider) {
+    providerItems.push({ provider: provider, reqs: providerStats[provider] || { pass: 0, fail: 0 } });
+  });
+  if (sortKey === 'success' || sortKey === 'requests' || sortKey === 'availability') {
+    providerItems.sort(function(a, b) {
+      var aRate = (a.reqs.pass + a.reqs.fail) > 0 ? (a.reqs.pass / (a.reqs.pass + a.reqs.fail)) : 1;
+      var bRate = (b.reqs.pass + b.reqs.fail) > 0 ? (b.reqs.pass / (b.reqs.pass + b.reqs.fail)) : 1;
+      var aReqs = a.reqs.pass + a.reqs.fail;
+      var bReqs = b.reqs.pass + b.reqs.fail;
+      var aAvail = (apiProviderStatus[a.provider] && apiProviderStatus[a.provider].availability_pct != null) ? apiProviderStatus[a.provider].availability_pct : 100;
+      var bAvail = (apiProviderStatus[b.provider] && apiProviderStatus[b.provider].availability_pct != null) ? apiProviderStatus[b.provider].availability_pct : 100;
+      if (sortKey === 'success')      return direction === 'asc' ? aRate - bRate : bRate - aRate;
+      if (sortKey === 'requests')     return direction === 'asc' ? aReqs - bReqs : bReqs - aReqs;
+      if (sortKey === 'availability') return direction === 'asc' ? aAvail - bAvail : bAvail - aAvail;
+      return 0;
+    });
+  } else if (sortKey === 'name') {
+    providerItems.sort(function(a, b) {
+      return direction === 'asc' ? a.provider.localeCompare(b.provider) : b.provider.localeCompare(a.provider);
+    });
+  }
 
   var providerLabels = {
     openrouter: 'OpenRouter — Cloud-API mit vielen Modellen (Free/Paid). Grün = Key gültig.',
@@ -323,7 +351,8 @@ function renderProviderStats() {
     nvidia: 'NVIDIA NIM — NeMo & Nemotron Modelle. nvapi-Key von build.nvidia.com.'
   };
 
-  providers.forEach(function(provider) {
+  providerItems.forEach(function(item) {
+    var provider = item.provider;
 
     if (provider === 'google_free' && !currentConfig.GOOGLE_FREE_ENABLED) return;
 

@@ -525,7 +525,7 @@ function sortTable(tableId, colIndex, direction) {
 
         var numA = parseFloat(valA);
         var numB = parseFloat(valB);
-        if (isFinite(numA) && isFinite(numB)) {
+        if (isFinite(numA) && isFinite(numB) && String(numA) === valA && String(numB) === valB) {
             return direction === 'asc' ? numA - numB : numB - numA;
         }
         return direction === 'asc'
@@ -543,7 +543,19 @@ function sortTable(tableId, colIndex, direction) {
             th.classList.add('sort-active', direction === 'asc' ? 'sort-asc' : 'sort-desc');
         }
     });
+
+    // Re-apply table id on tbody rows (defensive — sortTable may be reused with ephemeral tables)
+    if (!table.id) table.id = 'sort-table-' + Date.now();
 }
 window.sortTable = sortTable;
+
+// ── Cluster D: getNextSortDirection helper used by th.onclick handlers ──
+// Given the current state of a sortable <th>, returns the next direction.
+// 'asc' class → next is 'desc' (toggle); otherwise 'asc'.
+function getNextSortDirection(th) {
+    if (!th || !th.classList) return 'asc';
+    return th.classList.contains('sort-asc') ? 'desc' : 'asc';
+}
+window.getNextSortDirection = getNextSortDirection;
 
 // NOTE: window.searchDb is set in app.js bootstrap (single source of truth)

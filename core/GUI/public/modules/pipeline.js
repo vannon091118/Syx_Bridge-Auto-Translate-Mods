@@ -1,6 +1,10 @@
 /**
  * pipeline.js — SyxBridge Pipeline Stage Engine
  *
+ * ACTIVE Pipeline renderer — do not duplicate.
+ * This exports the global `Pipeline` object used by app.js via Pipeline.init().
+ * See modules/ui-pipeline.js for an alternative/unused renderer (not loaded in index.html).
+ *
  * Event-driven canvas renderer for 4 pipeline zones:
  *   SCAN → TRANSLATE → QA → SAVE
  *
@@ -15,6 +19,7 @@
  * The render loop ONLY runs while activeParticles.length > 0.
  */
 
+// ACTIVE Pipeline renderer — do not duplicate
 'use strict';
 
 // ─── Constants ──────────────────────────────────────────────────────────────
@@ -125,10 +130,33 @@ var Pipeline = (function() {
     ctx.fillStyle = '#0c0d12';
     ctx.fillRect(0, 0, W, H);
     drawZoneLabels();
+    // Cluster F (req 6.6, 6.7): draw a faint dot per zone (4 dots) at center Y
+    // with time-offset pulse so each zone breathes at a different cadence.
+    drawIdleZonePulse(performance.now());
     // Show CSS breathing dot overlay, hide canvas idle content
     var dot = document.getElementById('pipeline-idle-dot');
     if (dot) dot.style.display = 'block';
     // NO requestAnimationFrame loop — event-only rendering
+  }
+
+  // Cluster F helper — 4-zone idle pulse (req 6.6, Property 10)
+  // Strictly independent of any rendering of note strings / trails.
+  function drawIdleZonePulse(now) {
+    var zones = [ZONE.SCAN, ZONE.TRANSLATE, ZONE.QA, ZONE.SAVE];
+    var centerY = H * 0.5;
+    var colors = ['#6c8cff', '#a78bfa', '#34d399', '#e09b3d'];
+    for (var i = 0; i < zones.length; i++) {
+      var z = zones[i];
+      var cx = (z.x + z.w / 2) * W;
+      var phase = now * 0.0015 + (i * Math.PI / 2);
+      var alpha = 0.18 + Math.sin(phase) * 0.12;
+      ctx.beginPath();
+      ctx.arc(cx, centerY, 4, 0, Math.PI * 2);
+      ctx.fillStyle = colors[i];
+      ctx.globalAlpha = alpha;
+      ctx.fill();
+      ctx.globalAlpha = 1;
+    }
   }
 
   function drawZoneLabels() {
@@ -226,6 +254,7 @@ var Pipeline = (function() {
         state: STATE.FALLING,
         x: zoneX + col * colW + colW / 2,
         y: -20 - (i * 30), // stagger spawn
+        _spawnY: -20 - (i * 30), // Cluster F: trail start (set once at spawn)
         vy: 1.2 + (i * 0.1), // deterministic stagger
         targetY: H * 0.85, // hit line
         color: color,
@@ -691,6 +720,23 @@ var Pipeline = (function() {
       if (p.state === STATE.DONE) continue;
       if (p.alpha <= 0) continue;
 
+      // Cluster F (Canvas Context State Invariant — Property 9):
+      // Save ctx state before any shadowBlur / globalAlpha mutation, restore after.
+      ctx.save();
+
+      // Color-trail line (req 6.5): thin gradient from spawn-Y to current Y
+      if (p.state === STATE.FALLING && p._spawnY != null && p._spawnY < p.y - 4) {
+        var grad = ctx.createLinearGradient(p.x, p._spawnY, p.x, p.y);
+        grad.addColorStop(0, hexToRgba(p.color, 0));
+        grad.addColorStop(1, hexToRgba(p.color, 0.18));
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(p.x, p._spawnY);
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+      }
+
       ctx.globalAlpha = p.alpha;
 
       // Glow
@@ -724,7 +770,7 @@ var Pipeline = (function() {
         }
       }
 
-      ctx.globalAlpha = 1;
+      ctx.restore();
     }
   }
 

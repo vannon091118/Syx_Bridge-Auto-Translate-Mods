@@ -44,8 +44,7 @@ var MiniGame = (function() {
   var _startTime = 0;
   var _keyStates = {};
   var _hitFlash = {};
-  var _onScoreUpdate = null;
-  var _onHudUpdate = null;  // callback for HUD stats (hits, misses, accuracy, multi)
+  // _onScoreUpdate / _onHudUpdate removed — no callers in app.js (req 5.5)
   var _leaderboardData = null;
   var _soundEnabled = true;
   var _disabled = false; // opt-out flag — set via setDisabled()
@@ -85,8 +84,6 @@ var MiniGame = (function() {
     _hitLineY = H * 0.82;
   }
 
-  function setScoreCallback(fn) { _onScoreUpdate = fn; }
-  function setHudCallback(fn) { _onHudUpdate = fn; }
   function setSoundEnabled(val) { _soundEnabled = val; }
   function isSoundEnabled() { return _soundEnabled; }
   function setDisabled(val) {
@@ -341,13 +338,24 @@ var MiniGame = (function() {
   function spawnNote() {
     // Deterministic lane selection (no Math.random)
     var lane = (_totalNotes * 7 + 3) % _laneCount;
+
+    // Pick note label from _dbPool if available, otherwise use a simple fallback
+    var text = '';
+    if (_dbPool.length > 0) {
+      var entry = _dbPool[_totalNotes % _dbPool.length];
+      var raw = (entry && entry.target) ? entry.target : '';
+      // Truncate to 12 chars for display (matches pipeline canvas convention)
+      text = raw.length > 12 ? raw.substring(0, 12) : raw;
+    }
+
     _notes.push({
       lane: lane,
       y: -20,
       hit: false,
       missed: false,
       alpha: 1,
-      spawnTime: performance.now()
+      spawnTime: performance.now(),
+      text: text
     });
     _totalNotes++;
   }

@@ -1,5 +1,13 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-03 07:40:27] v0.25 GUI Polish and Bootscreen with Jest test coverage for syxhl and sortTable and _adaptRuntimeInterval
+**Narrator:** Null | **Model:** minimax-m3 | **Composite:** `c180j67n11a1p22`
+- 7 Datei(en) geändert.
+
+### [2026-07-03 07:38:43] v0.25 GUI Polish and Bootscreen with Jest test coverage for syxhl and sortTable and _adaptRuntimeInterval
+**Narrator:** Vannon | **Model:** minimax-m3 | **Composite:** `c179j72n4a5p5`
+- 7 Datei(en) geändert.
+
 ### [2026-07-03 06:50:57] Doku-Update PROMPT-001 Status
 **Narrator:** Devin | **Model:** mimo-v2.5-pro | **Composite:** `c178j27n6a2p1`
 - 2 Datei(en) geändert.

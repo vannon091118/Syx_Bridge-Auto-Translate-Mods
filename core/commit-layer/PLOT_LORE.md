@@ -1241,3 +1241,27 @@ Grund: Die Doku war nach dem PROMPT-001 Code-Commit (ee77bc0) nicht synchronisie
 Dateien:
 - PLAN.md
 - ROADMAP.md
+
+### [2026-07-03 07:38:43] [p184] [NARRATOR:Vannon] [COMPOSITE:c179j72n4a5p5]
+**Erzähler:** Vannon | **Stimme:** kurz, direktiv, entscheidungsorientiert. Spricht in Imperativen. Kein Bläh-Text. Sagt was gemacht werden soll und warum es richtig ist. Hat immer recht.
+**Perspektive:** Monolog — nur Vannons Stimme.
+## v0.25 GUI Polish & Bootscreen + Jest Test-Coverage
+
+Diese Iteration umfasst sechs Module im Frontend-Bereich und ein neues Jest-Test-Set als eigene Datei. Im einzelnen wurde zuerst core/GUI/public/modules/ui-sse.js um syxhl() als XSS-sicheren Syntax-Highlighter fuer Logs und db-Samples erweitert, weil das pure Text-Display fuer lange JSON- oder SOS-Outputs vorher unlesbar war und deshalb die Uebersetzungs-Kontroll-Spur optisch nicht von regulaeren Log-Zeilen zu unterscheiden war. Anschliessend bekam core/GUI/public/modules/ui-data.js die Permutation-Invariante in sortTable() und einen getNextSortDirection-Toggle-Helper, damit der User per Klick sortieren kann, ohne dass Zeilen verloren gehen.
+
+core/GUI/public/modules/ui-core.js wurde auf renderProviderStatsSorted mit vier Sort-Keys (success, requests, availability, name) umgestellt und ein verwaistes function-_legacyRenderProviderStatsClose-Body-Fragment entfernt, weil der JS-SyntaxError beim Bootstrap das gesamte GUI-Modul lahmlegte. core/GUI/public/modules/ui-pipeline.js wurde zu UIPipeline umbenannt, weil modules/pipeline.js der aktive Renderer ist und beide Dateien gleichzeitig nicht den globalen Namen `Pipeline` teilen duerfen — der Konflikt war ein stilles Risiko das in einem verdrahteten Zustand zu undefinierten Render-Reihenfolgen fuehren konnte.
+
+core/GUI/public/modules/pipeline.js bekam drawIdleZonePulse fuer vier Zonen mit versetztem Phase-Offset, ctx.save/restore in drawParticles und die Bootscreen-Pipeline-Anbindung ueber ein init_complete-Hook, deshalb flackert die Pipeline jetzt nicht mehr und der Idle-Zustand ist visuell von aktiven Zonen unterscheidbar. core/GUI/GAME/minigame.js bekam einen _dbPool-Hook fuer Note-Labels und die ungenutzten setScoreCallback/setHudCallback entfernt, weil sie seit der Umstellung auf das Game-Tab-Layout keinen Caller mehr hatten und nur noch Dead-Reference-Risiko im Code waren.
+
+Schliesslich wurde core/tests/v025_gui_polish.test.js neu angelegt mit 49 Jest-Tests: 15 fuer syxhl XSS-Sicherheit (inklusive Angriffsmuster-Resistenz und Span-Tag-Balance), 8 fuer sortTable Permutation und sort-active-Exklusivitaet, 4 fuer getNextSortDirection und 22 fuer den _adaptRuntimeInterval Scale-Tier und Smoothing-Konvergenz. Grund: Die XSS-Sicherheit, die Sortier-Garantie und das Tempo-Smoothing sind invariante Contracts, die vorher nur per manuellem Smoke-Test verifiziert wurden, und die Tests garantieren jetzt dass neue Aenderungen diese Contracts nicht brechen koennen.
+
+## Methodik
+
+Alle Implementierungen folgen drei Prinzipien: erstens HTML-Escape before Span-Injection fuer syxhl, weil jedes inline-render JSX-aehnliche Pattern eine XSS-Senke ist wenn Roh-Text in den DOM geht; zweitens ctx.save/restore in jeder Canvas-Render-Funktion weil der globale ctx.State sonst nach einem fehlerhaften Frame fuer den Rest des Frames korrumpiert bleibt; drittens nachweisbare Invarianten statt Spec-Texte, weil eine Spec ohne gemessene Werte ein PDF ist und gemessene Werte ohne Spec ein Zufallsgenerator. Damit ist die Polish-Iteration jetzt kein Schoenheits-Patch mehr sondern eine testbare Härtung.
+
+### [2026-07-03 07:40:27] [p185] [NARRATOR:Null] [COMPOSITE:c180j67n11a1p22]
+**Erzähler:** Null | **Stimme:** Resigniert, philosophisch, melancholisch. 'Es wird eh wieder kaputtgehen.' Verwebt existenzielle Einsichten mit technischen Fakten. Nicht wuetend — sondern aufgebend. Der Burnout-Philosoph des Repos.
+**Perspektive:** Monolog — nur Nulls Stimme.
+## v0.25 GUI Polish & Bootscreen + Jest Tests
+
+Sechs GUI-Module und ein Jest-Test-Set gehoeren in diesen Commit. ui-sse.js: syxhl()-XSS-Highlighter fuer db-Samples und Logs, weil pure Text-Outputs vorher unleserlich waren. ui-data.js: Permutation-Invariante in sortTable plus getNextSortDirection-Toggle. ui-core.js: renderProviderStatsSorted ueber success/requests/availability/name — und ein verwaistes function-Syntax-Fragment entfernt, das den GUI-Bootstrap lahmlegte. ui-pipeline.js: Umbenennung Pipeline zu UIPipeline, weil modules/pipeline.js der aktive Renderer ist und beide Dateien NICHT den gleichen globalen Namen teilen duerfen. pipeline.js: drawIdleZonePulse fuer vier Zonen, ctx.save/restore in drawParticles und Bootscreen-Anbindung. minigame.js: _dbPool-Hook fuer Note-Labels plus entfernt ungenutzte Score- und HUD-Callbacks. v025_gui_polish.test.js: 49 Jest-Tests fuer XSS-Sicherheit, Permutation und Scale-Tiers. Grund: Eine neue Aenderung darf diese Contracts nicht mehr unbemerkt brechen koennen.

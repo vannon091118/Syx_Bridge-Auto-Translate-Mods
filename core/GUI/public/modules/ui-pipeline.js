@@ -1,13 +1,20 @@
 // =============================================================================
-// MODULE: ui-pipeline.js — Pipeline Stage Visualization
+// MODULE: ui-pipeline.js — Pipeline Stage Visualization (UNUSED / ARCHIVED)
 // 4 zones: SCAN (radar), TRANSLATE (Guitar Hero), QA (sweep), SAVE (Tetris)
 // Minigame moved to Game tab. Sounds via AudioEngine.
 // Depends on: state.js (liveStats, evtSource)
+//
+// NOTE: This module is NOT loaded in index.html and is NOT the active renderer.
+//       The ACTIVE Pipeline renderer is modules/pipeline.js (loaded in index.html).
+//       This file is namespaced as `UIPipeline` (not `Pipeline`) to prevent any
+//       global variable collision if this file is ever loaded concurrently.
+//       DO NOT rename back to `Pipeline` — that name is owned by modules/pipeline.js.
 // =============================================================================
 /* global liveStats:writable, evtSource:writable, apiClient:writable */
-/* exported Pipeline */
+/* exported UIPipeline */
 
-var Pipeline = (function() {
+// Namespaced as UIPipeline to avoid collision with the active Pipeline renderer (modules/pipeline.js)
+var UIPipeline = (function() {
   'use strict';
 
   // ═══════════════════════════════════════════════════════════

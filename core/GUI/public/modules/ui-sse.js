@@ -4,7 +4,48 @@
 // =============================================================================
  
 /* global evtSource:writable, providerStats:writable, liveStats:writable, logContainer:writable, dbSamplesContainer:writable, termReq:writable, reqProvider:writable, termRes:writable, resTime:writable, setBackgroundState:writable, updatePipeline:writable */
-/* exported connectLogs */
+/* exported connectLogs, syxhl */
+
+// =============================================================================
+// SYNTAX HIGHLIGHTING — syxhl(text, mode)
+// Requirements: 3.1–3.9
+// =============================================================================
+
+function syxhl(text, mode) {
+    if (text == null) return '';
+    var safe = String(text)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    if (safe === '') return '';
+    if (mode === 'sos') {
+        return safe.replace(
+            /^([A-Z_][A-Z0-9_]*)\s*:\s*(".*?"|[^\s].*)$/gm,
+            '<span class="hl-key">$1</span>: <span class="hl-str">$2</span>'
+        );
+    }
+    if (mode === 'key-value') {
+        return safe.replace(
+            /^([^=\s]+)=(.*)$/gm,
+            '<span class="hl-key">$1</span>=<span class="hl-val">$2</span>'
+        );
+    }
+    if (mode === 'json') {
+        safe = safe.replace(/"([^"]+)"(\s*:)/g, '<span class="hl-key">"$1"</span>$2');
+        safe = safe.replace(/:\s*("([^"]*)")/g, ': <span class="hl-str">$1</span>');
+        safe = safe.replace(/:\s*(\d+\.?\d*)/g, ': <span class="hl-num">$1</span>');
+        return safe;
+    }
+    if (mode === 'plain') {
+        safe = safe.replace(/\[ERROR[^\]]*\]/g, '<span class="hl-err">$&</span>');
+        safe = safe.replace(/\[([A-Z_]+)\]/g, '<span class="hl-tag">[$1]</span>');
+        safe = safe.replace(/\b(\d+)\b/g, '<span class="hl-num">$1</span>');
+        return safe;
+    }
+    return safe;
+}
+
+// =============================================================================
 
 function connectLogs() {
   if (evtSource) {
@@ -17,25 +58,30 @@ function connectLogs() {
     try { data = JSON.parse(e.data); } catch (err) { return; }
 
     if (data.type === 'init_progress') {
-      var overlay = document.getElementById('init-overlay');
-      if (!overlay || overlay.style.display === 'none') return;
-      var bar = document.getElementById('init-progress-bar');
-      var txt = document.getElementById('init-status-text');
-      if (bar && data.percent) bar.style.width = data.percent + '%';
-      if (txt && data.message) txt.textContent = data.message;
+      // Delegate to bootscreen sequencer (owns animation timeline)
+      if (typeof window._updateBootProgress === 'function') {
+        if (data.percent != null) window._updateBootProgress(data.percent, data.message);
+      }
       return;
     }
 
     if (data.type === 'init_complete') {
-      var overlay2 = document.getElementById('init-overlay');
-      if (overlay2) {
-        var bar2 = document.getElementById('init-progress-bar');
-        if (bar2) bar2.style.width = '100%';
-        setTimeout(function() {
-          overlay2.style.opacity = '0';
-          setTimeout(function() { overlay2.style.display = 'none'; }, 600);
-          if (window._initApp) window._initApp();
-        }, 400);
+      // Delegate dismiss/fade-out to the inline bootscreen sequencer
+      // (mindestlaufzeit 2200ms enforced there). Hook name matches design doc spec.
+      var bar2 = document.getElementById('init-progress-bar');
+      if (bar2) bar2.style.width = '100%';
+      var txt2 = document.getElementById('init-status-text');
+      if (txt2) txt2.textContent = data.message || 'Bereit.';
+      if (typeof window._onBootBackendReady === 'function') {
+        window._onBootBackendReady();
+      } else if (typeof window._playBootSequenceOutro === 'function') {
+        // Backwards-compat alias (older sequencer naming)
+        window._playBootSequenceOutro();
+      } else {
+        // Fallback: sequencer not loaded yet (e.g. cache miss) → call _initApp directly
+        var overlay2 = document.getElementById('init-overlay');
+        if (overlay2) overlay2.style.display = 'none';
+        if (window._initApp) window._initApp();
       }
       return;
     }
@@ -49,14 +95,14 @@ function connectLogs() {
         if (!providerStats[provider]) providerStats[provider] = { pass: 0, fail: 0 };
         if (text.includes('fehlgeschlagen')) providerStats[provider].fail++;
         else providerStats[provider].pass++;
-      }
-
-      var entry = document.createElement('div');
+      }      var entry = document.createElement('div');
       entry.style.borderLeft = '2px solid #333';
       entry.style.paddingLeft = '5px';
       entry.style.marginBottom = '2px';
-      entry.textContent = text;
-            
+      entry.style.fontFamily = 'var(--mono)';
+      // Cluster C wire: apply syxhl() so log tags and numbers get color
+      entry.innerHTML = syxhl(text.substring(0, 800), 'plain');
+
       // Highlight errors
       if (text.includes('[ERROR]') || text.includes('fehlgeschlagen')) {
         entry.style.color = 'var(--danger)';
@@ -133,8 +179,15 @@ function connectLogs() {
       var card = document.createElement('div');
       card.className = 'sample-card';
       card.style.transition = 'opacity 0.3s';
-      card.innerHTML = '<div class="sample-source">' + data.source.substring(0, 100) + (data.source.length > 100 ? '...' : '') + '</div>' +
-        '<div class="sample-target">' + data.target.substring(0, 100) + (data.target.length > 100 ? '...' : '') + '</div>';
+      // Cluster C wire: apply syxhl() in 'sos' mode for KEY:"value" segments
+      // falls back gracefully for plain text.
+      var srcShort = data.source.substring(0, 100);
+      var tgtShort = data.target.substring(0, 100);
+      var srcTail = data.source.length > 100 ? '…' : '';
+      var tgtTail = data.target.length > 100 ? '…' : '';
+      card.innerHTML =
+        '<div class="sample-source">' + syxhl(srcShort, 'sos') + srcTail + '</div>' +
+        '<div class="sample-target">' + syxhl(tgtShort, 'sos') + tgtTail + '</div>';
       dbSamplesContainer.prepend(card);
       if (dbSamplesContainer.childNodes.length > 50) dbSamplesContainer.removeChild(dbSamplesContainer.lastChild);
     }
