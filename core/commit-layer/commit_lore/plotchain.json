@@ -31692,5 +31692,148 @@
       "82a4f1c: Ghost verzeichnet: GUI-Hardcode i18n + Doku-Bereinigung",
       "a52077b: Squizzles Fall: Push-Blocker geloest (.envf untracked, .env voll, .gitignore abgesichert)"
     ]
+  },
+  {
+    "p_id": "p218",
+    "id": "plot-2026-07-03T23:13:16",
+    "timestamp": "2026-07-03 23:13:16",
+    "summary": "Cleanup: ui-pipeline.js archiviert",
+    "narrator": "Buffy",
+    "model_id": "minimax-m3",
+    "composite": "c213j86n1a2p17",
+    "ref_to": "plot-2026-07-03T23:08:39",
+    "prev_narrator": "Echo",
+    "data_changes": [
+      {
+        "file": "CHANGELOG.md",
+        "insertions": 4,
+        "deletions": 0
+      },
+      {
+        "file": "core/GUI/public/modules/pipeline.js",
+        "insertions": 1,
+        "deletions": 1
+      },
+      {
+        "file": "core/{GUI/public/modules => archive}/ui-pipeline.js",
+        "insertions": 0,
+        "deletions": 0
+      }
+    ],
+    "recent_commits": [
+      {
+        "hash": "09375a0",
+        "subject": "Echo erinnert: GUI i18n: Minigame Hardcoded-Strings uebersetzt",
+        "date": "2026-07-04 01:08:43 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/GUI/GAME/minigame.js",
+          "core/GUI/public/modules/lang/de.js",
+          "core/GUI/public/modules/lang/en.js",
+          "core/GUI/public/modules/lang/es.js",
+          "core/GUI/public/modules/lang/fr.js",
+          "core/GUI/public/modules/lang/it.js",
+          "core/GUI/public/modules/lang/ja.js",
+          "core/GUI/public/modules/lang/ko.js",
+          "core/GUI/public/modules/lang/nl.js",
+          "core/GUI/public/modules/lang/pl.js",
+          "core/GUI/public/modules/lang/pt.js",
+          "core/GUI/public/modules/lang/ru.js",
+          "core/GUI/public/modules/lang/sv.js",
+          "core/GUI/public/modules/lang/tr.js"
+        ]
+      },
+      {
+        "hash": "3333f35",
+        "subject": "GUI i18n: ui-pages.js Hardcoded-Strings uebersetzt [Analyse: Thinker]",
+        "date": "2026-07-04 01:01:09 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/GUI/public/modules/lang/de.js",
+          "core/GUI/public/modules/lang/en.js",
+          "core/GUI/public/modules/lang/es.js",
+          "core/GUI/public/modules/lang/fr.js",
+          "core/GUI/public/modules/lang/it.js",
+          "core/GUI/public/modules/lang/ja.js",
+          "core/GUI/public/modules/lang/ko.js",
+          "core/GUI/public/modules/lang/nl.js",
+          "core/GUI/public/modules/lang/pl.js",
+          "core/GUI/public/modules/lang/pt.js",
+          "core/GUI/public/modules/lang/ru.js",
+          "core/GUI/public/modules/lang/sv.js",
+          "core/GUI/public/modules/lang/tr.js",
+          "core/GUI/public/modules/lang/uk.js"
+        ]
+      },
+      {
+        "hash": "280b761",
+        "subject": "[Buffy] Plugin Boundary Contract: RimWorldPlugin aktiviert",
+        "date": "2026-07-04 00:55:02 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/Translation/plugins/RimWorldPlugin.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/tests/plugin-boundary-contract.js"
+        ]
+      },
+      {
+        "hash": "bcf3400",
+        "subject": "Argos: 18 Dateien — i18n-Langfiles: Deutsche Ueber…",
+        "date": "2026-07-04 00:47:27 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/GUI/public/modules/lang/es.js",
+          "core/GUI/public/modules/lang/fr.js",
+          "core/GUI/public/modules/lang/it.js",
+          "core/GUI/public/modules/lang/ja.js",
+          "core/GUI/public/modules/lang/ko.js",
+          "core/GUI/public/modules/lang/nl.js",
+          "core/GUI/public/modules/lang/pl.js",
+          "core/GUI/public/modules/lang/pt.js",
+          "core/GUI/public/modules/lang/ru.js",
+          "core/GUI/public/modules/lang/sv.js",
+          "core/GUI/public/modules/lang/tr.js",
+          "core/GUI/public/modules/lang/uk.js",
+          "core/GUI/public/modules/lang/zh.js",
+          "core/commit-layer/PLOT_LORE.md"
+        ]
+      },
+      {
+        "hash": "82a4f1c",
+        "subject": "Ghost verzeichnet: GUI-Hardcode i18n + Doku-Bereinigung",
+        "date": "2026-07-04 00:29:41 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "VISION.md",
+          "core/GUI/public/modules/lang/de.js",
+          "core/GUI/public/modules/lang/en.js",
+          "core/GUI/public/modules/lang/es.js",
+          "core/GUI/public/modules/lang/fr.js",
+          "core/GUI/public/modules/lang/it.js",
+          "core/GUI/public/modules/lang/ja.js",
+          "core/GUI/public/modules/lang/ko.js",
+          "core/GUI/public/modules/lang/nl.js",
+          "core/GUI/public/modules/lang/pl.js",
+          "core/GUI/public/modules/lang/pt.js",
+          "core/GUI/public/modules/lang/ru.js",
+          "core/GUI/public/modules/lang/sv.js",
+          "core/GUI/public/modules/lang/tr.js"
+        ]
+      }
+    ],
+    "causal_chain_summary": [
+      "09375a0: Echo erinnert: GUI i18n: Minigame Hardcoded-Strings uebersetzt",
+      "3333f35: GUI i18n: ui-pages.js Hardcoded-Strings uebersetzt [Analyse: Thinker]",
+      "280b761: [Buffy] Plugin Boundary Contract: RimWorldPlugin aktiviert",
+      "bcf3400: Argos: 18 Dateien — i18n-Langfiles: Deutsche Ueber…",
+      "82a4f1c: Ghost verzeichnet: GUI-Hardcode i18n + Doku-Bereinigung"
+    ]
   }
 ]

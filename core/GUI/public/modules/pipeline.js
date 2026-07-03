@@ -3,7 +3,7 @@
  *
  * ACTIVE Pipeline renderer — do not duplicate.
  * This exports the global `Pipeline` object used by app.js via Pipeline.init().
- * See modules/ui-pipeline.js for an alternative/unused renderer (not loaded in index.html).
+ * (Previous alternative renderer archived to core/archive/ui-pipeline.js.)
  *
  * Event-driven canvas renderer for 4 pipeline zones:
  *   SCAN → TRANSLATE → QA → SAVE

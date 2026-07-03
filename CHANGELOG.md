@@ -1,5 +1,9 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-03 23:13:16] Cleanup: ui-pipeline.js archiviert
+**Narrator:** Buffy | **Model:** minimax-m3 | **Composite:** `c213j86n1a2p17`
+- 2 Datei(en) geändert.
+
 ### [2026-07-03 23:08:39] GUI i18n: Minigame Hardcoded-Strings uebersetzt
 **Narrator:** Echo | **Model:** minimax-m3 | **Composite:** `c212j6n12a1p10`
 - 21 Datei(en) geändert.

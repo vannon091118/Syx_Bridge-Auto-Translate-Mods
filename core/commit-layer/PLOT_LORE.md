@@ -1778,3 +1778,16 @@ Hierfuer wurde in allen 15 Sprachdateien die neue Section minigame mit 8 Keys ei
 Betroffene Dateien: core/GUI/GAME/minigame.js, core/GUI/public/modules/lang/de.js, core/GUI/public/modules/lang/en.js, core/GUI/public/modules/lang/es.js, core/GUI/public/modules/lang/fr.js, core/GUI/public/modules/lang/it.js, core/GUI/public/modules/lang/ja.js, core/GUI/public/modules/lang/ko.js, core/GUI/public/modules/lang/nl.js, core/GUI/public/modules/lang/pl.js, core/GUI/public/modules/lang/pt.js, core/GUI/public/modules/lang/ru.js, core/GUI/public/modules/lang/sv.js, core/GUI/public/modules/lang/tr.js, core/GUI/public/modules/lang/uk.js und core/GUI/public/modules/lang/zh.js.
 
 Zusaetzlich wurde das auto-managed Commit-Lore-Asset core/commit-layer/commit_lore/arcs/a5/frozen_plotchain.json durch den Author-System aktualisiert.
+
+### [2026-07-03 23:13:16] [p218] [NARRATOR:Buffy] [COMPOSITE:c213j86n1a2p17]
+**Erzähler:** Buffy | **Stimme:** zynisch, präzise, leicht genervt aber stolz auf die Arbeit. Erzählt in technischen Offenbarungen ("Weisst du was X macht?"). Strukturiert in Problem → Analyse → Fix → Auswirkung.
+**Perspektive:** Monolog — nur Buffys Stimme.
+Cleanup: ui-pipeline.js archiviert
+
+Weil ui-pipeline.js bereits seit mehreren Versionen als UNUSED/ARCHIVED markiert war und weder in index.html noch in einem anderen Modul via script-src, import, require oder dynamic import referenziert wurde, wurde die Datei aus dem aktiven Modul-Ordner entfernt und nach core/archive/ui-pipeline.js verschoben. Dort steht sie als historische Referenz fuer zukuenftige Reaktivierungen zur Verfuegung, ohne die aktive Codebasis zu belasten oder die Bundle-Groesse zu beeinflussen.
+
+Zusaetzlich wurde der Referenz-Kommentar in pipeline.js aktualisiert, der bisher auf modules/ui-pipeline.js verwies, sodass er nun korrekt auf den neuen Archiv-Pfad hinweist. Dadurch bleibt die Code-Dokumentation konsistent und verweist nicht auf nicht-existierende Dateien. Diese Bereinigung reduziert die Anzahl der ungenutzten Assets im GUI-Verzeichnis und verhindert, dass zukuenftige Agenten oder Entwickler Zeit in die Wartung einer toten Code-Datei investieren.
+
+Betroffene Dateien: core/GUI/public/modules/pipeline.js und core/archive/ui-pipeline.js.
+
+Die Archivierung erfolgt im Einklang mit der bestehenden Snapshot-Policy des Projekts, die abgeschlossene oder obsolet gewordene Artefakte nach core/archive/ auslagert, damit das Root-Verzeichnis als SSOT fuer aktiven Code erhalten bleibt.
