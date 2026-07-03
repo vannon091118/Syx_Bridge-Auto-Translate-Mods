@@ -1,5 +1,13 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-03 23:20:48] Cleanup: Temporaere Dateien entfernt
+**Narrator:** Echo | **Model:** minimax-m3 | **Composite:** `c215j94n12a1p3`
+- 5 Datei(en) geändert.
+
+### [2026-07-03 23:20:09] Cleanup: Temporaere Dateien entfernt
+**Narrator:** Buffy | **Model:** minimax-m3 | **Composite:** `c214j90n1a1p10`
+- 1 Datei(en) geändert.
+
 ### [2026-07-03 23:13:16] Cleanup: ui-pipeline.js archiviert
 **Narrator:** Buffy | **Model:** minimax-m3 | **Composite:** `c213j86n1a2p17`
 - 2 Datei(en) geändert.

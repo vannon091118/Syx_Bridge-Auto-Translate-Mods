@@ -1876,6 +1876,24 @@
       "narrator": "Buffy",
       "model_id": "minimax-m3",
       "date": "2026-07-03 23:13:16"
+    },
+    {
+      "seq": 214,
+      "hash": "13cb013",
+      "composite": "c214j90n1a1p10",
+      "mood": "sachlich",
+      "narrator": "Buffy",
+      "model_id": "minimax-m3",
+      "date": "2026-07-03 23:20:09"
+    },
+    {
+      "seq": 215,
+      "hash": "13cb013",
+      "composite": "c215j94n12a1p3",
+      "mood": "selbstironisch",
+      "narrator": "Echo",
+      "model_id": "minimax-m3",
+      "date": "2026-07-03 23:20:48"
     }
   ]
 }

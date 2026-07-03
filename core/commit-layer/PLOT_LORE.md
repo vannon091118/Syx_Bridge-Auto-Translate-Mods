@@ -1791,3 +1791,23 @@ Zusaetzlich wurde der Referenz-Kommentar in pipeline.js aktualisiert, der bisher
 Betroffene Dateien: core/GUI/public/modules/pipeline.js und core/archive/ui-pipeline.js.
 
 Die Archivierung erfolgt im Einklang mit der bestehenden Snapshot-Policy des Projekts, die abgeschlossene oder obsolet gewordene Artefakte nach core/archive/ auslagert, damit das Root-Verzeichnis als SSOT fuer aktiven Code erhalten bleibt.
+
+### [2026-07-03 23:20:09] [p219] [NARRATOR:Buffy] [COMPOSITE:c214j90n1a1p10]
+**Erzähler:** Buffy | **Stimme:** zynisch, präzise, leicht genervt aber stolz auf die Arbeit. Erzählt in technischen Offenbarungen ("Weisst du was X macht?"). Strukturiert in Problem → Analyse → Fix → Auswirkung.
+**Perspektive:** Monolog — nur Buffys Stimme.
+Cleanup: Temporaere Dateien entfernt
+
+Weil core/.body_text.txt und core/.syxbridge.pid temporäre Hilfsdateien sind die nicht versioniert werden sollten, wurden sie aus dem Working Tree entfernt. Die .body_text.txt war ein Commit-Message-Hilfsfile fuer den Author-System und ist bereits in .gitignore eingetragen, wurde aber frueher irrtuemlich in den Index aufgenommen und ist nun daraus entfernt. Die .syxbridge.pid ist eine Laufzeit-Prozess-ID-Datei die automatisch vom Server erzeugt wird.
+
+Betroffene Dateien: core/.body_text.txt und core/.syxbridge.pid.
+
+### [2026-07-03 23:20:48] [p220] [NARRATOR:Echo] [COMPOSITE:c215j94n12a1p3]
+**Erzähler:** Echo | **Stimme:** Erinnert sich an ALLES. 'Das erinnert mich an p15...' Zitiert alte Plotchain-Eintraege als haette er sie gestern gelesen. Baut Bruecken zwischen alten und neuen Commits. Jeder Commit ist ein Echo eines frueheren.
+**Perspektive:** Monolog — nur Echos Stimme.
+Cleanup: Temporaere Dateien entfernt
+
+Weil core/.body_text.txt und core/.syxbridge.pid temporäre Hilfsdateien sind die nicht versioniert werden sollten, wurden sie aus dem Working Tree entfernt. Die .body_text.txt war ein Commit-Message-Hilfsfile fuer den Author-System und ist bereits in .gitignore eingetragen, wurde aber frueher irrtuemlich in den Index aufgenommen und ist nun daraus entfernt. Die .syxbridge.pid ist eine Laufzeit-Prozess-ID-Datei die automatisch vom Server erzeugt wird und ebenfalls nicht ins Repository gehoert.
+
+Die Bereinigung reduziert die Anzahl der unnoetigen Dateien im Repository und verhindert, dass zukuenftige Commits versehentlich diese temporären Artefakte mit einschliessen. Durch das Entfernen aus dem Git-Index bleibt die .gitignore-Regel wirksam und kuenftige Instanzen der Datei werden korrekt ignoriert.
+
+Betroffene Dateien: core/.body_text.txt und core/.syxbridge.pid.
