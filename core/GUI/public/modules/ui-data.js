@@ -151,7 +151,7 @@ function restoreRevision(revisionId) {
     body: { revision_id: revisionId, source_text: currentRevisionsSource, target_lang: currentRevisionsLang }
   })
     .then(function(result) {
-      if (!result) { alert('Fehler bei der Wiederherstellung'); return; }
+      if (!result) { alert((window.t || function(k){return k;})('alerts.revisionRestoreError')); return; }
       if (result.success) {
         alert((window.t || function(k){return k;})('alerts.revisionRestored'));
         fetchRevisions();
@@ -190,12 +190,16 @@ function updateDbRepairButton() {
 function runDbRepair() {
   var btn = document.getElementById('db-repair-btn');
   if (!btn) return;
-  var confirmed = confirm('🔧 DATENBANK-REPARATUR\n\n' +
-    _preflightWarning.criticalIssues + ' Einträge werden für Re-Translation markiert.\nKeine Übersetzungen gehen verloren!\n\n' +
-    '• ' + _preflightWarning.unflaggedStale + ' ungeflaggte Stale\n• ' + _preflightWarning.lowScore + ' Low-Score\n• ' + _preflightWarning.nativeStale + ' Native Stale\n\nFortfahren?');
+  var tk = window.t || function(k) { return k; };
+  var confirmed = confirm(tk('dbRepair.confirmTitle') + '\n\n' +
+    tk('dbRepair.confirmBody')
+      .replace('{criticalIssues}', _preflightWarning.criticalIssues)
+      .replace('{unflaggedStale}', _preflightWarning.unflaggedStale)
+      .replace('{lowScore}', _preflightWarning.lowScore)
+      .replace('{nativeStale}', _preflightWarning.nativeStale));
   if (!confirmed) return;
 
-  btn.textContent = '⏳ REPARIERE...';
+  btn.textContent = tk('dbRepair.busyLabel');
   btn.disabled = true;
   btn.classList.remove('tier-slowFade', 'tier-fade', 'tier-fastFade', 'tier-blinkAlarm');
   btn.style.animation = 'none'; btn.style.opacity = '1';
@@ -204,18 +208,21 @@ function runDbRepair() {
   apiClient('/api/db-repair', { method: 'POST' })
     .then(function(result) {
       if (!result) {
-        alert('❌ Reparatur fehlgeschlagen: Netzwerkfehler');
-        btn.textContent = '🔧 DB-REPARATUR'; btn.disabled = false; updateDbRepairButton();
+        alert(tk('dbRepair.networkError'));
+        btn.textContent = tk('dbRepair.btnLabel'); btn.disabled = false; updateDbRepairButton();
         return;
       }
       if (result.ok) {
         _preflightWarning = null; btn.style.display = 'none';
-        alert('✅ Reparatur erfolgreich!\n\n' + result.totalFixed + ' Einträge markiert:\n' +
-          '• ' + result.details.nativeStale + ' Native Stale\n• ' + result.details.unflaggedStale + ' Ungeflaggte Stale\n• ' + result.details.lowScore + ' Low-Score\n\n' +
-          'Beim nächsten Sync werden diese Einträge neu übersetzt.');
+        alert(tk('dbRepair.successTitle') + '\n\n' +
+          tk('dbRepair.successBody')
+            .replace('{totalFixed}', result.totalFixed)
+            .replace('{nativeStale}', result.details.nativeStale)
+            .replace('{unflaggedStale}', result.details.unflaggedStale)
+            .replace('{lowScore}', result.details.lowScore));
       } else {
-        alert('❌ Reparatur fehlgeschlagen: ' + (result.error || 'Unbekannter Fehler'));
-        btn.textContent = '🔧 DB-REPARATUR'; btn.disabled = false; updateDbRepairButton();
+        alert(tk('dbRepair.errorTitle').replace('{error}', result.error || tk('dbRepair.unknownError')));
+        btn.textContent = tk('dbRepair.btnLabel'); btn.disabled = false; updateDbRepairButton();
       }
     });
 }
@@ -239,6 +246,7 @@ window.closeKeyModal = closeKeyModal;
 function renderKeySections() {
   var container = document.getElementById('key-sections');
   if (!container) return;
+  var tk = window.t || function(k) { return k; };
     
   var providers = [
     { id: 'openrouter', label: 'OpenRouter', hint: 'Gratis-Tier: openrouter/free (kein Key nötig!)', keys: currentConfig.OPENROUTER_KEYS || [] },
@@ -255,34 +263,35 @@ function renderKeySections() {
       var name = 'Key ' + (idx + 1), val = k;
       if (k.includes('::')) { var parts = k.split('::'); name = parts[0]; val = parts.slice(1).join('::'); }
       return '<div class="key-row" style="display:flex; gap:10px; margin-bottom:5px; align-items:center;">' +
-        '<input type="text" class="key-name" value="' + name + '" placeholder="Bezeichnung" style="flex:1; min-width:80px; max-width:120px; margin:0;">' +
-        '<input type="password" class="key-val" value="' + val + '" placeholder="API Key — z.B. sk-or-v1-..." style="flex:8; margin:0; font-family: monospace; font-size:0.85rem; min-width:300px; max-width:100%;">' +
-        '<button onclick="checkSingleKey(\'' + p.id + '\', this)" style="padding: 5px 8px; background: #1a3a1a; border:1px solid var(--success); color:var(--success); flex:none; width:auto; margin:0; font-size:0.6rem;">TEST</button>' +
+        '<input type="text" class="key-name" value="' + name + '" placeholder="' + tk('keys.namePlaceholder') + '" style="flex:1; min-width:80px; max-width:120px; margin:0;">' +
+        '<input type="password" class="key-val" value="' + val + '" placeholder="' + tk('keys.apiKeyPlaceholder') + '" style="flex:8; margin:0; font-family: monospace; font-size:0.85rem; min-width:300px; max-width:100%;">' +
+        '<button onclick="checkSingleKey(\'' + p.id + '\', this)" style="padding: 5px 8px; background: #1a3a1a; border:1px solid var(--success); color:var(--success); flex:none; width:auto; margin:0; font-size:0.6rem;">' + tk('keys.testBtn') + '</button>' +
         '<button onclick="this.parentElement.remove()" style="padding: 5px 10px; background: #c0392b; flex:none; width:auto; margin:0;">✕</button></div>';
     }).join('');
     return '<div style="margin-bottom: 20px; border: 1px solid var(--border); border-radius: 6px; padding: 12px;" id="provider-group-' + p.id + '">' +
       '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">' +
         '<div><label class="stat-label" style="margin:0; font-size:0.8rem; color:var(--text); font-weight:bold;">' + p.label + '</label><div style="font-size:0.65rem; color:var(--muted); margin-top:2px;">' + p.hint + '</div></div>' +
         '<div style="display:flex; gap:6px;">' +
-          '<button onclick="checkAllKeys(\'' + p.id + '\')" style="padding: 4px 10px; font-size:0.7rem; background:rgba(100,213,196,0.1); border:1px solid rgba(100,213,196,0.3); color:var(--success); width:auto; white-space:nowrap;">TEST ALL</button>' +
-          '<button onclick="addKeyRow(\'' + p.id + '\')" style="padding: 4px 12px; font-size:0.75rem; background:var(--accent); color:black; width:auto; white-space:nowrap;">+ Key</button>' +
+          '<button onclick="checkAllKeys(\'' + p.id + '\')" style="padding: 4px 10px; font-size:0.7rem; background:rgba(100,213,196,0.1); border:1px solid rgba(100,213,196,0.3); color:var(--success); width:auto; white-space:nowrap;">' + tk('keys.testAllBtn') + '</button>' +
+          '<button onclick="addKeyRow(\'' + p.id + '\')" style="padding: 4px 12px; font-size:0.75rem; background:var(--accent); color:black; width:auto; white-space:nowrap;">' + tk('keys.addKeyBtn') + '</button>' +
         '</div>' +
       '</div>' +
-      '<div id="keys-list-' + p.id + '">' + (rowsHtml || '<div style="font-size:0.7rem; color:var(--muted); padding:4px 0;">Kein Key eingetragen</div>') + '</div>' +
+      '<div id="keys-list-' + p.id + '">' + (rowsHtml || '<div style="font-size:0.7rem; color:var(--muted); padding:4px 0;">' + tk('keys.noKeys') + '</div>') + '</div>' +
       '<div id="key-check-status-' + p.id + '" style="font-size:0.65rem; margin-top:4px;"></div></div>';
   }).join('');
 }
 
 function _addKeyRow(providerId) {
+  var tk = window.t || function(k) { return k; };
   var list = document.getElementById('keys-list-' + providerId);
   if (!list) return;
   var rowCount = list.querySelectorAll('.key-row').length;
   var div = document.createElement('div');
   div.className = 'key-row';
   div.style.cssText = 'display:flex; gap:10px; margin-bottom:5px;';
-  div.innerHTML = '<input type="text" class="key-name" value="Key ' + (rowCount + 1) + '" placeholder="Name" style="flex:1;">' +
-    '<input type="password" class="key-val" value="" placeholder="API Key — z.B. sk-or-v1-..." style="flex:6; min-width:280px;">' +
-    '<button onclick="checkSingleKey(\'' + providerId + '\', this)" style="padding: 5px 8px; background: #1a3a1a; border:1px solid var(--success); color:var(--success); flex:none; width:auto; margin:0; font-size:0.6rem;">TEST</button>' +
+  div.innerHTML = '<input type="text" class="key-name" value="' + tk('keys.keyPlaceholder').replace('{n}', rowCount + 1) + '" placeholder="' + tk('keys.namePlaceholder') + '" style="flex:1;">' +
+    '<input type="password" class="key-val" value="" placeholder="' + tk('keys.apiKeyPlaceholder') + '" style="flex:6; min-width:280px;">' +
+    '<button onclick="checkSingleKey(\'' + providerId + '\', this)" style="padding: 5px 8px; background: #1a3a1a; border:1px solid var(--success); color:var(--success); flex:none; width:auto; margin:0; font-size:0.6rem;">' + tk('keys.testBtn') + '</button>' +
     '<button onclick="this.parentElement.remove()" style="padding: 5px 10px; background: #c0392b; flex:none;">X</button>';
   list.appendChild(div);
 }
@@ -312,11 +321,12 @@ function _saveKeysFromModal() {
 window.saveKeysFromModal = _saveKeysFromModal;
 
 function checkSingleKey(provider, btnEl) {
+  var tk = window.t || function(k) { return k; };
   var row = btnEl.closest('.key-row');
   if (!row) return Promise.resolve({ ok: false });
   var keyVal = row.querySelector('.key-val').value.trim();
   if (!keyVal) { btnEl.textContent = '?'; btnEl.style.color = 'var(--muted)'; return Promise.resolve({ ok: false }); }
-  btnEl.textContent = '...'; btnEl.disabled = true;
+  btnEl.textContent = '…'; btnEl.disabled = true;
   return apiClient('/api/key-check', {
     body: { provider: provider, key: keyVal, index: 0 }
   })
@@ -330,18 +340,19 @@ function checkSingleKey(provider, btnEl) {
     })
     .finally(function() {
       btnEl.disabled = false;
-      setTimeout(function() { btnEl.textContent = 'TEST'; btnEl.style.color = 'var(--success)'; btnEl.style.borderColor = 'var(--success)'; }, 8000);
+      setTimeout(function() { btnEl.textContent = tk('keys.testBtn'); btnEl.style.color = 'var(--success)'; btnEl.style.borderColor = 'var(--success)'; }, 8000);
     });
 }
 window.checkSingleKey = checkSingleKey;
 
 function checkAllKeys(provider) {
+  var tk = window.t || function(k) { return k; };
   var list = document.getElementById('keys-list-' + provider);
   var statusEl = document.getElementById('key-check-status-' + provider);
   if (!list) return;
   var rows = Array.from(list.querySelectorAll('.key-row'));
-  if (rows.length === 0) { if (statusEl) statusEl.textContent = 'Keine Keys eingetragen.'; return; }
-  if (statusEl) statusEl.innerHTML = '<span style="color:var(--accent)">Prüfe alle Keys...</span>';
+  if (rows.length === 0) { if (statusEl) statusEl.textContent = tk('keys.noKeys'); return; }
+  if (statusEl) statusEl.innerHTML = '<span style="color:var(--accent)">' + tk('keys.checking') + '</span>';
 
   // Sequentially check each key — checkSingleKey returns a Promise now
   var results = [];
@@ -364,7 +375,7 @@ function checkAllKeys(provider) {
   chain.then(function() {
     var passed = results.filter(function(r) { return r.ok; }).length;
     if (statusEl) {
-      statusEl.innerHTML = '<span style="color:' + (passed === results.length ? 'var(--success)' : (passed > 0 ? 'var(--accent)' : 'var(--danger)')) + '">Ergebnis: ' + passed + '/' + results.length + ' Keys gültig</span>';
+      statusEl.innerHTML = '<span style="color:' + (passed === results.length ? 'var(--success)' : (passed > 0 ? 'var(--accent)' : 'var(--danger)')) + '">' + tk('keys.result').replace('{passed}', passed).replace('{total}', results.length) + '</span>';
     }
   });
 }
@@ -374,21 +385,23 @@ window.checkAllKeys = checkAllKeys;
 // SECTION 5: Model Status Panel
 // ===========================================================================
 function fetchModelStatus() {
+  var tk = window.t || function(k) { return k; };
   apiClient('/api/models/status')
     .then(function(status) {
       if (status) renderModelStatus(status);
       else {
         var c = document.getElementById('model-status-container');
-        if (c) c.innerHTML = '<div style="color: var(--danger); padding: 6px 0;">Modell-Status nicht abrufbar.</div>';
+        if (c) c.innerHTML = '<div style="color: var(--danger); padding: 6px 0;">' + tk('modelStatus.unavailable') + '</div>';
       }
     });
 }
 
 function renderModelStatus(status) {
+  var tk = window.t || function(k) { return k; };
   var c = document.getElementById('model-status-container');
   if (!c || !status) return;
   if (status.error) {
-    c.innerHTML = '<div style="color: var(--danger); padding: 6px 0;">Fehler: </div><div style="color: var(--danger); padding: 6px 0;" id="model-status-error-msg"></div>';
+    c.innerHTML = '<div style="color: var(--danger); padding: 6px 0;">' + tk('modelStatus.errorPrefix') + '</div><div style="color: var(--danger); padding: 6px 0;" id="model-status-error-msg"></div>';
     var errEl = document.getElementById('model-status-error-msg');
     if (errEl) errEl.textContent = status.error;
     return;

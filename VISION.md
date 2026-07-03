@@ -146,7 +146,7 @@ SyxBridge startete als **Tool** (Mod → Sprache). Die Plattform-Vision erweiter
 2. **Prüfe Kenshi:** Wurde `core/Translation/plugins/KenshiPlugin.js` + `plugin-registry.js` Eintrag erstellt? Falls nein → Tabelle 1 Phase 1 starten.
 3. **Prüfe Workshop:** Existiert `core/scripts/workshop-builder.js`? Falls nein → Tabelle 2 Phase 1 vorbereiten.
 4. **Prüfe Glossar:** Existiert `community_glossar` Table im Schema? Falls nein → Migration vor Tabelle 3 Phase 1.
-5. **Prüfe Push-Status:** Wurde `ca87760` (Konsolidierungs-Commit) an `origin/main` gepusht? Falls nein → `git push origin main` zuerst (sonst inkonsistente lokale+remote History).
+5. **Prüfe Push-Status:** Vergleiche `git log origin/main..HEAD`. Falls lokale Commits vorhanden → `git push origin main` zuerst (sonst inkonsistente lokale+remote History).
 
 ---
 

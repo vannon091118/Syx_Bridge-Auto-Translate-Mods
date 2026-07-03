@@ -1,5 +1,21 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-03 22:29:33] GUI-Hardcode i18n + Doku-Bereinigung
+**Narrator:** Ghost | **Model:** minimax-m3 | **Composite:** `c205j2n8a5p20`
+- 26 Datei(en) geändert.
+
+### [2026-07-03 22:28:24] GUI-Hardcode i18n + Doku-Bereinigung
+**Narrator:** Devin | **Model:** minimax-m3 | **Composite:** `c204j64n6a4p10`
+- 26 Datei(en) geändert.
+
+### [2026-07-03 22:26:49] GUI-Hardcode i18n + Doku-Bereinigung
+**Narrator:** Basher | **Model:** minimax-m3 | **Composite:** `c203j2n5a1p8`
+- 26 Datei(en) geändert.
+
+### [2026-07-03 22:26:11] GUI-Hardcode i18n + Doku-Bereinigung
+**Narrator:** Basher | **Model:** minimax-m3 | **Composite:** `c202j70n10a5p1`
+- 22 Datei(en) geändert.
+
 ### [2026-07-03 22:04:27] Push-Blocker geloest: core/.envf aus Tracking entfernt, alle *_KEY/Cloud-URL nach core/.env (gitignored), .gitignore abgesichert; vorausgegangene UX-Konsolidierung inhaltlich erhalten
 **Narrator:** Squizzle | **Model:** minimax-m3 | **Composite:** `c201j90n5a5p22`
 - 1843 Datei(en) geändert.

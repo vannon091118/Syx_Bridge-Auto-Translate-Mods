@@ -187,7 +187,7 @@ function connectLogs() {
         var parsedContent = _jtParseContent(data.content);
         termReq.innerHTML = _renderJsonTree(parsedContent, 2);
         reqProvider.textContent = data.provider.toUpperCase();
-        termRes.textContent = 'Warte auf Antwort...';
+        termRes.textContent = (window.t || function(k){return k;})('sse.waitingForResponse');
         resTime.textContent = '-';
         var llmProv = document.getElementById('stream-llm-provider');
         var llmReq = document.getElementById('stream-llm-req-content');

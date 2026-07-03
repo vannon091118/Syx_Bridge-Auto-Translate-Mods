@@ -12,6 +12,7 @@
 var Leaderboard = (function() {
   var _entries = [];
   var _loading = false;
+  var tk = (typeof window !== 'undefined' && window.t) ? window.t : function(k) { return k; };
 
   // ─── Load from server ───────────────────────────────────────────────────
   function load(callback) {
@@ -52,7 +53,7 @@ var Leaderboard = (function() {
       }
       if (callback) callback(result);
     }).catch(function(err) {
-      if (callback) callback({ ok: false, error: err.message || 'Network error' });
+      if (callback) callback({ ok: false, error: err.message || tk('leaderboard.networkError') });
     });
   }
 
@@ -67,13 +68,13 @@ var Leaderboard = (function() {
     var entries = getEntries();
     var html = '';
     html += '<div class="pipeline-overlay-header">';
-    html += '<span>🏆 Hall of Fame</span>';
-    html += '<span class="txt-xs txt-muted">Top 10</span>';
+    html += '<span>' + tk('leaderboard.hallOfFame') + '</span>';
+    html += '<span class="txt-xs txt-muted">' + tk('leaderboard.top10') + '</span>';
     html += '</div>';
     html += '<div class="pipeline-overlay-body">';
 
     if (entries.length === 0) {
-      html += '<div class="txt-muted txt-xs" style="text-align:center;padding:16px 0;">Noch keine Einträge. Starte einen Run!</div>';
+      html += '<div class="txt-muted txt-xs" style="text-align:center;padding:16px 0;">' + tk('leaderboard.noEntries') + '</div>';
     } else {
       for (var i = 0; i < entries.length; i++) {
         var e = entries[i];
@@ -97,21 +98,21 @@ var Leaderboard = (function() {
   function renderSubmitDialog(scoreData) {
     var html = '';
     html += '<div style="background:var(--surface-2);border:1px solid var(--border-hi);border-radius:var(--radius-lg);padding:20px;max-width:400px;width:90%;">';
-    html += '<h3 style="color:var(--accent);margin-bottom:12px;">🏆 Score einsenden</h3>';
+    html += '<h3 style="color:var(--accent);margin-bottom:12px;">' + tk('leaderboard.submitScore') + '</h3>';
     html += '<div style="background:rgba(255,255,255,0.02);border:1px solid var(--border);border-radius:6px;padding:10px;margin-bottom:12px;font-size:0.72rem;font-family:var(--mono);">';
     html += '<div style="margin-bottom:6px;"><span class="txt-muted">Score:</span> <span class="txt-accent" style="font-weight:700;">' + (scoreData.score || 0) + '</span></div>';
-    html += '<div style="margin-bottom:6px;"><span class="txt-muted">Treffer:</span> ' + (scoreData.hits || 0) + ' / ' + (scoreData.totalNotes || 0) + '</div>';
+    html += '<div style="margin-bottom:6px;"><span class="txt-muted">' + tk('leaderboard.hits') + ':</span> ' + (scoreData.hits || 0) + ' / ' + (scoreData.totalNotes || 0) + '</div>';
     html += '<div style="margin-bottom:6px;"><span class="txt-muted">Max Combo:</span> ' + (scoreData.maxCombo || 0) + '</div>';
-    html += '<div style="margin-bottom:6px;"><span class="txt-muted">Genauigkeit:</span> ' + ((scoreData.accuracy || 0) * 100).toFixed(0) + '%</div>';
-    html += '<div><span class="txt-muted">Dauer:</span> ' + ((scoreData.durationMs || 0) / 1000).toFixed(1) + 's</div>';
+    html += '<div style="margin-bottom:6px;"><span class="txt-muted">' + tk('leaderboard.accuracy') + ':</span> ' + ((scoreData.accuracy || 0) * 100).toFixed(0) + '%</div>';
+    html += '<div><span class="txt-muted">' + tk('leaderboard.duration') + ':</span> ' + ((scoreData.durationMs || 0) / 1000).toFixed(1) + 's</div>';
     html += '</div>';
     html += '<div class="txt-xs txt-muted" style="margin-bottom:14px;line-height:1.4;">';
     html += '⚠️ Gesendet werden nur anonymisierte Metriken (Score, Treffer, Combo). ';
     html += 'Keine Übersetzungsinhalte, keine Dateipfade.';
     html += '</div>';
     html += '<div style="display:flex;gap:8px;justify-content:flex-end;">';
-    html += '<button onclick="closeLeaderboardSubmit()" class="btn-secondary" style="width:auto;padding:6px 14px;">Abbrechen</button>';
-    html += '<button onclick="submitLeaderboardScore()" class="btn-primary" style="width:auto;padding:6px 16px;">Score einsenden (anonymisierte Metriken)</button>';
+    html += '<button onclick="closeLeaderboardSubmit()" class="btn-secondary" style="width:auto;padding:6px 14px;">' + tk('leaderboard.cancel') + '</button>';
+    html += '<button onclick="submitLeaderboardScore()" class="btn-primary" style="width:auto;padding:6px 16px;">' + tk('leaderboard.submitAnon') + '</button>';
     html += '</div>';
     html += '</div>';
     return html;

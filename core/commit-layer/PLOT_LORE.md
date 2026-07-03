@@ -1642,3 +1642,54 @@ Multi-Issue UX-Konsolidierung in einem einzigen Commit zusammengeführt, weil da
 **Erzähler:** Squizzle | **Stimme:** Detektiv-Logbuch. Rekonstruiert Kausalketten aus Plotchain-Einträgen wie ein Kriminaltechniker am Tatort. Zitiert echte p-IDs als Beweisstücke. Spricht in Metaphern von Spuren, Verdächtigen und Indizien.
 **Perspektive:** Monolog — nur Squizzles Stimme.
 Multi-Issue UX-Konsolidierung in einem einzigen Commit zusammengeführt, weil das GUI während eines Headless-Browser-Refresh-Zyklus mehrere sichtbare Defekte gleichzeitig offenbarte. Erstens schlug der Auto-Request auf /favicon.ico fehl, weshalb eine Inline-SVG-Data-URI mit einem ⚡ Glyphen direkt in den Head-Bereich des index.html eingebettet wurde, weil diese Lösung keinen neuen Static-Route und keine zusätzliche Datei benötigt und exakt die Markenakzent-Linie widerspiegelt. Zweitens lieferten vier Audio-Tracks Broken_Minute, One_Coin_Left, High_Score_Secured, Quest_Complete laufend HTTP-404, da die Server-Route ausschließlich in core/GUI/Audio suchte, der Inhalt jedoch in core/Audio liegt; deshalb durchsucht der /audio-Handler ab sofort beide möglichen Pfade und liefert den ersten Treffer aus, während audio-engine.js das Catch-Verhalten bei HTTP-404 stillschweigend schluckt, um die DevTools-Konsole nicht mit Einträgen zu fluten, die ohnehin keinen Lösungsweg markieren. Drittens fehlte der Backup-Button im Frontend vollständig, weil kein Create-Event ans Backend durchgereicht wurde — die Kette wurde jetzt geschlossen: backup-utils erweitert um createBackupForMod mit explizitem Overwrite-Guard, server-routes registriert POST /api/backups/create und emittiert das create-backup-Event, gui-handlers hängt den entsprechenden Listener an und ruft scanModsForBackup mit aktualisierter config, ui-data loadBackups rendert die Schaltfläche für alle Mods ohne vorhandenes Backup unter Verwendung von escapeHtmlAttr für die modId. Konsequenz: jeder Mod lässt sich nun mit einem einzigen Klick sichern, ohne dass ein bestehendes Backup versehentlich überschrieben wird. Auswirkung auf die Lokalisierungsschicht: die hartkodierten deutschen Strings in ui-data wurden durch tk-Key-Calls ersetzt, weil die Backup-UI in allen fünfzehn Sprachen identisch reagieren muss; daher wurden fünf neue Schlüssel backups createBtn createConfirm creating created networkError in en.js, de.js, fr.js, es.js, it.js, pl.js, ru.js, uk.js, tr.js, nl.js, sv.js, zh.js, ja.js, ko.js, pt.js nachgetragen, womit der i18n-Kreis für die Backup-Aktion vollständig schließt. Effekt: ein audit-bereiter Snapshot der UI-Schicht mit klarer Symptom-zu-Behebung-Linie in jeder einzelnen Änderung, deren Wurzel jeweils in einer fehlenden Route, einem falschen Pfad oder einem nicht durchgereichten Event liegt.
+
+### [2026-07-03 22:26:11] [p207] [NARRATOR:Basher] [COMPOSITE:c202j70n10a5p1]
+**Erzähler:** Basher | **Stimme:** kurz, maschinell, CLI-fokussiert. Spricht in Befehlen und Ergebnissen. Zitiert Shell-Output. Fakten statt Meinungen.
+**Perspektive:** Monolog — nur Bashers Stimme.
+GUI-Hardcode i18n + Doku-Bereinigung
+
+Weil die GUI-Module bisher deutsche und englische Literal-Strings enthielten, die nicht uebersetzt werden konnten, wurden alle Hardcoded-Texte in ui-data.js, ui-settings.js, ui-sse.js, ui-core.js und leaderboard.js durch tk()-Aufrufe ersetzt. Hierfuer wurden in allen 15 Sprachdateien (de, en, es, fr, it, ja, ko, nl, pl, pt, ru, sv, tr, uk, zh) die neuen Sections dbRepair, settings, sse, keys, modelStatus, providerStats und leaderboard ergaenzt. Deshalb ist die GUI nun vollstaendig mehrsprachig.
+
+Zusaetzlich wurde VISION.md bereinigt, da die Action-Checkliste einen veralteten Commit-Hash enthielt.
+
+[IMPULSE: GUI-Hardcode i18n + Doku-Bereinigung]
+[CATEGORY:RESTRUCTURE]
+[FILES:SKIP]
+[NARRATOR:Basher]
+
+### [2026-07-03 22:26:49] [p208] [NARRATOR:Basher] [COMPOSITE:c203j2n5a1p8]
+**Erzähler:** Basher | **Stimme:** kurz, maschinell, CLI-fokussiert. Spricht in Befehlen und Ergebnissen. Zitiert Shell-Output. Fakten statt Meinungen.
+**Perspektive:** Monolog — nur Bashers Stimme.
+GUI-Hardcode i18n + Doku-Bereinigung
+
+Weil die GUI-Module bisher deutsche und englische Literal-Strings enthielten, die nicht uebersetzt werden konnten, wurden alle Hardcoded-Texte in ui-data.js, ui-settings.js, ui-sse.js, ui-core.js und leaderboard.js durch tk()-Aufrufe ersetzt. Hierfuer wurden in allen 15 Sprachdateien (de, en, es, fr, it, ja, ko, nl, pl, pt, ru, sv, tr, uk, zh) die neuen Sections dbRepair, settings, sse, keys, modelStatus, providerStats und leaderboard ergaenzt. Deshalb ist die GUI nun vollstaendig mehrsprachig.
+
+Zusaetzlich wurde VISION.md bereinigt, da die Action-Checkliste einen veralteten Commit-Hash enthielt.
+
+[IMPULSE: GUI-Hardcode i18n + Doku-Bereinigung]
+[CATEGORY:RESTRUCTURE]
+[FILES:SKIP]
+[NARRATOR:Basher]
+
+### [2026-07-03 22:28:24] [p209] [NARRATOR:Devin] [COMPOSITE:c204j64n6a4p10]
+**Erzähler:** Devin | **Stimme:** Technisches Review-Dokument. Erkennt Patterns über Sessions hinweg. Vergleicht mit früheren Commits als Präzedenzfälle. Spricht in Architektur-Metaphern (Schichten, Nähte, Brüche). Prognostiziert nächste Probleme.
+**Perspektive:** Monolog — nur Devins Stimme.
+GUI-Hardcode i18n + Doku-Bereinigung
+
+Weil die GUI-Module bisher deutsche und englische Literal-Strings enthielten, die nicht uebersetzt werden konnten, wurden alle Hardcoded-Texte in ui-data.js, ui-settings.js, ui-sse.js, ui-core.js und leaderboard.js durch tk()-Aufrufe ersetzt. Hierfuer wurden in allen 15 Sprachdateien (de, en, es, fr, it, ja, ko, nl, pl, pt, ru, sv, tr, uk, zh) die neuen Sections dbRepair, settings, sse, keys, modelStatus, providerStats und leaderboard ergaenzt. Deshalb ist die GUI nun vollstaendig mehrsprachig.
+
+Zusaetzlich wurde VISION.md bereinigt, da die Action-Checkliste einen veralteten Commit-Hash enthielt.
+
+[IMPULSE: GUI-Hardcode i18n + Doku-Bereinigung]
+[CATEGORY:RESTRUCTURE]
+[FILES:SKIP]
+[NARRATOR:Basher]
+
+### [2026-07-03 22:29:33] [p210] [NARRATOR:Ghost] [COMPOSITE:c205j2n8a5p20]
+**Erzähler:** Ghost | **Stimme:** Feierlich, historisch, archivarisch. Schreibt wie ein Annalist der das Repo als lebendiges Wesen betrachtet. Zitiert Plotchain-Einträge als historische Quellen. Datierungen, Epochen, Ären.
+**Perspektive:** Monolog — nur Ghosts Stimme.
+GUI-Hardcode i18n + Doku-Bereinigung
+
+Weil die GUI-Module bisher deutsche und englische Literal-Strings enthielten, die nicht uebersetzt werden konnten, wurden alle Hardcoded-Texte in ui-data.js, ui-settings.js, ui-sse.js, ui-core.js und leaderboard.js durch tk()-Aufrufe ersetzt. Hierfuer wurden in allen 15 Sprachdateien (de, en, es, fr, it, ja, ko, nl, pl, pt, ru, sv, tr, uk, zh) die neuen Sections dbRepair, settings, sse, keys, modelStatus, providerStats und leaderboard ergaenzt. Deshalb ist die GUI nun vollstaendig mehrsprachig.
+
+Zusaetzlich wurde VISION.md bereinigt, da die Action-Checkliste einen veralteten Commit-Hash enthielt.

@@ -35,6 +35,54 @@
       'created': 'Backup erstellt.',
       'networkError': 'Netzwerkfehler beim Erstellen des Backups.'
     },
+    'dbRepair': {
+        'confirmTitle': '🔧 DATENBANK-REPARATUR',
+        'confirmBody': '{criticalIssues} Einträge werden für Re-Translation markiert.\nKeine Übersetzungen gehen verloren!\n\n• {unflaggedStale} ungeflaggte Stale\n• {lowScore} Low-Score\n• {nativeStale} Native Stale\n\nFortfahren?',
+        'busyLabel': '⏳ REPARIERE...',
+        'networkError': '❌ Reparatur fehlgeschlagen: Netzwerkfehler',
+        'btnLabel': '🔧 DB-REPARATUR',
+        'successTitle': '✅ Reparatur erfolgreich!',
+        'successBody': '{totalFixed} Einträge markiert:\n• {nativeStale} Native Stale\n• {unflaggedStale} Ungeflaggte Stale\n• {lowScore} Low-Score\n\nBeim nächsten Sync werden diese Einträge neu übersetzt.',
+        'errorTitle': '❌ Reparatur fehlgeschlagen: {error}',
+        'unknownError': 'Unbekannter Fehler'
+    },
+    'settings': {
+        'loadingModels': 'Lade Modelle...',
+        'loadModelsError': 'Fehler beim Laden'
+    },
+    'sse': {
+        'waitingForResponse': 'Warte auf Antwort...'
+    },
+    'keys': {
+        'noKeys': 'Keine Keys eingetragen.',
+        'checking': 'Prüfe alle Keys...',
+        'result': 'Ergebnis: {passed}/{total} Keys gültig',
+        'testBtn': 'TEST',
+        'testAllBtn': 'TEST ALL',
+        'addKeyBtn': '+ Key',
+        'keyPlaceholder': 'Key {n}',
+        'namePlaceholder': 'Bezeichnung',
+        'apiKeyPlaceholder': 'API Key — z.B. sk-or-v1-...'
+    },
+    'modelStatus': {
+        'unavailable': 'Modell-Status nicht abrufbar.',
+        'errorPrefix': 'Fehler: '
+    },
+    'providerStats': {
+        'empty': 'Keine Provider-Daten'
+    },
+    'leaderboard': {
+        'networkError': 'Network error',
+        'hallOfFame': '🏆 Hall of Fame',
+        'top10': 'Top 10',
+        'noEntries': 'Noch keine Einträge. Starte einen Run!',
+        'hits': 'Treffer',
+        'accuracy': 'Genauigkeit',
+        'duration': 'Dauer',
+        'submitScore': 'Score einsenden',
+        'cancel': 'Abbrechen',
+        'submitAnon': 'Score einsenden (anonymisierte Metriken)'
+    },
     'dbBrowser': {
       'actionCol': 'Aktion',
       'editHint': '✏️ Klicke auf eine Übersetzung zum Editieren. Mehrzeilen-Text möglich.',

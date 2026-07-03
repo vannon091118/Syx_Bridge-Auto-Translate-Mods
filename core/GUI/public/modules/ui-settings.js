@@ -141,12 +141,12 @@ function onProviderChange() {
   updateBatchRecommendation();
   var provider = document.getElementById('cfg-provider').value;
   var modelEl = document.getElementById('cfg-model');
-  modelEl.innerHTML = '<option value="">Lade Modelle...</option>';
+  modelEl.innerHTML = '<option value="">' + ((window.t || function(k){return k;})('settings.loadingModels')) + '</option>';
 
   apiClient('/api/models/' + provider)
     .then(function(models) {
       modelEl.innerHTML = '';
-      if (!models) { modelEl.innerHTML = '<option value="">Fehler beim Laden</option>'; return; }
+      if (!models) { modelEl.innerHTML = '<option value="">' + ((window.t || function(k){return k;})('settings.loadModelsError')) + '</option>'; return; }
       models.forEach(function(m) {
         var opt = document.createElement('option');
         opt.value = m;

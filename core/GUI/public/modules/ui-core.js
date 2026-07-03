@@ -398,7 +398,7 @@ window.renderProviderStatsSorted = function(sortKey, sortDir) {
         '<div class="progress-fill" style="width:' + successRate + '%; background:' + (successRate > 80 ? 'var(--success)' : (successRate > 40 ? 'var(--warning)' : 'var(--danger)')) + '"></div>' +
       '</div></div>';
   });
-  container.innerHTML = html || '<div class="stat-label">Keine Provider-Daten</div>';
+  container.innerHTML = html || '<div class="stat-label">' + ((window.t || function(k){return k;})('providerStats.empty')) + '</div>';
 }
 
 function fetchProviderStatus() {
@@ -436,7 +436,7 @@ function triggerAction(action) {
   apiClient('/api/action/' + action, { raw: true })
     .then(function(res) {
       if (!res || !res.ok) {
-        alert((window.t || function(k){return k;})('alerts.actionFailed') + ' Action ' + action + ' failed');
+        alert((window.t || function(k){return k;})('alerts.actionFailed'));
       }
     });
 }

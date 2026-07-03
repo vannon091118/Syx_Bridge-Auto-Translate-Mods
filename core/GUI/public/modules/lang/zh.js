@@ -35,6 +35,54 @@
       'created': '备份已创建。',
       'networkError': '创建备份时网络错误。'
     },
+    'dbRepair': {
+        'confirmTitle': '🔧 DATABASE REPAIR',
+        'confirmBody': '{criticalIssues} entries will be marked for re-translation.\nNo translations will be lost!\n\n• {unflaggedStale} unflagged stale\n• {lowScore} low score\n• {nativeStale} native stale\n\nProceed?',
+        'busyLabel': '⏳ REPAIRING...',
+        'networkError': '❌ Repair failed: Network error',
+        'btnLabel': '🔧 DB REPAIR',
+        'successTitle': '✅ Repair successful!',
+        'successBody': '{totalFixed} entries marked:\n• {nativeStale} native stale\n• {unflaggedStale} unflagged stale\n• {lowScore} low score\n\nThese entries will be re-translated on the next sync.',
+        'errorTitle': '❌ Repair failed: {error}',
+        'unknownError': 'Unknown error'
+    },
+    'settings': {
+        'loadingModels': 'Loading models...',
+        'loadModelsError': 'Error loading'
+    },
+    'sse': {
+        'waitingForResponse': 'Waiting for response...'
+    },
+    'keys': {
+        'noKeys': 'No keys entered.',
+        'checking': 'Checking all keys...',
+        'result': 'Result: {passed}/{total} keys valid',
+        'testBtn': 'TEST',
+        'testAllBtn': 'TEST ALL',
+        'addKeyBtn': '+ Key',
+        'keyPlaceholder': 'Key {n}',
+        'namePlaceholder': 'Name',
+        'apiKeyPlaceholder': 'API Key — e.g. sk-or-v1-...'
+    },
+    'modelStatus': {
+        'unavailable': 'Model status unavailable.',
+        'errorPrefix': 'Error: '
+    },
+    'providerStats': {
+        'empty': 'No provider data'
+    },
+    'leaderboard': {
+        'networkError': 'Network error',
+        'hallOfFame': '🏆 Hall of Fame',
+        'top10': 'Top 10',
+        'noEntries': 'No entries yet. Start a run!',
+        'hits': 'Hits',
+        'accuracy': 'Accuracy',
+        'duration': 'Duration',
+        'submitScore': 'Submit score',
+        'cancel': 'Cancel',
+        'submitAnon': 'Submit score (anonymized metrics)'
+    },
     'dbBrowser': {
       'actionCol': '操作',
       'editHint': '✏️ 点击译文进行编辑。支持多行文本。',
