@@ -1,5 +1,17 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-03 01:24:16] GUI entrümpelt — Minigame nur im Game-Tab, 1 AudioContext statt 3, Percussion-System, Section-Dividers, Bugfixes
+**Narrator:** Null | **Model:** mimo-v2.5-pro | **Composite:** `c167j12n11a4p91`
+- 14 Datei(en) geändert.
+
+### [2026-07-03 01:23:09] GUI entrümpelt — Minigame nur im Game-Tab, 1 AudioContext statt 3, Percussion-System, Section-Dividers, Bugfixes
+**Narrator:** Argos | **Model:** mimo-v2.5-pro | **Composite:** `c166j1n7a4p99`
+- 14 Datei(en) geändert.
+
+### [2026-07-03 01:22:05] GUI entrümpelt — Minigame nur im Game-Tab, 1 AudioContext statt 3, Percussion-System, Section-Dividers, Bugfixes
+**Narrator:** Squizzle | **Model:** mimo-v2.5-pro | **Composite:** `c165j38n5a2p116`
+- 10 Datei(en) geändert.
+
 ### [2026-07-02 23:21:15] GUI ist halbfertig, sieht nach Template aus — kontrastreich, Minispiel volleinbinden, UX instinktiv
 **Narrator:** Spark | **Model:** claude-sonnet-4.6 | **Composite:** `c164j1n9a3p61`
 - 2 Datei(en) geändert.

@@ -15,12 +15,35 @@ var _lastNeonRunning = null;
 // i18n contract: idle → sidebar.fullAutoSync, running → sidebar.stopBtn (no data-i18n on #btn-sync)
 function updateSyncButtonLabel() {
   var runBtn = tickDomCache.runBtn;
-  if (!runBtn) return;
-  var tk = (window.t || function(k) { return k; });
-  var labelKey = liveStats.isRunning ? 'sidebar.stopBtn' : 'sidebar.fullAutoSync';
-  runBtn.textContent = tk(labelKey);
-  runBtn.className = liveStats.isRunning ? 'btn-primary stop-btn is-running' : 'btn-primary';
+  if (runBtn) {
+    var tk = (window.t || function(k) { return k; });
+    var labelKey = liveStats.isRunning ? 'sidebar.stopBtn' : 'sidebar.fullAutoSync';
+    runBtn.textContent = tk(labelKey);
+    runBtn.className = liveStats.isRunning ? 'btn-primary stop-btn is-running' : 'btn-primary';
+  }
+  // Also update header SYNC button — it lives outside sidebar and needs its own update cycle
+  updateHdrSyncBtn();
 }
+
+// ── Header SYNC Button (always-visible primary CTA) ───────────────────
+// Must be called from BOTH tick() (continuous state polling) and switchTab() (tab init).
+// Extracted because the old code only ran in switchTab(), missing SSE-driven state changes.
+var _lastHdrRunning = null;
+function updateHdrSyncBtn() {
+  var btn = document.getElementById('hdr-sync-btn');
+  if (!btn) return;
+  var running = !!(liveStats && liveStats.isRunning);
+  // Only update DOM when state actually changes — avoids thrashing on every tick frame
+  if (running === _lastHdrRunning && _lastHdrRunning !== null) return;
+  _lastHdrRunning = running;
+  btn.textContent = running ? '\u23F9 STOP' : '\u25BA SYNC';
+  btn.onclick = running
+    ? function(){ triggerAction('stop'); }
+    : function(){ triggerAction('sync'); };
+  btn.classList.toggle('stop-mode', !!running);
+}
+// Reset cache on tab switch so state is always re-applied
+window._resetHdrBtnCache = function() { _lastHdrRunning = null; };
 
 function tick(now) {
   frameCount++;
@@ -81,14 +104,19 @@ function tick(now) {
     }
   }
 
-  // Input lock
+  // Input lock — only disable save/submit buttons during runs, not all inputs
+  // Users need to SEE their config during runs (read-only), just can't change it
   if (!tickDomCache.settingsInputs) {
     tickDomCache.settingsInputs = document.querySelectorAll('#settings-dropdown input, #settings-dropdown select, #settings-dropdown button');
   }
   tickDomCache.settingsInputs.forEach(function(el) {
-    if (el.id === 'btn-sync') return;
-    el.disabled = liveStats.isRunning;
-    el.style.opacity = liveStats.isRunning ? '0.4' : '1';
+    // Only lock the save/apply buttons, not informational selects/inputs
+    var isSaveBtn = el.onclick && el.onclick.toString().indexOf('saveConfig') !== -1;
+    var isApplyBtn = el.classList.contains('btn-primary') && el.textContent.indexOf('SPEICHERN') !== -1;
+    if (isSaveBtn || isApplyBtn) {
+      el.disabled = liveStats.isRunning;
+      el.style.opacity = liveStats.isRunning ? '0.4' : '1';
+    }
   });
 
   // Heartbeat staleness
@@ -336,7 +364,32 @@ function fetchProviderStatus() {
 }
 
 // ── Actions ───────────────────────────────────────────────────────────
+var _actionFeedbackTimers = {};
 function triggerAction(action) {
+  // Immediate click feedback: pulse the hdr-sync-btn
+  var btn = document.getElementById('hdr-sync-btn');
+  if (btn) {
+    btn.style.transform = 'scale(0.94)';
+    btn.style.filter = 'brightness(1.4)';
+    setTimeout(function() {
+      btn.style.transform = '';
+      btn.style.filter = '';
+    }, 150);
+    // Show loading indicator on badge
+    var badge = tickDomCache.badge;
+    if (badge) {
+      var origText = badge.textContent;
+      badge.textContent = '⏳';
+      badge.className = 'status-badge active';
+      clearTimeout(_actionFeedbackTimers[action]);
+      _actionFeedbackTimers[action] = setTimeout(function() {
+        if (badge.textContent === '⏳') {
+          badge.textContent = origText;
+          badge.className = liveStats && liveStats.isRunning ? 'status-badge active' : 'status-badge';
+        }
+      }, 3000);
+    }
+  }
   apiClient('/api/action/' + action, { raw: true })
     .then(function(res) {
       if (!res || !res.ok) {

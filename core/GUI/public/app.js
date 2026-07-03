@@ -69,18 +69,19 @@ setInterval(fetchRunEvaluation, 30000);
   if (canvas && typeof Pipeline !== 'undefined') {
     Pipeline.init(canvas);
   }
-  // Wire sound engine to pipeline
-  if (typeof Pipeline !== 'undefined' && typeof AudioEngine !== 'undefined') {
-    Pipeline.setSoundEngine(AudioEngine);
-  }
-  // Init minigame — try full-screen canvas first (Game tab), fallback to overlay
+  // Init minigame — Game tab only (Dashboard has no minigame anymore)
   var mgFullCanvas = document.getElementById('minigame-full-canvas');
-  var mgOverlayCanvas = document.getElementById('minigame-canvas');
   if (mgFullCanvas && typeof MiniGame !== 'undefined') {
     MiniGame.init(mgFullCanvas);
-  } else if (mgOverlayCanvas && typeof MiniGame !== 'undefined') {
-    MiniGame.init(mgOverlayCanvas);
+    MiniGame._loadDbStrings(); // fetch real DB translation strings for note labels
   }
+  // Load game opt-out preference
+  try {
+    var gameOptOut = localStorage.getItem('syxbridge-game-optout');
+    if (gameOptOut === 'true' && typeof MiniGame !== 'undefined') {
+      MiniGame.setDisabled(true);
+    }
+  } catch (e) {}
   // Load leaderboard
   if (typeof Leaderboard !== 'undefined') {
     Leaderboard.load(function(entries) {
@@ -102,14 +103,49 @@ window.toggleSound = function() {
     if (ok) {
       btn = document.getElementById('sound-toggle-btn');
       if (btn) { btn.classList.add('accent'); btn.textContent = '🔊'; }
+      // If enabling sound and already running, start runtime melody
+      if (typeof liveStats !== 'undefined' && liveStats && liveStats.isRunning) {
+        AudioEngine.startRuntimeMelody();
+      }
     }
   }
+};
+
+// ── Jingle Preview ────────────────────────────────────────────────────
+window.playPreviewJingle = function() {
+  if (typeof AudioEngine === 'undefined') return;
+  if (!AudioEngine.isEnabled()) AudioEngine.enable();
+  if (AudioEngine.isJinglePlaying()) {
+    AudioEngine.stopJingle();
+    return;
+  }
+  var btn = document.getElementById('jingle-preview-btn');
+  if (btn) { btn.textContent = '⏹ Stop Jingle'; btn.style.color = 'var(--danger)'; }
+  AudioEngine.playJingle('game', function() {
+    if (btn) { btn.textContent = '🎵 Preview Jingle'; btn.style.color = ''; }
+  });
 };
 
 // ── Sidebar overlay toggle ────────────────────────────────────────────
 window.toggleSidebarOverlay = function() {
   var overlay = document.getElementById('sidebar-overlay');
-  if (overlay) overlay.classList.toggle('open');
+  if (!overlay) return;
+  var isOpen = overlay.classList.toggle('open');
+  // Mirror state on header toggle button
+  var btn = document.getElementById('sidebar-toggle-btn');
+  if (btn) {
+    if (isOpen) {
+      btn.classList.add('accent');
+      btn.style.borderColor = 'var(--accent-glow)';
+      btn.style.color = 'var(--accent)';
+      btn.style.background = 'var(--accent-dim)';
+    } else {
+      btn.classList.remove('accent');
+      btn.style.borderColor = '';
+      btn.style.color = '';
+      btn.style.background = '';
+    }
+  }
 };
 
 // ── Game Tab Controls ─────────────────────────────────────────────────
@@ -154,8 +190,31 @@ window.submitGameScore = function() {
 };
 // Ensure AudioContext is created on user gesture
 function ensureAudio() {
+  if (typeof MiniGame !== 'undefined') {
+    MiniGame.ensureAudio();
+  }
   try { var ctx = new (window.AudioContext || window.webkitAudioContext)(); ctx.close(); } catch(e) {}
 }
+
+// ── Game Opt-Out Toggle ───────────────────────────────────────────────
+window.toggleGameOptOut = function() {
+  if (typeof MiniGame === 'undefined') return;
+  var nowDisabled = !MiniGame.isDisabled();
+  MiniGame.setDisabled(nowDisabled);
+  try { localStorage.setItem('syxbridge-game-optout', nowDisabled ? 'true' : 'false'); } catch (e) {}
+  var btn = document.getElementById('game-optout-btn');
+  var toggle = document.getElementById('game-optout-toggle');
+  if (btn) {
+    // Click feedback: brief pulse
+    btn.style.transform = 'scale(0.92)';
+    btn.textContent = nowDisabled ? '🎮 Minigame: OFF' : '🎮 Minigame: ON';
+    setTimeout(function() { btn.style.transform = ''; }, 120);
+  }
+  if (toggle) toggle.checked = !nowDisabled;
+  // Update game tab start overlay opt-out indicator
+  var optIndicator = document.getElementById('game-optout-indicator');
+  if (optIndicator) optIndicator.textContent = nowDisabled ? 'Game deaktiviert (Opt-Out)' : '';
+};
 
 // ── Leaderboard submit flow ───────────────────────────────────────────
 window.openLeaderboardSubmit = function() {
@@ -198,6 +257,13 @@ function _initApp() {
   setTimeout(loadBackups, 2000);
   setTimeout(fetchRuntimeScore, 2000);
   setTimeout(fetchRunEvaluation, 5000);
+  // Startup jingle: quiet ambient mode, very subtle
+  setTimeout(function() {
+    if (typeof AudioEngine !== 'undefined') {
+      AudioEngine.enable();
+      AudioEngine.playJingle('ambient');
+    }
+  }, 3000);
 }
 window._initApp = _initApp;
 
@@ -233,12 +299,14 @@ fetch('/api/init-status').then(function(r) { return r.json(); }).then(function(d
 // ── Window Exports (for HTML onclick handlers) ───────────────────────
 // (Most are set in their respective modules; these are the remaining ones)
 window.toggleSettings = function() {
-  if (liveStats && liveStats.isRunning) {
-    alert((window.t || function(k){return k;})('alerts.settingsLockedDuringRun'));
-    return;
-  }
   var dropdown = document.getElementById('settings-dropdown');
+  if (!dropdown) return;
   var isOpen = dropdown.classList.contains('open');
+  // During runs: allow opening but show a warning banner (settings are read-only)
+  if (liveStats && liveStats.isRunning && !isOpen) {
+    // Still allow opening — user may need to see config, check model status, etc.
+    // Save buttons are disabled by tick() during runs.
+  }
   dropdown.classList.toggle('open');
   if (!isOpen && window.startSettingsPolling) window.startSettingsPolling();
   if (isOpen && window.stopSettingsPolling) window.stopSettingsPolling();

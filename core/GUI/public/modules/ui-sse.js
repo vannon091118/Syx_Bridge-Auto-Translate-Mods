@@ -70,12 +70,34 @@ function connectLogs() {
     }
 
     if (data.type === 'status') {
+      var wasRunning = liveStats.isRunning;
       liveStats = Object.assign({}, liveStats, data.stats);
       updatePipeline(liveStats.activePhase || 'Idle');
       if (data.stats && data.stats.lastHeartbeat) liveStats.lastHeartbeat = data.stats.lastHeartbeat;
       // Forward to pipeline and minigame
       if (typeof Pipeline !== 'undefined') Pipeline.handleEvent(data);
       if (typeof MiniGame !== 'undefined') MiniGame.handlePipelineEvent(data);
+      // Runtime melody: start on run begin, stop on run end.
+      // Run-mode jingle (bass-heavy) also plays at run start.
+      if (typeof AudioEngine !== 'undefined') {
+        if (!wasRunning && liveStats.isRunning) {
+          AudioEngine.playJingle('run');        // bass-heavy intro jingle
+          AudioEngine.startRuntimeMelody(1000); // emergent DB sonification
+        } else if (wasRunning && !liveStats.isRunning) {
+          AudioEngine.stopRuntimeMelody();
+        }
+        // Feed runtime data for emergent sonification
+        if (liveStats.isRunning) {
+          AudioEngine.feedRuntimeData({
+            qualityScore: liveStats.cacheHits > 0 ? Math.round((liveStats.cacheHits / Math.max(1, liveStats.newTranslations + liveStats.cacheHits)) * 100) : 50,
+            stringLength: liveStats.filesScanned > 0 ? Math.round((liveStats.newTranslations / liveStats.filesScanned) * 80 + 10) : 30,
+            provider: liveStats.activePhase || 'unknown',
+            batchProgress: liveStats.filesScanned > 0 ? (liveStats.newTranslations / Math.max(1, liveStats.filesScanned)) : 0,
+            errorRate: liveStats.qaFailures > 0 ? liveStats.qaFailures / Math.max(1, liveStats.newTranslations + liveStats.cacheHits) : 0,
+            batchSize: liveStats.totalBatches || 24
+          });
+        }
+      }
     }
 
     // ── Pipeline Events → Pipeline Engine + Minigame ──────────────

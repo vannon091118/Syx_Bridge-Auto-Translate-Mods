@@ -134,7 +134,7 @@
             display: flex;
             flex-direction: column;
             overflow: hidden;
-            height: calc(100vh - var(--header-h) - var(--footer-h));
+            min-height: 0;
             position: relative;
         }
 
@@ -313,8 +313,33 @@
         /* Sidebar — now slide-in overlay (see #sidebar-overlay below) */
         #sidebar { display: none; }
 
-        /* Insight panel — moved into DB browser */
-        #insight-panel { display: none; }
+        /* Insight panel — slide-in from right, toggle with 📈 button */
+        #insight-panel {
+            position: fixed;
+            top: var(--header-h);
+            right: 0;
+            width: 300px;
+            height: calc(100vh - var(--header-h) - var(--footer-h));
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-left: 1px solid var(--glass-border);
+            z-index: 900;
+            box-shadow: -16px 0 48px rgba(0,0,0,0.5);
+            padding: 16px;
+            overflow-y: auto;
+            transform: translateX(100%);
+            opacity: 0;
+            transition: transform 0.25s cubic-bezier(0.4,0,0.2,1), opacity 0.25s cubic-bezier(0.4,0,0.2,1);
+            pointer-events: none;
+            display: flex !important;
+            flex-direction: column;
+        }
+        #insight-panel.open {
+            transform: translateX(0) !important;
+            opacity: 1 !important;
+            pointer-events: auto !important;
+        }
 
         .sidebar-section {
             padding: 14px 14px 0;
@@ -325,6 +350,13 @@
             height: 1px;
             background: var(--border);
             margin: 10px 14px;
+        }
+        /* Section divider line */
+        .section-divider {
+            height: 1px;
+            background: var(--border-hi);
+            margin: 8px 0;
+            opacity: 0.45;
         }
 
         .sidebar-label {
@@ -469,11 +501,11 @@
         body[data-active-tab="terminal"]  #terminal-view-container  { display: flex; }
         body[data-active-tab="database"]  #db-browser-container     { display: flex; }
 
-        /* During runs: force terminal view */
-        body.state-running #terminal-view-container  { display: flex !important; }
+        /* During runs: prefer terminal view but allow user tab switching.
+           JS (switchTab) overrides visibility when user explicitly clicks a tab. */
+        body.state-running #terminal-view-container  { display: flex; }
         body.state-running #dashboard-view-container,
-        body.state-running #minigame-view-container,
-        body.state-running #db-browser-container     { display: none !important; }
+        body.state-running #db-browser-container     { display: none; }
 
         /* ═══════════════════════════════════════════════════════════
            DASHBOARD TAB
@@ -1120,11 +1152,7 @@
         #onboarding-confirm-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
         /* Floating Runtime Score */
-        /* Phase 1 prep: collapse future Insight Panel below 1280px */
-        @media (max-width: 1280px) {
-            #app-body.insight-collapsed #insight-panel { display: none; }
-            #app-body:not(.insight-collapsed) #insight-panel { display: flex; }
-        }
+        /* Insight panel is now a slide-in overlay (class .open), no longer tied to app-body */
 
         @media (prefers-reduced-motion: reduce) {
             body.state-error,
@@ -1300,6 +1328,76 @@
         .game-hud-stat:last-child { border-bottom: none; }
         .game-hud-stat .stat-k { color: var(--muted); }
         .game-hud-stat .stat-v { font-family: var(--mono); font-weight: 700; color: var(--text-hi); }
+
+        /* ─── Guitar Hero Score Popup ─── */
+        .gh-score-popup {
+            position: absolute;
+            pointer-events: none;
+            font-family: var(--mono);
+            font-weight: 900;
+            font-size: 1.6rem;
+            color: var(--game-yellow);
+            text-shadow: 0 0 16px rgba(255,211,42,0.9), 0 0 32px rgba(255,211,42,0.5);
+            animation: gh-popup 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            z-index: 100;
+            transform-origin: center;
+        }
+        @keyframes gh-popup {
+            0%   { transform: translateY(0) scale(0.5); opacity: 1; }
+            40%  { transform: translateY(-30px) scale(1.3); opacity: 1; }
+            100% { transform: translateY(-80px) scale(0.9); opacity: 0; }
+        }
+        .gh-score-popup.perfect { color: var(--game-cyan); font-size:2rem;
+            text-shadow: 0 0 20px rgba(18,205,232,0.95), 0 0 40px rgba(18,205,232,0.6); }
+        .gh-score-popup.good    { color: var(--success); }
+        .gh-score-popup.miss    { color: var(--danger); font-size:0.9rem; opacity: 0.8; }
+
+        /* Guitar Hero HUD live score bar (top center of game pane) */
+        #gh-score-bar {
+            position: absolute;
+            top: 14px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            z-index: 50;
+            pointer-events: none;
+        }
+        #gh-live-score {
+            font-family: var(--mono);
+            font-weight: 900;
+            font-size: 2.8rem;
+            color: var(--game-yellow);
+            text-shadow: 0 0 28px rgba(255,211,42,0.8), 0 0 8px rgba(0,0,0,0.9);
+            min-width: 90px;
+            text-align: center;
+            transition: transform 0.07s ease;
+            line-height: 1;
+        }
+        #gh-live-score.bump {
+            transform: scale(1.28);
+            color: #fff;
+        }
+        #gh-multiplier-badge {
+            font-family: var(--mono);
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: var(--game-cyan);
+            background: rgba(18,205,232,0.14);
+            border: 1.5px solid rgba(18,205,232,0.4);
+            border-radius: 6px;
+            padding: 3px 10px;
+            text-shadow: 0 0 10px var(--game-cyan);
+            align-self: center;
+        }
+        #gh-accuracy-display {
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            color: rgba(255,255,255,0.38);
+            letter-spacing: 0.5px;
+            align-self: center;
+        }
         /* ─ Controls top-right ─ */
         .game-controls {
             position: absolute;
@@ -1532,9 +1630,6 @@
   <div id="init-status-text" style="font-size:0.75rem;color:var(--muted);font-family:var(--mono);">Verbinde mit Server…</div>
 </div>
 
-<!-- Brand Accent Bar -->
-<div id="brand-bar"></div>
-
 <!-- Neon Progress Border SVG -->
 <svg id="neon-svg">
     <rect id="neon-rect" x="1" y="1" width="calc(100% - 2px)" height="calc(100% - 2px)"
@@ -1548,10 +1643,10 @@
 <header id="app-header">
     <!-- Brand -->
     <div class="brand">
-        <div class="brand-logo" style="background:linear-gradient(135deg,var(--accent),var(--game-purple));box-shadow:0 0 18px rgba(255,159,26,0.5);">🎮</div>
+        <div class="brand-logo" style="background:linear-gradient(135deg,#2a0058,#7c3aed,#ff9f1a);box-shadow:0 0 22px rgba(124,58,237,0.6);font-size:1.1rem;letter-spacing:-1px;font-weight:900;color:#fff;font-family:var(--mono);">&#x26A1;</div>
         <div>
             <div class="brand-name" style="font-size:1rem;letter-spacing:0.5px;">SyxBridge</div>
-            <div class="brand-byline">AI Mod Translator · by Vannon</div>
+            <div class="brand-byline">AI Mod Translator &middot; by Vannon</div>
         </div>
     </div>
 
@@ -1565,8 +1660,8 @@
 
     <!-- Right Controls -->
     <div class="header-right">
-        <!-- PRIMARY CTA — always visible -->
-        <button id="hdr-sync-btn" onclick="triggerAction('sync')" title="Übersetzungs-Pipeline starten">▶ SYNC</button>
+        <!-- PRIMARY CTA — always visible, onclick managed dynamically by updateHdrSyncBtn() -->
+        <button id="hdr-sync-btn" onclick="triggerAction('sync')" title="Übersetzungs-Pipeline starten">&#x25BA; SYNC</button>
         <select id="ui-lang-select" onchange="onUiLangChange(this.value)" title="Dashboard-Sprache wechseln">
             <option value="German">🇩🇪 DE</option>
             <option value="English">🇬🇧 EN</option>
@@ -1591,9 +1686,14 @@
         <button id="settings-toggle-btn" class="hdr-btn accent" onclick="toggleSettings()" title="API &amp; Settings">
             ⚙️ Settings
         </button>
+        <button id="sidebar-toggle-btn" class="hdr-btn" onclick="toggleSidebarOverlay()" title="Pipeline Aktionen" style="font-size:0.72rem;">🎛</button>
+        <button id="insight-toggle-btn" class="hdr-btn" onclick="toggleInsightPanel()" title="Diagnose-Panel" style="font-size:0.72rem;">📈</button>
         <button id="sound-toggle-btn" class="hdr-btn" onclick="toggleSound()" title="Sound an/aus">🔇</button>
     </div>
 </header>
+
+<!-- Brand Accent Bar — menu/content divider -->
+<div id="brand-bar"></div>
 
 <!-- ═══════════════════════════════════════════════════════════
      BODY
@@ -1670,7 +1770,11 @@
 
     <!-- ─── INSIGHT PANEL ─── -->
     <aside id="insight-panel">
-        <div class="sidebar-section" style="padding-top:16px;">
+        <div class="sidebar-overlay-heading">
+            <h3>📈 Diagnostics</h3>
+            <button onclick="toggleInsightPanel()" class="micro-btn" style="padding:4px 10px;">✕</button>
+        </div>
+        <div class="sidebar-section" style="padding-top:0;">
             <div class="sidebar-label">Diagnostik</div>
             <div class="gap-4">
                 <div class="status-row">
@@ -1759,7 +1863,7 @@
             <!-- Pipeline Stage Canvas (full area) -->
             <div id="pipeline-stage-container" style="flex:1;position:relative;overflow:hidden;">
                 <canvas id="pipeline-canvas" style="display:block;width:100%;height:100%;"></canvas>
-                <canvas id="minigame-canvas" style="position:absolute;bottom:0;left:20%;width:38%;height:120px;pointer-events:none;z-index:10;"></canvas>
+                <!-- Dashboard minigame removed — game plays only in Game tab -->
 
                 <!-- CSS breathing dot (idle state — no rAF loop) -->
                 <div id="pipeline-idle-dot" style="position:absolute;top:50%;left:50%;width:8px;height:8px;margin:-4px 0 0 -4px;background:var(--accent);border-radius:50%;animation:pulse-dot 2s ease-in-out infinite;box-shadow:0 0 12px var(--accent-glow);z-index:5;"></div>
@@ -1808,13 +1912,7 @@
                     </div>
                 </div>
 
-                <!-- Score overlay (bottom-right) — minigame score -->
-                <div id="pipeline-score-overlay" class="pipeline-overlay" style="bottom:12px;right:12px;width:200px;padding:10px 14px;text-align:right;">
-                    <div class="score-label">MINIGAME SCORE</div>
-                    <div class="score-val" id="minigame-score-display">-</div>
-                    <div class="score-detail" id="minigame-score-detail"></div>
-                    <button class="micro-btn" style="margin-top:6px;" onclick="openLeaderboardSubmit()" id="submit-score-btn" disabled>🏆 Score einsenden</button>
-                </div>
+                <!-- Score overlay removed — Minigame scores live in Game tab only -->
 
                 <!-- QA Override button (shown when items fail) -->
                 <button id="qa-override-btn" style="display:none;position:absolute;top:50%;left:60%;transform:translate(-50%,-50%);z-index:20;" class="btn-secondary accent" onclick="triggerAction('check-db')">
@@ -1822,8 +1920,8 @@
                 </button>
             </div>
 
-            <!-- Old dash-main removed: pipeline stage canvas replaces it entirely.
-                 Terminal and Database tabs have their own containers above. -->
+            <!-- Pipeline canvas + overlays. Dashboard uses full-bleed pipeline view.
+                 Terminal and Database tabs retain their own containers. -->
         </div>
         </div>
 
@@ -1849,8 +1947,17 @@
 
             <!-- Controls (top-right) -->
             <div class="game-controls" id="game-controls">
-                <button class="btn-primary" id="game-start-btn" onclick="startGamePractice()" style="width:auto;padding:9px 20px;font-size:0.8rem;">▶ Start Practice</button>
-                <button class="hdr-btn" id="game-sound-btn" onclick="toggleGameSound()" title="Sound an/aus">🔊</button>
+                <button class="btn-primary" id="game-start-btn" onclick="startGamePractice()" style="width:auto;padding:9px 20px;font-size:0.8rem;">&#x25B6; Start Practice</button>
+                <button class="hdr-btn accent" id="jingle-preview-btn" onclick="playPreviewJingle()" title="20-Sekunden Jingle Preview" style="font-size:0.62rem;padding:5px 10px;white-space:nowrap;">&#x1F3B5; Preview Jingle</button>
+                <button class="hdr-btn" id="game-sound-btn" onclick="toggleGameSound()" title="Sound an/aus">&#x1F50A;</button>
+                <button class="hdr-btn" id="game-optout-btn" onclick="toggleGameOptOut()" title="Minigame ein/ausschalten" style="font-size:0.65rem;padding:5px 10px;white-space:nowrap;">&#x1F3AE; Minigame: ON</button>
+            </div>
+
+            <!-- Guitar Hero Score Bar (top-center) -->
+            <div id="gh-score-bar">
+                <div id="gh-live-score">0</div>
+                <div id="gh-multiplier-badge">x1</div>
+                <div id="gh-accuracy-display">&mdash;</div>
             </div>
 
             <!-- Lane key labels — always present, shown during game -->
@@ -1863,9 +1970,9 @@
 
             <!-- Start overlay — Premium Game Screen -->
             <div class="game-start-overlay" id="game-start-overlay">
-                <h2>🎮 Pipeline Rhythm</h2>
+                <h2>&#x1F3AE; Pipeline Rhythm</h2>
                 <p class="game-subtitle">
-                    Notes fallen in 4 Lanes — triff sie genau an der Linie!<br>
+                    Notes fallen in 4 Lanes &mdash; triff sie genau an der Linie!<br>
                     <span style="font-size:0.72rem;color:rgba(255,255,255,0.3);">During translation runs, difficulty scales automatically.</span>
                 </p>
                 <!-- Neon key cards -->
@@ -1887,8 +1994,9 @@
                         <div class="game-key-hint" style="color:var(--game-yellow);">Lane 4</div>
                     </div>
                 </div>
-                <button class="btn-primary" onclick="startGamePractice()" style="width:auto;padding:12px 36px;font-size:0.9rem;font-weight:800;margin-top:4px;box-shadow:0 4px 24px rgba(0,201,122,0.5);">▶ START PRACTICE</button>
-                <p style="font-size:0.6rem;color:var(--muted);margin-top:2px;">Or start a translation run — game activates automatically!</p>
+                <button class="btn-primary" onclick="startGamePractice()" style="width:auto;padding:12px 36px;font-size:0.9rem;font-weight:800;margin-top:4px;box-shadow:0 4px 24px rgba(0,201,122,0.5);">&#x25B6; START PRACTICE</button>
+                <p style="font-size:0.6rem;color:var(--muted);margin-top:2px;">Or start a translation run &mdash; game activates automatically!</p>
+                <div id="game-optout-indicator" style="margin-top:8px;font-size:0.62rem;color:var(--danger);font-family:var(--mono);"></div>
             </div>
 
             <!-- End overlay -->
@@ -2083,6 +2191,8 @@
         <div id="mode-status" style="text-align:center; font-weight:700; font-size:0.72rem; color:var(--accent);">NATIVE MODE (Inplace)</div>
     </div>
 
+    <hr class="section-divider">
+
     <!-- Patch Override -->
     <div class="settings-panel kontrollfeld">
         <h3 style="color:var(--accent);" data-i18n="settings.controlPanel">⚙️ Kontrollfeld</h3>
@@ -2095,6 +2205,8 @@
             <button id="patch-toggle-kf" onclick="togglePatchOverride()" style="width:auto;padding:5px 10px;font-size:0.68rem; background:transparent; border:1px solid var(--accent); color:var(--accent); border-radius:5px; cursor:pointer;" data-i18n="settings.patchModeActivate">MODE UMSCHALTEN</button>
         </div>
     </div>
+
+    <hr class="section-divider">
 
     <!-- Live Config -->
     <div class="settings-panel">
@@ -2145,6 +2257,8 @@
         <button onclick="saveConfig()" class="btn-primary" data-i18n="settings.applyChanges">💾 SPEICHERN & ÜBERNEHMEN</button>
     </div>
 
+    <hr class="section-divider">
+
     <!-- Local Models -->
     <div class="settings-panel">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
@@ -2159,6 +2273,8 @@
         </div>
         <div id="local-models-status" class="txt-xs txt-muted" data-i18n="settings.localModelsLocked">Gesperrt (Hardware-Schutz)</div>
     </div>
+
+    <hr class="section-divider">
 
     <!-- Ollama Cloud -->
     <div class="settings-panel">
@@ -2177,6 +2293,8 @@
         </div>
         <div id="ollama-cloud-status" class="txt-xs txt-muted" data-i18n="settings.ollamaCloudLocal">Lokal (localhost)</div>
     </div>
+
+    <hr class="section-divider">
 
     <!-- Model Status -->
     <div class="settings-panel">
@@ -2332,6 +2450,11 @@
     // Tab switching — also highlight sidebar tab pills
     var _gameInited = false;
     function switchTab(tabId) {
+        // Clear inline display overrides from previous tab switches during runs
+        ['dashboard-view-container', 'db-browser-container', 'terminal-view-container', 'minigame-view-container'].forEach(function(id) {
+            var el = document.getElementById(id);
+            if (el) el.style.display = '';
+        });
         document.body.setAttribute('data-active-tab', tabId);
         document.querySelectorAll('.tab-pill').forEach(function(btn) {
             btn.classList.toggle('active', btn.getAttribute('data-tab') === tabId);
@@ -2352,16 +2475,27 @@
                 }
             }, 80);
         }
-        // Mirror SYNC button stop state
+        var isRunning = (typeof liveStats !== 'undefined' && liveStats && liveStats.isRunning);
+        if (isRunning && (tabId === 'dashboard' || tabId === 'database')) {
+            var forcedPane = document.getElementById(tabId + '-view-container');
+            if (forcedPane) forcedPane.style.display = 'flex';
+        }
         try {
-            var syncBtn = document.getElementById('hdr-sync-btn');
-            if (syncBtn) {
-                var running = (typeof liveStats !== 'undefined' && liveStats && liveStats.isRunning);
-                syncBtn.textContent = running ? '⏹ STOP' : '▶ SYNC';
-                syncBtn.onclick = running ? function(){ triggerAction('stop'); } : function(){ triggerAction('sync'); };
-                syncBtn.classList.toggle('stop-mode', !!running);
-            }
+            if (window._resetHdrBtnCache) window._resetHdrBtnCache();
+            if (typeof updateHdrSyncBtn === 'function') updateHdrSyncBtn();
         } catch(e) {}
+        // Sync opt-out button state when switching to game tab
+        if (tabId === 'game') {
+            setTimeout(function() {
+                var optBtn = document.getElementById('game-optout-btn');
+                var optToggle = document.getElementById('game-optout-toggle');
+                var isDisabled = typeof MiniGame !== 'undefined' && MiniGame.isDisabled();
+                if (optBtn) optBtn.textContent = (isDisabled ? '\uD83C\uDFAE Minigame: OFF' : '\uD83C\uDFAE Minigame: ON');
+                if (optToggle) optToggle.checked = !isDisabled;
+                var optInd = document.getElementById('game-optout-indicator');
+                if (optInd) optInd.textContent = isDisabled ? 'Game deaktiviert (Opt-Out)' : '';
+            }, 100);
+        }
         try {
             if (liveStats && !liveStats.isRunning) {
                 localStorage.setItem('syxbridge-active-tab', tabId);

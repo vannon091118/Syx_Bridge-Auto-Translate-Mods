@@ -1,7 +1,7 @@
 // =============================================================================
 // MODULE: ui-pipeline.js — Pipeline Stage Visualization
 // 4 zones: SCAN (radar), TRANSLATE (Guitar Hero), QA (sweep), SAVE (Tetris)
-// Plus: minigame typing layer, Web Audio sound, score/leaderboard
+// Minigame moved to Game tab. Sounds via AudioEngine.
 // Depends on: state.js (liveStats, evtSource)
 // =============================================================================
 /* global liveStats:writable, evtSource:writable, apiClient:writable */
@@ -80,41 +80,7 @@ var Pipeline = (function() {
   var nextSaveCol = 0;
   var nextSaveRow = 0;
 
-  // ── Minigame state ──
-  var minigameActive = false;
-  var minigameNotes = []; // { x, y, vy, text, lane, w, h, alpha, born, scored }
-  var minigameInput = '';
-  var minigameScore = 0;
-  var minigameHits = 0;
-  var minigameMisses = 0;
-  var minigameStartTime = 0;
-  var minigameRunDuration = 0;
-  var minigameDifficulty = 1; // 1-10, scales with run progress
-  var minigameLanes = 6; // 3x2 grid
-  var minigameDbPool = []; // Loaded from /api/game/strings on game start
-  var minigamePoolLoaded = false;
-  var minigameSpawnTimer = 0;
-
-  // Fallback word list — only used if DB returns nothing
-  var MINIGAME_FALLBACK = [
-    'Schwert', 'Schild', 'Drachen', 'Festung', 'Ritter', 'Wald', 'Fluss',
-    'Händler', 'König', 'Königin', 'Ernte', 'Handel', 'Bau', 'Markt',
-    'Hafen', 'Turm', 'Mauer', 'Tor', 'Bündnis', 'Vertrag'
-  ];
-
-  // ── Sound ──
-  var audioCtx = null;
-  var soundEnabled = true;
-  // Pentatonic scale (C major pentatonic, octave 4-6)
-  var PENTA = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25, 783.99, 880.00];
-
-  // ── Score & Leaderboard ──
-  var totalScore = 0;
-  var runDuration = 0;
-  var hitCount = 0;
-  var totalNotes = 0;
-  var leaderboard = [];
-  var LB_KEY = 'syxbridge-leaderboard';
+  // ── Sounds: delegated to AudioEngine (global) ──
 
   // ── Overlay / Idle state ──
   var isRunActive = false;
@@ -129,10 +95,6 @@ var Pipeline = (function() {
     dpr = window.devicePixelRatio || 1;
     resize();
     window.addEventListener('resize', resize);
-    canvas.addEventListener('click', onCanvasClick);
-    canvas.addEventListener('pointermove', onCanvasHover);
-    document.addEventListener('keydown', onKeyDown);
-    loadLeaderboard();
     startLoop();
   }
 
@@ -205,7 +167,6 @@ var Pipeline = (function() {
     updateTranslate(dt, now);
     updateQA(dt, now);
     updateSave(dt, now);
-    updateMinigame(dt, now);
   }
 
   // ── SCAN ──────────────────────────────────────────────────
@@ -235,7 +196,7 @@ var Pipeline = (function() {
   // ── TRANSLATE ─────────────────────────────────────────────
   function updateTranslate(dt) {
     var z = zones.translate;
-    var speed = 40 + minigameDifficulty * 8; // pixels/sec
+    var speed = 60; // pixels/sec
 
     for (var i = notes.length - 1; i >= 0; i--) {
       var n = notes[i];
@@ -250,8 +211,7 @@ var Pipeline = (function() {
       if (n.y >= hitLineY) {
         n.phase = 'hit';
         n.y = hitLineY;
-        playNote(n);
-        totalNotes++;
+        if (typeof AudioEngine !== 'undefined') AudioEngine.playTranslateSpawn(null, 1);
       }
       // Off screen
       if (n.y > H + 20) {
@@ -267,7 +227,7 @@ var Pipeline = (function() {
     var laneW = z.w / 3;
     var x = z.x + lane * laneW + (laneW - noteW) / 2;
     var text = (data.source || '').substring(0, 30);
-    var speed = 40 + minigameDifficulty * 8;
+    var speed = 60;
     notes.push({
       x: x,
       y: z.y + 10,
@@ -335,7 +295,7 @@ var Pipeline = (function() {
       alpha: 1,
       vy: 0
     });
-    playQA(passed);
+    if (typeof AudioEngine !== 'undefined') AudioEngine.playQATone(null, 20);
   }
 
   // ── SAVE ──────────────────────────────────────────────────
@@ -370,198 +330,7 @@ var Pipeline = (function() {
       nextSaveCol = 0;
       nextSaveRow++;
     }
-    playSave();
-  }
-
-  // ── MINIGAME ──────────────────────────────────────────────
-
-  // ── String complexity helpers ────────────────────────────
-  // Maps string length to pentatonic pitch index
-  // Short strings (len<8) = high pitch, long (len>40) = low pitch
-  function pitchFromString(text) {
-    var len = (text || '').length;
-    // Clamp to [0, PENTA.length-1], inverted: short=high index, long=low index
-    var maxLen = 60;
-    var ratio = Math.min(len / maxLen, 1);
-    var idx = Math.round((1 - ratio) * (PENTA.length - 1));
-    return PENTA[idx];
-  }
-
-  // Complexity score: word count + special chars / numbers determine fall speed
-  function complexityFromString(text) {
-    if (!text) return 0;
-    var wordCount = (text.match(/\S+/g) || []).length;
-    var specialChars = (text.match(/[^\w\s]/g) || []).length;
-    var hasNumbers = /\d/.test(text) ? 2 : 0;
-    // Normalize to [0, 1]: longer/harder = higher
-    return Math.min(1, (wordCount * 0.08) + (specialChars * 0.05) + (hasNumbers * 0.1));
-  }
-
-  function updateMinigame(dt) {
-    if (!minigameActive) return;
-
-    // Spawn timer — no pipeline dependency, always runs independently
-    minigameSpawnTimer += dt;
-    // Spawn interval: base 2s, speeds up with difficulty (1-10)
-    var spawnInterval = Math.max(0.35, 2.0 - minigameDifficulty * 0.14);
-    if (minigameSpawnTimer >= spawnInterval) {
-      minigameSpawnTimer = 0;
-      spawnMinigameNote();
-    }
-
-    // Update notes
-    for (var i = minigameNotes.length - 1; i >= 0; i--) {
-      var n = minigameNotes[i];
-      n.y += n.vy * dt;
-      if (n.y > H * ZONE_TOP_H - 20 && !n.scored) {
-        // Missed
-        n.scored = true;
-        minigameMisses++;
-        playMiss();
-      }
-      if (n.y > H) {
-        minigameNotes.splice(i, 1);
-      }
-    }
-  }
-
-  function spawnMinigameNote() {
-    // Pick a string from the DB pool, fallback to hardcoded
-    var pool = minigameDbPool.length > 0 ? minigameDbPool : MINIGAME_FALLBACK.map(function(w) { return { source: w, target: w, provider: '' }; });
-    var entry = pool[Math.floor(Math.random() * pool.length)];
-    // Use the target (translated) string as the display/typing text
-    var word = entry.target || entry.source || 'text';
-    // Clamp display text for readability
-    var display = word.substring(0, 40).trim();
-    if (!display) return;
-
-    var laneIdx = Math.floor(Math.random() * minigameLanes);
-    var z = zones.translate;
-    var laneW = z.w / 3;
-    var subLaneW = laneW / 2;
-    var row = Math.floor(laneIdx / 3);
-    var col = laneIdx % 3;
-    var x = z.x + col * laneW + row * subLaneW + subLaneW / 2;
-
-    // Pitch from string length (short=high, long=low)
-    var pitch = pitchFromString(word);
-    // Speed from complexity (more words/special chars = faster)
-    var complexity = complexityFromString(word);
-    var baseSpeed = 55 + minigameDifficulty * 12;
-    var vy = baseSpeed * (1 + complexity * 0.8);
-
-    minigameNotes.push({
-      x: x,
-      y: z.y,
-      text: display,
-      fullText: word,
-      lane: laneIdx,
-      w: 0,
-      h: 0,
-      vy: vy,
-      pitch: pitch,
-      alpha: 1,
-      born: performance.now(),
-      scored: false,
-      source: entry.source || '',
-      target: entry.target || ''
-    });
-  }
-
-  function onKeyDown(e) {
-    if (!minigameActive) return;
-    if (e.key === 'Backspace') {
-      minigameInput = minigameInput.slice(0, -1);
-      return;
-    }
-    if (e.key.length !== 1 || e.ctrlKey || e.metaKey || e.altKey) return;
-    var ch = e.key.toLowerCase();
-    minigameInput += ch;
-
-    // Check against active minigame notes
-    for (var i = 0; i < minigameNotes.length; i++) {
-      var n = minigameNotes[i];
-      if (n.scored) continue;
-      if (n.text.toLowerCase() === minigameInput) {
-        // Hit!
-        n.scored = true;
-        n.alpha = 0;
-        // Points: base + difficulty bonus + length bonus
-        var points = 100 + Math.floor(minigameDifficulty * 25);
-        points += Math.floor(n.text.length * 8);
-        minigameScore += points;
-        minigameHits++;
-        totalScore += points;
-        hitCount++;
-        // Play pitch tied to the string
-        playMinigameHitPitched(n.pitch);
-        minigameInput = '';
-        return;
-      }
-    }
-
-    // Auto-clear if no partial match possible
-    var hasPartial = minigameNotes.some(function(n) {
-      return !n.scored && n.text.toLowerCase().startsWith(minigameInput);
-    });
-    if (!hasPartial) {
-      minigameInput = '';
-    }
-  }
-
-  function startMinigame() {
-    minigameActive = true;
-    minigameScore = 0;
-    minigameHits = 0;
-    minigameMisses = 0;
-    minigameInput = '';
-    minigameNotes = [];
-    minigameSpawnTimer = 0;
-    minigameDifficulty = 1;
-    minigameStartTime = performance.now();
-    minigameRunDuration = 0;
-    totalScore = 0;
-    hitCount = 0;
-    totalNotes = 0;
-    // Load DB strings in background — game starts immediately with fallback
-    if (!minigamePoolLoaded) {
-      fetchDbStrings();
-    }
-  }
-
-  // Fetch real translated strings from the local DB
-  function fetchDbStrings() {
-    try {
-      fetch('/api/game/strings?limit=200')
-        .then(function(r) { return r.ok ? r.json() : { strings: [] }; })
-        .then(function(data) {
-          var pool = (data.strings || []).filter(function(s) { return s.target && s.target.trim().length >= 2; });
-          if (pool.length > 0) {
-            minigameDbPool = pool;
-            minigamePoolLoaded = true;
-          }
-        })
-        .catch(function() {}); // silent fail — fallback stays active
-    } catch (e) {}
-  }
-
-  function stopMinigame() {
-    minigameActive = false;
-    // Save to leaderboard
-    if (totalScore > 0) {
-      var entry = {
-        score: totalScore,
-        duration: Math.round(minigameRunDuration),
-        hitRate: totalNotes > 0 ? Math.round((hitCount / totalNotes) * 100) : 0,
-        date: new Date().toISOString(),
-        hits: minigameHits,
-        misses: minigameMisses
-      };
-      leaderboard.push(entry);
-      leaderboard.sort(function(a, b) { return b.score - a.score; });
-      if (leaderboard.length > 10) leaderboard.length = 10;
-      saveLeaderboard();
-    }
+    if (typeof AudioEngine !== 'undefined') AudioEngine.playSaveLock(10);
   }
 
   // ═══════════════════════════════════════════════════════════
@@ -570,7 +339,7 @@ var Pipeline = (function() {
   function render() {
     ctx.clearRect(0, 0, W, H);
 
-    if (!isRunActive && notes.length === 0 && qaItems.length === 0 && saveGrid.length === 0 && scanBlips.length === 0 && minigameNotes.length === 0) {
+    if (!isRunActive && notes.length === 0 && qaItems.length === 0 && saveGrid.length === 0 && scanBlips.length === 0) {
       renderIdle();
       return;
     }
@@ -580,8 +349,6 @@ var Pipeline = (function() {
     renderQA();
     renderSave();
     renderQuarantine();
-    renderMinigameOverlay();
-    renderScore();
     renderZoneLabels();
   }
 
@@ -796,49 +563,6 @@ var Pipeline = (function() {
     }
   }
 
-  // ── MINIGAME OVERLAY ──────────────────────────────────────
-  function renderMinigameOverlay() {
-    if (!minigameActive) return;
-    var z = zones.translate;
-
-    // Minigame notes (different visual style — orange-tinted)
-    for (var i = 0; i < minigameNotes.length; i++) {
-      var n = minigameNotes[i];
-      if (n.scored) continue;
-      ctx.globalAlpha = 0.9;
-      // Word as falling text
-      ctx.font = '11px "JetBrains Mono", monospace';
-      ctx.fillStyle = COLORS.accent;
-      ctx.textAlign = 'center';
-      ctx.fillText(n.text, n.x, n.y);
-      ctx.globalAlpha = 1;
-    }
-
-    // Input display
-    ctx.fillStyle = 'rgba(12,13,18,0.85)';
-    ctx.fillRect(z.x + z.w / 2 - 80, z.y + z.h - 40, 160, 24);
-    ctx.strokeStyle = COLORS.accent;
-    ctx.lineWidth = 1;
-    ctx.strokeRect(z.x + z.w / 2 - 80, z.y + z.h - 40, 160, 24);
-    ctx.font = '13px "JetBrains Mono", monospace';
-    ctx.fillStyle = COLORS.accent;
-    ctx.textAlign = 'center';
-    ctx.fillText(minigameInput + '▌', z.x + z.w / 2, z.y + z.h - 23);
-  }
-
-  // ── SCORE ─────────────────────────────────────────────────
-  function renderScore() {
-    if (!minigameActive && totalScore === 0) return;
-    ctx.font = '10px "JetBrains Mono", monospace';
-    ctx.fillStyle = COLORS.accent;
-    ctx.textAlign = 'right';
-    ctx.fillText('SCORE: ' + totalScore, W - 12, 20);
-    if (minigameActive) {
-      ctx.fillStyle = COLORS.muted;
-      ctx.fillText('HIT: ' + minigameHits + '  MISS: ' + minigameMisses, W - 12, 34);
-    }
-  }
-
   // ── ZONE LABELS ───────────────────────────────────────────
   function renderZoneLabels() {
     ctx.font = '10px "JetBrains Mono", monospace';
@@ -848,179 +572,6 @@ var Pipeline = (function() {
     ctx.fillText('TRANSLATE', zones.translate.x + 8, zones.translate.y + 14);
     ctx.fillText('QA', zones.qa.x + 8, zones.qa.y + 14);
     ctx.fillText('SAVE', zones.save.x + 8, zones.save.y + 14);
-  }
-
-  // ═══════════════════════════════════════════════════════════
-  // SOUND (Web Audio API — Pentatonik)
-  // ═══════════════════════════════════════════════════════════
-  function ensureAudio() {
-    if (audioCtx) return;
-    try {
-      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    } catch (e) {
-      soundEnabled = false;
-    }
-  }
-
-  function playTone(freq, duration, type, volume) {
-    if (!soundEnabled || !audioCtx) return;
-    try {
-      var osc = audioCtx.createOscillator();
-      var gain = audioCtx.createGain();
-      osc.type = type || 'sine';
-      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-      gain.gain.setValueAtTime(volume || 0.08, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + (duration || 0.2));
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + (duration || 0.2));
-    } catch (e) {}
-  }
-
-  function freqFromStringLength(text) {
-    // Map string length to pentatonic scale index
-    var len = (text || '').length;
-    var idx = Math.min(PENTA.length - 1, Math.floor(len / 4));
-    return PENTA[idx];
-  }
-
-  function playNote(note) {
-    ensureAudio();
-    var freq = freqFromStringLength(note.text || note.source);
-    // Translate zone = pluck (triangle, short)
-    playTone(freq, 0.15, 'triangle', 0.06);
-  }
-
-  function playQA(passed) {
-    ensureAudio();
-    if (passed) {
-      // QA pass = low-pass damped (sine, medium)
-      playTone(PENTA[2], 0.2, 'sine', 0.05);
-    } else {
-      // QA fail = descending dissonance
-      playTone(PENTA[0], 0.3, 'sawtooth', 0.04);
-      setTimeout(function() { playTone(PENTA[0] * 0.9, 0.2, 'sawtooth', 0.03); }, 100);
-    }
-  }
-
-  function playSave() {
-    ensureAudio();
-    // Save = dry/hard (square, short)
-    playTone(PENTA[4], 0.08, 'square', 0.04);
-  }
-
-  function playMiss() {
-    ensureAudio();
-    // Miss = descending dissonance (outside scale)
-    playTone(PENTA[0] * 0.85, 0.25, 'sawtooth', 0.03);
-  }
-
-  function playMinigameHit() {
-    ensureAudio();
-    // Minigame hit = bright pluck (random pentatonic pitch)
-    var idx = Math.floor(Math.random() * PENTA.length);
-    playTone(PENTA[idx], 0.12, 'triangle', 0.07);
-  }
-
-  function playMinigameHitPitched(freq) {
-    ensureAudio();
-    // Minigame hit — pitch derived from the typed string's length
-    // Short string = high pitch, long string = low pitch
-    var f = freq || PENTA[4];
-    playTone(f, 0.14, 'triangle', 0.07);
-    // Slight harmonic shimmer at 1.5x frequency
-    setTimeout(function() { playTone(f * 1.5, 0.08, 'sine', 0.025); }, 30);
-  }
-
-  // Garbage reject = descending dissonance (outside scale)
-  function playGarbageReject() {
-    ensureAudio();
-    playTone(PENTA[0] * 0.7, 0.4, 'sawtooth', 0.05);
-    setTimeout(function() { playTone(PENTA[0] * 0.6, 0.3, 'sawtooth', 0.04); }, 150);
-  }
-
-  // ═══════════════════════════════════════════════════════════
-  // LEADERBOARD (localStorage)
-  // ═══════════════════════════════════════════════════════════
-  function loadLeaderboard() {
-    try {
-      var data = localStorage.getItem(LB_KEY);
-      if (data) leaderboard = JSON.parse(data);
-    } catch (e) { leaderboard = []; }
-  }
-
-  function saveLeaderboard() {
-    try {
-      localStorage.setItem(LB_KEY, JSON.stringify(leaderboard));
-    } catch (e) {}
-  }
-
-  function getLeaderboard() {
-    return leaderboard.slice(0, 10);
-  }
-
-  // ═══════════════════════════════════════════════════════════
-  // INTERACTION (hover, click)
-  // ═══════════════════════════════════════════════════════════
-  var hoveredNote = null;
-
-  function onCanvasHover(e) {
-    var rect = canvas.getBoundingClientRect();
-    var mx = e.clientX - rect.left;
-    var my = e.clientY - rect.top;
-    hoveredNote = null;
-    canvas.style.cursor = 'default';
-    // Check pipeline notes
-    for (var i = 0; i < notes.length; i++) {
-      var n = notes[i];
-      if (n.phase !== 'falling') continue;
-      if (Math.abs(mx - n.x - n.w/2) < 12 && Math.abs(my - n.y - n.h/2) < 12) {
-        hoveredNote = n;
-        canvas.style.cursor = 'pointer';
-        return;
-      }
-    }
-    // Check minigame notes — show grab cursor when hoverable
-    if (minigameActive) {
-      for (var j = 0; j < minigameNotes.length; j++) {
-        var mn = minigameNotes[j];
-        if (mn.scored) continue;
-        // Hit area: ±20px around the text center
-        var textW = mn.text.length * 7;
-        if (Math.abs(mx - mn.x) < textW / 2 + 10 && Math.abs(my - mn.y) < 18) {
-          canvas.style.cursor = 'grab';
-          return;
-        }
-      }
-    }
-  }
-
-  function onCanvasClick(e) {
-    ensureAudio(); // Unlock audio on first interaction
-    if (!minigameActive) return;
-    var rect = canvas.getBoundingClientRect();
-    var mx = e.clientX - rect.left;
-    var my = e.clientY - rect.top;
-    // Mouse-catch: clicking a falling minigame note scores it as a hit
-    for (var i = 0; i < minigameNotes.length; i++) {
-      var mn = minigameNotes[i];
-      if (mn.scored) continue;
-      var textW = mn.text.length * 7;
-      if (Math.abs(mx - mn.x) < textW / 2 + 10 && Math.abs(my - mn.y) < 18) {
-        mn.scored = true;
-        mn.alpha = 0;
-        var points = 80 + Math.floor(minigameDifficulty * 20); // Slightly lower than keyboard (skill gap)
-        points += Math.floor(mn.text.length * 6);
-        minigameScore += points;
-        minigameHits++;
-        totalScore += points;
-        hitCount++;
-        playMinigameHitPitched(mn.pitch);
-        canvas.style.cursor = 'default';
-        break;
-      }
-    }
   }
 
   // ═══════════════════════════════════════════════════════════
@@ -1038,7 +589,7 @@ var Pipeline = (function() {
           provider: data.provider
         });
       }
-      spawnScanBlip();
+      spawnScanBlip(); if (typeof AudioEngine !== 'undefined') AudioEngine.playScanBlip();
       break;
 
     case 'batch_received':
@@ -1058,7 +609,7 @@ var Pipeline = (function() {
           notes[k].color = COLORS.danger;
         }
       }
-      playGarbageReject();
+      if (typeof AudioEngine !== 'undefined') AudioEngine.playGarbageReject();
       break;
 
     case 'item':
@@ -1079,11 +630,6 @@ var Pipeline = (function() {
       if (data.stats) {
         var wasRunning = isRunActive;
         isRunActive = !!data.stats.isRunning;
-        if (isRunActive && !wasRunning) {
-          startMinigame();
-        } else if (!isRunActive && wasRunning) {
-          stopMinigame();
-        }
       }
       break;
     }
@@ -1095,14 +641,6 @@ var Pipeline = (function() {
   return {
     init: init,
     handleSSE: handleSSE,
-    startMinigame: startMinigame,
-    stopMinigame: stopMinigame,
-    getLeaderboard: getLeaderboard,
-    getScore: function() { return totalScore; },
-    resize: resize,
-    toggleSound: function() {
-      soundEnabled = !soundEnabled;
-      return soundEnabled;
-    }
+    resize: resize
   };
 })();

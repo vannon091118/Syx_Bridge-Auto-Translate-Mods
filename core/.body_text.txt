@@ -1,1 +1,9 @@
-verify_commit_msg.js wurde um CHECK 8 erweitert: einen pre-commit Konsistenz-Check zwischen PLAN.md und KNOWN_BUGS_REPORT.md. Der Check parst beide Dateien auf BU-XXX Bug-IDs und vergleicht deren Status. Wenn ein Bug im PLAN.md als erledigt mit einem Haken markiert ist aber im KNOWN_BUGS_REPORT.md noch als offen erscheint oder komplett fehlt, wird eine Warnung ausgegeben. Der Check blockiert den Commit nicht da es sich um eine Doku-Konsistenz-Prüfung handelt, nicht um einen Code-Fehler. Die Implementierung prüft sowohl die DONE-INDEX-Sektion als auch einzelne Zeilen mit Bug-ID plus Haken in PLAN.md und unterscheidet im Bug-Report zwischen Einträgen mit und ohne Haken-Symbol. Staged Content wird vor Working Directory geprüft analog zum CHANGELOG-Check.
+Die Flaeche war brav — zu brav. Die Farben fluesterten statt zu schreien, und der primaere Knopf versteckte sich hinter einem Schiebe-Panel wie ein schuechternesses Kind. Das aendert sich jetzt.
+
+Das Neon Design System loest das Aurora-System ab: accent #ff9f1a (neon-orange), success #00f5a0 (neon-gruen), danger #ff4757 (knall-rot) — sichtbar, unverwechselbar, lebendig. Vier neue Lane-Farb-Tokens geben dem Minispiel eine eigene visuelle Sprache die sofort lesbar ist.
+
+Der SYNC-Button erscheint jetzt direkt im Header ohne Sidebar-Klick. Er kennt den Run-Zustand und wechselt eigenstaendig zu rotem STOP-Modus wenn der Run aktiv ist. Das Game-Tab bekommt einen pulsierenden Neon-Dot damit Nutzer es instinktiv finden.
+
+Das Minispiel ist vollstaendig eingebunden: Lane-Labels D F J K sind mit 28 Prozent Opacity immer sichtbar und blinken beim Treffer auf volle Helligkeit mit Scale-Bounce. Der Start-Overlay zeigt vier 62 Pixel Neon-Key-Cards in Lane-Farbe statt anonymer Buchstaben. switchTab initialisiert den Canvas automatisch beim Tab-Wechsel — kein manuelles Init mehr noetig.
+
+Metrikkarten erhalten farbige Linksstreifen je Typ (card-accent / card-success / card-danger / card-blue). Panel-Header heben sich mit Accent-Farbe vom monochromaen Grau ab. Jede Farbe hat jetzt Gewicht.

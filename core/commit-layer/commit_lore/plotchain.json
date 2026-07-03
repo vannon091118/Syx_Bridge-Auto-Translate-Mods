@@ -13060,5 +13060,482 @@
       "e36dcf5: Null: Pre-commit Bug-Konsistenz-Check:…",
       "11d5208: Glitch ermittelt: FCM+Player2 Zombie-Referenzen komplett entfernt:…"
     ]
+  },
+  {
+    "p_id": "p170",
+    "id": "plot-2026-07-03T01:22:05",
+    "timestamp": "2026-07-03 01:22:05",
+    "summary": "GUI entrümpelt — Minigame nur im Game-Tab, 1 AudioContext statt 3, Percussion-System, Section-Dividers, Bugfixes",
+    "narrator": "Squizzle",
+    "model_id": "mimo-v2.5-pro",
+    "composite": "c165j38n5a2p116",
+    "ref_to": "plot-2026-07-02T23:21:15",
+    "prev_narrator": "Spark",
+    "data_changes": [
+      {
+        "file": "CHANGELOG.md",
+        "insertions": 4,
+        "deletions": 0
+      },
+      {
+        "file": "core/.body_text.txt",
+        "insertions": 9,
+        "deletions": 1
+      },
+      {
+        "file": "core/GUI/GAME/minigame.js",
+        "insertions": 55,
+        "deletions": 33
+      },
+      {
+        "file": "core/GUI/gui-handlers.js",
+        "insertions": 30,
+        "deletions": 5
+      },
+      {
+        "file": "core/GUI/public/app.js",
+        "insertions": 81,
+        "deletions": 13
+      },
+      {
+        "file": "core/GUI/public/index.html",
+        "insertions": 178,
+        "deletions": 44
+      },
+      {
+        "file": "core/GUI/public/modules/audio-engine.js",
+        "insertions": 557,
+        "deletions": 1
+      },
+      {
+        "file": "core/GUI/public/modules/ui-core.js",
+        "insertions": 62,
+        "deletions": 9
+      },
+      {
+        "file": "core/GUI/public/modules/ui-pipeline.js",
+        "insertions": 11,
+        "deletions": 473
+      },
+      {
+        "file": "core/GUI/public/modules/ui-sse.js",
+        "insertions": 22,
+        "deletions": 0
+      },
+      {
+        "file": "core/archive/docs/PREFLIGHT_LATEST.md",
+        "insertions": 12,
+        "deletions": 21
+      }
+    ],
+    "recent_commits": [
+      {
+        "hash": "9b6d940",
+        "subject": "fix: Global path consistency audit — 3 issues fixed",
+        "date": "2026-07-03 01:22:36 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "core/DB/db_snapshot.js",
+          "core/GUI/server-routes.js",
+          "core/Translation/calibrate_runtime.js",
+          "core/Translation/runtime_score.js",
+          "core/Translation/test_providers.js",
+          "core/scripts/check_syntax.js",
+          "core/scripts/quality_benchmark.js",
+          "core/tests/e2e_p5_sprachauswahl.js"
+        ]
+      },
+      {
+        "hash": "58a7f41",
+        "subject": "Spark entdeckt: GUI ist halbfertig, sieht nach Template aus —…",
+        "date": "2026-07-03 01:21:17 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/GUI/public/index.html",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "1ffd174",
+        "subject": "fix: Add 60s result cache to getAvailableArgosLanguages — prevents Python spawn every 10s GUI poll",
+        "date": "2026-07-03 01:14:31 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "core/scripts/check_argos.js"
+        ]
+      },
+      {
+        "hash": "999b0d9",
+        "subject": "fix: Add windowsHide:true to all check_argos.js execSync/spawnSync calls",
+        "date": "2026-07-03 01:07:15 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "core/GUI/public/modules/ui-pipeline.js",
+          "core/GUI/server-routes.js",
+          "core/scripts/check_argos.js"
+        ]
+      },
+      {
+        "hash": "1db5025",
+        "subject": "feat: Progressive Loading + WIN_HIDE fix + Argos language cache",
+        "date": "2026-07-03 01:01:15 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "PLAN.md",
+          "ROADMAP.md",
+          "core/DB/db_audit.js",
+          "core/DB/db_query.js",
+          "core/DB/db_repair.js",
+          "core/DB/run-metrics-db.js",
+          "core/GUI/GAME/minigame.js",
+          "core/GUI/gui-handlers.js",
+          "core/GUI/public/app.js",
+          "core/GUI/public/index.html",
+          "core/GUI/public/modules/audio-engine.js",
+          "core/GUI/public/modules/leaderboard.js",
+          "core/GUI/public/modules/pipeline.js",
+          "core/GUI/public/modules/ui-pipeline.js"
+        ]
+      }
+    ],
+    "causal_chain_summary": [
+      "9b6d940: fix: Global path consistency audit — 3 issues fixed",
+      "58a7f41: Spark entdeckt: GUI ist halbfertig, sieht nach Template aus —…",
+      "1ffd174: fix: Add 60s result cache to getAvailableArgosLanguages — prevents Python spawn every 10s GUI poll",
+      "999b0d9: fix: Add windowsHide:true to all check_argos.js execSync/spawnSync calls",
+      "1db5025: feat: Progressive Loading + WIN_HIDE fix + Argos language cache"
+    ]
+  },
+  {
+    "p_id": "p171",
+    "id": "plot-2026-07-03T01:23:09",
+    "timestamp": "2026-07-03 01:23:09",
+    "summary": "GUI entrümpelt — Minigame nur im Game-Tab, 1 AudioContext statt 3, Percussion-System, Section-Dividers, Bugfixes",
+    "narrator": "Argos",
+    "model_id": "mimo-v2.5-pro",
+    "composite": "c166j1n7a4p99",
+    "ref_to": "plot-2026-07-03T01:22:05",
+    "prev_narrator": "Squizzle",
+    "data_changes": [
+      {
+        "file": "CHANGELOG.md",
+        "insertions": 8,
+        "deletions": 0
+      },
+      {
+        "file": "core/.body_text.txt",
+        "insertions": 9,
+        "deletions": 1
+      },
+      {
+        "file": "core/GUI/GAME/minigame.js",
+        "insertions": 55,
+        "deletions": 33
+      },
+      {
+        "file": "core/GUI/gui-handlers.js",
+        "insertions": 30,
+        "deletions": 5
+      },
+      {
+        "file": "core/GUI/public/app.js",
+        "insertions": 81,
+        "deletions": 13
+      },
+      {
+        "file": "core/GUI/public/index.html",
+        "insertions": 178,
+        "deletions": 44
+      },
+      {
+        "file": "core/GUI/public/modules/audio-engine.js",
+        "insertions": 557,
+        "deletions": 1
+      },
+      {
+        "file": "core/GUI/public/modules/ui-core.js",
+        "insertions": 62,
+        "deletions": 9
+      },
+      {
+        "file": "core/GUI/public/modules/ui-pipeline.js",
+        "insertions": 11,
+        "deletions": 473
+      },
+      {
+        "file": "core/GUI/public/modules/ui-sse.js",
+        "insertions": 22,
+        "deletions": 0
+      },
+      {
+        "file": "core/archive/docs/PREFLIGHT_LATEST.md",
+        "insertions": 12,
+        "deletions": 21
+      },
+      {
+        "file": "core/commit-layer/PLOT_LORE.md",
+        "insertions": 13,
+        "deletions": 0
+      },
+      {
+        "file": "core/commit-layer/commit_lore/composite_chain.json",
+        "insertions": 9,
+        "deletions": 0
+      },
+      {
+        "file": "core/commit-layer/commit_lore/plotchain.json",
+        "insertions": 149,
+        "deletions": 0
+      }
+    ],
+    "recent_commits": [
+      {
+        "hash": "9b6d940",
+        "subject": "fix: Global path consistency audit — 3 issues fixed",
+        "date": "2026-07-03 01:22:36 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "core/DB/db_snapshot.js",
+          "core/GUI/server-routes.js",
+          "core/Translation/calibrate_runtime.js",
+          "core/Translation/runtime_score.js",
+          "core/Translation/test_providers.js",
+          "core/scripts/check_syntax.js",
+          "core/scripts/quality_benchmark.js",
+          "core/tests/e2e_p5_sprachauswahl.js"
+        ]
+      },
+      {
+        "hash": "58a7f41",
+        "subject": "Spark entdeckt: GUI ist halbfertig, sieht nach Template aus —…",
+        "date": "2026-07-03 01:21:17 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/GUI/public/index.html",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "1ffd174",
+        "subject": "fix: Add 60s result cache to getAvailableArgosLanguages — prevents Python spawn every 10s GUI poll",
+        "date": "2026-07-03 01:14:31 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "core/scripts/check_argos.js"
+        ]
+      },
+      {
+        "hash": "999b0d9",
+        "subject": "fix: Add windowsHide:true to all check_argos.js execSync/spawnSync calls",
+        "date": "2026-07-03 01:07:15 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "core/GUI/public/modules/ui-pipeline.js",
+          "core/GUI/server-routes.js",
+          "core/scripts/check_argos.js"
+        ]
+      },
+      {
+        "hash": "1db5025",
+        "subject": "feat: Progressive Loading + WIN_HIDE fix + Argos language cache",
+        "date": "2026-07-03 01:01:15 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "PLAN.md",
+          "ROADMAP.md",
+          "core/DB/db_audit.js",
+          "core/DB/db_query.js",
+          "core/DB/db_repair.js",
+          "core/DB/run-metrics-db.js",
+          "core/GUI/GAME/minigame.js",
+          "core/GUI/gui-handlers.js",
+          "core/GUI/public/app.js",
+          "core/GUI/public/index.html",
+          "core/GUI/public/modules/audio-engine.js",
+          "core/GUI/public/modules/leaderboard.js",
+          "core/GUI/public/modules/pipeline.js",
+          "core/GUI/public/modules/ui-pipeline.js"
+        ]
+      }
+    ],
+    "causal_chain_summary": [
+      "9b6d940: fix: Global path consistency audit — 3 issues fixed",
+      "58a7f41: Spark entdeckt: GUI ist halbfertig, sieht nach Template aus —…",
+      "1ffd174: fix: Add 60s result cache to getAvailableArgosLanguages — prevents Python spawn every 10s GUI poll",
+      "999b0d9: fix: Add windowsHide:true to all check_argos.js execSync/spawnSync calls",
+      "1db5025: feat: Progressive Loading + WIN_HIDE fix + Argos language cache"
+    ]
+  },
+  {
+    "p_id": "p172",
+    "id": "plot-2026-07-03T01:24:16",
+    "timestamp": "2026-07-03 01:24:16",
+    "summary": "GUI entrümpelt — Minigame nur im Game-Tab, 1 AudioContext statt 3, Percussion-System, Section-Dividers, Bugfixes",
+    "narrator": "Null",
+    "model_id": "mimo-v2.5-pro",
+    "composite": "c167j12n11a4p91",
+    "ref_to": "plot-2026-07-03T01:23:09",
+    "prev_narrator": "Argos",
+    "data_changes": [
+      {
+        "file": "CHANGELOG.md",
+        "insertions": 12,
+        "deletions": 0
+      },
+      {
+        "file": "core/.body_text.txt",
+        "insertions": 9,
+        "deletions": 1
+      },
+      {
+        "file": "core/GUI/GAME/minigame.js",
+        "insertions": 55,
+        "deletions": 33
+      },
+      {
+        "file": "core/GUI/gui-handlers.js",
+        "insertions": 30,
+        "deletions": 5
+      },
+      {
+        "file": "core/GUI/public/app.js",
+        "insertions": 81,
+        "deletions": 13
+      },
+      {
+        "file": "core/GUI/public/index.html",
+        "insertions": 178,
+        "deletions": 44
+      },
+      {
+        "file": "core/GUI/public/modules/audio-engine.js",
+        "insertions": 557,
+        "deletions": 1
+      },
+      {
+        "file": "core/GUI/public/modules/ui-core.js",
+        "insertions": 62,
+        "deletions": 9
+      },
+      {
+        "file": "core/GUI/public/modules/ui-pipeline.js",
+        "insertions": 11,
+        "deletions": 473
+      },
+      {
+        "file": "core/GUI/public/modules/ui-sse.js",
+        "insertions": 22,
+        "deletions": 0
+      },
+      {
+        "file": "core/archive/docs/PREFLIGHT_LATEST.md",
+        "insertions": 12,
+        "deletions": 21
+      },
+      {
+        "file": "core/commit-layer/PLOT_LORE.md",
+        "insertions": 26,
+        "deletions": 0
+      },
+      {
+        "file": "core/commit-layer/commit_lore/composite_chain.json",
+        "insertions": 18,
+        "deletions": 0
+      },
+      {
+        "file": "core/commit-layer/commit_lore/plotchain.json",
+        "insertions": 313,
+        "deletions": 0
+      }
+    ],
+    "recent_commits": [
+      {
+        "hash": "9b6d940",
+        "subject": "fix: Global path consistency audit — 3 issues fixed",
+        "date": "2026-07-03 01:22:36 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "core/DB/db_snapshot.js",
+          "core/GUI/server-routes.js",
+          "core/Translation/calibrate_runtime.js",
+          "core/Translation/runtime_score.js",
+          "core/Translation/test_providers.js",
+          "core/scripts/check_syntax.js",
+          "core/scripts/quality_benchmark.js",
+          "core/tests/e2e_p5_sprachauswahl.js"
+        ]
+      },
+      {
+        "hash": "58a7f41",
+        "subject": "Spark entdeckt: GUI ist halbfertig, sieht nach Template aus —…",
+        "date": "2026-07-03 01:21:17 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/GUI/public/index.html",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "1ffd174",
+        "subject": "fix: Add 60s result cache to getAvailableArgosLanguages — prevents Python spawn every 10s GUI poll",
+        "date": "2026-07-03 01:14:31 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "core/scripts/check_argos.js"
+        ]
+      },
+      {
+        "hash": "999b0d9",
+        "subject": "fix: Add windowsHide:true to all check_argos.js execSync/spawnSync calls",
+        "date": "2026-07-03 01:07:15 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "core/GUI/public/modules/ui-pipeline.js",
+          "core/GUI/server-routes.js",
+          "core/scripts/check_argos.js"
+        ]
+      },
+      {
+        "hash": "1db5025",
+        "subject": "feat: Progressive Loading + WIN_HIDE fix + Argos language cache",
+        "date": "2026-07-03 01:01:15 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "PLAN.md",
+          "ROADMAP.md",
+          "core/DB/db_audit.js",
+          "core/DB/db_query.js",
+          "core/DB/db_repair.js",
+          "core/DB/run-metrics-db.js",
+          "core/GUI/GAME/minigame.js",
+          "core/GUI/gui-handlers.js",
+          "core/GUI/public/app.js",
+          "core/GUI/public/index.html",
+          "core/GUI/public/modules/audio-engine.js",
+          "core/GUI/public/modules/leaderboard.js",
+          "core/GUI/public/modules/pipeline.js",
+          "core/GUI/public/modules/ui-pipeline.js"
+        ]
+      }
+    ],
+    "causal_chain_summary": [
+      "9b6d940: fix: Global path consistency audit — 3 issues fixed",
+      "58a7f41: Spark entdeckt: GUI ist halbfertig, sieht nach Template aus —…",
+      "1ffd174: fix: Add 60s result cache to getAvailableArgosLanguages — prevents Python spawn every 10s GUI poll",
+      "999b0d9: fix: Add windowsHide:true to all check_argos.js execSync/spawnSync calls",
+      "1db5025: feat: Progressive Loading + WIN_HIDE fix + Argos language cache"
+    ]
   }
 ]

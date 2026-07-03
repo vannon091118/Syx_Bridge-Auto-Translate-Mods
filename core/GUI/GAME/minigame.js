@@ -48,12 +48,14 @@ var MiniGame = (function() {
   var _onHudUpdate = null;  // callback for HUD stats (hits, misses, accuracy, multi)
   var _leaderboardData = null;
   var _soundEnabled = true;
-  var _audioCtx = null;
+  var _disabled = false; // opt-out flag — set via setDisabled()
   var _practiceDifficulty = 1;
   var _practiceSpawnAccum = 0;
+  var _dbPool = [];       // translation strings for note labels
+  var _dbPoolLoaded = false;
 
-  // Pentatonic scale for hit sounds
-  var PENTA = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25, 783.99, 880.00];
+  // Pentatonic lane pitches for hit sounds (via AudioEngine.playGameHit)
+  var LANE_PITCHES = [261.63, 329.63, 392.00, 523.25]; // C4, E4, G4, C5
 
   // Trail particles for hit effects
   var _particles = [];
@@ -87,9 +89,20 @@ var MiniGame = (function() {
   function setHudCallback(fn) { _onHudUpdate = fn; }
   function setSoundEnabled(val) { _soundEnabled = val; }
   function isSoundEnabled() { return _soundEnabled; }
+  function setDisabled(val) {
+    _disabled = !!val;
+    if (_disabled && _active) {
+      _active = false;
+      _practiceMode = false;
+      if (_frameId) { cancelAnimationFrame(_frameId); _frameId = null; }
+      drawIdleScreen();
+    }
+  }
+  function isDisabled() { return _disabled; }
 
   // ─── Run Lifecycle ──────────────────────────────────────────────────────
   function onRunStart() {
+    if (_disabled) return; // user opted out
     if (_practiceMode) return; // don't interrupt practice
     _active = true;
     _score = 0;
@@ -118,6 +131,7 @@ var MiniGame = (function() {
 
   // ─── Practice Mode ─────────────────────────────────────────────────────
   function startPractice() {
+    if (_disabled) return; // user opted out
     _practiceMode = true;
     _active = true;
     _score = 0;
@@ -237,10 +251,10 @@ var MiniGame = (function() {
         });
       }
 
-      playHitSound(lane);
+      _playHitSound(lane);
     } else {
       _misses++;
-      playMissSound();
+      _playMissSound();
     }
 
     // Scale multiplier with difficulty in practice mode
@@ -565,40 +579,30 @@ var MiniGame = (function() {
   }
 
   // ─── Sound ─────────────────────────────────────────────────────────────
+  // All sounds delegated to AudioEngine (global) — single AudioContext, no duplication.
+  // Hit = percussive tone+snare. Miss = descending noise burst.
+
   function ensureAudio() {
-    if (_audioCtx) return;
-    try {
-      _audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    } catch (e) {
-      _soundEnabled = false;
+    if (typeof AudioEngine !== 'undefined') {
+      if (!AudioEngine.isEnabled()) AudioEngine.enable();
     }
   }
 
-  function playTone(freq, duration, type, volume) {
-    if (!_soundEnabled || !_audioCtx) return;
-    try {
-      var osc = _audioCtx.createOscillator();
-      var gain = _audioCtx.createGain();
-      osc.type = type || 'sine';
-      osc.frequency.setValueAtTime(freq, _audioCtx.currentTime);
-      gain.gain.setValueAtTime(volume || 0.06, _audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, _audioCtx.currentTime + (duration || 0.15));
-      osc.connect(gain);
-      gain.connect(_audioCtx.destination);
-      osc.start();
-      osc.stop(_audioCtx.currentTime + (duration || 0.15));
-    } catch (e) {}
+  function _playHitSound(lane) {
+    if (!_soundEnabled) return;
+    ensureAudio();
+    if (typeof AudioEngine !== 'undefined') {
+      var pitch = LANE_PITCHES[lane % LANE_PITCHES.length];
+      AudioEngine.playGameHit(pitch);
+    }
   }
 
-  function playHitSound(lane) {
+  function _playMissSound() {
+    if (!_soundEnabled) return;
     ensureAudio();
-    var freq = PENTA[lane * 2 + 2] || PENTA[4];
-    playTone(freq, 0.12, 'triangle', 0.07);
-  }
-
-  function playMissSound() {
-    ensureAudio();
-    playTone(PENTA[0] * 0.85, 0.2, 'sawtooth', 0.03);
+    if (typeof AudioEngine !== 'undefined') {
+      AudioEngine.playGameMiss();
+    }
   }
 
   // ─── Helpers ────────────────────────────────────────────────────────────
@@ -624,12 +628,26 @@ var MiniGame = (function() {
     return 'rgba(' + r + ',' + g + ',' + b + ',' + alpha + ')';
   }
 
+  // ─── DB String Loading ──────────────────────────────────────────────
+  function _loadDbStrings() {
+    if (_dbPoolLoaded) return;
+    try {
+      fetch('/api/game/strings?limit=200')
+        .then(function(r) { return r.ok ? r.json() : { strings: [] }; })
+        .then(function(data) {
+          var pool = (data.strings || []).filter(function(s) { return s.target && s.target.trim().length >= 2; });
+          if (pool.length > 0) { _dbPool = pool; _dbPoolLoaded = true; }
+        }).catch(function() {});
+    } catch (e) {}
+  }
+
   // ─── Pipeline Event Handler (only listens to run start/end) ─────────────
   function handlePipelineEvent(data) {
     if (!data || !data.type) return;
+    if (_disabled) return;
     if (data.type === 'status' && data.stats) {
-      if (data.stats.isRunning && !_active) onRunStart();
-      if (!data.stats.isRunning && _active) onRunEnd();
+      if (data.stats.isRunning && !_active && !_practiceMode) onRunStart();
+      if (!data.stats.isRunning && _active && !_practiceMode) onRunEnd();
     }
   }
 
@@ -642,6 +660,10 @@ var MiniGame = (function() {
     setHudCallback: setHudCallback,
     setSoundEnabled: setSoundEnabled,
     isSoundEnabled: isSoundEnabled,
+    setDisabled: setDisabled,
+    isDisabled: isDisabled,
+    ensureAudio: ensureAudio,
+    _loadDbStrings: _loadDbStrings,
     isActive: function() { return _active; },
     isPracticeMode: function() { return _practiceMode; },
     startPractice: startPractice,

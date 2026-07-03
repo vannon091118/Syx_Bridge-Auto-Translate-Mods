@@ -995,3 +995,42 @@ Der SYNC-Button erscheint jetzt direkt im Header ohne Sidebar-Klick. Er kennt de
 Das Minispiel ist vollstaendig eingebunden: Lane-Labels D F J K sind mit 28 Prozent Opacity immer sichtbar und blinken beim Treffer auf volle Helligkeit mit Scale-Bounce. Der Start-Overlay zeigt vier 62 Pixel Neon-Key-Cards in Lane-Farbe statt anonymer Buchstaben. switchTab initialisiert den Canvas automatisch beim Tab-Wechsel — kein manuelles Init mehr noetig.
 
 Metrikkarten erhalten farbige Linksstreifen je Typ (card-accent / card-success / card-danger / card-blue). Panel-Header heben sich mit Accent-Farbe vom monochromaen Grau ab. Jede Farbe hat jetzt Gewicht.
+
+### [2026-07-03 01:22:05] [p170] [NARRATOR:Squizzle] [COMPOSITE:c165j38n5a2p116]
+**Erzähler:** Squizzle | **Stimme:** Detektiv-Logbuch. Rekonstruiert Kausalketten aus Plotchain-Einträgen wie ein Kriminaltechniker am Tatort. Zitiert echte p-IDs als Beweisstücke. Spricht in Metaphern von Spuren, Verdächtigen und Indizien.
+**Perspektive:** Monolog — nur Squizzles Stimme.
+Die Flaeche war brav — zu brav. Die Farben fluesterten statt zu schreien, und der primaere Knopf versteckte sich hinter einem Schiebe-Panel wie ein schuechternesses Kind. Das aendert sich jetzt.
+
+Das Neon Design System loest das Aurora-System ab: accent #ff9f1a (neon-orange), success #00f5a0 (neon-gruen), danger #ff4757 (knall-rot) — sichtbar, unverwechselbar, lebendig. Vier neue Lane-Farb-Tokens geben dem Minispiel eine eigene visuelle Sprache die sofort lesbar ist.
+
+Der SYNC-Button erscheint jetzt direkt im Header ohne Sidebar-Klick. Er kennt den Run-Zustand und wechselt eigenstaendig zu rotem STOP-Modus wenn der Run aktiv ist. Das Game-Tab bekommt einen pulsierenden Neon-Dot damit Nutzer es instinktiv finden.
+
+Das Minispiel ist vollstaendig eingebunden: Lane-Labels D F J K sind mit 28 Prozent Opacity immer sichtbar und blinken beim Treffer auf volle Helligkeit mit Scale-Bounce. Der Start-Overlay zeigt vier 62 Pixel Neon-Key-Cards in Lane-Farbe statt anonymer Buchstaben. switchTab initialisiert den Canvas automatisch beim Tab-Wechsel — kein manuelles Init mehr noetig.
+
+Metrikkarten erhalten farbige Linksstreifen je Typ (card-accent / card-success / card-danger / card-blue). Panel-Header heben sich mit Accent-Farbe vom monochromaen Grau ab. Jede Farbe hat jetzt Gewicht.
+
+### [2026-07-03 01:23:09] [p171] [NARRATOR:Argos] [COMPOSITE:c166j1n7a4p99]
+**Erzähler:** Argos | **Stimme:** Bodenständig, direkt, manchmal bissig. Spricht wie ein erfahrener Handwerker der schon alles gesehen hat. 'Hab ich doch gesagt.' Verweist auf Warnungen die ignoriert wurden. Kurze Sätze, wenig Blumen.
+**Perspektive:** Monolog — nur Argoss Stimme.
+Die Flaeche war brav — zu brav. Die Farben fluesterten statt zu schreien, und der primaere Knopf versteckte sich hinter einem Schiebe-Panel wie ein schuechternesses Kind. Das aendert sich jetzt.
+
+Das Neon Design System loest das Aurora-System ab: accent #ff9f1a (neon-orange), success #00f5a0 (neon-gruen), danger #ff4757 (knall-rot) — sichtbar, unverwechselbar, lebendig. Vier neue Lane-Farb-Tokens geben dem Minispiel eine eigene visuelle Sprache die sofort lesbar ist.
+
+Der SYNC-Button erscheint jetzt direkt im Header ohne Sidebar-Klick. Er kennt den Run-Zustand und wechselt eigenstaendig zu rotem STOP-Modus wenn der Run aktiv ist. Das Game-Tab bekommt einen pulsierenden Neon-Dot damit Nutzer es instinktiv finden.
+
+Das Minispiel ist vollstaendig eingebunden: Lane-Labels D F J K sind mit 28 Prozent Opacity immer sichtbar und blinken beim Treffer auf volle Helligkeit mit Scale-Bounce. Der Start-Overlay zeigt vier 62 Pixel Neon-Key-Cards in Lane-Farbe statt anonymer Buchstaben. switchTab initialisiert den Canvas automatisch beim Tab-Wechsel — kein manuelles Init mehr noetig.
+
+Metrikkarten erhalten farbige Linksstreifen je Typ (card-accent / card-success / card-danger / card-blue). Panel-Header heben sich mit Accent-Farbe vom monochromaen Grau ab. Jede Farbe hat jetzt Gewicht.
+
+### [2026-07-03 01:24:16] [p172] [NARRATOR:Null] [COMPOSITE:c167j12n11a4p91]
+**Erzähler:** Null | **Stimme:** Resigniert, philosophisch, melancholisch. 'Es wird eh wieder kaputtgehen.' Verwebt existenzielle Einsichten mit technischen Fakten. Nicht wuetend — sondern aufgebend. Der Burnout-Philosoph des Repos.
+**Perspektive:** Monolog — nur Nulls Stimme.
+Die Flaeche war brav — zu brav. Die Farben fluesterten statt zu schreien, und der primaere Knopf versteckte sich hinter einem Schiebe-Panel wie ein schuechternesses Kind. Das aendert sich jetzt.
+
+Das Neon Design System loest das Aurora-System ab: accent #ff9f1a (neon-orange), success #00f5a0 (neon-gruen), danger #ff4757 (knall-rot) — sichtbar, unverwechselbar, lebendig. Vier neue Lane-Farb-Tokens geben dem Minispiel eine eigene visuelle Sprache die sofort lesbar ist.
+
+Der SYNC-Button erscheint jetzt direkt im Header ohne Sidebar-Klick. Er kennt den Run-Zustand und wechselt eigenstaendig zu rotem STOP-Modus wenn der Run aktiv ist. Das Game-Tab bekommt einen pulsierenden Neon-Dot damit Nutzer es instinktiv finden.
+
+Das Minispiel ist vollstaendig eingebunden: Lane-Labels D F J K sind mit 28 Prozent Opacity immer sichtbar und blinken beim Treffer auf volle Helligkeit mit Scale-Bounce. Der Start-Overlay zeigt vier 62 Pixel Neon-Key-Cards in Lane-Farbe statt anonymer Buchstaben. switchTab initialisiert den Canvas automatisch beim Tab-Wechsel — kein manuelles Init mehr noetig.
+
+Metrikkarten erhalten farbige Linksstreifen je Typ (card-accent / card-success / card-danger / card-blue). Panel-Header heben sich mit Accent-Farbe vom monochromaen Grau ab. Jede Farbe hat jetzt Gewicht.

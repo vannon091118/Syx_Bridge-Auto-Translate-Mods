@@ -508,12 +508,37 @@ function registerGuiHandlers(ctx) {
 
   global.guiServer.on('idle', async () => {
     console.log('[GUI] Alle Sitzungen beendet. Beende Hintergrundprozesse...');
+    ctx.setIsAborting(true);
     await stopOllama();
-    if (guiIdleResolver) await guiIdleResolver();
-    setTimeout(() => {
-      console.log('[GUI] Shutdown komplett.');
-      process.exitCode = 0;
-    }, 500);
+
+    // Kill ALL registered background processes (same as kill-all action)
+    if (global.processRegistry && global.processRegistry.size > 0) {
+      console.log(`[GUI] Kill ${global.processRegistry.size} registrierte Hintergrundprozesse...`);
+      for (const childProc of global.processRegistry) {
+        try {
+          if (!childProc.killed && childProc.exitCode === null) {
+            if (process.platform === 'win32') {
+              require('child_process').execSync(
+                `taskkill /F /T /PID ${childProc.pid}`,
+                { windowsHide: true, creationFlags: 0x08000000, timeout: 3000 }
+              );
+            } else {
+              childProc.kill('SIGKILL');
+            }
+          }
+        } catch (e) {}
+      }
+      global.processRegistry.clear();
+    }
+
+    try { cleanupZombies(); } catch (e) {}
+
+    if (global.guiServer) {
+      try { await global.guiServer.stop(); } catch (e) {}
+    }
+    console.log('[GUI] Shutdown komplett. Alle Prozesse beendet.');
+    process.exitCode = 0;
+    setTimeout(() => process.exit(0), 300);
   });
 
   // ── Server already started by index.js (Progressive Loading) ──
