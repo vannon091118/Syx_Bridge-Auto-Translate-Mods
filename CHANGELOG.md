@@ -1,5 +1,9 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-03 23:44:18] Audio Inventory Drift bereinigt: INDEX.md resynced (21→20 Tracks), IdleoundMusic.mp3 Heuristik, LISTENING_WORKSHEET aktualisiert
+**Narrator:** Devin | **Model:** mimo-v2.5-pro | **Composite:** `c218j48n6a5p10`
+- 3 Datei(en) geändert.
+
 ### [2026-07-03 23:37:03] i18n Smoke Test Phase 4: Untranslated Duplicate Detection für en.js
 **Narrator:** Echo | **Model:** mimo-v2.5-pro | **Composite:** `c217j76n12a1p9`
 - 2 Datei(en) geändert.

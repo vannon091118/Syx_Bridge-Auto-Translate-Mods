@@ -137,7 +137,7 @@ const MOOD = [
   { rx: /One_Coin_Left/, mood: 'TENSION LAST-LIFE' },
   { rx: /Broken_Minute/, mood: 'BROKEN/RUPTURE' },
   { rx: /Schrei_nach_reiner/, mood: 'ANGUISH' },
-  { rx: /Zwischen_Null_und_Eins|Ewigkeit_brennt|Der_Gipfel_ruft|When_the_Logic_Ends|Beneath_the_Iron_Crown/, mood: 'REFLECTIVE' }
+  { rx: /Zwischen_Null_und_Eins|Ewigkeit_brennt|Der_Gipfel_ruft|When_the_Logic_Ends|Beneath_the_Iron_Crown|Idle.*Music/, mood: 'REFLECTIVE' }
 ];
 
 const RECS = {

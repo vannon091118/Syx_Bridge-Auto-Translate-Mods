@@ -31458,5 +31458,128 @@
       "09375a0: Echo erinnert: GUI i18n: Minigame Hardcoded-Strings uebersetzt",
       "3333f35: GUI i18n: ui-pages.js Hardcoded-Strings uebersetzt [Analyse: Thinker]"
     ]
+  },
+  {
+    "p_id": "p223",
+    "id": "plot-2026-07-03T23:44:18",
+    "timestamp": "2026-07-03 23:44:18",
+    "summary": "Audio Inventory Drift bereinigt: INDEX.md resynced (21→20 Tracks), IdleoundMusic.mp3 Heuristik, LISTENING_WORKSHEET aktualisiert",
+    "narrator": "Devin",
+    "model_id": "mimo-v2.5-pro",
+    "composite": "c218j48n6a5p10",
+    "ref_to": "plot-2026-07-03T23:37:03",
+    "prev_narrator": "Echo",
+    "data_changes": [
+      {
+        "file": "CHANGELOG.md",
+        "insertions": 4,
+        "deletions": 0
+      },
+      {
+        "file": "core/Audio/INDEX.md",
+        "insertions": 24,
+        "deletions": 61
+      },
+      {
+        "file": "core/Audio/LISTENING_WORKSHEET.md",
+        "insertions": 36,
+        "deletions": 37
+      },
+      {
+        "file": "core/tests/inventory-audio.js",
+        "insertions": 1,
+        "deletions": 1
+      }
+    ],
+    "recent_commits": [
+      {
+        "hash": "4e16063",
+        "subject": "Echo erinnert: i18n Smoke Test Phase 4: Untranslated Duplicate…",
+        "date": "2026-07-04 01:37:07 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/arcs/a5/frozen_plotchain.json",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/tests/i18n-unified-smoke.js"
+        ]
+      },
+      {
+        "hash": "7f77acd",
+        "subject": "[Buffy] Audio: Boot-Musik verkabelt + unused MP3s aus…",
+        "date": "2026-07-04 01:28:51 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/Audio/Beneath_the_Iron_Crown.mp3",
+          "core/Audio/Speck_in_der_Hosn.mp3",
+          "core/GUI/public/modules/audio-engine.js",
+          "core/GUI/public/modules/bootscreen.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "0d3f9eb",
+        "subject": "Echo erinnert: Cleanup: Temporaere Dateien entfernt",
+        "date": "2026-07-04 01:20:52 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "13cb013",
+        "subject": "[Buffy] Cleanup: ui-pipeline.js archiviert",
+        "date": "2026-07-04 01:13:20 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/GUI/public/modules/pipeline.js",
+          "core/GUI/public/modules/ui-pipeline.js",
+          "core/archive/ui-pipeline.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "09375a0",
+        "subject": "Echo erinnert: GUI i18n: Minigame Hardcoded-Strings uebersetzt",
+        "date": "2026-07-04 01:08:43 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/GUI/GAME/minigame.js",
+          "core/GUI/public/modules/lang/de.js",
+          "core/GUI/public/modules/lang/en.js",
+          "core/GUI/public/modules/lang/es.js",
+          "core/GUI/public/modules/lang/fr.js",
+          "core/GUI/public/modules/lang/it.js",
+          "core/GUI/public/modules/lang/ja.js",
+          "core/GUI/public/modules/lang/ko.js",
+          "core/GUI/public/modules/lang/nl.js",
+          "core/GUI/public/modules/lang/pl.js",
+          "core/GUI/public/modules/lang/pt.js",
+          "core/GUI/public/modules/lang/ru.js",
+          "core/GUI/public/modules/lang/sv.js",
+          "core/GUI/public/modules/lang/tr.js"
+        ]
+      }
+    ],
+    "causal_chain_summary": [
+      "4e16063: Echo erinnert: i18n Smoke Test Phase 4: Untranslated Duplicate…",
+      "7f77acd: [Buffy] Audio: Boot-Musik verkabelt + unused MP3s aus…",
+      "0d3f9eb: Echo erinnert: Cleanup: Temporaere Dateien entfernt",
+      "13cb013: [Buffy] Cleanup: ui-pipeline.js archiviert",
+      "09375a0: Echo erinnert: GUI i18n: Minigame Hardcoded-Strings uebersetzt"
+    ]
   }
 ]

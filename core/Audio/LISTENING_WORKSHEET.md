@@ -4,12 +4,14 @@
 > filename keywords + ID3 tags. This worksheet captures the **subjective** dimensions that only
 > a human listener can assign after a focused listening pass.
 > After fill-in: `python scripts/.merge-listening.py` (TBD) reconciles against INDEX.md.
+>
+> **Last synced:** 2026-07-04 — 20 tracks. `Turbine_Overdrive.mp3` and `Zwischen_Null_und_Eins.mp3` were removed from disk (404 in audio-engine.js). `IdleoundMusic.mp3` added (boot music).
 
 ## How to use
 
 1. Play each track from `/Audio/` in the table order.
 2. While listening, fill the right-hand subjective columns. Use the cluster benchmarks below as anchors.
-3. After all 21 are filled, run the cluster Q-A gate (required): for each track, mark `Y/N` per
+3. After all 20 are filled, run the cluster Q-A gate (required): for each track, mark `Y/N` per
    candidate cluster. Only the **Strongest Fit** cluster may carry this track.
 4. Submit. Reconciled INDEX.md becomes auditable SSOT.
 
@@ -17,8 +19,8 @@
 
 When in doubt, compare against these anchors before placing additional tracks:
 
-- **IDLE** — `Zwischen_Null_und_Eins` (ambient reflective). LOW energy.
-- **TRANSLATE** — `Turbine_Overdrive` (epic boss). HIGH energy, fast tempo.
+- **IDLE** — `When_the_Logic_Ends` (ambient reflective). LOW energy.
+- **TRANSLATE** — `Veni_Sanctus_Machina` (epic boss). HIGH energy, fast tempo.
 - **QA** — `Schrei_nach_reiner_Kraft (1)` (anguish, mid-pressure). MID energy, mid tempo.
 - **SAVE** — `Quest_Complete` (triumph). MID energy, uplifting arc.
 - **MiniGame-Event** — `One_Coin_Left` / `Broken_Minute` (one-shot, not BGM).
@@ -44,7 +46,7 @@ Some tracks fit more than one cluster context. Use this rule:
 | Has Buildup | Y\|N | Whether the track has a clear climactic build (useful for jingle-tier events). |
 | Notes | text | Free text: key tonality, build quality, fit remarks. |
 
-## Per-track subjective audit (21 rows)
+## Per-track subjective audit (20 rows)
 
 | # | File | Duration (s) | Bitrate (kbps) | Genre (human) | Sub-Mood | Energy Tier | Tempo Bucket | Vocal/Instr (%) | Has Buildup | Notes |
 |---|------|--------------|---------------:|---------------|----------|-------------|--------------|----------------:|------------|-------|
@@ -56,19 +58,18 @@ Some tracks fit more than one cluster context. Use this rule:
 | 6 | `Gewitter_und_Stahl.mp3` | 140.7 | 192 |  |  |  |  |  |  |  |
 | 7 | `Gloria_Victoria.mp3` | 172.3 | 192 |  |  |  |  |  |  |  |
 | 8 | `High_Score_Secured.mp3` | 52.5 | 192 |  |  |  |  |  |  |  |
-| 9 | `Im_Takt_der_Turbine.mp3` | 137.7 | 192 |  |  |  |  |  |  |  |
-| 10 | `Iron_Pulse_Requiem.mp3` | 152.3 | 192 |  |  |  |  |  |  |  |
-| 11 | `Last_Gate_Opened.mp3` | 143.5 | 192 |  |  |  |  |  |  |  |
-| 12 | `One_Coin_Left.mp3` | 153.8 | 192 |  |  |  |  |  |  |  |
-| 13 | `Quest_Complete.mp3` | 15.6 | 192 |  |  |  |  |  |  |  |
-| 14 | `Schrei_nach_reiner_Kraft (1).mp3` | 143.0 | 192 |  |  |  |  |  |  |  |
-| 15 | `Speck_in_der_Hosn.mp3` | 156.9 | 192 |  |  |  |  |  |  |  |
-| 16 | `Sturm_über_der_Arkade.mp3` | 179.9 | 192 |  |  |  |  |  |  |  |
-| 17 | `The_Final_Boss_Sprint.mp3` | 121.4 | 192 |  |  |  |  |  |  |  |
-| 18 | `Turbine_Overdrive.mp3` | 156.1 | 192 |  |  |  |  |  |  |  |
+| 9 | `IdleoundMusic.mp3` | 156.1 | 192 |  |  |  |  |  |  |  |
+| 10 | `Im_Takt_der_Turbine.mp3` | 137.7 | 192 |  |  |  |  |  |  |  |
+| 11 | `Iron_Pulse_Requiem.mp3` | 152.3 | 192 |  |  |  |  |  |  |  |
+| 12 | `Last_Gate_Opened.mp3` | 143.5 | 192 |  |  |  |  |  |  |  |
+| 13 | `One_Coin_Left.mp3` | 153.8 | 192 |  |  |  |  |  |  |  |
+| 14 | `Quest_Complete.mp3` | 15.6 | 192 |  |  |  |  |  |  |  |
+| 15 | `Schrei_nach_reiner_Kraft (1).mp3` | 143.0 | 192 |  |  |  |  |  |  |  |
+| 16 | `Speck_in_der_Hosn.mp3` | 156.9 | 192 |  |  |  |  |  |  |  |
+| 17 | `Sturm_über_der_Arkade.mp3` | 179.9 | 192 |  |  |  |  |  |  |  |
+| 18 | `The_Final_Boss_Sprint.mp3` | 121.4 | 192 |  |  |  |  |  |  |  |
 | 19 | `Veni_Sanctus_Machina.mp3` | 179.3 | 192 |  |  |  |  |  |  |  |
 | 20 | `When_the_Logic_Ends.mp3` | 114.7 | 192 |  |  |  |  |  |  |  |
-| 21 | `Zwischen_Null_und_Eins.mp3` | 181.8 | 192 |  |  |  |  |  |  |  |
 
 ## Cluster Q-A gate (MANDATORY: cannot be skipped)
 
@@ -85,19 +86,18 @@ If multiple clusters feel right, that is a signal: cluster taxonomy is too coars
 | 6 | `Gewitter_und_Stahl.mp3` |  |  |  |  |  |  |  |
 | 7 | `Gloria_Victoria.mp3` |  |  |  |  |  |  |  |
 | 8 | `High_Score_Secured.mp3` |  |  |  |  |  |  |  |
-| 9 | `Im_Takt_der_Turbine.mp3` |  |  |  |  |  |  |  |
-| 10 | `Iron_Pulse_Requiem.mp3` |  |  |  |  |  |  |  |
-| 11 | `Last_Gate_Opened.mp3` |  |  |  |  |  |  |  |
-| 12 | `One_Coin_Left.mp3` |  |  |  |  |  |  |  |
-| 13 | `Quest_Complete.mp3` |  |  |  |  |  |  |  |
-| 14 | `Schrei_nach_reiner_Kraft (1).mp3` |  |  |  |  |  |  |  |
-| 15 | `Speck_in_der_Hosn.mp3` |  |  |  |  |  |  |  |
-| 16 | `Sturm_über_der_Arkade.mp3` |  |  |  |  |  |  |  |
-| 17 | `The_Final_Boss_Sprint.mp3` |  |  |  |  |  |  |  |
-| 18 | `Turbine_Overdrive.mp3` |  |  |  |  |  |  |  |
+| 9 | `IdleoundMusic.mp3` |  |  |  |  |  |  |  |
+| 10 | `Im_Takt_der_Turbine.mp3` |  |  |  |  |  |  |  |
+| 11 | `Iron_Pulse_Requiem.mp3` |  |  |  |  |  |  |  |
+| 12 | `Last_Gate_Opened.mp3` |  |  |  |  |  |  |  |
+| 13 | `One_Coin_Left.mp3` |  |  |  |  |  |  |  |
+| 14 | `Quest_Complete.mp3` |  |  |  |  |  |  |  |
+| 15 | `Schrei_nach_reiner_Kraft (1).mp3` |  |  |  |  |  |  |  |
+| 16 | `Speck_in_der_Hosn.mp3` |  |  |  |  |  |  |  |
+| 17 | `Sturm_über_der_Arkade.mp3` |  |  |  |  |  |  |  |
+| 18 | `The_Final_Boss_Sprint.mp3` |  |  |  |  |  |  |  |
 | 19 | `Veni_Sanctus_Machina.mp3` |  |  |  |  |  |  |  |
 | 20 | `When_the_Logic_Ends.mp3` |  |  |  |  |  |  |  |
-| 21 | `Zwischen_Null_und_Eins.mp3` |  |  |  |  |  |  |  |
 
 ## Cross-reference: filename-inferred vs human-assigned
 
@@ -116,19 +116,18 @@ either the heuristic was wrong, or the user placed the track in a new cluster we
 | 6 | `Gewitter_und_Stahl.mp3` |  |  |  |  |  |
 | 7 | `Gloria_Victoria.mp3` |  |  |  |  |  |
 | 8 | `High_Score_Secured.mp3` |  |  |  |  |  |
-| 9 | `Im_Takt_der_Turbine.mp3` |  |  |  |  |  |
-| 10 | `Iron_Pulse_Requiem.mp3` |  |  |  |  |  |
-| 11 | `Last_Gate_Opened.mp3` |  |  |  |  |  |
-| 12 | `One_Coin_Left.mp3` |  |  |  |  |  |
-| 13 | `Quest_Complete.mp3` |  |  |  |  |  |
-| 14 | `Schrei_nach_reiner_Kraft (1).mp3` |  |  |  |  |  |
-| 15 | `Speck_in_der_Hosn.mp3` |  |  |  |  |  |
-| 16 | `Sturm_über_der_Arkade.mp3` |  |  |  |  |  |
-| 17 | `The_Final_Boss_Sprint.mp3` |  |  |  |  |  |
-| 18 | `Turbine_Overdrive.mp3` |  |  |  |  |  |
+| 9 | `IdleoundMusic.mp3` |  |  |  |  |  |
+| 10 | `Im_Takt_der_Turbine.mp3` |  |  |  |  |  |
+| 11 | `Iron_Pulse_Requiem.mp3` |  |  |  |  |  |
+| 12 | `Last_Gate_Opened.mp3` |  |  |  |  |  |
+| 13 | `One_Coin_Left.mp3` |  |  |  |  |  |
+| 14 | `Quest_Complete.mp3` |  |  |  |  |  |
+| 15 | `Schrei_nach_reiner_Kraft (1).mp3` |  |  |  |  |  |
+| 16 | `Speck_in_der_Hosn.mp3` |  |  |  |  |  |
+| 17 | `Sturm_über_der_Arkade.mp3` |  |  |  |  |  |
+| 18 | `The_Final_Boss_Sprint.mp3` |  |  |  |  |  |
 | 19 | `Veni_Sanctus_Machina.mp3` |  |  |  |  |  |
 | 20 | `When_the_Logic_Ends.mp3` |  |  |  |  |  |
-| 21 | `Zwischen_Null_und_Eins.mp3` |  |  |  |  |  |
 
 ## Action items (after the listening pass)
 
