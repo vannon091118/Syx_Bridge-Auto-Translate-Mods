@@ -1,5 +1,9 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-03 11:48:51] Backup System: Single .bak-latest + Config Guard
+**Narrator:** Devin | **Model:** claude-sonnet-4-6-thinking | **Composite:** `c184j86n6a3p22`
+- 3 Datei(en) geändert.
+
 ### [2026-07-03 11:48:14] Server Features: Audio Static Route + Session Pruning
 **Narrator:** Vannon | **Model:** claude-sonnet-4-6-thinking | **Composite:** `c183j89n4a3p5`
 - 2 Datei(en) geändert.

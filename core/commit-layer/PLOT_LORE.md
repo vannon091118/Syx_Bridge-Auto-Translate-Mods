@@ -1280,3 +1280,8 @@ Ein Schema ohne Integrität ist wie ein Casino ohne Dealer — pure Entropie. Ic
 **Erzähler:** Vannon | **Stimme:** kurz, direktiv, entscheidungsorientiert. Spricht in Imperativen. Kein Bläh-Text. Sagt was gemacht werden soll und warum es richtig ist. Hat immer recht.
 **Perspektive:** Monolog — nur Vannons Stimme.
 Audio Assets sind Ressourcen, keine Kunst. Sessions die nicht sterben sind Memory Leaks in disguise. System-Effizienz pur.
+
+### [2026-07-03 11:48:51] [p189] [NARRATOR:Devin] [COMPOSITE:c184j86n6a3p22]
+**Erzähler:** Devin | **Stimme:** Technisches Review-Dokument. Erkennt Patterns über Sessions hinweg. Vergleicht mit früheren Commits als Präzedenzfälle. Spricht in Architektur-Metaphern (Schichten, Nähte, Brüche). Prognostiziert nächste Probleme.
+**Perspektive:** Monolog — nur Devins Stimme.
+Inflation ist der Feind. Ein Backup das sich selbst vervielfacht ist kein Backup, es ist Malware auf Zeit. Single Source of Truth.

@@ -444,9 +444,25 @@ function createRuntimeOps(options) {
               try {
                 await fsp.access(resolvedDest);
                 await fsp.mkdir(config.BACKUP_ROOT, { recursive: true });
-                const backupDest = path.join(config.BACKUP_ROOT, modBasename + '.bak-' + Date.now());
-                console.log(`[NATIVE] Backup vor Ueberschreiben: ${backupDest}`);
-                await fsp.cp(resolvedDest, backupDest, { recursive: true });
+                // FIX: Use a single .bak-latest per mod instead of timestamped copies
+                // to prevent backup inflation (previously created .bak-<timestamp> on every run).
+                const backupDest = path.join(config.BACKUP_ROOT, modBasename + '.bak-latest');
+                // Guard: never write backups into GAME_MOD_ROOT — if BACKUP_ROOT is
+                // misconfigured to equal GAME_MOD_ROOT, skip the pre-overwrite backup.
+                const resolvedBackup = path.resolve(backupDest);
+                const resolvedGameRoot = path.resolve(config.GAME_MOD_ROOT);
+                if (resolvedBackup.startsWith(resolvedGameRoot + path.sep)) {
+                  console.warn(`[WARN] BACKUP_ROOT darf nicht GAME_MOD_ROOT sein — überspringe AppData-Pre-Backup.`);
+                } else {
+                  try {
+                    if (fs.existsSync(backupDest)) {
+                      await fsp.rm(backupDest, { recursive: true, force: true });
+                    }
+                  } catch (rmErr) {
+                    console.warn(`[WARN] Altes .bak-latest konnte nicht entfernt werden (${rmErr.code || rmErr.message}) — überschreibe trotzdem.`);
+                  }                  console.log(`[NATIVE] Backup vor Ueberschreiben: ${backupDest}`);
+                await fsp.cp(resolvedDest, backupDest, { recursive: true, force: true });
+                }
               } catch (e) {
                 if (e.code !== 'ENOENT') throw e;
               }

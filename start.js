@@ -228,6 +228,24 @@ async function main() {
   // 3. Ensure .env
   ensureEnvFile();
 
+  // 3b. Backup config guard — warn if BACKUP_ROOT overlaps GAME_MOD_ROOT
+  try {
+    const guardResult = spawnSync('node', [path.join(ROOT, 'scripts', 'check-backup-config.js')], {
+      cwd: ROOT,
+      encoding: 'utf-8',
+      timeout: 5000,
+      ...WIN_HIDE,
+    });
+    if (guardResult.status !== 0 && guardResult.stdout) {
+      console.log('');
+      warn('KONFIG', 'BACKUP_ROOT / GAME_MOD_ROOT Überlappung erkannt!');
+      warn('KONFIG', guardResult.stdout.trim().replace(/\n/g, '\n[KONFIG] '));
+      console.log('');
+    }
+  } catch (e) {
+    // Non-fatal — proceed even if the guard script fails
+  }
+
   // 4. Launch application
   if (isGui) {
     log('INFO', 'Starte Backend...');

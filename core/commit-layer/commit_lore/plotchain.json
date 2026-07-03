@@ -3972,5 +3972,124 @@
       "4ef7192: Devin sagt: Doku-Update PROMPT-001 Status",
       "ee77bc0: Glitch ermittelt: Doku-Update + Modularisierung + PROMPT-001"
     ]
+  },
+  {
+    "p_id": "p189",
+    "id": "plot-2026-07-03T11:48:51",
+    "timestamp": "2026-07-03 11:48:51",
+    "summary": "Backup System: Single .bak-latest + Config Guard",
+    "narrator": "Devin",
+    "model_id": "claude-sonnet-4-6-thinking",
+    "composite": "c184j86n6a3p22",
+    "ref_to": "plot-2026-07-03T11:48:14",
+    "prev_narrator": "Vannon",
+    "data_changes": [
+      {
+        "file": "CHANGELOG.md",
+        "insertions": 4,
+        "deletions": 0
+      },
+      {
+        "file": "core/Translation/runtime-ops.js",
+        "insertions": 19,
+        "deletions": 3
+      },
+      {
+        "file": "scripts/check-backup-config.js",
+        "insertions": 56,
+        "deletions": 0
+      },
+      {
+        "file": "start.js",
+        "insertions": 18,
+        "deletions": 0
+      }
+    ],
+    "recent_commits": [
+      {
+        "hash": "5d82d19",
+        "subject": "Server Features: Audio Static…",
+        "date": "2026-07-03 13:48:20 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/GUI/server-routes.js",
+          "core/GUI/server.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "36fa386",
+        "subject": "Basher (1 files): DB Schema Recovery Fix: mods table…",
+        "date": "2026-07-03 13:47:46 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/DB/db.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "6a1dccd",
+        "subject": "Basher (5 files): Multi-Bug-Fix: Modloader, Minigame-Dashboard,…",
+        "date": "2026-07-03 13:40:26 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/GUI/GAME/minigame.js",
+          "core/GUI/public/index.html",
+          "core/GUI/public/modules/audio-engine.js",
+          "core/GUI/public/modules/ui-core.js",
+          "core/GUI/public/modules/ui-sse.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "dc14a73",
+        "subject": "Null: v0.25 GUI Polish and Bootscreen with Jes…",
+        "date": "2026-07-03 09:40:29 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/GUI/GAME/minigame.js",
+          "core/GUI/public/modules/pipeline.js",
+          "core/GUI/public/modules/ui-core.js",
+          "core/GUI/public/modules/ui-data.js",
+          "core/GUI/public/modules/ui-pipeline.js",
+          "core/GUI/public/modules/ui-sse.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/tests/v025_gui_polish.test.js"
+        ]
+      },
+      {
+        "hash": "4ef7192",
+        "subject": "Devin sagt: Doku-Update PROMPT-001 Status",
+        "date": "2026-07-03 08:50:58 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "PLAN.md",
+          "ROADMAP.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      }
+    ],
+    "causal_chain_summary": [
+      "5d82d19: Server Features: Audio Static…",
+      "36fa386: Basher (1 files): DB Schema Recovery Fix: mods table…",
+      "6a1dccd: Basher (5 files): Multi-Bug-Fix: Modloader, Minigame-Dashboard,…",
+      "dc14a73: Null: v0.25 GUI Polish and Bootscreen with Jes…",
+      "4ef7192: Devin sagt: Doku-Update PROMPT-001 Status"
+    ]
   }
 ]
