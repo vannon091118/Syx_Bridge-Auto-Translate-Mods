@@ -1811,3 +1811,16 @@ Weil core/.body_text.txt und core/.syxbridge.pid temporäre Hilfsdateien sind di
 Die Bereinigung reduziert die Anzahl der unnoetigen Dateien im Repository und verhindert, dass zukuenftige Commits versehentlich diese temporären Artefakte mit einschliessen. Durch das Entfernen aus dem Git-Index bleibt die .gitignore-Regel wirksam und kuenftige Instanzen der Datei werden korrekt ignoriert.
 
 Betroffene Dateien: core/.body_text.txt und core/.syxbridge.pid.
+
+### [2026-07-03 23:28:46] [p221] [NARRATOR:Buffy] [COMPOSITE:c216j88n1a1p22]
+**Erzähler:** Buffy | **Stimme:** zynisch, präzise, leicht genervt aber stolz auf die Arbeit. Erzählt in technischen Offenbarungen ("Weisst du was X macht?"). Strukturiert in Problem → Analyse → Fix → Auswirkung.
+**Perspektive:** Monolog — nur Buffys Stimme.
+Audio: Boot-Musik verkabelt + unused MP3s aus Tracking entfernt
+
+Weil die Boot-Seite bisher einen nicht-existierenden intro-audio DOM-Knoten referenzierte und daher komplett stumm blieb, wurde bootscreen.js so angepasst, dass das Audio-Element dynamisch erzeugt wird falls es fehlt. Die Quelle wird auf /audio/IdleoundMusic.mp3 gesetzt, sodass die Boot-Animation ab sofort mit der dafuer vorgesehenen Musik unterlegt ist. Das Volumen bleibt bei 0.5 und der Autoplay-Block des Browsers wird weiterhin via .catch() silent abgefangen.
+
+Zusaetzlich wurden in audio-engine.js zwei Playlist-Eintraege bereinigt die auf nicht-existierende MP3-Dateien verwiesen: Zwischen_Null_und_Eins im IDLE-Playlist und Turbine_Overdrive im TRANSLATE-Playlist. Diese Referenzen fuehrten bisher zu 404-Fehlern beim Fetch und belasteten das Netzwerk-Tab mitueberfluessigen Requests.
+
+Aus dem Git-Tracking wurden zwei MP3-Dateien entfernt die zwar auf der Festplatte existierten aber in keinem Modul referenziert waren: Beneath_the_Iron_Crown.mp3 und Speck_in_der_Hosn.mp3. Dadurch reduziert sich die Repository-Groesse und zukuenftige Clones enthalten nur noch Audio-Assets die tatsaechlich vom Code genutzt werden.
+
+Betroffene Dateien: core/GUI/public/modules/bootscreen.js, core/GUI/public/modules/audio-engine.js, core/Audio/Beneath_the_Iron_Crown.mp3, core/Audio/Speck_in_der_Hosn.mp3.

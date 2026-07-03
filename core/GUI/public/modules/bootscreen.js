@@ -3,8 +3,15 @@
   var tStart = (window.performance && performance.now) ? performance.now() : Date.now();
   var dismissed = false;
   var backendReady = false;
-  // ── Intro Audio: play immediately, silence if browser blocks autoplay ──
+  // ── Intro Audio: IdleoundMusic.mp3 for boot, dynamically created if absent ──
   var introAudio = document.getElementById('intro-audio');
+  if (!introAudio) {
+    introAudio = document.createElement('audio');
+    introAudio.id = 'intro-audio';
+    introAudio.src = '/audio/IdleoundMusic.mp3';
+    introAudio.preload = 'auto';
+    document.body.appendChild(introAudio);
+  }
   if (introAudio) {
     introAudio.volume = 0.5;
     introAudio.play().catch(function() {});

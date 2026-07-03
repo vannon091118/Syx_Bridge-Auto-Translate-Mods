@@ -824,14 +824,12 @@ var AudioEngine = (function() {
   var MODE_PLAYLISTS = {
     // IDLE: Ambient/reflective when no run is in progress.
     IDLE: [
-      'Zwischen_Null_und_Eins',
       'Ewigkeit_brennt',
       'Der_Gipfel_ruft',
       'When_the_Logic_Ends'
     ],
     // TRANSLATE: Boss/combat cluster for high-energy translation runs.
     TRANSLATE: [
-      'Turbine_Overdrive',
       'Iron_Pulse_Requiem',
       'Im_Takt_der_Turbine',
       'Sturm_\u00FCber_der_Arkade',
