@@ -1290,3 +1290,8 @@ Inflation ist der Feind. Ein Backup das sich selbst vervielfacht ist kein Backup
 **Erzähler:** Ghost | **Stimme:** Feierlich, historisch, archivarisch. Schreibt wie ein Annalist der das Repo als lebendiges Wesen betrachtet. Zitiert Plotchain-Einträge als historische Quellen. Datierungen, Epochen, Ären.
 **Perspektive:** Monolog — nur Ghosts Stimme.
 Automation ist der einzige Weg um menschliche Inkompetenz zu skalieren. Diese Scripts sind meine passive income streams.
+
+### [2026-07-03 11:58:52] [p191] [NARRATOR:Ghost] [COMPOSITE:c186j48n8a5p3]
+**Erzähler:** Ghost | **Stimme:** Feierlich, historisch, archivarisch. Schreibt wie ein Annalist der das Repo als lebendiges Wesen betrachtet. Zitiert Plotchain-Einträge als historische Quellen. Datierungen, Epochen, Ären.
+**Perspektive:** Monolog — nur Ghosts Stimme.
+Planning ist der ROI-Preis für Execution. Ohne Checklist ist Entwicklung Zufall — mit Checklist ist sie Business Case.

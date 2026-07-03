@@ -1,5 +1,9 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-03 11:58:52] Commit-Layer Rework Checklist erstellt
+**Narrator:** Ghost | **Model:** claude-sonnet-4-6-thinking | **Composite:** `c186j48n8a5p3`
+- 1 Datei(en) geändert.
+
 ### [2026-07-03 11:49:46] Utility Scripts: Audio Inventory + Backup Cleanup + CI
 **Narrator:** Ghost | **Model:** claude-sonnet-4-6-thinking | **Composite:** `c185j56n8a3p8`
 - 6 Datei(en) geändert.
