@@ -1723,3 +1723,23 @@ Betroffene Dateien:
 i18n-Langfiles: Deutsche Uebersetzungen in 13 Non-EN Files
 
 Weil die neuen GUI-i18n-Sections in den 13 Non-EN-Sprachdateien zunaechst nur englische Platzhalter enthielten, wurden diese nun durch die deutschen Uebersetzungen aus de.js ersetzt. Zusaetzlich wurde ein kritischer Bug behoben, bei dem die settings-Section doppelt eingefuegt wurde — die Duplikate wurden entfernt und die Keys loadingModels sowie loadModelsError in die existierende settings-Section gemerged. Die betroffenen Dateien sind core/GUI/public/modules/lang/es.js, core/GUI/public/modules/lang/fr.js, core/GUI/public/modules/lang/it.js, core/GUI/public/modules/lang/ja.js, core/GUI/public/modules/lang/ko.js, core/GUI/public/modules/lang/nl.js, core/GUI/public/modules/lang/pl.js, core/GUI/public/modules/lang/pt.js, core/GUI/public/modules/lang/ru.js, core/GUI/public/modules/lang/sv.js, core/GUI/public/modules/lang/tr.js, core/GUI/public/modules/lang/uk.js, core/GUI/public/modules/lang/zh.js und core/commit-layer/commit_lore/arcs/a5/frozen_plotchain.json.
+
+### [2026-07-03 22:53:57] [p213] [NARRATOR:Buffy] [COMPOSITE:c208j90n1a3p14]
+**Erzähler:** Buffy | **Stimme:** zynisch, präzise, leicht genervt aber stolz auf die Arbeit. Erzählt in technischen Offenbarungen ("Weisst du was X macht?"). Strukturiert in Problem → Analyse → Fix → Auswirkung.
+**Perspektive:** Monolog — nur Buffys Stimme.
+Plugin Boundary Contract: RimWorldPlugin aktiviert
+
+Weil der Plugin-Boundary-Contract bisher nur SongsOfSyxPlugin pruefte, wurde verifyPluginContract nun auch fuer RimWorldPlugin aufgerufen. Dadurch wurden 4 fehlende concrete GamePlugin-Overrides in RimWorldPlugin entdeckt und ergaenzt: getGameTerms(), getLoreTerms(), getProperNounDenylist() und getTranslationMetadataPattern(). Somit besteht RimWorldPlugin jetzt alle 173 Contract-Checks (Existenz, Abstract-Override, Concrete-Override und Signatur).
+
+Betroffene Dateien: core/tests/plugin-boundary-contract.js und core/Translation/plugins/RimWorldPlugin.js.
+
+### [2026-07-03 22:54:55] [p214] [NARRATOR:Buffy] [COMPOSITE:c209j46n1a1p6]
+**Erzähler:** Buffy | **Stimme:** zynisch, präzise, leicht genervt aber stolz auf die Arbeit. Erzählt in technischen Offenbarungen ("Weisst du was X macht?"). Strukturiert in Problem → Analyse → Fix → Auswirkung.
+**Perspektive:** Monolog — nur Buffys Stimme.
+Plugin Boundary Contract: RimWorldPlugin aktiviert
+
+Weil der Plugin-Boundary-Contract bisher ausschliesslich SongsOfSyxPlugin pruefte, wurde verifyPluginContract nun auch fuer RimWorldPlugin aufgerufen. Dieser dynamische Contract-Test deckt automatisch alle Methoden aus GameAdapter und GamePlugin ab und prueft drei Schichten: L1 Existenz (jede Interface-Methode muss auf dem Plugin-Prototyp vorhanden sein), L2 Override (abstrakte Methoden duerfen nicht nur geerbt werden) und L3 Signatur (Parameter-Anzahl muss uebereinstimmen). Dadurch werden Interface-Aenderungen sofort entdeckt, bevor sie Runtime-Fehler verursachen.
+
+Beim RimWorldPlugin-Lauf wurden 4 fehlende concrete GamePlugin-Overrides identifiziert und ergaenzt: getGameTerms() liefert RimWorld-spezifische Spielbegriffe wie colonist, raid, caravan, mechanoid und tribal; getLoreTerms() enthaelt faction-relevante Begriffe wie colony, empire, outlander und mechanoid; getProperNounDenylist() ist ein Set mit ueber 100 Begriffen die als Grossbuchstaben im Spiel auftreten aber uebersetzt werden muessen (z.B. Colonist, Trader, Cook, Food, Steel, Power); getTranslationMetadataPattern() gibt null zurueck da RimWorld keine Groq-Metadata-Wrapper verwendet. Nach diesen Ergaenzungen besteht RimWorldPlugin alle 173 Contract-Checks. SongsOfSyxPlugin blieb unveraendert und besteht weiterhin alle Checks.
+
+Betroffene Dateien: core/tests/plugin-boundary-contract.js und core/Translation/plugins/RimWorldPlugin.js.

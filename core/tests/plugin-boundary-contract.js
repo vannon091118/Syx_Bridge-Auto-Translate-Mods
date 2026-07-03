@@ -24,6 +24,7 @@
 const GameAdapter = require('../Translation/adapters/GameAdapter');
 const GamePlugin = require('../Translation/plugins/GamePlugin');
 const SongsOfSyxPlugin = require('../Translation/plugins/SongsOfSyxPlugin');
+const RimWorldPlugin = require('../Translation/plugins/RimWorldPlugin');
 
 let passed = 0, failed = 0;
 const failures = [];
@@ -284,6 +285,7 @@ console.log('╚═════════════════════�
 
 const iface = extractInterface();
 const result = verifyPluginContract(SongsOfSyxPlugin, 'SongsOfSyxPlugin', iface);
+const rimResult = verifyPluginContract(RimWorldPlugin, 'RimWorldPlugin', iface);
 runSyntheticAutoDetectionTest();
 runEdgeCaseTests();
 
@@ -301,7 +303,7 @@ if (failures.length > 0) {
   failures.forEach((f, i) => console.log('    ' + (i + 1) + '. ' + f));
 
   if (result.missingMethods.length > 0) {
-    console.log('\n  ═══ ACTION REQUIRED ═══');
+    console.log('\n  ═══ ACTION REQUIRED (SongsOfSyxPlugin) ═══');
     console.log('  SongsOfSyxPlugin is missing these interface methods:');
     result.missingMethods.forEach(m =>
       console.log('    - ' + m + '()')
@@ -315,6 +317,25 @@ if (failures.length > 0) {
     console.log('\n  SongsOfSyxPlugin inherits these abstract methods without');
     console.log('  overriding them (they will throw at runtime):');
     result.notOverridden.forEach(m =>
+      console.log('    - ' + m + '()')
+    );
+  }
+
+  if (rimResult.missingMethods.length > 0) {
+    console.log('\n  ═══ ACTION REQUIRED (RimWorldPlugin) ═══');
+    console.log('  RimWorldPlugin is missing these interface methods:');
+    rimResult.missingMethods.forEach(m =>
+      console.log('    - ' + m + '()')
+    );
+    console.log('\n  Add these methods to RimWorldPlugin or the plugin');
+    console.log('  will crash at runtime when the GameAdapter/GamePlugin');
+    console.log('  interface is called.');
+  }
+
+  if (rimResult.notOverridden.length > 0) {
+    console.log('\n  RimWorldPlugin inherits these abstract methods without');
+    console.log('  overriding them (they will throw at runtime):');
+    rimResult.notOverridden.forEach(m =>
       console.log('    - ' + m + '()')
     );
   }

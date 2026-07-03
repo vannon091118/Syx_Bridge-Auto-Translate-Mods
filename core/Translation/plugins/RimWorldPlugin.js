@@ -311,6 +311,40 @@ class RimWorldPlugin extends GamePlugin {
     };
   }
 
+  // ═══ RW-16: GamePlugin Concrete Overrides ════════════════════════════
+
+  getGameTerms() {
+    return ['colonist', 'raid', 'caravan', 'trader', 'mechanoid', 'tribal', 'outlander'];
+  }
+
+  getLoreTerms() {
+    return ['tribe', 'colony', 'faction', 'empire', 'outlander', 'mechanoid'];
+  }
+
+  getProperNounDenylist() {
+    return new Set([
+      'colonist', 'colonists', 'raider', 'raiders', 'trader', 'traders',
+      'mechanoid', 'mechanoids', 'tribal', 'tribals', 'outlander', 'outlanders',
+      'wanderer', 'wanderers', 'refugee', 'refugees', 'prisoner', 'prisoners',
+      'settler', 'settlers', 'builder', 'builders', 'grower', 'growers',
+      'miner', 'miners', 'researcher', 'researchers', 'crafter', 'crafters',
+      'hunter', 'hunters', 'cook', 'cooks', 'doctor', 'doctors',
+      'worker', 'workers', 'fighter', 'fighters', 'shooter', 'shooters',
+      'melee', 'ranged', 'social', 'intellectual', 'animals', 'artistic',
+      'medical', 'cooking', 'construction', 'mining', 'growing', 'crafting',
+      'shooting', 'plants', 'animals', 'medicine', 'drug', 'drugs',
+      'food', 'meal', 'meals', 'cloth', 'clothes', 'armor', 'weapon', 'weapons',
+      'wood', 'steel', 'plasteel', 'component', 'components', 'chemfuel',
+      'silver', 'gold', 'uranium', 'jade', 'marble', 'granite', 'limestone',
+      'slate', 'sandstone', 'cloth', 'leather', 'wool', 'fur',
+      'power', 'electricity', 'battery', 'batteries', 'solar', 'wind', 'geothermal'
+    ]);
+  }
+
+  getTranslationMetadataPattern() {
+    return null;
+  }
+
   // ═══ RW-14/15: Parser Format + File Classification ═══════════════════
 
   getParserFormat(filePath) {
