@@ -4,7 +4,7 @@
 // =============================================================================
  
  
-/* exported logContainer, uiPhase, uiModName, uiProgress, statScanned, statCached, statTranslated, statFailed, termReq, termRes, reqProvider, resTime, dbSamplesContainer, dotArgos, dotOllama, stages, connectors, currentConfig, providerStats, apiProviderStatus, dbSearchResults, currentRevisionsSource, currentRevisionsLang, revisionResults, liveStats, lastRunningState, statusTimeout, patchOverrideEnabled, _fps, lastFrameTime, frameCount, lastSampleRotation, displayPercent, lastTickTarget, sessionId, evtSource, _modelStatusInterval, _providerStatusInterval, _preflightWarning, _runtimeScoreData, _runEvalData, _rsMinimized, _streamViewIsLLM, RS_CATEGORY_DESCRIPTIONS, RUN_EVAL_DESCRIPTIONS, tickDomCache */
+/* exported logContainer, uiPhase, uiModName, uiProgress, statScanned, statCached, statTranslated, statFailed, termReq, termRes, reqProvider, resTime, dbSamplesContainer, dotArgos, dotOllama, stages, connectors, currentConfig, providerStats, apiProviderStatus, dbSearchResults, currentRevisionsSource, currentRevisionsLang, revisionResults, liveStats, lastRunningState, statusTimeout, patchOverrideEnabled, _fps, lastFrameTime, frameCount, lastSampleRotation, displayPercent, lastTickTarget, sessionId, evtSource, _modelStatusInterval, _providerStatusInterval, _preflightWarning, _streamViewIsLLM, tickDomCache */
 
 // DOM Elements
 var logContainer = document.getElementById('log');
@@ -98,36 +98,10 @@ var _providerStatusInterval = null;
 // Preflight / DB repair
 var _preflightWarning = null;
 
-// Runtime Score
-var _runtimeScoreData = null;
-var _runEvalData = null;
-var _rsMinimized = true;
-
 // Stream view
 var _streamViewIsLLM = false;
 
 // ── Constants ─────────────────────────────────────────────────────────
-var RS_CATEGORY_DESCRIPTIONS = {
-  'casual': 'Gelegenheitsnutzer mit 1-2 Mods. Meist Standard-Konfiguration, niedriges Volumen.',
-  'mid-range-with-keys': 'Fortgeschrittener Nutzer mit API-Keys (Groq/Gemini/OpenRouter). Mehrere Mods, aber nicht maximale Auslastung.',
-  'mid-range-no-keys': 'Fortgeschrittener Nutzer OHNE API-Keys. Verlässt sich auf Free-Tier + Argos/Google Free — niedrigere Erfolgsrate.',
-  'schwache-hw': 'Schwache Hardware (z.B. Steam Deck, 4GB RAM). Kein Ollama, keine lokalen Modelle. Argos/Google Free limitiert.',
-  'power-ollama': 'Power Workstation mit Ollama (≥16GB RAM, GPU). Höchste lokale Qualität, aber abhängig von installierten Modellen.',
-  'headless': 'Headless Linux Server / CI/CD. Kein Display, keine manuelle Intervention. Automatisierte Runs mit Fallbacks.',
-  'power-api-user': 'Power-API-User mit ≥5 API-Keys. Maximale Parallelität, aber Rate-Limits bremsen oft aus (402/429).',
-  'offline': 'Offline / Air-gapped. Strengster Fallback-Pfad: Argos + Google Free nur wenn installiert. Häufig keine Übersetzung möglich.'
-};
-
-var RUN_EVAL_DESCRIPTIONS = {
-  'cache-efficiency': 'Anteil aus Cache — wenig API-Kosten',
-  'translation-success': 'Erfolgreich übersetzt ohne Fallback',
-  'quality-depth': 'Deep Polish erreicht — hohe Qualität',
-  'native-efficiency': 'Ohne API-Request gelöst (Proper-Nouns, Glossary)',
-  'shield-health': 'Platzhalter-Restoration erfolgreich',
-  'batch-stability': 'Fehlerfreie Batches — keine Provider-Ausfälle',
-  'coverage': 'Strings gefunden vs. übersetzt',
-  'db-integrity': 'Nicht-flagged Einträge in der DB'
-};
 
 // ── Centralized API Client ────────────────────────────────────────────
 // Eliminates repetitive fetch().then(r => r.json()).catch(...) boilerplate.

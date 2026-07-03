@@ -1,5 +1,5 @@
 /**
- * RimWorldPlugin – GamePlugin stub for RimWorld mods.
+ * RimWorldPlugin – GamePlugin for RimWorld mods.
  *
  * Format: .xml files with nested XML tags
  * Escaping: XML entity escaping (&amp;, &lt;, &gt;, &quot;, &apos;)
@@ -7,14 +7,16 @@
  * Prompts: Sci-fi, survival tone
  * Headers: XML declaration
  *
- * STATUS: STUB — implements format-specific hooks only.
- * Adapter methods (getLauncherSettingsPath, scanMod, etc.) throw
- * until RimWorld integration is fully built out.
+ * Adapter-Hooks: RW-1..RW-13 implementiert (2026-07-03).
+ * Basierend auf PLAN_RIMWORLD.md + RimWorld Wiki Forschung.
  *
- * CHANGELOG-Ref: [CL:RIMWORLD-STUB]
+ * CHANGELOG-Ref: [CL:RIMWORLD-ADAPTER]
  */
 
 const GamePlugin = require('./GamePlugin');
+const fsp = require('fs').promises;
+const path = require('path');
+const os = require('os');
 
 class RimWorldPlugin extends GamePlugin {
 
@@ -144,85 +146,192 @@ class RimWorldPlugin extends GamePlugin {
     return '<?xml version="1.0" encoding="utf-8"?>\n';
   }
 
-  // ═══ GameAdapter stubs (not yet implemented) ═════════════════════════
-  // These throw until RimWorld integration is fully built out.
-  // Override each one as the RimWorld integration progresses.
+  // ═══ RW-2: parseMetadata — About.xml parsen ════════════════════════
 
   getMetadataFileName() {
-    throw new Error('RimWorldPlugin: getMetadataFileName not yet implemented');
+    return 'About.xml';
   }
 
-  parseMetadata(_content) {
-    throw new Error('RimWorldPlugin: parseMetadata not yet implemented');
+  parseMetadata(content) {
+    if (!content) return { name: 'Unknown', author: 'Unknown', packageId: '', supportedVersions: [], description: '' };
+    const getTag = (tag) => {
+      const m = content.match(new RegExp('<' + tag + '>([\\s\\S]*?)</' + tag + '>'));
+      return m ? m[1].trim() : '';
+    };
+    const versions = [];
+    const versionRegex = /<li>([^<]+)<\/li>/g;
+    const versionBlock = content.match(/<supportedVersions>([\\s\\S]*?)<\/supportedVersions>/);
+    if (versionBlock) {
+      let vm;
+      while ((vm = versionRegex.exec(versionBlock[1])) !== null) {
+        const v = vm[1].trim();
+        if (v) versions.push(v);
+      }
+    }
+    const creditMatch = content.match(/<!--\\s*SyxBridge/);
+    return {
+      name: getTag('name') || 'Unknown',
+      author: getTag('author') || 'Unknown',
+      packageId: getTag('packageId') || '',
+      supportedVersions: versions,
+      description: getTag('description') || '',
+      hasSyxBridgeCredit: !!creditMatch
+    };
   }
 
-  formatMetadata(_infoObj) {
-    throw new Error('RimWorldPlugin: formatMetadata not yet implemented');
+  // ═══ RW-3: formatMetadata — Objekt → About.xml ══════════════════════
+
+  formatMetadata(infoObj) {
+    const esc = (s) => String(s || '')
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+    const v = { name: '', author: '', packageId: '', supportedVersions: [], description: '', ...infoObj };
+    const versionsXml = (v.supportedVersions || []).map(ver => '      <li>' + esc(ver) + '</li>').join('\n');
+    let xml = '<?xml version="1.0" encoding="utf-8"?>\n<ModMetaData>\n' +
+      '  <name>' + esc(v.name) + '</name>\n' +
+      '  <author>' + esc(v.author) + '</author>\n' +
+      '  <packageId>' + esc(v.packageId) + '</packageId>\n' +
+      '  <supportedVersions>\n' + versionsXml + '\n  </supportedVersions>\n' +
+      '  <description>' + esc(v.description) + '</description>\n';
+    if (v._syxBridgeCredit) {
+      // XML-Kommentare brauchen kein Entity-Escaping — raw einfügen
+      xml += '  <!-- ' + v._syxBridgeCredit + ' -->\n';
+    }
+    xml += '</ModMetaData>\n';
+    return xml;
   }
+
+  // ═══ RW-4: getCoreModFolderName ══════════════════════════════════════
 
   getCoreModFolderName() {
-    throw new Error('RimWorldPlugin: getCoreModFolderName not yet implemented');
+    return 'SyxBridgeCore';
   }
 
-  getCoreModMetadata(_bridgeVersion) {
-    throw new Error('RimWorldPlugin: getCoreModMetadata not yet implemented');
+  // ═══ RW-5: getCoreModMetadata ════════════════════════════════════════
+
+  getCoreModMetadata(bridgeVersion) {
+    const bv = bridgeVersion || this._getBridgeVersion();
+    return this.formatMetadata({
+      name: `SyxBridge Core v${bv}`,
+      author: 'Vannon / SyxBridge',
+      packageId: 'vannon.syxbridgecore',
+      supportedVersions: ['1.5'],
+      description: `SyxBridge v${bv} AI-uebersetzte Texte fuer RimWorld Mods. MUSS aktiviert sein.`
+    });
   }
 
-  applyPatchModifications(_infoObj, _targetLanguage) {
-    throw new Error('RimWorldPlugin: applyPatchModifications not yet implemented');
+  _getBridgeVersion() {
+    try { return require('../../package.json').releaseVersion || require('../../package.json').version; } catch (_) { return '0.0.0'; }
   }
 
-  getLauncherSettingsPath() {
-    throw new Error('RimWorldPlugin: getLauncherSettingsPath not yet implemented');
+  // ═══ RW-6: applyPatchModifications ═══════════════════════════════════
+
+  applyPatchModifications(infoObj, targetLanguage) {
+    const langTag = (targetLanguage || '').toUpperCase();
+    const currentName = infoObj.name || '';
+    if (currentName && langTag && !currentName.endsWith('[' + langTag + ']')) {
+      infoObj.name = currentName + ' [' + langTag + ']';
+    }
+    // Credit NICHT in description — RimWorld rendert XML-Kommentare als sichtbaren Text.
+    // Stattdessen separate Annotation, die formatMetadata() als eigenes XML-Element ausgibt.
+    if (!infoObj._syxBridgeCredit) {
+      infoObj._syxBridgeCredit = this.formatPatchNotice(targetLanguage);
+    }
+    return infoObj;
   }
 
-  getBackupDirectoryName(_originalName) {
-    throw new Error('RimWorldPlugin: getBackupDirectoryName not yet implemented');
+  // ═══ RW-7–9: Backup/Version ═════════════════════════════════════════
+
+  getBackupDirectoryName(originalName) {
+    return `${originalName}_EN_BACKUP`;
   }
 
-  isBackupDirectory(_dirName) {
-    throw new Error('RimWorldPlugin: isBackupDirectory not yet implemented');
+  isBackupDirectory(dirName) {
+    return /_EN_BACKUP$/i.test(dirName);
   }
 
   isVersionDirectory(_dirName) {
-    throw new Error('RimWorldPlugin: isVersionDirectory not yet implemented');
+    return false;
   }
+
+  // ═══ RW-10–11: Override/Patch ════════════════════════════════════════
 
   getOverrideHeader(_versionDir) {
-    throw new Error('RimWorldPlugin: getOverrideHeader not yet implemented');
+    return '';
   }
 
-  formatPatchNotice(_targetLanguage) {
-    throw new Error('RimWorldPlugin: formatPatchNotice not yet implemented');
+  formatPatchNotice(targetLanguage) {
+    return `<!-- SyxBridge v${this._getBridgeVersion()} — ${targetLanguage} Translation — ${new Date().toISOString().substring(0, 10)} -->`;
   }
 
-  getParserFormat(filePath) {
-    if (!filePath) return 'raw';
-    const ext = String(filePath).split('.').pop().toLowerCase();
-    if (ext === 'xml') return 'xml';
-    return 'raw';
+  // ═══ RW-12: getLauncherSettingsPath ══════════════════════════════════
+
+  getLauncherSettingsPath() {
+    const home = os.homedir();
+    if (process.platform === 'win32') {
+      const localAppData = process.env.LOCALAPPDATA || path.join(home, 'AppData', 'Local');
+      return path.join(localAppData, 'Ludeon Studios', 'RimWorld by Ludeon Studios', 'Config', 'ModsConfig.xml');
+    }
+    if (process.platform === 'darwin') {
+      return path.join(home, 'Library', 'Application Support', 'RimWorld', 'Config', 'ModsConfig.xml');
+    }
+    return path.join(home, '.config', 'unity3d', 'Ludeon Studios', 'RimWorld by Ludeon Studios', 'Config', 'ModsConfig.xml');
   }
 
-  classifyFile(relativePath) {
-    const lowerPath = relativePath.toLowerCase();
-    if (lowerPath.endsWith('.xml')) return 'XML_FILE';
-    return 'UNKNOWN';
+  // ═══ RW-1: scanMod ══════════════════════════════════════════════════
+
+  async scanMod(modDir) {
+    const aboutXml = path.join(modDir, 'About', 'About.xml');
+    try { await fsp.access(aboutXml); } catch (_) { return null; }
+
+    const defsDir = path.join(modDir, 'Defs');
+    const langsDir = path.join(modDir, 'Languages');
+    let defCount = 0, langCount = 0;
+    try {
+      const entries = await fsp.readdir(defsDir, { withFileTypes: true });
+      for (const e of entries) {
+        if (e.isFile() && e.name.endsWith('.xml')) defCount++;
+        else if (e.isDirectory()) { const sub = await fsp.readdir(path.join(defsDir, e.name)); defCount += sub.filter(f => f.endsWith('.xml')).length; }
+      }
+    } catch (_) { /* Defs/ optional */ }
+    try {
+      langCount = (await fsp.readdir(langsDir, { withFileTypes: true })).filter(e => e.isDirectory()).length;
+    } catch (_) { /* Languages/ optional */ }
+
+    let meta = {};
+    try { meta = this.parseMetadata(await fsp.readFile(aboutXml, 'utf8')); } catch (_) { /* parse error */ }
+    return {
+      path: modDir,
+      name: meta.name || path.basename(modDir),
+      id: meta.packageId || path.basename(modDir),
+      versions: meta.supportedVersions.length > 0 ? meta.supportedVersions : ['1.5'],
+      hasTranslations: langCount > 0,
+      defFileCount: defCount,
+      languageCount: langCount
+    };
   }
 
-  isTranslatableFile(relativePath, fileType) {
-    return fileType === 'XML_FILE';
-  }
-
-  async scanMod(_modDir) {
-    throw new Error('RimWorldPlugin: scanMod not yet implemented');
-  }
+  // ═══ Defaults ════════════════════════════════════════════════════════
 
   getDefaultModRoot() {
-    throw new Error('RimWorldPlugin: getDefaultModRoot not yet implemented');
+    const home = os.homedir();
+    if (process.platform === 'win32') {
+      const progFiles = process.env['ProgramFiles(x86)'] || 'C:\\Program Files (x86)';
+      return path.join(progFiles, 'Steam', 'steamapps', 'common', 'RimWorld', 'Mods');
+    }
+    if (process.platform === 'darwin') {
+      return path.join(home, 'Library', 'Application Support', 'Steam', 'steamapps', 'common', 'RimWorld', 'Mods');
+    }
+    return path.join(home, '.local', 'share', 'Steam', 'steamapps', 'common', 'RimWorld', 'Mods');
   }
 
   getWorkshopContentPath() {
-    throw new Error('RimWorldPlugin: getWorkshopContentPath not yet implemented');
+    const home = os.homedir();
+    if (process.platform === 'win32') {
+      const progFiles = process.env['ProgramFiles(x86)'] || 'C:\\Program Files (x86)';
+      return path.join(progFiles, 'Steam', 'steamapps', 'workshop', 'content', '294100');
+    }
+    return path.join(home, '.local', 'share', 'Steam', 'steamapps', 'workshop', 'content', '294100');
   }
 }
 

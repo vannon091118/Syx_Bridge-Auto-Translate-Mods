@@ -13,32 +13,36 @@
            DESIGN TOKENS
         ═══════════════════════════════════════════════════════════ */
         :root {
-            /* SyxBridge Neon Design System — high contrast, alive */
-            --bg:           #08090f;
-            --surface:      #0f1018;
-            --surface-2:    #151620;
-            --surface-3:    #1c1d2a;
-            --border:       rgba(255,255,255,0.08);
-            --border-hi:    rgba(255,255,255,0.18);
-            --text:         #e8e8f4;
-            --muted:        #686888;
+            /* SyxBridge High Contrast Design System — black/white with purple/blue/green accents */
+            --bg:           #000000;
+            --surface:      #0a0a0f;
+            --surface-2:    #121218;
+            --surface-3:    #1a1a22;
+            --border:       rgba(255,255,255,0.12);
+            --border-hi:    rgba(255,255,255,0.25);
+            --text:         #ffffff;
+            --muted:        #8888a0;
             --accent:       #ff9f1a;
-            --accent-dim:   rgba(255,159,26,0.14);
-            --accent-glow:  rgba(255,159,26,0.35);
-            --accent2:      #7c6eff;
-            --accent2-dim:  rgba(124,110,255,0.12);
-            --accent2-glow: rgba(124,110,255,0.28);
-            --text-label:   #9898c0;
-            --success:      #00f5a0;
-            --success-dim:  rgba(0,245,160,0.11);
+            --accent-dim:   rgba(255,159,26,0.18);
+            --accent-glow:  rgba(255,159,26,0.45);
+            --accent2:      #9b59ff;
+            --accent2-dim:  rgba(155,89,255,0.15);
+            --accent2-glow: rgba(155,89,255,0.35);
+            --text-label:   #b0b0d0;
+            --success:      #00ffb3;
+            --success-dim:  rgba(0,255,179,0.14);
             --danger:       #ff4757;
-            --danger-dim:   rgba(255,71,87,0.12);
+            --danger-dim:   rgba(255,71,87,0.14);
             --warning:      #ffd32a;
-            --warning-dim:  rgba(255,211,42,0.12);
-            --text-hi:      #f8f8ff;
-            --surface-raised: #12131e;
-            --blue:         #7c6eff;
-            --blue-dim:     rgba(124,110,255,0.12);
+            --warning-dim:  rgba(255,211,42,0.14);
+            --text-hi:      #ffffff;
+            --surface-raised: #0d0d14;
+            --blue:         #4dabff;
+            --blue-dim:     rgba(77,171,255,0.15);
+            --purple:       #9b59ff;
+            --purple-dim:   rgba(155,89,255,0.15);
+            --green:        #00ffb3;
+            --green-dim:    rgba(0,255,179,0.14);
             /* Game lane colors */
             --game-pink:    #ff4da6;
             --game-purple:  #c471f5;
@@ -52,12 +56,12 @@
             --insight-w:    300px;
             --header-h:     56px;
             --footer-h:     36px;
-            --shadow-sm:    0 1px 3px rgba(0,0,0,0.4), 0 1px 2px rgba(0,0,0,0.3);
-            --shadow-md:    0 4px 16px rgba(0,0,0,0.5), 0 2px 4px rgba(0,0,0,0.3);
-            --shadow-lg:    0 16px 48px rgba(0,0,0,0.6), 0 4px 16px rgba(0,0,0,0.4);
+            --shadow-sm:    0 1px 3px rgba(0,0,0,0.6), 0 1px 2px rgba(0,0,0,0.5);
+            --shadow-md:    0 4px 16px rgba(0,0,0,0.7), 0 2px 4px rgba(0,0,0,0.5);
+            --shadow-lg:    0 16px 48px rgba(0,0,0,0.8), 0 4px 16px rgba(0,0,0,0.6);
             --shadow-glow:  0 0 24px var(--accent-dim);
-            --glass-bg:     rgba(15,16,24,0.88);
-            --glass-border: rgba(255,255,255,0.09);
+            --glass-bg:     rgba(10,10,15,0.92);
+            --glass-border: rgba(255,255,255,0.12);
         }
 
         /* ═══════════════════════════════════════════════════════════
@@ -65,12 +69,12 @@
         ═══════════════════════════════════════════════════════════ */
         #brand-bar {
             height: 3px;
-            background: linear-gradient(90deg, var(--accent), var(--game-purple), var(--game-cyan), var(--success), var(--accent));
+            background: linear-gradient(90deg, var(--purple), var(--blue), var(--green), var(--purple));
             background-size: 400% 100%;
             animation: brand-shift 4s ease infinite;
             flex-shrink: 0;
             z-index: 300;
-            box-shadow: 0 0 16px rgba(255,159,26,0.5);
+            box-shadow: 0 0 16px rgba(155,89,255,0.5);
         }
         @keyframes brand-shift {
             0%,100% { background-position: 0% 50%; }
@@ -166,14 +170,14 @@
         .brand-logo {
             width: 30px;
             height: 30px;
-            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            background: linear-gradient(135deg, var(--purple), var(--blue), var(--green));
             border-radius: 8px;
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 15px;
             flex-shrink: 0;
-            box-shadow: 0 2px 12px rgba(224,155,61,0.35);
+            box-shadow: 0 2px 16px rgba(155,89,255,0.4);
         }
         .brand-name {
             font-size: 0.9rem;
@@ -249,9 +253,9 @@
 
         /* Header primary SYNC CTA */
         #hdr-sync-btn {
-            background: linear-gradient(135deg, #00c97a 0%, #00a865 100%);
+            background: linear-gradient(135deg, var(--purple) 0%, var(--blue) 50%, var(--green) 100%);
             border: none;
-            color: #001a0d;
+            color: #000000;
             padding: 7px 18px;
             border-radius: 8px;
             font-size: 0.78rem;
@@ -259,10 +263,10 @@
             cursor: pointer;
             transition: all 0.18s ease;
             white-space: nowrap;
-            box-shadow: 0 2px 16px rgba(0,201,122,0.35);
+            box-shadow: 0 2px 16px rgba(155,89,255,0.4);
             letter-spacing: 0.3px;
         }
-        #hdr-sync-btn:hover { filter: brightness(1.12); transform: translateY(-1px); box-shadow: 0 6px 22px rgba(0,201,122,0.5); }
+        #hdr-sync-btn:hover { filter: brightness(1.12); transform: translateY(-1px); box-shadow: 0 6px 22px rgba(77,171,255,0.5); }
         #hdr-sync-btn:active { transform: none; }
         #hdr-sync-btn.stop-mode { background: linear-gradient(135deg, #ff4757 0%, #c0392b 100%); color: #1a0000; box-shadow: 0 2px 16px rgba(255,71,87,0.35); }
         #hdr-sync-btn.stop-mode:hover { box-shadow: 0 6px 22px rgba(255,71,87,0.5); }
@@ -924,7 +928,7 @@
         }
         .progress-fill {
             height: 100%;
-            background: linear-gradient(90deg, var(--accent), #ffbe64);
+            background: linear-gradient(90deg, var(--purple), var(--blue), var(--green));
             width: 0%;
             transition: width 0.3s ease;
         }
@@ -1166,21 +1170,7 @@
             .progress-fill::after { animation: none !important; }
         }
 
-        #runtime-score-floating {
-            position: fixed;
-            bottom: calc(var(--footer-h) + 12px);
-            right: 20px;
-            z-index: 500;
-            width: 340px;
-            background: var(--glass-bg);
-            border: 1px solid var(--glass-border);
-            border-radius: var(--radius-lg);
-            padding: 12px 14px;
-            box-shadow: var(--shadow-lg);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            transition: all 0.25s ease;
-        }
+        /* Runtime Score integrated into Insight Panel — no floating overlay */
 
         /* Neon SVG border */
         #neon-svg { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 9999; }
@@ -1654,6 +1644,7 @@
     <nav class="header-center">
         <button class="tab-pill active" id="tab-btn-dashboard" data-tab="dashboard" onclick="switchTab('dashboard')">📊 Dashboard</button>
         <button class="tab-pill" id="tab-btn-game" data-tab="game" onclick="switchTab('game')">🎮 Game</button>
+        <button class="tab-pill" id="tab-btn-mods" data-tab="mods" onclick="switchTab('mods')">📦 Mods</button>
         <button class="tab-pill" id="tab-btn-terminal" data-tab="terminal" onclick="switchTab('terminal')">🖥 Terminal</button>
         <button class="tab-pill" id="tab-btn-database" data-tab="database" onclick="switchTab('database')">🗄 Database</button>
     </nav>
@@ -1802,6 +1793,10 @@
                     <span id="preflight-status" class="status-val success">OK</span>
                 </div>
             </div>
+                <div class="status-row" style="border-top:1px solid var(--border); padding-top:6px; margin-top:2px;">
+                    <span class="status-key">Runtime Score</span>
+                    <span id="insight-runtime-score" class="status-val txt-mono" style="font-size:0.9rem;">—</span>
+                </div>
         </div>
 
         <div class="sidebar-sep"></div>
@@ -2014,6 +2009,19 @@
                     <button class="btn-secondary accent" id="game-submit-btn" onclick="submitGameScore()" style="width:auto;padding:10px 18px;">🏆 Submit Score</button>
                     <button class="btn-secondary" onclick="switchTab('dashboard')" style="width:auto;padding:10px 18px;">← Dashboard</button>
                 </div>
+            </div>
+        </div>
+
+        <!-- ════════════════════════════════════════
+             MODS TAB
+        ════════════════════════════════════════ -->
+        <div id="mods-view-container" class="tab-pane" style="flex-direction:column; padding:14px; gap:10px;">
+            <div class="db-wrap">
+                <div class="db-toolbar">
+                    <h3>Mod Loader Lite</h3>
+                    <button class="btn-primary" onclick="refreshMods()" style="width:auto;padding:8px 16px;">🔄 Refresh</button>
+                </div>
+                <div id="mods-list" style="display:flex;flex-direction:column;gap:10px;overflow-y:auto;flex:1;"></div>
             </div>
         </div>
 
@@ -2253,6 +2261,10 @@
             <option value="Swedish">Swedish</option>
         </select>
 
+        <label class="field-label">Custom Prompter (max 200 chars)</label>
+        <textarea id="cfg-custom-prompt" maxlength="200" placeholder="Add custom instructions for the LLM (e.g., 'Use formal tone', 'Keep game terminology', etc.)" style="width:100%;min-height:60px;padding:8px;border-radius:6px;background:var(--surface);border:1px solid var(--border);color:var(--text);font-family:var(--mono);font-size:0.8rem;resize:vertical;"></textarea>
+        <div class="txt-xs txt-muted" style="margin-bottom:10px;"><span id="cfg-custom-prompt-count">0</span>/200</div>
+
         <button onclick="openKeyModal()" class="btn-secondary" style="margin-bottom:10px;" data-i18n="settings.manageApiKeys">🔑 API KEYS VERWALTEN</button>
         <button onclick="saveConfig()" class="btn-primary" data-i18n="settings.applyChanges">💾 SPEICHERN & ÜBERNEHMEN</button>
     </div>
@@ -2383,34 +2395,6 @@
 </div>
 
 <!-- ═══════════════════════════════════════════════════════════
-     FLOATING RUNTIME SCORE PANEL
-═══════════════════════════════════════════════════════════ -->
-<div id="runtime-score-floating">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-        <div style="display:flex; align-items:center; gap:8px;">
-            <span style="font-size:0.62rem; text-transform:uppercase; letter-spacing:0.5px; color:var(--accent); font-weight:700;">Runtime-Score</span>
-            <span id="rs-badge" class="txt-muted txt-mono" style="font-size:0.55rem;"></span>
-        </div>
-        <div style="display:flex; gap:5px; align-items:center;">
-            <button id="rs-refresh-btn" onclick="fetchRuntimeScore()" class="micro-btn">↻</button>
-            <button id="rs-minimize-btn" onclick="toggleRuntimeScoreMin()" class="micro-btn">_</button>
-        </div>
-    </div>
-    <div id="rs-container" class="txt-mono" style="font-size:0.72rem;">
-        <div id="rs-loading" class="txt-muted" style="padding:4px 0; text-align:center;">Daten werden analysiert...</div>
-        <div id="rs-content" style="display:none;"></div>
-        <div id="rs-empty" style="display:none; color:var(--muted); padding:4px 0; text-align:center; font-size:0.62rem;">Keine historischen Daten gefunden.</div>
-        <div id="re-section" style="display:none; margin-top:6px; border-top:1px solid rgba(61,214,140,0.2); padding-top:6px;">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-                <span style="font-size:0.58rem; color:var(--success); text-transform:uppercase; letter-spacing:0.5px; font-weight:700;">⚡ Letzter Run</span>
-                <span id="re-timestamp" style="font-size:0.55rem; color:var(--muted);"></span>
-            </div>
-            <div id="re-content"></div>
-        </div>
-    </div>
-</div>
-
-<!-- ═══════════════════════════════════════════════════════════
      ONBOARDING MODAL
 ═══════════════════════════════════════════════════════════ -->
 <div id="onboarding-modal" class="modal-overlay" style="display:none;">
@@ -2447,6 +2431,156 @@
      INLINE SCRIPTS
 ═══════════════════════════════════════════════════════════ -->
 <script>
+    // Mod Loader Lite functions
+    let modsList = [];
+
+    function refreshMods() {
+        if (typeof gui !== 'undefined') {
+            gui.send('get-mods', (mods) => {
+                modsList = mods;
+                renderMods();
+            });
+        }
+    }
+
+    function renderMods() {
+        const container = document.getElementById('mods-list');
+        if (!container) return;
+
+        container.innerHTML = '';
+        if (modsList.length === 0) {
+            container.innerHTML = '<div style="color: var(--muted); padding: 20px; text-align: center;">No mods found - Run a sync first!</div>';
+            return;
+        }
+
+        modsList.forEach((mod, index) => {
+            const div = document.createElement('div');
+            div.className = 'settings-panel';
+            div.style.display = 'flex';
+            div.style.flexDirection = 'column';
+            div.style.gap = '10px';
+
+            const modHeader = document.createElement('div');
+            modHeader.style.display = 'flex';
+            modHeader.style.justifyContent = 'space-between';
+            modHeader.style.alignItems = 'center';
+
+            const modName = document.createElement('span');
+            modName.style.fontWeight = '700';
+            modName.style.color = 'var(--text)';
+            modName.textContent = mod.display_name || mod.mod_id || mod.folder_name;
+
+            const enabledToggle = document.createElement('label');
+            enabledToggle.className = 'toggle-switch';
+
+            const toggleInput = document.createElement('input');
+            toggleInput.type = 'checkbox';
+            toggleInput.checked = mod.enabled !== 0;
+            toggleInput.onchange = () => updateModEnabled(mod.mod_id, toggleInput.checked);
+
+            const toggleSlider = document.createElement('span');
+            toggleSlider.className = 'toggle-slider';
+
+            enabledToggle.appendChild(toggleInput);
+            enabledToggle.appendChild(toggleSlider);
+
+            modHeader.appendChild(modName);
+            modHeader.appendChild(enabledToggle);
+
+            const modDetails = document.createElement('div');
+            modDetails.style.display = 'flex';
+            modDetails.style.gap = '20px';
+            modDetails.style.alignItems = 'center';
+            modDetails.style.flexWrap = 'wrap';
+
+            const loadOrderDiv = document.createElement('div');
+            loadOrderDiv.style.display = 'flex';
+            loadOrderDiv.style.alignItems = 'center';
+            loadOrderDiv.style.gap = '8px';
+
+            const loadOrderLabel = document.createElement('span');
+            loadOrderLabel.className = 'txt-xs';
+            loadOrderLabel.style.color = 'var(--muted)';
+            loadOrderLabel.textContent = 'Load Order:';
+
+            const loadOrderInput = document.createElement('input');
+            loadOrderInput.type = 'number';
+            loadOrderInput.value = mod.load_order || index;
+            loadOrderInput.style.width = '80px';
+            loadOrderInput.style.padding = '6px';
+            loadOrderInput.onchange = () => updateModLoadOrder(mod.mod_id, parseInt(loadOrderInput.value));
+
+            loadOrderDiv.appendChild(loadOrderLabel);
+            loadOrderDiv.appendChild(loadOrderInput);
+
+            const modIdDiv = document.createElement('div');
+            modIdDiv.className = 'txt-xs';
+            modIdDiv.style.color = 'var(--muted)';
+            modIdDiv.textContent = `ID: ${mod.mod_id}`;
+
+            modDetails.appendChild(loadOrderDiv);
+            modDetails.appendChild(modIdDiv);
+
+            div.appendChild(modHeader);
+            div.appendChild(modDetails);
+
+            container.appendChild(div);
+        });
+    }
+
+    function updateModEnabled(modId, enabled) {
+        if (typeof gui !== 'undefined') {
+            gui.send('update-mod-enabled', { modId, enabled }, () => {
+                refreshMods();
+            });
+        }
+    }
+
+    function updateModLoadOrder(modId, loadOrder) {
+        if (typeof gui !== 'undefined') {
+            gui.send('update-mod-loadorder', { modId, loadOrder }, () => {
+                refreshMods();
+            });
+        }
+    }
+
+    // Minigame helper functions
+    function startGamePractice() {
+        if (typeof MiniGame !== 'undefined') {
+            MiniGame.startPractice();
+        }
+    }
+    function toggleGameSound() {
+        if (typeof MiniGame !== 'undefined') {
+            var newState = !MiniGame.isSoundEnabled();
+            MiniGame.setSoundEnabled(newState);
+            var btn = document.getElementById('game-sound-btn');
+            if (btn) {
+                btn.textContent = newState ? '\uD83D\uDD0A;' : '\uD83D\uDD07;';
+            }
+        }
+    }
+    function toggleGameOptOut() {
+        if (typeof MiniGame !== 'undefined') {
+            var isDisabled = MiniGame.isDisabled();
+            MiniGame.setDisabled(!isDisabled);
+            var btn = document.getElementById('game-optout-btn');
+            var optInd = document.getElementById('game-optout-indicator');
+            if (btn) btn.textContent = (!isDisabled ? '\uD83C\uDFAE Minigame: OFF' : '\uD83C\uDFAE Minigame: ON');
+            if (optInd) optInd.textContent = !isDisabled ? 'Game deaktiviert (Opt-Out)' : '';
+        }
+    }
+    function submitGameScore() {
+        if (typeof Leaderboard !== 'undefined') {
+            Leaderboard.renderSubmitDialog();
+        }
+    }
+    function playPreviewJingle() {
+        if (typeof AudioEngine !== 'undefined') {
+            AudioEngine.playPreviewJingle();
+        }
+    }
+
     // Tab switching — also highlight sidebar tab pills
     var _gameInited = false;
     function switchTab(tabId) {
@@ -2501,6 +2635,11 @@
                 localStorage.setItem('syxbridge-active-tab', tabId);
             }
         } catch (e) {}
+
+        // Refresh mods when switching to mods tab
+        if (tabId === 'mods') {
+            refreshMods();
+        }
     }
 
     document.addEventListener('DOMContentLoaded', function() {
@@ -2510,6 +2649,15 @@
             switchTab(saved);
         } catch (e) {
             switchTab('dashboard');
+        }
+
+        // Custom prompt character counter
+        var customPromptEl = document.getElementById('cfg-custom-prompt');
+        var charCountEl = document.getElementById('cfg-custom-prompt-count');
+        if (customPromptEl && charCountEl) {
+            customPromptEl.addEventListener('input', function() {
+                charCountEl.textContent = this.value.length;
+            });
         }
     });
 </script>

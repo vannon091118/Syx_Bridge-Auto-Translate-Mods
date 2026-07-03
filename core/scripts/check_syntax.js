@@ -74,7 +74,7 @@ function checkGuiDomContract(coreDir) {
   const requiredIds = [
     'btn-sync', 'bridge-status-badge', 'provider-stats-container',
     'stage-scan', 'stage-trans', 'stage-polish', 'stage-export',
-    'conn-1', 'conn-2', 'conn-3', 'runtime-score-floating',
+    'conn-1', 'conn-2', 'conn-3', 'insight-runtime-score',
     'db-repair-btn', 'mode-warning', 'ui-phase', 'ui-sub-phase'
   ];
 

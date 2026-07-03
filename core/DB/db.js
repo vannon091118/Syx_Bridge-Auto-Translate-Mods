@@ -231,8 +231,14 @@ async function init() {
         version TEXT,
         game_major INTEGER,
         source_path TEXT,
-        last_seen TEXT DEFAULT CURRENT_TIMESTAMP
+        last_seen TEXT DEFAULT CURRENT_TIMESTAMP,
+        enabled INTEGER NOT NULL DEFAULT 1,
+        load_order INTEGER NOT NULL DEFAULT 0
     )`);
+
+  // Migration: add new columns to mods table
+  await addColumnIfMissing('mods', 'enabled', 'INTEGER NOT NULL DEFAULT 1');
+  await addColumnIfMissing('mods', 'load_order', 'INTEGER NOT NULL DEFAULT 0');
 
   // 2. Files
   await run(`CREATE TABLE IF NOT EXISTS files (

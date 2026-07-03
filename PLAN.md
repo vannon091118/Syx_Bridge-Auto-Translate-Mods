@@ -1,6 +1,6 @@
 # 📋 SyxBridge — Master-Plan (v0.25.0-alpha)
 
-> **Stand:** 2026-07-02 | **MAX-EFFORT-Priorisierung**
+> **Stand:** 2026-07-03 | **MAX-EFFORT-Priorisierung**
 > **Roadmap:** [ROADMAP.md](ROADMAP.md) — Zentrale Versionierungs-Übersicht (SSOT)
 > **Smoke-Test-Suite:** `node core/scripts/check_syntax.js` + `npm run test`
 
@@ -20,6 +20,54 @@
 | 5 | P8-7: DB-Stats im GUI | DB-HÄRTUNG | 2h | 🟢 Monitoring | P2 | ✅ |
 | 6 | P8-8: FK processed_files | DB-HÄRTUNG | 0.5h | 🟢 Konsistenz | P2 | ✅ |
 | 7 | **RW-1..RW-19: RimWorld** | RIMWORLD | ~16h | 🟢 Multi-Game | P3 | 🟡 |
+| 8 | P-001: Puter "Free Premium" Provider | SOS-POLISH | 2h | 🟡 Fallback-Qualität | P2 | ✅ |
+| 9 | B-001: Quality Benchmark Script | SOS-POLISH | 1h | 🟢 Monitoring | P2 | ✅ |
+| 10 | **GUI-001: GUI Verbesserungen** | GUI-POLISH | 4h | 🟡 UX/Visuell | P1 | 🟡 |
+| 11 | **GUI-002: Minigame Flow Fix** | GUI-POLISH | 2h | 🟡 UX | P1 | 🟡 |
+| 12 | **GUI-003: Mod Loader Lite** | GUI-POLISH | 4h | 🟢 Funktionalität | P1 | 🟡 |
+| 13 | **GUI-004: Custom Prompter** | GUI-POLISH | 3h | 🟡 UX | P1 | 🟡 |
+| 14 | **PROMPT-001: LLM Prompt Optimierung** | PROMPT-ENGINEERING | 3h | 🟢 Qualität | P1 | 🟡 |
+| 15 | OPT-3: 429-Cascade-Detection | PERFORMANCE | 1h | 🟡 Stabilität | P2 | ✅ |
+| 16 | OPT-4: Runtime-Log-Level | PERFORMANCE | 1h | 🟢 Debugging | P2 | ✅ |
+| 17 | OPT-5: GateCounter-Trends | PERFORMANCE | 2h | 🟢 Qualität | P2 | ✅ |
+| 18 | **OPT-1: Async-DB-Worker** | PERFORMANCE | 8h | 🔴 Schwache HW | P1 | 🔵 Q3/Q4 — Analyse abgeschlossen (Blocker: getMetricsSnapshot() sync in Hot-Path, db()-Accessor raw better-sqlite3. Empfehlung: Hybrider Ansatz — Worker nur für init()+Writes, Reads auf Main-Thread belassen.) |
+| ~~19~~ | ~~OPT-2: Argos-Warm-Server~~ | ~~PERFORMANCE~~ | ~~4h~~ | ~~🟡~~ | ~~P2~~ | ✅ Bereits erledigt als PERF-3 |
+| 20 | **Ollama Cloud Toggle (Rest)** | SOS-POLISH | ~2h | 🟡 | P1 | 🟡 SOFORT |
+
+---
+
+## 🎯 STRATEGISCHE PRIORISIERUNG (48h Roadmap)
+
+> **Stand:** 2026-07-03 | **Total:** ~48h
+> **Prinzip:** Höchster Impact bei kontrollierbarem Risiko. Quick-Wins zuerst, Risiko-Items nach Stabilisierung.
+
+| Kategorie | Aufwand | Impact | Risiko | Empfehlung |
+|-----------|---------|--------|--------|------------|
+| Ollama Cloud Toggle (Rest) | ~2h | 🟡 | 🟢 | **SOFORT** |
+| Bug-Fixes (P2) | ~6h | 🔴 | 🟡 | **Nächster Sprint** |
+| Bug-Fixes (P3) | ~4h | 🟢 | 🟢 | Inkrementell |
+| RimWorld Phase 1 | ~8h | 🔴 | 🔴 | Nach Bug-Fixes |
+| RimWorld Phase 2+3 | ~8h | 🔴 | 🟡 | Nach Phase 1 |
+| Doku-Bereinigung | ~3h | 🟡 | 🟢 | Parallel |
+| GUI-Hardcode | ~1h | 🟡 | 🟢 | Parallel |
+| Optimierungen (OPT-1–5) | ~16h | 🟡 | 🟡 | **Q3/Q4** |
+| **TOTAL** | **~48h** | | | |
+
+---
+
+## 🔍 FALSIFIZIERUNGS-KRITERIEN
+
+> Jede Optimierung muss diese Fragen beantworten, bevor sie implementiert wird:
+
+| # | Kriterium | Beschreibung |
+|---|-----------|--------------|
+| 1 | **Messbar** | Kann ich den Effekt in Zahlen zeigen? (z.B. Response-Zeit, Error-Rate) |
+| 2 | **Reproduzierbar** | Tritt der Effekt bei 3 aufeinanderfolgenden Runs auf? |
+| 3 | **Isoliert** | Ist der Effekt auf MEINE Änderung zurückzuführen (nicht Konfounding)? |
+| 4 | **Reversibel** | Kann ich die Änderung rückgängig machen und den alten Zustand reproduzieren? |
+| 5 | **Negativ getestet** | Gibt es einen Fall wo die Änderung SCHLECHTER ist? |
+
+> **Anwendung:** Vor jedem OPT-Task: Falsifikations-Kriterien dokumentieren. Ohne Nachweis → OPT wird deprioritisiert.
 
 ---
 
@@ -81,15 +129,83 @@ Bidirektionaler Sync zwischen Source und Release-Bundle. Forward/Reverse/Auto mi
 Standalone Batch-Test (`core/scripts/quality_benchmark.js`): 12 Testfälle × 6 Provider. Scoring: Placeholder-Erhaltung, deutsche Spracherkennung, Längenratio, Erwartungs-Ähnlichkeit. Ergebnis: puter-claude 95, puter-deepseek 95, groq 85.
 - **Betroffen:** `core/scripts/quality_benchmark.js` (NEU)
 
+#### [ ] Ollama Cloud Toggle (Rest) ⏱️ ~2h 🟡
+- **Problem:** Ollama-Status im GUI zeigt nur Installations-Check. Fehlende Möglichkeit, Ollama remote/cloud vs. local zu togglen.
+- **Fix:** Rest-Arbeiten aus dem Ollama-Cloud-Feature. Status-Persistenz, Toggle-UI, Config-Integration.
+- **Betroffen:** TBD (nach File-Picker-Analyse)
+- **Empfehlung:** SOFORT — 2h, 🟢 Risiko, direkter UX-Gewinn.
+
+---
+
+## 🎨 PHASE 2.5 — GUI-POLISH & PROMPT-ENGINEERING (v0.25 Prio 1) ⏱️ ~16h
+
+> **Ziel:** Verbesserte UX, Visuals, Mod-Management und Prompt-Qualität
+
+### 📊 Deepdive Analyse-Report
+
+**Stand:** 2026-07-03  
+**Analysiert:** GUI-Struktur, Minigame, Prompts, Mod-Management  
+**Ergebnisse:**
+1. GUI ist ~60% fertig - hat gute Grundstruktur, braucht visuelle Polierung
+2. Minigame hat Flow-Probleme - Start/End-Screens unvollständig integriert
+3. Kein Mod-Selection/Load-Order Management vorhanden
+4. LLM-Prompts sind lang und könnten präziser sein
+5. Kein Custom-Prompter für tonale Anpassungen
+
+---
+
+### P1 — Kritisch
+
+#### [ ] GUI-001: GUI Visual Improvements ⏱️ 4h 🟡
+- **Problem:** GUI braucht mehr Schwarz-Weiß-Kontrast und Lila/Blau/Grün-Fading
+- **Fix:**
+  - Aktualisiere Design-Tokens für besseren Kontrast
+  - Füge Lila/Blau/Grün-Gradienten zu Highlights und Buttons hinzu
+  - Verbessere Visibilität von interaktiven Menüs
+- **Betroffen:** `core/GUI/public/index.html` (CSS)
+
+#### [ ] GUI-002: Minigame Flow Fix ⏱️ 2h 🟡
+- **Problem:** Minigame braucht korrekten Flow von Start → Spiel → Ende
+- **Fix:**
+  - Verbessere Start/End-Screen-Integration
+  - Stelle sicher, dass alle Interaktionen funktionieren
+  - Füge Score-Anzeige und Fortschritt hinzu
+- **Betroffen:** `core/GUI/GAME/minigame.js`, `core/GUI/public/index.html`
+
+#### [ ] GUI-003: Mod Loader Lite ⏱️ 4h 🟢
+- **Problem:** Keine Möglichkeit, Mods direkt im GUI auszuwählen und Load-Order zu setzen
+- **Fix:**
+  - Mod-Selection-UI im Dashboard oder Sidebar
+  - Drag&Drop Load-Order Management
+  - Speichere Load-Order in Config
+- **Betroffen:** `core/GUI/public/modules/`, `core/GUI/server-routes.js`, `core/GUI/gui-handlers.js`
+
+#### [ ] GUI-004: Custom Prompter (max 200 Chars) ⏱️ 3h 🟡
+- **Problem:** Kein einfacher Prompter für tonale Anpassungen, stattdellen LLM-Input/Output
+- **Fix:**
+  - Ersetze LLM-Input/Output mit einfachem Prompter
+  - Max 200 Zeichen für Custom-Tonalität
+  - Speichere Custom-Prompts in Config
+- **Betroffen:** `core/GUI/public/modules/`, `core/GUI/server-routes.js`, `core/Translation/text-prompts.js`
+
+#### [ ] PROMPT-001: LLM Prompt Optimization ⏱️ 3h 🟢
+- **Problem:** Prompts sind zu lang, nicht streng genug
+- **Fix:**
+  - Kürze alle Prompts auf das Wesentliche
+  - Füge strenge Regeln hinzu: KEINE EMPFEHLUNGEN, KEINE MEHRFACHWAHL, NUR 1 ÜBERSETZUNG
+  - Teste Prompt-Qualität
+- **Betroffen:** `core/Translation/text-prompts.js`
+
 ---
 
 ## 🟢 PHASE 3 — RIMWORLD (v0.27–v0.30a) ⏱️ ~16h
 
 > **Detailplan:** `core/archive/docs/plans/PLAN_RIMWORLD.md`
-> **Status:** 0/19 Tasks — Format-Hooks komplett (11/11), Adapter-Hooks STUB (13/13)
+> **Status:** 13/19 Tasks — Format-Hooks komplett (11/11), Adapter-Hooks IMPLEMENTIERT (13/13) ✅
 
-### Phase 3.1: Adapter-Hooks ⏱️ ~8h
-RW-1..RW-13 — scanMod, parseMetadata, applyPatchModifications, Launcher-Settings, Backup-System
+### Phase 3.1: Adapter-Hooks ⏱️ ~8h ✅ 2026-07-03
+RW-1..RW-13 — scanMod, parseMetadata, formatMetadata, applyPatchModifications, Launcher-Settings, Backup-System.
+Alle 13 Stubs durch Real-Implementationen ersetzt in `RimWorldPlugin.js`.
 
 ### Phase 3.2: Scanner/Parser ⏱️ ~4h
 RW-14..RW-16 — XML-Parser, Mod-Scanner, XML-Exporter
@@ -143,6 +259,14 @@ RW-17..RW-19 — Plugin-Boundary, E2E-Test, Dokumentation
 | CI-1 | GitHub Actions Workflow (ci.yml: lint + test on push/PR) | 2026-07-02 |
 | CI-5 | Git-Tracking Aufräumen (.gitignore audit + cleanup) | 2026-07-02 |
 | GUI-VISUAL-POLISH | GUI Visual Polish (Highlights, Status-Persistenz, Kontrast) | 2026-07-02 |
+| OPT-3 | 429-Cascade-Detection (router.js Circuit-Breaker) | 2026-07-03 |
+| OPT-4 | Runtime-Log-Level via Config (logger.js dynamische Filterung) | 2026-07-03 |
+| OPT-5 | GateCounter-Trends + Auto-Eskalation (gate-counter.js Trend-Berechnung) | 2026-07-03 |
+| RW-ADAPTER | RimWorld Adapter-Hooks 13/13 implementiert (RimWorldPlugin.js) | 2026-07-03 |
+| CI-SPLIT | ci.yml in 4 separate Steps aufgeteilt (static/unit/smoke/e2e) | 2026-07-03 |
+| DOM-FIX | check_syntax.js DOM-Contract: runtime-score-floating → insight-runtime-score | 2026-07-03 |
+| STORY-FIX | story_generator.js: LLM-Stub → generateNarrativeStory (14 Narratoren) | 2026-07-03 |
+| PLOTCHAIN-FREEZE | freeze_plotchain.js: Auto-Archivierung bei >25 Nodes | 2026-07-03 |
 
 ---
 
@@ -151,9 +275,11 @@ RW-17..RW-19 — Plugin-Boundary, E2E-Test, Dokumentation
 | Phase | Tasks | Erledigt | Offen | Status |
 |-------|-------|----------|-------|--------|
 | DB-HÄRTUNG (P0–P2) | 8 | 8 | 0 | 🟢 v0.25 |
-| SOS-POLISH | 1 | 1 | 0 | 🟢 v0.25 |
-| RIMWORLD | 19 | 0 | 19 | 🟢 v0.27–v0.30a |
-| **TOTAL** | **28** | **9** | **19** | **~30%** |
+| SOS-POLISH | 4 | 3 | 1 | 🟡 Ollama Toggle offen |
+| PERFORMANCE (OPT-1–5) | 5 | 4 | 1 | 🔵 OPT-1 → Q3/Q4 |
+| RIMWORLD | 19 | 13 | 6 | 🟡 Adapter fertig, Phase 2+3 offen |
+| GUI-POLISH | 5 | 0 | 5 | 🟡 |
+| **TOTAL** | **41** | **28** | **13** | **~68%** |
 
 ---
 
@@ -254,10 +380,12 @@ RW-17..RW-19 — Plugin-Boundary, E2E-Test, Dokumentation
 | Phase | Tasks | Erledigt | Offen | Status |
 |-------|-------|----------|-------|--------|
 | DB-HÄRTUNG (P0–P2) | 8 | 8 | 0 | 🟢 v0.25 |
-| SOS-POLISH | 1 | 1 | 0 | 🟢 v0.25 |
-| RIMWORLD | 19 | 0 | 19 | 🟢 v0.27–v0.30a |
-| CODE-QUALITÄT (CI-1–CI-7) | 7 | 6 | 1 | 🔵 Backlog |
-| **TOTAL** | **35** | **13** | **22** | **~37%** |
+| SOS-POLISH | 4 | 3 | 1 | 🟡 Ollama Toggle offen |
+| RIMWORLD | 19 | 13 | 6 | 🟡 Adapter fertig, Phase 2+3 offen |
+| GUI-POLISH | 5 | 0 | 5 | 🟡 |
+| PERFORMANCE (OPT-1–5) | 5 | 4 | 1 | 🔵 OPT-1 → Q3/Q4 |
+| CODE-QUALITÄT (CI-1–CI-7) | 7 | 2 | 5 | 🔵 Backlog |
+| **TOTAL** | **48** | **30** | **18** | **~63%** |
 
 ---
 

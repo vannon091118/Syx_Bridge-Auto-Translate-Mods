@@ -119,47 +119,86 @@ Erzeuge NUR den narrativen Commit-Text (keine Metadaten, keine Token)!
 
 async function generateStory(options) {
   const context = await collectStoryContext(options);
-  const prompt = buildStoryPrompt(context);
-  
-  console.log('📜 Generiere narrative Commit-Geschichte...');
-  console.log('   (Prompt-Vorschau):\n', prompt.substring(0, 500), '...');
 
-  // TODO: Wir müssen hier den LLM-Client einbinden!
-  // Zuerst geben wir einen Fallback-Text zurück, falls wir noch kein LLM haben
-  return generateFallbackStory(context);
+  console.log('📜 Generiere narrative Commit-Geschichte...');
+
+  return generateNarrativeStory(context);
 }
 
-function generateFallbackStory(context) {
+// ── Deterministic index from string hash (no RNG dependency) ──────────
+function _deterministicIndex(str, len) {
+  if (len <= 0) return 0;
+  let h = 5381;
+  for (let i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) >>> 0;
+  return h % len;
+}
+
+// ── File sentence: describe staged files in natural prose ─────────────
+function _fileSentence(files) {
+  if (!files || files.length === 0) return '';
+  const names = files.map(f => f.split(/[\\/]/).pop());
+  if (names.length === 1) return `Die zentrale Änderung betraf ${names[0]}. `;
+  if (names.length <= 4) {
+    const allButLast = names.slice(0, -1).join(', ');
+    return `Im Fokus standen ${allButLast} und ${names.at(-1)}. `;
+  }
+  return `Über ${names.length} Dateien wurden in diesem Commit berührt — von ${names[0]} bis ${names.at(-1)}. `;
+}
+
+// ── Narrator-specific story closings ──────────────────────────────────
+const NARRATOR_CLOSINGS = {
+  Buffy:   (ctx) => `Die Strategie ist klar: ${ctx.impulse.substring(0, 50)}. Nächster Schritt.`,
+  Basher:  (_ctx) => 'Funktioniert. Getestet. Weiter geht\'s.',
+  Vannon:  (ctx) => `${ctx.impulse.substring(0, 40)}. Das war der Plan. Oder auch nicht.`,
+  Thinker: (ctx) => `Die Analyse zeigt: ${ctx.mood}. Konsequenzen werden sich zeigen.`,
+  Devin:   (ctx) => `Architektur steht. ${ctx.stagedFiles.length} Dateien. Sauber.`,
+  Ghost:   (ctx) => `Die Chronik verzeichnet: ${ctx.impulse.substring(0, 50)}. Datum: ${new Date().toISOString().substring(0, 10)}.`,
+  Glitch:  (ctx) => `Verbindung? ${ctx.prevNarrator?.name || 'Niemand'} → ${ctx.selectedNarrator?.name}. Zufall? Ich denke nicht.`,
+  Squizzle: (ctx) => `Aktenzeichen abgeschlossen. Beweise gesichert. Fall: ${ctx.mood}.`,
+  Echo:    (ctx) => `${ctx.prevNarrator?.name || 'Der Letzte'} wusste das schon. Alles hängt zusammen.`,
+  Spark:   (ctx) => `Neue Erkenntnis: ${ctx.impulse.substring(0, 50)}. Spannend!`,
+  Argos:   (ctx) => `Lokal gelöst. ${ctx.stagedFiles.length} Dateien. Kein externer Aufwand nötig.`,
+  Null:    (ctx) => `Erledigt. ${ctx.mood}.`,
+  Flux:    (ctx) => `Also — ${ctx.impulse.substring(0, 40)}. Und weiter.`,
+  Sage:    (ctx) => `Die Lektion: ${ctx.impulse.substring(0, 50)}. Gemerkt.`
+};
+
+// ── Main narrative generator (no external LLM needed) ────────────────
+function generateNarrativeStory(context) {
   let story = '';
-  
-  const narratorName = context.selectedNarrator?.name || 'Unbekannter Erzähler';
-  
-  if (context.prevNarrator?.name) {
-    story += `Wo ${context.prevNarrator.name} aufgehört hat, fange ich an. `;
+  const narratorName = context.selectedNarrator?.name || 'Unbekannt';
+  const prevName = context.prevNarrator?.name;
+
+  // 1. Cross-narrator transition
+  if (prevName) {
+    const transitions = [
+      `Wo ${prevName} den Stift niedergelegt hat, setze ich an. `,
+      `${prevName} hat den Grundstein gelegt — jetzt bauen wir weiter. `,
+      `Die Spur, die ${prevName} hinterlassen hat, führt direkt hierher. `,
+      `Nach ${prevName}s Arbeit liegt der nächste Schritt auf der Hand. `
+    ];
+    story += transitions[_deterministicIndex(narratorName + (context.impulse || ''), transitions.length)];
   }
-  
-  story += `Der User hat den Impuls gegeben: "${context.impulse}". `;
-  story += 'Deshalb haben wir mehrere Änderungen vorgenommen. ';
-  
-  if (context.stagedFiles.length > 0) {
-    if (context.stagedFiles.length === 1) {
-      story += `Wir haben die Datei ${context.stagedFiles[0]} angefasst. `;
-    } else if (context.stagedFiles.length <= 5) {
-      story += 'Wir haben mehrere Dateien bearbeitet: ';
-      story += context.stagedFiles.slice(0, -1).join(', ') + ' und ' + context.stagedFiles.at(-1);
-      story += '. ';
-    } else {
-      story += 'Wir haben mehrere Dateien bearbeitet. ';
-    }
-  }
-  
+
+  // 2. Impulse-driven opening
+  story += `Der Impuls: "${context.impulse}". `;
+
+  // 3. File descriptions
+  story += _fileSentence(context.stagedFiles);
+
+  // 4. Custom body (from .body_text.txt)
   if (context.customBody) {
-    story += context.customBody + ' ';
+    story += context.customBody.replace(/\n+/g, ' ').trim() + ' ';
   }
-  
-  story += 'Dies ist der nächste logische Schritt in der Geschichte von SyxBridge. ';
-  story += `Erzählt von ${narratorName}, in der Laune ${context.mood}.`;
-  
+
+  // 5. Narrator-specific closing
+  const closingFn = NARRATOR_CLOSINGS[narratorName];
+  if (closingFn) {
+    story += closingFn(context);
+  } else {
+    story += `${narratorName} dokumentiert: ${context.mood}.`;
+  }
+
   return story;
 }
 

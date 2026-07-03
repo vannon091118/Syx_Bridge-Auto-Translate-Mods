@@ -19,7 +19,7 @@ function createPolishArbiter(deps = {}) {
     restoreAndValidateTranslation,
     isLikelyTargetLanguageText,
     getGrammarContext,
-    _config
+    config
   } = deps;
 
   // ── Scorer: evaluate a single polish candidate ────────────────────────────
@@ -197,7 +197,7 @@ function createPolishArbiter(deps = {}) {
     // 4. Build shared proofread prompt
     let proofread;
     try {
-      proofread = buildProofreadPrompt(entries, targetLang, getGrammarContext(), strictTerms);
+      proofread = buildProofreadPrompt(entries, targetLang, getGrammarContext(), strictTerms, config.CUSTOM_PROMPT || '');
     } catch (e) {
       console.warn(`[AB-POLISH] Fehler beim Erstellen des Proofread-Prompts: ${e.message}. Fallback auf Single-Provider.`);
       return null;

@@ -153,7 +153,7 @@ function createTranslationRuntime(options) {
     if (strictTerms.length > 0) {
       console.log(`[GUARD] Injeziere ${strictTerms.length} geschuetzte Begriffe in den Prompt.`);
     }
-    const batch = buildBatchPrompt(items, config.TARGET_LANG, getGrammarContext(), strictTerms);
+    const batch = buildBatchPrompt(items, config.TARGET_LANG, getGrammarContext(), strictTerms, config.CUSTOM_PROMPT || '');
     return { prompt: batch.prompt, shieldMaps: batch.shieldMaps };
   }
 
@@ -488,7 +488,7 @@ function createTranslationRuntime(options) {
       console.log(`[GUARD] Injeziere ${strictTerms.length} geschuetzte Begriffe in den ${stage}-Prompt.`);
     }
 
-    const proofreadBatch = buildProofreadPrompt(entries, config.TARGET_LANG, getGrammarContext(), strictTerms);
+    const proofreadBatch = buildProofreadPrompt(entries, config.TARGET_LANG, getGrammarContext(), strictTerms, config.CUSTOM_PROMPT || '');
     const prompt = proofreadBatch.prompt;
 
     try {

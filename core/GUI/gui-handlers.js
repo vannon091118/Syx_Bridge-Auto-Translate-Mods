@@ -373,6 +373,45 @@ function registerGuiHandlers(ctx) {
     }
   });
 
+  // ── Mod Management ─────────────────────────────────────────────
+  global.guiServer.on('get-mods', async (callback) => {
+    try {
+      const { createModTrackerDb } = require('../DB/mod-tracker-db');
+      const modTrackerDb = createModTrackerDb(dbManager);
+      const mods = await modTrackerDb.getAllMods();
+      callback(mods);
+    } catch (e) {
+      console.error(`[MODS] Fehler bei get-mods: ${e.message}`);
+      callback([]);
+    }
+  });
+
+  global.guiServer.on('update-mod-enabled', async (data, callback) => {
+    try {
+      const { modId, enabled } = data;
+      const { createModTrackerDb } = require('../DB/mod-tracker-db');
+      const modTrackerDb = createModTrackerDb(dbManager);
+      await modTrackerDb.updateModEnabled(modId, enabled);
+      callback({ success: true });
+    } catch (e) {
+      console.error(`[MODS] Fehler bei update-mod-enabled: ${e.message}`);
+      callback({ success: false, error: e.message });
+    }
+  });
+
+  global.guiServer.on('update-mod-loadorder', async (data, callback) => {
+    try {
+      const { modId, loadOrder } = data;
+      const { createModTrackerDb } = require('../DB/mod-tracker-db');
+      const modTrackerDb = createModTrackerDb(dbManager);
+      await modTrackerDb.updateModLoadOrder(modId, loadOrder);
+      callback({ success: true });
+    } catch (e) {
+      console.error(`[MODS] Fehler bei update-mod-loadorder: ${e.message}`);
+      callback({ success: false, error: e.message });
+    }
+  });
+
   // ── PREFLIGHT DB Warning & Repair (GUI blinking button) ──────────
   global.guiServer.on('get-preflight-status', (callback) => {
     // Returns the cached preflight warning from the last sync run.

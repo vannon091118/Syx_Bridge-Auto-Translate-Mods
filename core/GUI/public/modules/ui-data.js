@@ -3,7 +3,7 @@
 // Depends on: state.js, ui-core.js, ui-settings.js
 // =============================================================================
  
-/* global dbSearchResults:writable, currentRevisionsSource:writable, currentRevisionsLang:writable, revisionResults:writable, liveStats:writable, currentConfig:writable, _preflightWarning:writable, _rsMinimized:writable, _runtimeScoreData:writable, RS_CATEGORY_DESCRIPTIONS:writable, _runEvalData:writable, RUN_EVAL_DESCRIPTIONS:writable, fetchProviderStatus:writable, saveConfig:writable, onProviderChange:writable, updateBatchRecommendation:writable, setBackgroundState:writable, apiClient:writable */
+/* global dbSearchResults:writable, currentRevisionsSource:writable, currentRevisionsLang:writable, revisionResults:writable, liveStats:writable, currentConfig:writable, _preflightWarning:writable, fetchProviderStatus:writable, saveConfig:writable, onProviderChange:writable, updateBatchRecommendation:writable, setBackgroundState:writable, apiClient:writable */
 
 // ===========================================================================
 // SECTION 1: DB Browser + Edit
@@ -451,121 +451,20 @@ function _pullOllamaModel() {
 window.pullOllamaModel = _pullOllamaModel;
 
 // ===========================================================================
-// SECTION 6: Runtime Score + Run Evaluation
+// SECTION 6: Runtime Score (compact, renders into Insight Panel)
 // ===========================================================================
-function toggleRuntimeScoreMin() {
-  _rsMinimized = !_rsMinimized;
-  var container = document.getElementById('rs-container');
-  var btn = document.getElementById('rs-minimize-btn');
-  if (!container) return;
-  container.style.display = _rsMinimized ? 'none' : 'block';
-  btn.textContent = _rsMinimized ? '+' : '_';
-  btn.title = _rsMinimized ? 'Maximieren' : 'Minimieren';
-}
-window.toggleRuntimeScoreMin = toggleRuntimeScoreMin;
-
 function fetchRuntimeScore() {
   apiClient('/api/runtime-score')
     .then(function(data) {
-      if (!data) {
-        var loadingEl = document.getElementById('rs-loading');
-        if (loadingEl) loadingEl.style.display = 'none';
-        var emptyEl = document.getElementById('rs-empty');
-        if (emptyEl) emptyEl.style.display = 'block';
-        var contentEl = document.getElementById('rs-content');
-        if (contentEl) contentEl.style.display = 'none';
-        return;
-      }
-      if (data.error) {
-        document.getElementById('rs-loading').style.display = 'none';
-        var empty = document.getElementById('rs-empty'); empty.style.display = 'block'; empty.innerHTML = data.error;
-        document.getElementById('rs-content').style.display = 'none';
-        return;
-      }
-      _runtimeScoreData = data;
-      renderRuntimeScore(data);
+      var el = document.getElementById('insight-runtime-score');
+      if (!el) return;
+      if (!data || data.error) { el.textContent = '—'; el.className = 'status-val txt-mono'; return; }
+      var score = data.globalScore || 0;
+      var color = score >= 85 ? 'success' : (score >= 70 ? 'accent' : 'danger');
+      el.textContent = score.toFixed(1) + '%';
+      el.className = 'status-val txt-mono ' + color;
+      el.title = 'Coverage: ' + (data.coverage || '?') + ' | ' + (data.formula || 'weighted') + ' | ' + (data.computedAt ? new Date(data.computedAt).toLocaleString() : '—');
     });
-}
-
-function renderRuntimeScore(data) {
-  var loadingEl = document.getElementById('rs-loading');
-  var contentEl = document.getElementById('rs-content');
-  var emptyEl = document.getElementById('rs-empty');
-  var badgeEl = document.getElementById('rs-badge');
-  if (!contentEl) return;
-  loadingEl.style.display = 'none'; emptyEl.style.display = 'none';
-  contentEl.style.display = _rsMinimized ? 'none' : 'block';
-  var btn = document.getElementById('rs-minimize-btn');
-  if (btn) { btn.textContent = _rsMinimized ? '+' : '_'; btn.title = _rsMinimized ? 'Maximieren' : 'Minimieren'; }
-
-  var score = data.globalScore || 0;
-  var scoreColor = score >= 85 ? 'var(--success)' : (score >= 70 ? 'var(--accent)' : 'var(--danger)');
-  var scoreLabel = score >= 85 ? 'EXCELLENT' : (score >= 70 ? 'GOOD' : (score >= 50 ? 'FAIR' : 'POOR'));
-  var computedAt = data.computedAt ? new Date(data.computedAt).toLocaleString() : '—';
-  if (badgeEl) badgeEl.textContent = (data.coverage || 0) + ' Cats · ' + (data.formula || 'weighted');
-
-  var html = '<div style="text-align:center; margin-bottom:10px;">' +
-    '<div style="font-size:1.6rem; font-weight:bold; color:' + scoreColor + '; line-height:1.2;">' +
-    score.toFixed(1) + '%<span style="font-size:0.45rem; color:var(--muted); display:block; font-weight:normal; letter-spacing:0.5px;">' + scoreLabel + '</span></div>' +
-    '<div style="font-size:0.5rem; color:var(--muted); margin-top:1px;">' + computedAt + '</div></div>' +
-    '<div style="border-top:1px solid var(--border); padding-top:8px;">';
-
-  if (data.perCategory && data.perCategory.length > 0) {
-    var sorted = data.perCategory.slice().sort(function(a, b) { return b.contribution - a.contribution; });
-    sorted.forEach(function(cat) {
-      var barColor = cat.p >= 85 ? 'var(--success)' : (cat.p >= 70 ? 'var(--accent)' : 'var(--danger)');
-      var label = cat.id.replace(/-/g, ' ').replace(/\b\w/g, function(c) { return c.toUpperCase(); });
-      var desc = RS_CATEGORY_DESCRIPTIONS[cat.id] || 'Keine Beschreibung verfügbar.';
-      html += '<div style="margin-bottom:5px;"><div style="display:flex; justify-content:space-between; font-size:0.55rem; margin-bottom:1px;">' +
-        '<span style="cursor:help;" title="' + desc + '">' + label + ' ⓘ</span><span style="color:' + barColor + ';">' + cat.p.toFixed(1) + '%</span></div>' +
-        '<div class="progress-bar" style="height:3px; margin:0; background:rgba(255,255,255,0.05);"><div class="progress-fill" style="width:' + cat.p + '%; background:' + barColor + '; box-shadow:none; animation:none;"></div></div>' +
-        '<div style="font-size:0.45rem; color:var(--muted); margin-top:1px; display:flex; justify-content:space-between;"><span>' + desc.substring(0, 60) + (desc.length > 60 ? '…' : '') + '</span><span>' + (cat.w * 100).toFixed(0) + '%</span></div></div>';
-    });
-  }
-  html += '</div>';
-  contentEl.innerHTML = html;
-}
-
-function fetchRunEvaluation() {
-  apiClient('/api/run-evaluation')
-    .then(function(data) {
-      if (!data || data.error || data.empty) { document.getElementById('re-section').style.display = 'none'; return; }
-      _runEvalData = data;
-      renderRunEvaluation(data);
-    });
-}
-
-function renderRunEvaluation(data) {
-  var section = document.getElementById('re-section');
-  var content = document.getElementById('re-content');
-  if (!section || !content) return;
-  section.style.display = 'block';
-
-  var score = data.globalScore || 0;
-  var scoreColor = score >= 85 ? 'var(--success)' : (score >= 70 ? 'var(--accent)' : 'var(--danger)');
-  var scoreLabel = score >= 85 ? 'EXCELLENT' : (score >= 70 ? 'GOOD' : (score >= 50 ? 'FAIR' : 'POOR'));
-
-  var html = '<div style="text-align:center; margin:8px 0 6px 0;"><div style="font-size:1.2rem; font-weight:bold; color:' + scoreColor + '; line-height:1.2;">' +
-    score.toFixed(1) + '%<span style="font-size:0.45rem; color:var(--muted); display:block; font-weight:normal;">' + scoreLabel + '</span></div></div>';
-
-  if (data.perCategory && data.perCategory.length > 0) {
-    data.perCategory.forEach(function(cat) {
-      var barColor = cat.p >= 85 ? 'var(--success)' : (cat.p >= 70 ? 'var(--accent)' : 'var(--danger)');
-      var label = cat.id.replace(/-/g, ' ').replace(/\b\w/g, function(c) { return c.toUpperCase(); });
-      var desc = RUN_EVAL_DESCRIPTIONS[cat.id] || '';
-      html += '<div style="margin-bottom:4px;"><div style="display:flex; justify-content:space-between; font-size:0.5rem; margin-bottom:1px;">' +
-        '<span title="' + desc + '">' + label + '</span><span style="color:' + barColor + ';">' + cat.p.toFixed(1) + '%</span></div>' +
-        '<div class="progress-bar" style="height:2px; margin:0; background:rgba(255,255,255,0.05);"><div class="progress-fill" style="width:' + cat.p + '%; background:' + barColor + '; box-shadow:none; animation:none;"></div></div></div>';
-    });
-  }
-
-  var raw = data.rawMetrics || {};
-  html += '<div style="border-top:1px solid var(--border); margin-top:6px; padding-top:4px; font-size:0.45rem; color:var(--muted); display:flex; flex-wrap:wrap; gap:4px;">' +
-    '<span>📊 ' + (raw.totalUnique || 0) + ' unique</span><span>⚡ ' + (raw.cacheHits || 0) + ' cached</span>' +
-    '<span>🆕 ' + (raw.newTranslations || 0) + ' neu</span><span>🛡️ ' + (raw.shieldTotal || 0) + ' shield</span>' +
-    '<span>⚠️ ' + (raw.qaFailures || 0) + ' fails</span></div>';
-
-  content.innerHTML = html;
 }
 
 // ===========================================================================

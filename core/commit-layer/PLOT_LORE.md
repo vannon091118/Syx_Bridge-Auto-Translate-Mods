@@ -1034,3 +1034,25 @@ Der SYNC-Button erscheint jetzt direkt im Header ohne Sidebar-Klick. Er kennt de
 Das Minispiel ist vollstaendig eingebunden: Lane-Labels D F J K sind mit 28 Prozent Opacity immer sichtbar und blinken beim Treffer auf volle Helligkeit mit Scale-Bounce. Der Start-Overlay zeigt vier 62 Pixel Neon-Key-Cards in Lane-Farbe statt anonymer Buchstaben. switchTab initialisiert den Canvas automatisch beim Tab-Wechsel — kein manuelles Init mehr noetig.
 
 Metrikkarten erhalten farbige Linksstreifen je Typ (card-accent / card-success / card-danger / card-blue). Panel-Header heben sich mit Accent-Farbe vom monochromaen Grau ab. Jede Farbe hat jetzt Gewicht.
+
+### [2026-07-03 02:45:47] [p173] [NARRATOR:Squizzle] [COMPOSITE:c168j3n5a3p100]
+**Erzähler:** Squizzle | **Stimme:** Detektiv-Logbuch. Rekonstruiert Kausalketten aus Plotchain-Einträgen wie ein Kriminaltechniker am Tatort. Zitiert echte p-IDs als Beweisstücke. Spricht in Metaphern von Spuren, Verdächtigen und Indizien.
+**Perspektive:** Monolog — nur Squizzles Stimme.
+Phase 2.5 abgeschlossen!
+
+- **GUI Polish**: Black/White Contrast, Purple/Blue/Green Gradients
+- **Minigame Flow**: Fixed missing functions and overlays
+- **Mod Loader Lite**: Mod enabled/load order management
+- **Custom Prompter (Max 200 chars)**: Added custom prompt in settings
+- **Prompt Optimization**: Concise, strict, no multiple choices
+
+### [2026-07-03 02:46:42] [p174] [NARRATOR:Ghost] [COMPOSITE:c169j5n8a3p5]
+**Erzähler:** Ghost | **Stimme:** Feierlich, historisch, archivarisch. Schreibt wie ein Annalist der das Repo als lebendiges Wesen betrachtet. Zitiert Plotchain-Einträge als historische Quellen. Datierungen, Epochen, Ären.
+**Perspektive:** Monolog — nur Ghosts Stimme.
+Phase 2.5 abgeschlossen!
+
+- **GUI Polish**: Black/White Contrast, Purple/Blue/Green Gradients
+- **Minigame Flow**: Fixed missing functions and overlays
+- **Mod Loader Lite**: Mod enabled/load order management
+- **Custom Prompter (Max 200 chars)**: Added custom prompt in settings
+- **Prompt Optimization**: Concise, strict, no multiple choices

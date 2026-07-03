@@ -22,6 +22,26 @@ function createModTrackerDb(dbManager) {
     return dbManager.get('SELECT * FROM mods WHERE mod_id = ?', [modId]);
   }
 
+  async function getAllMods() {
+    return dbManager.all('SELECT * FROM mods ORDER BY load_order ASC');
+  }
+
+  async function updateModEnabled(modId, enabled) {
+    await dbManager.run(
+      'UPDATE mods SET enabled = ? WHERE mod_id = ?',
+      [enabled ? 1 : 0, modId]
+    );
+    return dbManager.get('SELECT * FROM mods WHERE mod_id = ?', [modId]);
+  }
+
+  async function updateModLoadOrder(modId, loadOrder) {
+    await dbManager.run(
+      'UPDATE mods SET load_order = ? WHERE mod_id = ?',
+      [loadOrder, modId]
+    );
+    return dbManager.get('SELECT * FROM mods WHERE mod_id = ?', [modId]);
+  }
+
   // ── Files ─────────────────────────────────────────────────────────────
 
   async function getFilesByModId(modId) {
@@ -97,6 +117,9 @@ function createModTrackerDb(dbManager) {
 
   return {
     upsertMod,
+    getAllMods,
+    updateModEnabled,
+    updateModLoadOrder,
     getFilesByModId,
     getFileByPath,
     upsertFile,

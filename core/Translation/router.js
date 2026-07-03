@@ -189,6 +189,8 @@ class Router {
     this.providers = new Map();
     // Item 0d: Metrics-Snapshot für dynamisches Routing
     this._metricsSnapshot = null;
+    // OPT-3: 429-Cascade-Detection — trackt 429-Events über alle Provider
+    this._cascade429 = { events: [], threshold: 3, windowMs: 120000, circuitOpenUntil: 0 };
   }
 
   setMetricsSnapshot(snapshot) {
@@ -286,15 +288,14 @@ class Router {
       console.error(`[ROUTER] ${id}: ${errInfo.meaning} (${status}) → ${errInfo.action}`);
     } else if (status === 429) {
       // 429-RUN-PERMANENT: Key/Provider ist für den gesamten Run raus.
-      // Rationale: 429 = Quota erschöpft. Weiteres Versuchen verschwendet
-      // nur API-Calls und Zeit. Key-Rotation in client-factory.js versucht
-      // andere Keys, aber der betroffene Key bekommt 24h Cooldown.
-      // Provider-Level: 24h Cooldown = effektiv Run-permanent.
       const runPermanentCooldown = 86400000; // 24h — effektiv Run-permanent
       provider.cooldownUntil = Date.now() + runPermanentCooldown;
       provider.lastCooldownMs = runPermanentCooldown;
       provider.flaggedForReview = true;
       console.warn(`[ROUTER] ${id}: ${errInfo.meaning} → ${errInfo.action} (429: Key/Provider ist für diesen Run deaktiviert)`);
+      // OPT-3: 429-Cascade-Detection — Event tracken
+      this._cascade429.events.push({ provider: id, at: Date.now() });
+      this.checkCascade();
     } else if (status >= 500 || status === 0) {
       // Server/Network errors: double the previous cooldown (escalating backoff)
       // Default cooldown 10s → ×2 on repeat → 20s → 40s → 80s (capped at 5min)
@@ -358,6 +359,26 @@ class Router {
       provider.consecutiveGarbageBatches = 0;
       this.providers.set(id, provider);
     }
+  }
+
+  // ── OPT-3: 429-Cascade-Detection ──────────────────────────────────────
+  checkCascade() {
+    var now = Date.now();
+    var c = this._cascade429;
+    // Alte Events aufräumen (älter als windowMs)
+    c.events = c.events.filter(function(e) { return now - e.at < c.windowMs; });
+    // Prüfen ob genug verschiedene Provider im Zeitfenster 429 hatten
+    var uniqueProviders = new Set(c.events.map(function(e) { return e.provider; }));
+    if (uniqueProviders.size >= c.threshold) {
+      c.circuitOpenUntil = now + c.windowMs;
+      console.error('[ROUTER] ⚡ 429-KASCADE erkannt: ' + uniqueProviders.size + ' Provider gleichzeitig rate-limitet (' + Array.from(uniqueProviders).join(', ') + '). Circuit-Breaker fuer ' + (c.windowMs / 1000) + 's aktiv.');
+      return true;
+    }
+    return false;
+  }
+
+  isCircuitOpen() {
+    return Date.now() < this._cascade429.circuitOpenUntil;
   }
 
   reset(id) {

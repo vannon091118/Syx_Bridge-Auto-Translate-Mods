@@ -137,9 +137,35 @@ class Planner {
       }
     }
 
-    this.stats.modsFound = mods.length;
-    console.log(`[INFO] ${mods.length} Mods gefunden.`);
-    return mods;
+    // 2. Apply enabled filter and load order from DB
+    let sortedMods = [...mods];
+    if (this.modTrackerDb) {
+      const dbMods = await this.modTrackerDb.getAllMods();
+      const dbModMap = new Map(dbMods.map(m => [m.mod_id, m]));
+      
+      // Filter enabled mods
+      sortedMods = sortedMods.filter(mod => {
+        const dbMod = dbModMap.get(mod.id);
+        if (dbMod && dbMod.enabled === 0) {
+          console.log(`[MOD] Skipping disabled mod: ${mod.id}`);
+          return false;
+        }
+        return true;
+      });
+
+      // Sort by load order
+      sortedMods.sort((a, b) => {
+        const dbA = dbModMap.get(a.id);
+        const dbB = dbModMap.get(b.id);
+        const orderA = dbA ? (dbA.load_order || 0) : 0;
+        const orderB = dbB ? (dbB.load_order || 0) : 0;
+        return orderA - orderB;
+      });
+    }
+
+    this.stats.modsFound = sortedMods.length;
+    console.log(`[INFO] ${sortedMods.length} Mods gefiltert/sortiert.`);
+    return sortedMods;
   }
 
   async processMod(mod, mode, options = {}) {

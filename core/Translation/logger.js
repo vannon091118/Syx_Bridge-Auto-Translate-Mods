@@ -18,6 +18,28 @@ const LOG_2_PATH = path.join(LOGS_DIR, 'log_2.txt');
 let dbInstance = null;
 let _rotationDone = false;
 
+// ── OPT-4: Runtime Log Level — dynamisch via LOG_LEVEL (.env) ────────
+const LOG_LEVELS = { debug: 0, info: 1, warn: 2, error: 3 };
+let _logLevel = LOG_LEVELS[String(process.env.LOG_LEVEL || 'info').toLowerCase()] || 1;
+
+function setLogLevel(level) {
+  const normalized = String(level || 'info').toLowerCase();
+  if (normalized in LOG_LEVELS) {
+    _logLevel = LOG_LEVELS[normalized];
+    console.log(`[LOG] Log-Level gesetzt: ${normalized} (${_logLevel})`);
+  } else {
+    console.warn(`[LOG] Unbekannter Log-Level: ${normalized}. Erlaubt: debug, info, warn, error`);
+  }
+}
+
+function getLogLevel() {
+  return Object.keys(LOG_LEVELS).find(k => LOG_LEVELS[k] === _logLevel) || 'info';
+}
+
+function shouldLog(level) {
+  return (LOG_LEVELS[level] || 0) >= _logLevel;
+}
+
 const originalConsole = {
   log: console.log.bind(console),
   error: console.error.bind(console),
@@ -145,15 +167,15 @@ function setupLogging() {
 
   console.log = (...args) => {
     writeLog('INFO', args);
-    originalConsole.log(...args);
+    if (shouldLog('info')) originalConsole.log(...args);
   };
   console.error = (...args) => {
     writeLog('ERROR', args);
-    originalConsole.error(...args);
+    if (shouldLog('error')) originalConsole.error(...args);
   };
   console.warn = (...args) => {
     writeLog('WARN', args);
-    originalConsole.warn(...args);
+    if (shouldLog('warn')) originalConsole.warn(...args);
   };
 
   // Verzeichnisstruktur ins frische log.txt schreiben
@@ -209,6 +231,10 @@ module.exports = {
   logPayload,
   formatLogValue,
   originalConsole,
+  // OPT-4: Runtime Log Level
+  setLogLevel,
+  getLogLevel,
+  shouldLog,
   // Exportiert für log_sorter.js und andere Dev-Tools
   LOG_PATH,
   LOG_1_PATH,

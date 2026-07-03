@@ -97,4 +97,65 @@ function safeRecord(gateId, action, meta) {
   try { getGateCounter().record(gateId, action, meta || {}); } catch (_) {}
 }
 
-module.exports = { createGateCounter: createGateCounter, getGateCounter: getGateCounter, resetGateCounter: resetGateCounter, safeRecord: safeRecord, RUNS_PATH: RUNS_PATH };
+// ── OPT-5: GateCounter-Trends — Shield-Leak-Rate über Runs hinweg tracken ──
+function computeShieldLeakTrend(options) {
+  var opts = options || {};
+  var maxRuns = opts.maxRuns || 10;
+  var runsPath = opts.runsPath || RUNS_PATH;
+  if (!fs.existsSync(runsPath)) return { trend: 'unknown', current: 0, previous: 0, delta: 0, runs: 0 };
+
+  try {
+    var content = fs.readFileSync(runsPath, 'utf8');
+    var lines = content.split('\n').filter(function(l) { return l.trim(); });
+    // Parse gate_counter_summary entries
+    var summaries = [];
+    for (var i = lines.length - 1; i >= 0 && summaries.length < maxRuns; i--) {
+      try {
+        var entry = JSON.parse(lines[i]);
+        if (entry && entry.kind === 'gate_counter_summary' && entry.gates) {
+          summaries.push(entry);
+        }
+      } catch (_) { /* skip malformed lines */ }
+    }
+    if (summaries.length < 2) return { trend: 'unknown', current: 0, previous: 0, delta: 0, runs: summaries.length };
+
+    // Neuester Run zuerst (wir haben rückwärts geparst)
+    summaries.reverse();
+    var latest = summaries[summaries.length - 1];
+    var prev = summaries[summaries.length - 2];
+
+    function leakRate(summary) {
+      var total = summary.total || 0;
+      if (total === 0) return 0;
+      var leaks = 0;
+      for (var j = 0; j < summary.gates.length; j++) {
+        var gate = summary.gates[j];
+        if (gate.action === 'shield_leak' || gate.action === 'leak' || (gate.gateId && gate.gateId.indexOf('shield') !== -1)) {
+          leaks += gate.n;
+        }
+      }
+      return (leaks / total) * 100;
+    }
+
+    var currentRate = leakRate(latest);
+    var previousRate = leakRate(prev);
+    var delta = currentRate - previousRate;
+    var trend = delta > 5 ? 'rising' : (delta < -5 ? 'falling' : 'stable');
+
+    return { trend: trend, current: Math.round(currentRate * 10) / 10, previous: Math.round(previousRate * 10) / 10, delta: Math.round(delta * 10) / 10, runs: summaries.length };
+  } catch (e) {
+    return { trend: 'error', current: 0, previous: 0, delta: 0, runs: 0, error: e.message };
+  }
+}
+
+function checkAndEscalateTrend(options) {
+  var result = computeShieldLeakTrend(options);
+  if (result.trend === 'rising' && result.current > 5) {
+    console.warn('[GATE-COUNTER] ⚠️  Shield-Leak-Rate steigt: ' + result.previous + '% → ' + result.current + '% (+' + result.delta + '%). Eskalation empfohlen.');
+  } else if (result.trend === 'stable' && result.current > 15) {
+    console.warn('[GATE-COUNTER] ⚠️  Shield-Leak-Rate persistently hoch: ' + result.current + '%.');
+  }
+  return result;
+}
+
+module.exports = { createGateCounter: createGateCounter, getGateCounter: getGateCounter, resetGateCounter: resetGateCounter, safeRecord: safeRecord, RUNS_PATH: RUNS_PATH, computeShieldLeakTrend: computeShieldLeakTrend, checkAndEscalateTrend: checkAndEscalateTrend };

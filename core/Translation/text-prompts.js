@@ -134,7 +134,7 @@ function summarizeGrammarContext(grammarContext) {
   return parseGrammarContext(grammarContext).styleGuide;
 }
 
-function buildBatchPrompt(items, targetLang, grammarContext = '', strictTerms = []) {
+function buildBatchPrompt(items, targetLang, grammarContext = '', strictTerms = [], customPrompt = '') {
   const parsed = parseGrammarContext(grammarContext);
   const condensedContext = parsed.styleGuide;
   const templates = parsed.promptTemplates;
@@ -160,8 +160,8 @@ function buildBatchPrompt(items, targetLang, grammarContext = '', strictTerms = 
     if (item.key) meta.push(`field=${item.key}`);
     if (item.contextPacket) meta.push(`ctx:${item.contextPacket}`);
     const metaLine = meta.length > 0 ? ` [${meta.join(' | ')}]` : '';
-    return `ID:${index + 1}${metaLine} | Source: "${item.protectedText}"\nTranslation:`;
-  }).join('\n\n');
+    return `${index + 1}. Source: "${item.protectedText}"`;
+  }).join('\n');
 
   // Plugin-delegated prompt context: game name, style, rules.
   // Fallback: generische Defaults — kein Spielwissen im Core (v0.20 H3).
@@ -182,25 +182,21 @@ function buildBatchPrompt(items, targetLang, grammarContext = '', strictTerms = 
     .replace(/\{gameName\}/g, ctx.gameName)
     .replace(/\{targetLang\}/g, targetLang)
     .replace(/\{count\}/g, String(items.length))
-    || `You are a professional localization expert for the game "${ctx.gameName}".`;
-
-  const taskMsg = (templates.prompt_batch || '')
-    .replace(/\{gameName\}/g, ctx.gameName)
-    .replace(/\{targetLang\}/g, targetLang)
-    .replace(/\{count\}/g, String(items.length))
-    || `Task: Translate the following ${items.length} strings into ${targetLang}.`;
+    || `You are a localization expert for "${ctx.gameName}".`;
 
   const lines = [
     systemMsg,
-    taskMsg,
     '',
-    'CRITICAL RULES:',
-    '1. PRESERVE SHIELD TOKENS: Tokens like __SHLD_0__, __SHLD_1__ MUST remain EXACTLY unchanged. Never translate, modify, or remove them.',
+    customPrompt ? customPrompt : '',
+    'RULES:',
+    '1. DO NOT CHANGE __SHLD_0__, __SHLD_1__, etc. — leave them exactly as is.',
     ...ctx.rules.map((r, i) => `${i + 2}. ${r}`),
-    `${ctx.rules.length + 2}. FORMAT: Respond ONLY with a raw JSON array of strings.`,
-    ctx.styleGuide ? `STYLE: ${ctx.styleGuide}` : '',
-    `BATCH SIZE: Your response MUST contain exactly ${items.length} elements.`,
-    ''
+    ctx.styleGuide ? `${ctx.rules.length + 2}. ${ctx.styleGuide}` : '',
+    '',
+    'RESPONSE FORMAT ONLY: JSON array of exactly ' + items.length + ' ' + targetLang + ' strings, no other text.',
+    '',
+    'TEXT TO TRANSLATE:',
+    numbered
   ].filter(Boolean);
 
   if (strictTerms.length > 0) {
@@ -226,7 +222,7 @@ function buildBatchPrompt(items, targetLang, grammarContext = '', strictTerms = 
   };
 }
 
-function buildProofreadPrompt(items, targetLang, grammarContext = '', strictTerms = []) {
+function buildProofreadPrompt(items, targetLang, grammarContext = '', strictTerms = [], customPrompt = '') {
   const parsed = parseGrammarContext(grammarContext);
   const condensedContext = parsed.styleGuide;
   const templates = parsed.promptTemplates;
@@ -252,13 +248,9 @@ function buildProofreadPrompt(items, targetLang, grammarContext = '', strictTerm
     const meta = [];
     if (item.contextPacket) meta.push(`ctx:${item.contextPacket}`);
     const metaLine = meta.length > 0 ? ` [${meta.join(' | ')}]` : '';
-    const hasExplicitOriginal = !!item.originalSource;
-    if (!hasExplicitOriginal) {
-      // Missing reference is normal for base-translation.
-    }
-    const originalLine = item.originalSource ? `Original English: "${item.originalSource}"\n` : '';
-    return `ID:${index + 1}${metaLine}\n${originalLine}Current ${targetLang}: "${item.protectedText}"\nImproved ${targetLang}:`;
-  }).join('\n\n');
+    const originalLine = item.originalSource ? `Original: "${item.originalSource}"\n` : '';
+    return `${index + 1}. ${originalLine}Current: "${item.protectedText}"`;
+  }).join('\n');
 
   // Plugin-delegated prompt context for proofread prompts (v0.20 H1).
   const proofCtx = (buildProofreadPrompt._plugin?.getPromptContext?.())
@@ -269,29 +261,22 @@ function buildProofreadPrompt(items, targetLang, grammarContext = '', strictTerm
     .replace(/\{gameName\}/g, proofCtx.gameName)
     .replace(/\{targetLang\}/g, targetLang)
     .replace(/\{count\}/g, String(items.length))
-    || `You are a senior editor for "${proofCtx.gameName}" game localizations.`;
-
-  const proofTaskMsg = (templates.prompt_proofread || '')
-    .replace(/\{gameName\}/g, proofCtx.gameName)
-    .replace(/\{targetLang\}/g, targetLang)
-    .replace(/\{count\}/g, String(items.length))
-    || `Task: Proofread and polish these ${items.length} ${targetLang} strings.`;
-
-  const consistencyNote = proofCtx.styleGuide
-    ? `CONSISTENCY: ${proofCtx.styleGuide}`
-    : 'CONSISTENCY: Maintain consistent terminology and tone.';
+    || `You are an editor for "${proofCtx.gameName}".`;
 
   const lines = [
     proofSystemMsg,
-    proofTaskMsg,
     '',
-    'INSTRUCTIONS:',
-    '1. FIX: Grammar, spelling, and unnatural phrasing.',
-    '2. PRESERVE SHIELD TOKENS: Tokens like __SHLD_0__, __SHLD_1__ MUST remain EXACTLY unchanged. Only fix grammar, never remove or modify these tokens.',
-    `3. ${consistencyNote}`,
-    '4. SAFETY: Only fix grammar and phrasing — do NOT add new placeholders, tags, or markup.',
-    '5. FORMAT: Respond ONLY with a JSON array of strings.',
-    ''
+    customPrompt ? customPrompt : '',
+    'RULES:',
+    '1. Fix grammar, spelling, and awkward phrasing.',
+    '2. DO NOT CHANGE __SHLD_0__, __SHLD_1__, etc. — leave them exactly as is.',
+    proofCtx.styleGuide ? `3. ${proofCtx.styleGuide}` : '3. Keep consistent terminology and tone.',
+    '4. Do NOT add new placeholders, tags, or markup.',
+    '',
+    'RESPONSE FORMAT ONLY: JSON array of exactly ' + items.length + ' polished ' + targetLang + ' strings, no other text.',
+    '',
+    'TEXT TO POLISH:',
+    numbered
   ];
 
   if (strictTerms.length > 0) {

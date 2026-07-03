@@ -42,6 +42,7 @@ const {
 } = require('./commit_lore/utils');
 
 const { generateStory } = require('./commit_lore/story_generator');
+const { freezePlotchain, KEEP_THRESHOLD } = require('./commit_lore/freeze_plotchain');
 
 // Import RNG module
 const LORE_DIR = path.join(__dirname, 'commit_lore');  const { derive, _decodeJ, parseComposite, XorShift128, djb2 } = require(path.join(LORE_DIR, 'rng'));
@@ -330,6 +331,15 @@ const LORE_DIR = path.join(__dirname, 'commit_lore');  const { derive, _decodeJ,
   plotchain.push(newPlotNode);
   saveJSON(PATHS.plotchain, plotchain);
   console.log(`📖 Plotchain: ${pId} hinzugefügt.`);
+
+  // ── Auto-Freeze: Archiviere alte Nodes wenn Threshold überschritten ──
+  if (plotchain.length > KEEP_THRESHOLD + 5) {
+    try {
+      freezePlotchain(KEEP_THRESHOLD, false);
+    } catch (e) {
+      console.warn(`⚠️  Plotchain-Freeze fehlgeschlagen: ${e.message}`);
+    }
+  }
 
   const chainEntries = compositeChain.chain || [];
   compositeChain.chain.push({

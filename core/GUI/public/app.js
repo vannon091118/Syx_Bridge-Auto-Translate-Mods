@@ -3,7 +3,7 @@
 // All domain logic is in modules/ — loaded via <script> tags in index.html.
 // This file wires up the lifecycle: init, intervals, and window exports.
 // =============================================================================
-/* global liveStats:writable, sessionId:writable, fetchHealth:writable, fetchPreflightStatus:writable, tick:writable, loadInitialConfig:writable, searchDb:writable, loadBackups:writable, fetchRuntimeScore:writable, fetchRunEvaluation:writable, connectLogs:writable, updateBatchRecommendation:writable, triggerAction:writable, apiClient:writable */
+/* global liveStats:writable, sessionId:writable, fetchHealth:writable, fetchPreflightStatus:writable, tick:writable, loadInitialConfig:writable, searchDb:writable, loadBackups:writable, fetchRuntimeScore:writable, connectLogs:writable, updateBatchRecommendation:writable, triggerAction:writable, apiClient:writable */
 
 // ── UI Language: sync dropdown to localStorage value ──────────────────
 (function() {
@@ -60,8 +60,7 @@ setInterval(loadBackups, 15000);
 // ── Runtime Score: periodic refresh (initial load deferred to _initApp) ──
 setInterval(fetchRuntimeScore, 120000);
 
-// ── Run Self-Evaluation: periodic refresh (initial load deferred to _initApp) ──
-setInterval(fetchRunEvaluation, 30000);
+// ── Run Evaluation removed — score now in Insight Panel (📈 toggle)
 
 // ── Pipeline Stage Init ──────────────────────────────────────────────
 (function() {
@@ -255,8 +254,7 @@ function _initApp() {
   // Only connect if not already connected (e.g. page refresh after init).
   if (!evtSource) connectLogs();
   setTimeout(loadBackups, 2000);
-  setTimeout(fetchRuntimeScore, 2000);
-  setTimeout(fetchRunEvaluation, 5000);
+  setTimeout(fetchRuntimeScore, 3000);
   // Startup jingle: quiet ambient mode, very subtle
   setTimeout(function() {
     if (typeof AudioEngine !== 'undefined') {

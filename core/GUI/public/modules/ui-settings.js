@@ -164,6 +164,7 @@ function saveConfig(silent) {
   currentConfig.PRIMARY_MODEL = document.getElementById('cfg-model').value;
   currentConfig.TARGET_LANG = document.getElementById('cfg-lang').value;
   currentConfig.BATCH_SIZE = parseInt(document.getElementById('cfg-batch-size').value, 10) || 24;
+  currentConfig.CUSTOM_PROMPT = document.getElementById('cfg-custom-prompt').value.trim();
 
   var localToggle = document.getElementById('cfg-local-models');
   if (localToggle) currentConfig.LOCAL_MODELS_ENABLED = localToggle.checked;
@@ -205,6 +206,13 @@ function loadInitialConfig() {
       }
       if (document.getElementById('cfg-lang')) document.getElementById('cfg-lang').value = currentConfig.TARGET_LANG || 'German';
       if (document.getElementById('cfg-batch-size')) document.getElementById('cfg-batch-size').value = currentConfig.BATCH_SIZE || 24;
+      if (document.getElementById('cfg-custom-prompt')) {
+        document.getElementById('cfg-custom-prompt').value = currentConfig.CUSTOM_PROMPT || '';
+        // Update the character count
+        if (document.getElementById('cfg-custom-prompt-count')) {
+          document.getElementById('cfg-custom-prompt-count').textContent = (currentConfig.CUSTOM_PROMPT || '').length;
+        }
+      }
 
       var localToggle = document.getElementById('cfg-local-models');
       if (localToggle) {

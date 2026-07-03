@@ -1,5 +1,13 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-03 02:46:42] Phase 2.5: GUI Polish, Mod Loader Lite, Custom Prompter, Prompt Optimization
+**Narrator:** Ghost | **Model:** mimo-v2 | **Composite:** `c169j5n8a3p5`
+- 34 Datei(en) geändert.
+
+### [2026-07-03 02:45:47] Phase 2.5: GUI Polish, Mod Loader Lite, Custom Prompter, Prompt Optimization
+**Narrator:** Squizzle | **Model:** mimo-v2 | **Composite:** `c168j3n5a3p100`
+- 30 Datei(en) geändert.
+
 ### [2026-07-03 01:24:16] GUI entrümpelt — Minigame nur im Game-Tab, 1 AudioContext statt 3, Percussion-System, Section-Dividers, Bugfixes
 **Narrator:** Null | **Model:** mimo-v2.5-pro | **Composite:** `c167j12n11a4p91`
 - 14 Datei(en) geändert.

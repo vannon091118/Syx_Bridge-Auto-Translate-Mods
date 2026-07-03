@@ -9,6 +9,8 @@
 
 - **BU-019** (consecutiveGrammarFailures): Ref vollständig aus DI entfernt — `translation-runtime.js:64`, `translation-phases.js:54`. ✅
 - **BU-025** (Vendor-Sync): Bidirektionaler Sync implementiert — `vendor-sync.js`, `vendor-utils.js`, `release.js`. ✅
+- **BU-026** (Test-Framework): Jest-Testinfrastruktur vollständig — `jest.config.js`, 14 Test-Suiten, `tests/` bereinigt. ✅
+- **BU-030** (Scripts): Legacy-Scripts in Domän-Ordner migriert, `scripts/` aufgeräumt, Pfade aktualisiert. ✅
 
 ---
 

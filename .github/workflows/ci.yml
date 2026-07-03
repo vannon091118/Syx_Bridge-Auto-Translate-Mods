@@ -8,15 +8,21 @@ on:
 
 jobs:
   lint-and-test:
-    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        node-version: [18, 20, 22]
+      fail-fast: false
+
+    runs-on: ${{ matrix.os }}
 
     steps:
       - uses: actions/checkout@v4
 
-      - name: Use Node.js 20
+      - name: Use Node.js ${{ matrix.node-version }}
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: ${{ matrix.node-version }}
           cache: 'npm'
           cache-dependency-path: core/package-lock.json
 
@@ -24,6 +30,21 @@ jobs:
         working-directory: core
         run: npm ci
 
-      - name: Unified Testline (Static + Unit + Smoke + E2E)
+      - name: Static Checks (Syntax + Consistency + Lint)
         working-directory: core
-        run: npm run testline
+        run: npm run test:static
+
+      - name: Unit Tests (Jest)
+        working-directory: core
+        run: npm run test:unit
+
+      # Smoke + E2E tests need argos/Python/providers — only run on Ubuntu
+      - name: Smoke Tests
+        if: matrix.os == 'ubuntu-latest'
+        working-directory: core
+        run: npm run test:smoke
+
+      - name: E2E Tests
+        if: matrix.os == 'ubuntu-latest'
+        working-directory: core
+        run: npm run test:e2e
