@@ -221,10 +221,10 @@
         }
         .tab-pill:hover { color: var(--text-hi); background: rgba(255,255,255,0.04); border-color: var(--border); border-bottom-color: transparent; }
         .tab-pill.active {
-            background: rgba(255,159,26,0.08);
+            background: transparent;
             border-color: var(--border-hi);
             border-bottom: 2px solid var(--accent);
-            color: var(--accent);
+            color: var(--text-hi);
             font-weight: 700;
             box-shadow: 0 2px 12px rgba(255,159,26,0.18), inset 0 1px 0 rgba(255,159,26,0.1);
         }
@@ -325,7 +325,7 @@
            SIDEBAR — Command Center
         ═══════════════════════════════════════════════════════════ */
         /* Sidebar — now slide-in overlay (see #sidebar-overlay below) */
-        #sidebar { display: none; }
+#sidebar { display: none; } #sidebar_UNUSED { position: fixed; top: var(--header-h); left: 0; width: 280px; height: calc(100vh - var(--header-h) - var(--footer-h)); background: var(--glass-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-right: 1px solid var(--glass-border); z-index: 1000; box-shadow: 16px 0 48px rgba(0,0,0,0.5); padding: 16px; overflow-y: auto; transform: translateX(-100%); opacity: 0; transition: transform 0.25s cubic-bezier(0.4,0,0.2,1), opacity 0.25s cubic-bezier(0.4,0,0.2,1); pointer-events: none; display: block !important; }
 
         /* Insight panel — slide-in from right, toggle with 📈 button */
         #insight-panel {
@@ -373,12 +373,13 @@
             opacity: 0.45;
         }
 
-        .sidebar-label {
+        
+.sidebar-label {
             font-size: 0.6rem;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 1.2px;
-            color: var(--text-label);
+            color: var(--muted);
             margin-bottom: 10px;
         }
 
@@ -615,12 +616,13 @@
             flex-shrink: 0;
             background: rgba(255,255,255,0.015);
         }
-        .dash-panel-title {
+        
+.dash-panel-title {
             font-size: 0.65rem;
             font-weight: 800;
             text-transform: uppercase;
             letter-spacing: 1px;
-            color: var(--accent);
+            color: var(--text-hi);
             display: flex;
             align-items: center;
             gap: 6px;
@@ -793,23 +795,24 @@
             color: var(--muted);
             flex-shrink: 0;
         }
-        .terminal-content {
+        
+.terminal-content {
             flex: 1;
             padding: 10px 12px;
             font-family: var(--mono);
             font-size: 0.75rem;
-            overflow-y: auto;
+            overflow-y: auto; max-height: 220px;
             white-space: pre-wrap;
             color: #c8c8dc;
             line-height: 1.5;
         }
 
         /* Log panel */
-        #log {
+        #log { border-left: 3px solid var(--muted);
             height: 130px;
-            border: 1px solid var(--border);
+            border: 1px solid var(--border-hi);
             border-radius: var(--radius);
-            background: rgba(0,0,0,0.3);
+            background: var(--surface-2);
             padding: 10px 12px;
             overflow-y: auto;
             font-family: var(--mono);
@@ -845,12 +848,13 @@
             gap: 12px;
             flex-shrink: 0;
         }
-        .db-toolbar h3 {
+        
+.db-toolbar h3 {
             font-size: 0.72rem;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.8px;
-            color: var(--accent);
+            color: var(--text-label);
             flex-shrink: 0;
         }
         #db-search {
@@ -1019,10 +1023,11 @@
             padding-bottom: 12px;
             border-bottom: 1px solid var(--border);
         }
-        .settings-heading h2 {
+        
+.settings-heading h2 {
             font-size: 0.85rem;
             font-weight: 700;
-            color: var(--accent);
+            color: var(--text-hi);
             text-transform: uppercase;
             letter-spacing: 0.5px;
         }
@@ -1489,10 +1494,10 @@
             transition: transform 0.1s;
             border: 2px solid;
         }
-        .game-key-box.key-d { background: rgba(255,77,166,0.15); border-color: var(--game-pink); color: var(--game-pink); box-shadow: 0 0 20px rgba(255,77,166,0.3); }
-        .game-key-box.key-f { background: rgba(196,113,245,0.15); border-color: var(--game-purple); color: var(--game-purple); box-shadow: 0 0 20px rgba(196,113,245,0.3); }
-        .game-key-box.key-j { background: rgba(18,205,232,0.15); border-color: var(--game-cyan); color: var(--game-cyan); box-shadow: 0 0 20px rgba(18,205,232,0.3); }
-        .game-key-box.key-k { background: rgba(255,211,42,0.15); border-color: var(--game-yellow); color: var(--game-yellow); box-shadow: 0 0 20px rgba(255,211,42,0.3); }
+        .game-key-box.key-e { background: rgba(255,77,166,0.15); border-color: var(--game-pink); color: var(--game-pink); box-shadow: 0 0 20px rgba(255,77,166,0.3); }
+        .game-key-box.key-w { background: rgba(196,113,245,0.15); border-color: var(--game-purple); color: var(--game-purple); box-shadow: 0 0 20px rgba(196,113,245,0.3); }
+        .game-key-box.key-b { background: rgba(18,205,232,0.15); border-color: var(--game-cyan); color: var(--game-cyan); box-shadow: 0 0 20px rgba(18,205,232,0.3); }
+        .game-key-box.key-v { background: rgba(255,211,42,0.15); border-color: var(--game-yellow); color: var(--game-yellow); box-shadow: 0 0 20px rgba(255,211,42,0.3); }
         .game-key-hint {
             font-size: 0.55rem;
             font-weight: 700;
@@ -2162,19 +2167,19 @@
                 <!-- Neon key cards -->
                 <div class="game-key-cards">
                     <div class="game-key-card">
-                        <div class="game-key-box key-d">D</div>
+                        <div class="game-key-box key-e">E</div>
                         <div class="game-key-hint" style="color:var(--game-pink);">Lane 1</div>
                     </div>
                     <div class="game-key-card">
-                        <div class="game-key-box key-f">F</div>
+                        <div class="game-key-box key-w">W</div>
                         <div class="game-key-hint" style="color:var(--game-purple);">Lane 2</div>
                     </div>
                     <div class="game-key-card">
-                        <div class="game-key-box key-j">J</div>
+                        <div class="game-key-box key-b">B</div>
                         <div class="game-key-hint" style="color:var(--game-cyan);">Lane 3</div>
                     </div>
                     <div class="game-key-card">
-                        <div class="game-key-box key-k">K</div>
+                        <div class="game-key-box key-v">V</div>
                         <div class="game-key-hint" style="color:var(--game-yellow);">Lane 4</div>
                     </div>
                 </div>
@@ -2237,6 +2242,8 @@
                         <div style="font-size:2rem;margin-bottom:10px;">📦</div>
                         <div style="font-size:0.8rem;font-weight:600;">Noch keine Mods geladen</div>
                         <div style="font-size:0.68rem;margin-top:4px;">Starte einen SYNC oder klicke Refresh um Mods zu laden.</div>
+                    <button class="btn-primary" onclick="triggerAction('sync')" style="width:auto;padding:10px 28px;margin-top:14px;font-size:0.8rem;box-shadow:0 4px 24px rgba(52,211,153,0.35);">▶ VOLL-AUTO SYNC</button>
+                    <button class="btn-secondary accent" onclick="refreshMods()" style="width:auto;padding:8px 18px;margin-top:8px;">🔄 Mods neu laden</button>
                     </div>
                 </div>
             </div>
@@ -2518,7 +2525,7 @@
             </label>
         </div>
         <div id="ollama-cloud-url-container" style="display:none; margin-top:6px;">
-            <input type="text" id="cfg-ollama-cloud-url" placeholder="http://remote-server:11434" style="margin:0; font-family:var(--mono); font-size:0.72rem; background:#000;">
+            <input type="password" id="cfg-ollama-cloud-url" placeholder="http://remote-server:11434" style="margin:0; font-family:var(--mono); font-size:0.72rem; background:#000;">
         </div>
         <div id="ollama-cloud-status" class="txt-xs txt-muted" data-i18n="settings.ollamaCloudLocal">Lokal (localhost)</div>
     </div>
@@ -2837,15 +2844,12 @@
         }
         // Auto-init minigame canvas when switching to game tab
         if (tabId === 'game' && typeof MiniGame !== 'undefined') {
-            setTimeout(function() {
-                var canvas = document.getElementById('minigame-full-canvas');
-                if (canvas && !_gameInited) {
-                    MiniGame.init(canvas);
-                    _gameInited = true;
-                } else if (canvas && _gameInited) {
-                    MiniGame.resize();
-                }
-            }, 80);
+            var canvas = document.getElementById('minigame-full-canvas');
+            if (canvas) {
+                MiniGame.resize();
+                if (!window._gameInited) { MiniGame.init(canvas); window._gameInited = true; }
+            }
+        }
         }
         var isRunning = (typeof liveStats !== 'undefined' && liveStats && liveStats.isRunning);
         // No forced inline display needed — CSS no longer hides dashboard during state-running.

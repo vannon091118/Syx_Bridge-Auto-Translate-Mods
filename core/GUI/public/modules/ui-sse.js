@@ -188,14 +188,14 @@ function connectLogs() {
         var llmProv = document.getElementById('stream-llm-provider');
         var llmReq = document.getElementById('stream-llm-req-content');
         if (llmProv) llmProv.textContent = data.provider.toUpperCase();
-        if (llmReq) llmReq.textContent = typeof data.content === 'string' ? data.content.substring(0, 2000) : JSON.stringify(data.content, null, 2).substring(0, 2000);
+        if (llmReq) llmReq.innerHTML = typeof data.content === 'string' ? data.content.substring(0, 2000) : _syntaxHighlightJson(data.content);
       } else {
         termRes.textContent = data.content;
         resTime.textContent = new Date().toLocaleTimeString();
         var llmTime = document.getElementById('stream-llm-time');
         var llmRes = document.getElementById('stream-llm-res-content');
         if (llmTime) llmTime.textContent = new Date().toLocaleTimeString();
-        if (llmRes) llmRes.textContent = typeof data.content === 'string' ? data.content.substring(0, 2000) : JSON.stringify(data.content, null, 2).substring(0, 2000);
+        if (llmRes) llmRes.innerHTML = typeof data.content === 'string' ? data.content.substring(0, 2000) : _syntaxHighlightJson(data.content);
       }
     }
 
@@ -226,3 +226,20 @@ function connectLogs() {
     setTimeout(connectLogs, 2000);
   };
 }
+
+// ── JSON Syntax Highlighting ─────────────────────────────────────────
+function _syntaxHighlightJson(obj) {
+    if (!obj && obj !== 0 && obj !== false) return '';
+    var json = typeof obj === 'string' ? obj : JSON.stringify(obj, null, 2);
+    if (typeof json !== 'string') return String(json);
+    json = json.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    return json.replace(/("(\u[a-zA-Z0-9]{4}|\[^u]|[^\\"])*"(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d*)?(?:[eE][+\-]?\d+)?)/g, function (match) {
+        var cls = 'hl-val';
+        if (/^"/.test(match)) {
+            if (/:$/.test(match)) { cls = 'hl-key'; }
+            else { cls = 'hl-str'; }
+        } else if (/true|false|null/.test(match)) { cls = 'hl-key'; }
+        return '<span class="' + cls + '">' + match + '</span>';
+    });
+}
+window._syntaxHighlightJson = _syntaxHighlightJson;

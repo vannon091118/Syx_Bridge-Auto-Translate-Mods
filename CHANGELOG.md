@@ -1,5 +1,9 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-03 13:33:54] Bugfix+UI/UX: GAME Tab, API-Key-Maskierung, Terminal-JSON, DB-Pagination, Farb-Konsistenz
+**Narrator:** Devin | **Model:** deepseek-v4-pro | **Composite:** `c191j16n6a5p23`
+- 4 Datei(en) geändert.
+
 ### [2026-07-03 12:06:34] Template-Engine Phase 1 Quality Report: All Tests Passed
 **Narrator:** Vannon | **Model:** claude-sonnet-4-6-thinking | **Composite:** `c190j94n4a5p11`
 - 2 Datei(en) geändert.

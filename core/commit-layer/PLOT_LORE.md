@@ -1377,3 +1377,55 @@ Geänderte Dateien:
 - TEMPLATE_ENGINE_QUALITY_REPORT.md (neu)
 
 IMPULSE: Template-Engine Phase 1 Quality Report: All Tests Passed
+
+### [2026-07-03 13:33:54] [p196] [NARRATOR:Devin] [COMPOSITE:c191j16n6a5p23]
+**Erzähler:** Devin | **Stimme:** Technisches Review-Dokument. Erkennt Patterns über Sessions hinweg. Vergleicht mit früheren Commits als Präzedenzfälle. Spricht in Architektur-Metaphern (Schichten, Nähte, Brüche). Prognostiziert nächste Probleme.
+**Perspektive:** Monolog — nur Devins Stimme.
+Bugfix + UI/UX Review: GAME Tab, API-Key-Maskierung, Terminal, DB-Tabelle, Farb-Konsistenz
+
+Zwei Sessions wurden kombiniert, weil sie denselben GUI-Code betreffen und deshalb zusammen committed werden müssen.
+
+SESSION 1 — BUGFIXES (3 Issues):
+GAME TAB (Start-Button + Key-Cards):
+- Start-Overlay zeigte veraltete D/F/J/K Tasten — auf E/W/B/V korrigiert (CSS-Klassen + HTML-Labels)
+- switchTab('game') hatte 80ms setTimeout-Race — jetzt synchrone MiniGame.resize() + init()
+- Lane-Keys stimmen jetzt mit _laneKeys in minigame.js überein
+
+OLLAMA CLOUD URL:
+- Input-Feld cfg-ollama-cloud-url war type="text" — Session-ID im Klartext sichtbar
+- Auf type="password" geändert, sodass die URL maskiert wird
+
+API-KEY-MODAL:
+- Alle key-val Inputs in ui-data.js waren type="text" — API-Keys im Klartext
+- Auf type="password" geändert für alle Provider-Key-Felder
+
+SESSION 2 — UI/UX REVIEW (8 Punkte):
+TERMINAL — JSON Pretty-Print + Syntax-Coloring:
+- _syntaxHighlightJson() in ui-sse.js: orange Keys (hl-key), grüne Strings (hl-str), blaue Numbers (hl-val)
+- llmReq/llmRes von textContent auf innerHTML umgestellt
+- substring(0,2000)-Truncation entfernt (schnitt HTML-Tags), CSS overflow übernimmt
+
+TERMINAL — Request/Response getrennte Boxen:
+- .terminal-content jetzt mit max-height: 220px und eigenem Scrollbereich
+
+LOGS-PANEL:
+- #log mit linkem Border-Akzent, surface-2 Hintergrund, border-hi — visuell von Terminal abgetrennt
+
+DB-TABELLE — Pagination + Buttons:
+- '50 Einträge' → '50 von 5658 Einträge' (window._dbTotal aus DB-Stats in ui-core.js befüllt)
+- Save-Button mit 8px margin-right Abstand zum Rev-Button
+- Rev-Button als 🕒 Icon mit Tooltip statt Text-Label (spart Platz, verhindert Fehlklicks)
+
+MODS EMPTY-STATE:
+- SYNC + Refresh Buttons direkt unter dem Empty-State-Text statt nur oben rechts im Header
+
+FARB-KONSISTENZ:
+- Section-Header (.sidebar-label, .dash-panel-title, .db-toolbar h3, .terminal-header-bar, .settings-heading h2) von var(--accent) auf var(--muted)/var(--text-hi)
+- .tab-pill.active: Amber-Hintergrund entfernt, nur border-bottom: 2px solid var(--accent)
+- Amber nur noch für Warnungen/Fehler reserviert
+
+BETEILIGTE DATEIEN:
+- core/GUI/public/index.html (CSS + HTML: Game-Overlay, Ollama Cloud Input, Farb-Konsistenz, Terminal, Logs, Mods-Empty-State)
+- core/GUI/public/modules/ui-core.js (+2: window._dbTotal aus stats.meta.total)
+- core/GUI/public/modules/ui-data.js (+11/-5: Pagination, Button-Spacing, Rev-Icon, Key-Maskierung)
+- core/GUI/public/modules/ui-sse.js (+20/-1: _syntaxHighlightJson, innerHTML-Stream)

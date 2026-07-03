@@ -463,7 +463,7 @@ function fetchHealth() {
       var avgEl = document.getElementById('stat-db-avg-score');
       var processedEl = document.getElementById('stat-db-processed');
       var dbTotalEl = document.getElementById('stat-db-total');
-      if (dbTotalEl && stats.meta.total != null) dbTotalEl.textContent = stats.meta.total;
+      if (dbTotalEl && stats.meta.total != null) { dbTotalEl.textContent = stats.meta.total; window._dbTotal = stats.meta.total; }
       if (flaggedEl) flaggedEl.textContent = stats.meta.flagged != null ? stats.meta.flagged : '-';
       if (avgEl) avgEl.textContent = stats.meta.avg_score != null ? stats.meta.avg_score : '-';
       if (processedEl) processedEl.textContent = stats.processed_files != null ? stats.processed_files : '-';

@@ -30,8 +30,8 @@ function renderDbTable() {
       '<td><textarea class="db-edit-textarea" id="db-edit-' + idx + '" title="' + escapedTrans + '" oninput="this.style.height=\'auto\'; this.style.height=Math.min(this.scrollHeight, 300)+\'px\'" onchange="saveDbEntry(' + idx + ')" rows="1">' + escapedTrans + '</textarea></td>' +
       '<td>' + row.target_lang + '</td>' +
       '<td>' +
-        '<button onclick="saveDbEntry(' + idx + ')" style="padding: 2px 6px; font-size: 0.6rem; width: auto; margin-bottom: 2px;">' + tk('dbBrowser.saveBtn') + '</button>' +
-        '<button onclick="openRevisions(\'' + row.source_text.replace(/'/g, '\\\'').replace(/"/g, '&quot;') + '\', \'' + row.target_lang + '\')" style="padding: 2px 6px; font-size: 0.6rem; width: auto; background: #332d29; border: 1px solid #444; color: var(--muted);">' + tk('dbBrowser.revBtn') + '</button>' +
+        '<button onclick="saveDbEntry(' + idx + ')" style="padding: 3px 10px; font-size: 0.65rem; width: auto; margin-right: 8px;">' + tk('dbBrowser.saveBtn') + '</button>' +
+        '<button onclick="openRevisions(\'' + row.source_text.replace(/'/g, '\\\'').replace(/"/g, '&quot;') + '\', \'' + row.target_lang + '\')" title="Revisionsverlauf — ältere Versionen anzeigen" style="padding: 3px 8px; font-size: 0.6rem; width: auto; background: #332d29; border: 1px solid #444; color: var(--muted);">🕒</button>' +
       '</td></tr>';
   }).join('');
     
@@ -42,7 +42,8 @@ function renderDbTable() {
     });
   });
     
-  if (count) count.textContent = dbSearchResults.length + ' ' + tk('dbBrowser.entryCount');
+  var totalEntries = window._dbTotal || dbSearchResults.length;
+  if (count) count.textContent = dbSearchResults.length + ' von ' + totalEntries + ' ' + tk('dbBrowser.entryCount');
 }
 
 function _saveDbEntry(idx) {
@@ -245,7 +246,7 @@ function renderKeySections() {
       if (k.includes('::')) { var parts = k.split('::'); name = parts[0]; val = parts.slice(1).join('::'); }
       return '<div class="key-row" style="display:flex; gap:10px; margin-bottom:5px; align-items:center;">' +
         '<input type="text" class="key-name" value="' + name + '" placeholder="Bezeichnung" style="flex:1; min-width:80px; max-width:120px; margin:0;">' +
-        '<input type="text" class="key-val" value="' + val + '" placeholder="API Key — z.B. sk-or-v1-..." style="flex:8; margin:0; font-family: monospace; font-size:0.85rem; min-width:300px; max-width:100%;">' +
+        '<input type="password" class="key-val" value="' + val + '" placeholder="API Key — z.B. sk-or-v1-..." style="flex:8; margin:0; font-family: monospace; font-size:0.85rem; min-width:300px; max-width:100%;">' +
         '<button onclick="checkSingleKey(\'' + p.id + '\', this)" style="padding: 5px 8px; background: #1a3a1a; border:1px solid var(--success); color:var(--success); flex:none; width:auto; margin:0; font-size:0.6rem;">TEST</button>' +
         '<button onclick="this.parentElement.remove()" style="padding: 5px 10px; background: #c0392b; flex:none; width:auto; margin:0;">✕</button></div>';
     }).join('');
@@ -270,7 +271,7 @@ function _addKeyRow(providerId) {
   div.className = 'key-row';
   div.style.cssText = 'display:flex; gap:10px; margin-bottom:5px;';
   div.innerHTML = '<input type="text" class="key-name" value="Key ' + (rowCount + 1) + '" placeholder="Name" style="flex:1;">' +
-    '<input type="text" class="key-val" value="" placeholder="API Key — z.B. sk-or-v1-..." style="flex:6; min-width:280px;">' +
+    '<input type="password" class="key-val" value="" placeholder="API Key — z.B. sk-or-v1-..." style="flex:6; min-width:280px;">' +
     '<button onclick="checkSingleKey(\'' + providerId + '\', this)" style="padding: 5px 8px; background: #1a3a1a; border:1px solid var(--success); color:var(--success); flex:none; width:auto; margin:0; font-size:0.6rem;">TEST</button>' +
     '<button onclick="this.parentElement.remove()" style="padding: 5px 10px; background: #c0392b; flex:none;">X</button>';
   list.appendChild(div);
