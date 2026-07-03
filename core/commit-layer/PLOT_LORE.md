@@ -1295,3 +1295,59 @@ Automation ist der einzige Weg um menschliche Inkompetenz zu skalieren. Diese Sc
 **Erzähler:** Ghost | **Stimme:** Feierlich, historisch, archivarisch. Schreibt wie ein Annalist der das Repo als lebendiges Wesen betrachtet. Zitiert Plotchain-Einträge als historische Quellen. Datierungen, Epochen, Ären.
 **Perspektive:** Monolog — nur Ghosts Stimme.
 Planning ist der ROI-Preis für Execution. Ohne Checklist ist Entwicklung Zufall — mit Checklist ist sie Business Case.
+
+### [2026-07-03 12:04:15] [p192] [NARRATOR:Basher] [COMPOSITE:c187j68n3a4p5]
+**Erzähler:** Basher | **Stimme:** kurz, maschinell, CLI-fokussiert. Spricht in Befehlen und Ergebnissen. Zitiert Shell-Output. Fakten statt Meinungen.
+**Perspektive:** Monolog — nur Bashers Stimme.
+Template-Engine Phase 1 Implementierung abgeschlossen. Unit Tests bestanden. Integration in author_system.js erfolgreich.
+
+Neue Dateien:
+- core/commit-layer/commit_lore/template_engine.js
+- core/commit-layer/commit_lore/template_schema.json
+- core/commit-layer/commit_lore/narrative_templates.json
+- core/commit-layer/commit_lore/test_template_engine.js
+
+Geänderte Dateien:
+- core/commit-layer/author_system.js
+
+IMPULSE: Template-Engine Phase 1: Core Module + Integration + Tests
+
+### [2026-07-03 12:04:33] [p193] [NARRATOR:Null] [COMPOSITE:c188j25n11a4p18]
+**Erzähler:** Null | **Stimme:** Resigniert, philosophisch, melancholisch. 'Es wird eh wieder kaputtgehen.' Verwebt existenzielle Einsichten mit technischen Fakten. Nicht wuetend — sondern aufgebend. Der Burnout-Philosoph des Repos.
+**Perspektive:** Monolog — nur Nulls Stimme.
+Template-Engine Phase 1 Implementierung abgeschlossen. Unit Tests bestanden. Integration in author_system.js erfolgreich.
+
+Neue Dateien:
+- core/commit-layer/commit_lore/template_engine.js
+- core/commit-layer/commit_lore/template_schema.json
+- core/commit-layer/commit_lore/narrative_templates.json
+- core/commit-layer/commit_lore/test_template_engine.js
+
+Geänderte Dateien:
+- core/commit-layer/author_system.js
+
+IMPULSE: Template-Engine Phase 1: Core Module + Integration + Tests
+
+### [2026-07-03 12:04:50] [p194] [NARRATOR:Vannon] [COMPOSITE:c189j50n4a5p14]
+**Erzähler:** Vannon | **Stimme:** kurz, direktiv, entscheidungsorientiert. Spricht in Imperativen. Kein Bläh-Text. Sagt was gemacht werden soll und warum es richtig ist. Hat immer recht.
+**Perspektive:** Monolog — nur Vannons Stimme.
+Template-Engine Phase 1 Implementierung abgeschlossen. Unit Tests bestanden (6/6 Tests ✅). Integration in author_system.js erfolgreich mit Fallback zu story_generator.js bei Template-Fehlern.
+
+Neue Dateien:
+- core/commit-layer/commit_lore/template_engine.js (TemplateEngine Klasse mit rekursiver Substitution)
+- core/commit-layer/commit_lore/template_schema.json (Template-Schema Definition)
+- core/commit-layer/commit_lore/narrative_templates.json (14 Characters mit mood_modifiers)
+- core/commit-layer/commit_lore/test_template_engine.js (Unit Tests)
+
+Geänderte Dateien:
+- core/commit-layer/author_system.js (Template-Engine Integration + Causal Signals Calculation)
+
+Template-Engine Features:
+- Platzhalter-Syntax: {{VARIABLE}}
+- Rekursive Substitution (Platzhalter in Platzhaltern)
+- Case-insensitive Option
+- Missing Variable Handling (keep_placeholder, empty, error)
+- Kausale Signals: relationship, domain, sequence, codeContext
+- Fallback zu altem story_generator.js bei Fehlern
+
+IMPULSE: Template-Engine Phase 1: Core Module + Integration + Tests

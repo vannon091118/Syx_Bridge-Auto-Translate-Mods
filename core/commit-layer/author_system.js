@@ -43,9 +43,152 @@ const {
 
 const { generateStory } = require('./commit_lore/story_generator');
 const { freezePlotchain, KEEP_THRESHOLD } = require('./commit_lore/freeze_plotchain');
+const TemplateEngine = require('./commit_lore/template_engine');
 
 // Import RNG module
 const LORE_DIR = path.join(__dirname, 'commit_lore');  const { derive, _decodeJ, parseComposite, XorShift128, djb2 } = require(path.join(LORE_DIR, 'rng'));
+
+// ── Causal Signals Calculation Functions ─────────────────────────────────
+
+function detectDomainsFromFiles(stagedFiles) {
+  const domains = new Set();
+  
+  stagedFiles.forEach(file => {
+    const path = file.toLowerCase();
+    if (path.includes('gui') || path.includes('public') || path.includes('css') || path.includes('html')) {
+      domains.add('GUI');
+    }
+    if (path.includes('db') || path.includes('database') || path.includes('sql')) {
+      domains.add('DB');
+    }
+    if (path.includes('translation') || path.includes('lang') || path.includes('i18n')) {
+      domains.add('Translation');
+    }
+    if (path.includes('architecture') || path.includes('core') || path.includes('utils')) {
+      domains.add('Architecture');
+    }
+    if (path.includes('test') || path.includes('spec')) {
+      domains.add('Testing');
+    }
+    if (path.includes('commit') || path.includes('lore')) {
+      domains.add('CommitLayer');
+    }
+  });
+  
+  if (domains.size === 0) domains.add('General');
+  
+  return Array.from(domains);
+}
+
+function calculateRelationshipState(prevNarrator, currentNarrator, plotchain) {
+  if (!prevNarrator) return 'fresh_pair';
+  
+  // Count co-occurrences in recent plotchain
+  const recentCommits = plotchain.slice(-20);
+  let coOccurrenceCount = 0;
+  
+  recentCommits.forEach(commit => {
+    if (commit.narrator === prevNarrator && commit.prev_narrator === currentNarrator) {
+      coOccurrenceCount++;
+    }
+    if (commit.narrator === currentNarrator && commit.prev_narrator === prevNarrator) {
+      coOccurrenceCount++;
+    }
+  });
+  
+  if (coOccurrenceCount >= 5) return 'trusted_team';
+  if (coOccurrenceCount >= 2) return 'established_duo';
+  return 'fresh_pair';
+}
+
+function calculateDomainResonance(narrator, domains) {
+  // Simple domain affinity mapping (could be enhanced with learning)
+  const domainAffinity = {
+    'Basher': { 'GUI': 0.9, 'DB': 0.3, 'Translation': 0.2 },
+    'Buffy': { 'GUI': 0.7, 'Architecture': 0.9, 'DB': 0.5 },
+    'Devin': { 'Architecture': 0.9, 'GUI': 0.6, 'DB': 0.4 },
+    'Thinker': { 'Architecture': 0.8, 'DB': 0.7, 'Translation': 0.5 },
+    'Vannon': { 'Architecture': 0.7, 'GUI': 0.5, 'All': 0.9 },
+    'Squizzle': { 'DB': 0.8, 'GUI': 0.6, 'Translation': 0.4 },
+    'Ghost': { 'All': 0.7 },
+    'Glitch': { 'All': 0.5 },
+    'Spark': { 'All': 0.6 },
+    'Null': { 'All': 0.3 },
+    'Echo': { 'All': 0.6 },
+    'Flux': { 'All': 0.4 },
+    'Sage': { 'All': 0.7 },
+    'Argos': { 'GUI': 0.8, 'DB': 0.7, 'Translation': 0.6 }
+  };
+  
+  const primaryDomain = domains[0] || 'Unknown';
+  const affinity = domainAffinity[narrator]?.[primaryDomain] || 0.5;
+  
+  if (affinity >= 0.8) return 'native_domain';
+  if (affinity >= 0.5) return 'cross_domain_expert';
+  return 'foreign_domain';
+}
+
+function calculateSequencePhase(plotchain) {
+  const recentCommits = plotchain.slice(-10);
+  const moodChanges = recentCommits.filter(c => c.mood).map(c => c.mood);
+  
+  // Simple heuristic: if same mood repeats → arc_mid, else arc_opening
+  if (moodChanges.length < 3) return 'arc_opening';
+  
+  const uniqueMoods = new Set(moodChanges);
+  if (uniqueMoods.size === 1) return 'arc_climax';
+  if (uniqueMoods.size <= 2) return 'arc_mid';
+  return 'arc_resolution';
+}
+
+function detectCurrentTheme(plotchain) {
+  const recentCommits = plotchain.slice(-10);
+  const summaries = recentCommits.map(c => c.summary || '').join(' ').toLowerCase();
+  
+  if (summaries.includes('bug') || summaries.includes('fix')) return 'bug_hunt';
+  if (summaries.includes('cleanup') || summaries.includes('refactor')) return 'cleanup_fatigue';
+  if (summaries.includes('architecture') || summaries.includes('pattern')) return 'architecture_triumph';
+  if (summaries.includes('feature') || summaries.includes('new')) return 'feature_development';
+  return 'general';
+}
+
+function calculateArcProgress(plotchain) {
+  // Simple heuristic: 0-100% based on recent commit density
+  const recentCommits = plotchain.slice(-20);
+  if (recentCommits.length < 5) return 20;
+  if (recentCommits.length < 10) return 50;
+  if (recentCommits.length < 15) return 80;
+  return 95;
+}
+
+function classifyCodeChange(commitMessage, stagedFiles) {
+  const msg = (commitMessage || '').toLowerCase();
+  const files = stagedFiles.join(' ').toLowerCase();
+  
+  if (msg.includes('fix') || msg.includes('bug') || msg.includes('hotfix')) return 'bugfix';
+  if (msg.includes('refactor') || msg.includes('cleanup') || msg.includes('rework')) return 'refactor';
+  if (msg.includes('doc') || msg.includes('readme') || files.includes('.md')) return 'docs';
+  return 'feature';
+}
+
+function calculateComplexity(diffStats) {
+  const locDelta = (diffStats.insertions || 0) + (diffStats.deletions || 0);
+  
+  if (locDelta < 50) return 'low';
+  if (locDelta < 200) return 'medium';
+  return 'high';
+}
+
+function generateTechnicalSummary(diffStats, stagedFiles) {
+  const fileCount = stagedFiles.length;
+  const locDelta = (diffStats.insertions || 0) + (diffStats.deletions || 0);
+  
+  if (fileCount === 1) return `Änderung an ${stagedFiles[0]}`;
+  if (fileCount <= 3) return `Änderungen an ${fileCount} Dateien`;
+  return `Große Änderung: ${fileCount} Dateien, ${locDelta} LOC`;
+}
+
+// ── Main Workflow ───────────────────────────────────────────────────────────
 
 (async () => {
   // ─── Repo Root & Paths ─────────────────────────────────────────────────────────
@@ -223,21 +366,75 @@ const LORE_DIR = path.join(__dirname, 'commit_lore');  const { derive, _decodeJ,
   const jokeList = resolvedList.filter(j => !HAS_PLACEHOLDER.test(j));
   const joke = jokeList.length > 0 ? jokeList[rng.nextInt(0, jokeList.length)] : '';
 
-  // ─── 7. Commit-Body zusammenbauen (mit narrativer Story-Generierung!) ──────────
+  // ─── 7. Commit-Body zusammenbauen (mit Template-Engine oder Story-Generator!) ──────────
   const customBody = fs.readFileSync(bodyFile, 'utf8').trim();
   let commitBody = '';
 
   if (joke) commitBody += `${joke}\n\n`;
   if (voiceIntro) commitBody += voiceIntro;
 
-  // Generiere organische Geschichte!
-  const generatedStory = await generateStory({
-    impulse,
-    customBody,
-    selectedNarrator,
-    finalAttitudes,
-    mood: derived.mood
-  });
+  // ─── TEMPLATE-ENGINE INTEGRATION (NEW) ─────────────────────────────────────
+  const templateEngine = new TemplateEngine();
+  const templatePath = path.join(LORE_DIR, 'narrative_templates.json');
+  const schemaPath = path.join(LORE_DIR, 'template_schema.json');
+  
+  templateEngine.loadTemplates(templatePath);
+  templateEngine.loadSchema(schemaPath);
+  
+  // Calculate causal signals
+  const prevNarrator = getPrevNarratorFromPlotchain(plotchain, selectedNarrator.name);
+  const diffStats = getDiffStats();
+  const domains = detectDomainsFromFiles(stagedFiles);
+  
+  const causalSignals = {
+    character: selectedNarrator.name,
+    mood: derived.mood,
+    relationship: {
+      prev_narrator: prevNarrator?.name || null,
+      state: calculateRelationshipState(prevNarrator?.name, selectedNarrator.name, plotchain)
+    },
+    domain: {
+      primary: domains[0] || 'Unknown',
+      secondary: domains[1] || null,
+      resonance: calculateDomainResonance(selectedNarrator.name, domains)
+    },
+    sequence: {
+      phase: calculateSequencePhase(plotchain),
+      theme: detectCurrentTheme(plotchain),
+      progress: calculateArcProgress(plotchain)
+    },
+    codeContext: {
+      type: classifyCodeChange(impulse, stagedFiles),
+      complexity: calculateComplexity(diffStats),
+      files: stagedFiles,
+      summary: generateTechnicalSummary(diffStats, stagedFiles),
+      impulse: impulse
+    }
+  };
+  
+  // Generate narrative prompt via template engine
+  let generatedStory = '';
+  try {
+    generatedStory = templateEngine.buildNarrativePrompt(
+      causalSignals.character,
+      causalSignals.mood,
+      causalSignals.relationship,
+      causalSignals.domain,
+      causalSignals.sequence,
+      causalSignals.codeContext
+    );
+    console.log('📜 Template-Engine Prompt generiert (kausal)');
+  } catch (templateError) {
+    console.warn('⚠️ Template-Engine fehlgeschlagen, fallback zu story_generator:', templateError.message);
+    // Fallback to original story generator
+    generatedStory = await generateStory({
+      impulse,
+      customBody,
+      selectedNarrator,
+      finalAttitudes,
+      mood: derived.mood
+    });
+  }
 
   commitBody += generatedStory;
 

@@ -1,5 +1,17 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-03 12:04:50] Template-Engine Phase 1: Core Module + Integration + Tests
+**Narrator:** Vannon | **Model:** claude-sonnet-4-6-thinking | **Composite:** `c189j50n4a5p14`
+- 9 Datei(en) geändert.
+
+### [2026-07-03 12:04:33] Template-Engine Phase 1: Core Module + Integration + Tests
+**Narrator:** Null | **Model:** claude-sonnet-4-6-thinking | **Composite:** `c188j25n11a4p18`
+- 9 Datei(en) geändert.
+
+### [2026-07-03 12:04:15] Template-Engine Phase 1: Core Module + Integration + Tests
+**Narrator:** Basher | **Model:** claude-sonnet-4-6-thinking | **Composite:** `c187j68n3a4p5`
+- 5 Datei(en) geändert.
+
 ### [2026-07-03 11:58:52] Commit-Layer Rework Checklist erstellt
 **Narrator:** Ghost | **Model:** claude-sonnet-4-6-thinking | **Composite:** `c186j48n8a5p3`
 - 1 Datei(en) geändert.
