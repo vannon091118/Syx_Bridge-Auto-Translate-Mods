@@ -174,7 +174,7 @@
       'liveConfig': 'Configuración en Vivo',
       'loadError': 'Error de carga',
       'loadModels': 'Cargando modelos...',
-      'localModelsHint': 'Ollama pueden sobrecargar el hardware',
+      'localModelsHint': 'Ollama puede sobrecargar el hardware',
       'localModelsLocked': '⛔ LLMs locales bloqueados (protección de hardware)',
       'localModelsUnlocked': '⚠️ LLMs locales desbloqueados — ¡el hardware podría calentarse!',
       'localModelsWarning': '⚠️ Modelos LLM Locales',

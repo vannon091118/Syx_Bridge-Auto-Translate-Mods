@@ -151,14 +151,14 @@
       'translation-success': '폴백(fallback) 없이 성공적으로 번역됨'
     },
     'runtimeScore': {
-      'excellent': 'EXCELLENT',
-      'fair': 'FAIR',
-      'good': 'GOOD',
+      'excellent': '매우 좋음',
+      'fair': '보통',
+      'good': '좋음',
       'lastRun': '⚡ 마지막 실행',
       'loading': '런타임 점수 불러오는 중...',
       'noData': '데이터가 없습니다 — runtime_score.js --write-history를 실행하세요.',
       'noRunData': '아직 실행 데이터가 없습니다. 동기화를 먼저 시작하세요.',
-      'poor': 'POOR',
+      'poor': '나쁨',
       'title': '런타임 점수(Runtime Score)'
     },
     'settings': {

@@ -1,5 +1,13 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-03 05:40:42] i18n cross-language contamination repair and unified smoke test
+**Narrator:** Glitch | **Model:** mimo-v2.5-pro | **Composite:** `c172j76n10a1p8`
+- 15 Datei(en) geändert.
+
+### [2026-07-03 05:40:20] i18n cross-language contamination repair and unified smoke test
+**Narrator:** Buffy | **Model:** mimo-v2.5-pro | **Composite:** `c171j24n3a5p13`
+- 11 Datei(en) geändert.
+
 ### [2026-07-03 03:21:08] CI-2 Jest-Migration (81 Tests), CI-6 SECURITY.md+API-Doku, CI-7 Cross-Platform-CI, RW-14..16 RimWorld Phase 2 XML-Parser/Scanner, Router Circuit-Breaker Fix, PLAN.md Maintenance
 **Narrator:** Basher | **Model:** mimo-v2 | **Composite:** `c170j23n2a2p19`
 - 13 Datei(en) geändert.

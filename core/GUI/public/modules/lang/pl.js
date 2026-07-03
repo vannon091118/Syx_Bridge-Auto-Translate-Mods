@@ -177,7 +177,7 @@
       'localModelsHint': 'Ollama może przeciążyć sprzęt',
       'localModelsLocked': '⛔ Lokalne LLM zablokowane (ochrona sprzętu)',
       'localModelsUnlocked': '⚠️ Lokalne LLM odblokowane — sprzęt może się nagrzewać!',
-      'localModelsWarning': '⚠️ Lokalne Modelle LLM',
+      'localModelsWarning': '⚠️ Lokalne Modele LLM',
       'manageApiKeys': 'Zarządzaj Kluczami API',
       'modelStatus': 'Status Modelu',
       'ollamaCloudActive': '☁️ Tryb chmury:',

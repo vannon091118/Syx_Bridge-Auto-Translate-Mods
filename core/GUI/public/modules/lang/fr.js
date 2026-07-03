@@ -250,7 +250,7 @@
       'waiting': 'En attente...'
     },
     'stream': {
-      'noNewTranslations': 'Pas encore de nouvelles traductions dans cette sesión.'
+      'noNewTranslations': 'Pas encore de nouvelles traductions dans cette session.'
     },
     'terminal': {
       'lastRequest': 'DERNIÈRE REQUÊTE LLM',

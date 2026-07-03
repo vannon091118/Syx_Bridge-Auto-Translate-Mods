@@ -14,7 +14,7 @@
     "test:unit": "jest",
     "test:jest": "jest",
     "test:jest:watch": "jest --watch",
-    "test:smoke": "node tests/parser_smoke.js && node tests/validator-smoke.js && node tests/env-protection-smoke.js && node tests/gate-counter-smoke.js && node tests/item0a_auto_freeze_test.js && node tests/plugin-boundary-smoke.js && node ../tests/v21_p0_live_verify.js",
+    "test:smoke": "node tests/parser_smoke.js && node tests/validator-smoke.js && node tests/env-protection-smoke.js && node tests/gate-counter-smoke.js && node tests/item0a_auto_freeze_test.js && node tests/plugin-boundary-smoke.js && node tests/i18n-unified-smoke.js && node ../tests/v21_p0_live_verify.js",
     "test:e2e": "node tests/plugin-boundary-contract.js && node tests/e2e_bug1_native_mode.js && node tests/e2e_multi_language.js && node tests/e2e_p3_risk_scoring.js && node tests/e2e_p5_sprachauswahl.js",
     "test:contract": "node tests/plugin-boundary-contract.js",
     "test:e2e-ml": "node tests/e2e_multi_language.js",

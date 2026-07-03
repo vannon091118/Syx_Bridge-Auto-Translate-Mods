@@ -89,7 +89,7 @@
       'unknownProvider': 'unknown'
     },
     'modelPanel': {
-      'installArgosBtn': 'INSTALL ARGS',
+      'installArgosBtn': 'INSTALL ARGOS',
       'installLangBtn': 'INSTALL',
       'noModelsInstalled': 'No models installed',
       'pullBtn': 'PULL',

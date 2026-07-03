@@ -264,6 +264,7 @@
     'versionModal': {
       'btnTooltip': '最新动态 — 显示版本亮点',
       'footerAttribution': '完整更新日志：',
+      'footerBuilt': '偶然诞生，有意运行。🎮',
       'highlightsTitle': '📌 此版本亮点'
     }
   };

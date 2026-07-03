@@ -174,7 +174,7 @@
       'liveConfig': 'Live Configuratie',
       'loadError': 'Laadfout',
       'loadModels': 'Modellen laden...',
-      'localModelsHint': 'Ollama kunnen hardware overbelasten',
+      'localModelsHint': 'Ollama kan hardware overbelasten',
       'localModelsLocked': '⛔ Lokale LLM\'s vergrendeld (hardwarebescherming)',
       'localModelsUnlocked': '⚠️ Lokale LLM\'s ontgrendeld — hardware kan heet worden!',
       'localModelsWarning': '⚠️ Lokale LLM Modellen',

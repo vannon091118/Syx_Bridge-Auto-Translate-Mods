@@ -56,9 +56,9 @@
       'versionBtn': 'v0.25.0-alpha'
     },
     'health': {
-      'idle': 'Idle',
+      'idle': 'Inaktiv',
       'ready': 'BEREIT',
-      'running': 'Running'
+      'running': 'Läuft'
     },
     'keyModal': {
       'addKeyBtn': '+ Key',
@@ -89,7 +89,7 @@
       'unknownProvider': 'unbekannt'
     },
     'modelPanel': {
-      'installArgosBtn': 'INSTALL ARGS',
+      'installArgosBtn': 'INSTALL ARGOS',
       'installLangBtn': 'INSTALL',
       'noModelsInstalled': 'Keine Modelle installiert',
       'pullBtn': 'PULL',
@@ -127,7 +127,7 @@
       'loading': 'Lade Revisionen...',
       'noRevisions': 'Keine Revisionen vorhanden.',
       'referenceBadge': 'Referenz',
-      'restoreBtn': 'Restore',
+      'restoreBtn': 'Wiederherstellen',
       'title': '📜 Übersetzungs-Verlauf'
     },
     'rsCategoryDescs': {
@@ -157,13 +157,13 @@
       'lastRun': '⚡ Letzter Durchlauf',
       'loading': 'Lade Runtime-Score...',
       'noData': 'Keine Daten — führe runtime_score.js --write-history aus.',
-      'noRunData': 'No run data yet. Start a sync first.',
+      'noRunData': 'Noch keine Laufzeitdaten. Starte zuerst einen Sync.',
       'poor': 'POOR',
       'title': 'Runtime-Score'
     },
     'settings': {
       'activeModel': 'Aktives Modell',
-      'applyChanges': 'Apply Changes',
+      'applyChanges': 'Änderungen Übernehmen',
       'autoRefresh': 'Auto-Refresh:',
       'batchSize': 'Batch Größe',
       'bridgeMode': 'Bridge Mode',
@@ -178,7 +178,7 @@
       'localModelsLocked': '⛔ Lokale LLMs gesperrt (Hardware-Schutz)',
       'localModelsUnlocked': '⚠️ Lokale LLMs freigegeben — Hardware kann heiss werden!',
       'localModelsWarning': '⚠️ Lokale LLM-Modelle',
-      'manageApiKeys': 'Manage API Keys',
+      'manageApiKeys': 'API Keys verwalten',
       'modelStatus': 'Modell-Status',
       'ollamaCloudActive': '☁️ Cloud-Modus:',
       'ollamaCloudHint': 'Remote-Server statt localhost',
@@ -245,7 +245,7 @@
       'preflight': 'PREFLIGHT:',
       'preflightOk': 'OK',
       'scanned': 'Gelesen',
-      'systemHealth': 'System Health:',
+      'systemHealth': 'Systemzustand:',
       'title': 'Statistiken',
       'waiting': 'Warte...'
     },
@@ -264,7 +264,7 @@
     'versionModal': {
       'btnTooltip': 'Was ist neu — Versions-Highlights anzeigen',
       'footerAttribution': 'Vollständiges Changelog:',
-      'footerBuilt': 'Built accidentally. Runs intentionally. 🎮',
+      'footerBuilt': 'Aus Versehen gebaut. Mit Absicht am Laufen. 🎮',
       'highlightsTitle': '📌 Highlights dieser Version'
     }
   };
