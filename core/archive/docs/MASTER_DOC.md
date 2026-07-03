@@ -1,8 +1,8 @@
 # SyxBridge – Master-Dokumentation (Destillat)
 
-**Stand:** 02.07.2026 | **Version:** v0.25.0-alpha | **Autor:** Vannon & Sub-Agents
+**Stand:** 03.07.2026 | **Version:** v0.25.0-alpha | **Autor:** Vannon & Sub-Agents
 **Destilliert aus:** MASTER_DOC.md (Basis), FREEZE_INDEX_2.md, CHANGELOG.md, CHANGELOG_1.md
-**Letzte Prüfung:** 2026-07-02 — GUI-Rebuild, i18n, ML-7 E2E, cli-progress Fix, grammar_context-Dateien.
+**Letzte Prüfung:** 2026-07-03 — BS-04 Fix: Vendor-Sync Status-Divergenz behoben (§3, §6, §9).
 
 ---
 
@@ -54,9 +54,7 @@ Scan → Extract → Translate → Audit → Polish → Export
 
 ### 🔴 Offene Bugs & Anomalien
 
-| ID | Schwere | Beschreibung | Status |
-|---|---|---|---|
-| F.A | P2 | Vendor-Sync Drift (Live-Core vs Release) | 🟡 Drift-Detection existiert, bidirektionaler Sync fehlt — siehe CHANGELOG [VENDOR-DRIFT-FIX] |
+> **Keine offenen Bugs.** F.A (Vendor-Sync Drift) wurde als BU-025 am 2026-07-02 behoben — bidirektionaler Sync via `vendor-sync.js`, `vendor-utils.js`, `release.js`. npm scripts: `vendor:check`, `vendor:sync`, `vendor:sync:dry`. Siehe ROADMAP + KNOWN_BUGS_REPORT.md.
 
 
 
@@ -125,7 +123,7 @@ Zwei kritische Methoden wurden von validator.js/text-core.js ins Plugin delegier
 |---|---|---|
 | P1 | ~~DB-Sanitization: Watermarks aus alten Einträgen~~ | ✅ Erledigt (DB Fresh Reset 2026-06-24) |
 | P2 | ~~DB-Cleanup `stale_retranslate`~~ | ✅ Erledigt (DB Fresh Reset 2026-06-24) |
-| P2 | Bidirektionaler Vendor-Sync Phase 2 (F.A) | ~3-4h |
+| P2 | ~~Bidirektionaler Vendor-Sync Phase 2 (F.A)~~ | ✅ Erledigt (2026-07-02) — `vendor-sync.js` bidirektional + Manifest |
 | P4 | S-012 Quick Wins + GUI-HARDCODE + SOS-RUNTIME | 🟡 OFFEN |
 | P5 | RimWorld-Implementierung (PLAN_RIMWORLD, 19 Tasks) | 🟡 PLANUNG (~16h) |
 | ML | Multi-Language Pipeline — `e2e_multi_language.js` in `npm run test` integrieren | 🟡 Schritt 1 DONE (ML-7 E2E 166/166) |
@@ -178,7 +176,7 @@ core/archive/docs/
 ├── MASTER_DOC.md              # ← DIESER REPORT (SSOT: aktueller Stand)
 ├── CHANGELOG.md               # → Redirect-Stub (SSOT = Root CHANGELOG.md)
 ├── PREFLIGHT_LATEST.md        # Aktueller PREFLIGHT-Report (auto-gen)
-├── KNOWN_BUGS_REPORT.md       # Bug-Triage (4 aktive + 29 behobene Bugs)
+├── KNOWN_BUGS_REPORT.md       # Bug-Triage (0 aktive + 31 behobene Bugs)
 ├── LIVE_INDEX.md              # Index aller Dokumente
 ├── PLOT_LORE.md               # → Verschoben nach core/commit-layer/PLOT_LORE.md
 ├── AGENTS.md                  # → Redirect-Stub (SSOT = Root AGENTS.md)

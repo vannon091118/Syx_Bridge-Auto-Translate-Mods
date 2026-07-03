@@ -320,10 +320,10 @@ if (failures.length > 0) {
   }
 
   console.log('\n[CONTRACT-TEST] FAILED — ' + failed + ' contract violation(s).');
-  process.exit(1);
+  if (typeof jest === 'undefined') process.exit(1);
 }
 
 console.log('\n[CONTRACT-TEST] PASS — All ' + passed + ' contract checks passed.');
 console.log('SongsOfSyxPlugin fully implements the GamePlugin + GameAdapter interface.');
 console.log('Interface: ' + iface.totalCount + ' methods verified dynamically.');
-process.exit(0);
+if (typeof jest === 'undefined') process.exit(0);

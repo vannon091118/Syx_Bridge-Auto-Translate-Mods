@@ -1,0 +1,7 @@
+VERSION: "1.2",
+GAME_VERSION_MAJOR: 69,
+GAME_VERSION_MINOR: 00,
+NAME: "Colourful World",
+DESC: "For V.69",
+AUTHOR: "Davi",
+INFO: "",

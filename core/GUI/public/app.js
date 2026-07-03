@@ -74,13 +74,8 @@ setInterval(fetchRuntimeScore, 120000);
     MiniGame.init(mgFullCanvas);
     MiniGame._loadDbStrings(); // fetch real DB translation strings for note labels
   }
-  // Load game opt-out preference
-  try {
-    var gameOptOut = localStorage.getItem('syxbridge-game-optout');
-    if (gameOptOut === 'true' && typeof MiniGame !== 'undefined') {
-      MiniGame.setDisabled(true);
-    }
-  } catch (e) {}
+  // Heal stale opt-out localStorage from removed toggle
+  try { localStorage.removeItem('syxbridge-game-optout'); } catch (e) {}
   // Load leaderboard
   if (typeof Leaderboard !== 'undefined') {
     Leaderboard.load(function(entries) {
@@ -194,26 +189,6 @@ function ensureAudio() {
   }
   try { var ctx = new (window.AudioContext || window.webkitAudioContext)(); ctx.close(); } catch(e) {}
 }
-
-// ── Game Opt-Out Toggle ───────────────────────────────────────────────
-window.toggleGameOptOut = function() {
-  if (typeof MiniGame === 'undefined') return;
-  var nowDisabled = !MiniGame.isDisabled();
-  MiniGame.setDisabled(nowDisabled);
-  try { localStorage.setItem('syxbridge-game-optout', nowDisabled ? 'true' : 'false'); } catch (e) {}
-  var btn = document.getElementById('game-optout-btn');
-  var toggle = document.getElementById('game-optout-toggle');
-  if (btn) {
-    // Click feedback: brief pulse
-    btn.style.transform = 'scale(0.92)';
-    btn.textContent = nowDisabled ? '🎮 Minigame: OFF' : '🎮 Minigame: ON';
-    setTimeout(function() { btn.style.transform = ''; }, 120);
-  }
-  if (toggle) toggle.checked = !nowDisabled;
-  // Update game tab start overlay opt-out indicator
-  var optIndicator = document.getElementById('game-optout-indicator');
-  if (optIndicator) optIndicator.textContent = nowDisabled ? 'Game deaktiviert (Opt-Out)' : '';
-};
 
 // ── Leaderboard submit flow ───────────────────────────────────────────
 window.openLeaderboardSubmit = function() {

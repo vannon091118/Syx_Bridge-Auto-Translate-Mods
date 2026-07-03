@@ -1,0 +1,48 @@
+AI_BUILDS: true,
+LEVELS: [
+	{
+		ICON: 32->WORK->2, 
+		CREDITS: 200,
+		REQUIRES: {
+			LESS: {
+				BUILDING_GLOBAL_BUILDER_KINGDOM: 15,
+			},
+		},
+		BOOST: {
+			WORLD_BUILD_POINTS>ADD: -10,
+		},
+		BOOST_GLOBAL: {
+			WORLD_BUILD_POINTS>ADD: 1,
+		},
+	},
+	{
+		ICON: 32->WORK->2, 
+		CREDITS: 200,
+		REQUIRES: {
+			LESS: {
+				BUILDING_GLOBAL_BUILDER_KINGDOM: 16,
+			},
+		},
+		BOOST: {
+			WORLD_BUILD_POINTS>ADD: -20,
+		},
+		BOOST_GLOBAL: {
+			WORLD_BUILD_POINTS>ADD: 2,
+		},
+	},
+	{
+		ICON: 32->WORK->2, 
+		CREDITS: 200,
+		REQUIRES: {
+			LESS: {
+				BUILDING_GLOBAL_BUILDER_KINGDOM: 16,
+			},
+		},
+		BOOST: {
+			WORLD_BUILD_POINTS>ADD: -30,
+		},
+		BOOST_GLOBAL: {
+			WORLD_BUILD_POINTS>ADD: 3,
+		},
+	},
+],

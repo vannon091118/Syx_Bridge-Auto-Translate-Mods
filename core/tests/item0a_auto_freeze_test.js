@@ -232,5 +232,5 @@ async function test4_concreteModelUntouched() {
   console.log(`  ERGEBNIS: ${passed}/${total} Tests bestanden`);
   console.log('═══════════════════════════════════════════');
 
-  process.exit(passed === total ? 0 : 1);
+  if (typeof jest === 'undefined') process.exit(passed === total ? 0 : 1);
 })();

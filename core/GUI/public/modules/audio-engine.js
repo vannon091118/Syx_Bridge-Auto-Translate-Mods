@@ -128,7 +128,10 @@ var AudioEngine = (function() {
         })
         .catch(function(e) {
           delete _trackInFlight[stem];
-          console.warn('[AUDIO] playTrack decode failed "' + stem + '":', e.message);
+          // Silent on 404 — optional sound packs are allowed to be missing. Surface other errors (decode/IO).
+          if (e && e.message && !/^HTTP 404/.test(e.message)) {
+            console.warn('[AUDIO] playTrack decode failed "' + stem + '":', e.message);
+          }
           throw e;
         });
       p = _trackInFlight[stem];
@@ -939,7 +942,10 @@ var AudioEngine = (function() {
         })
         .catch(function(e) {
           delete _trackInFlight[stem];
-          console.warn('[AUDIO] BGM decode failed "' + stem + '":', e.message);
+          // Silent on 404 — optional track leaves the playlist one slot short. Surface other errors (decode/IO).
+          if (e && e.message && !/^HTTP 404/.test(e.message)) {
+            console.warn('[AUDIO] BGM decode failed "' + stem + '":', e.message);
+          }
           throw e;
         });
       p = _trackInFlight[stem];

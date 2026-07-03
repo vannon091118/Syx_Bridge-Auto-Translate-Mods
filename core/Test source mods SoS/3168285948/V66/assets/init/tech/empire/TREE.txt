@@ -1,0 +1,5 @@
+TREE: {
+	0: [CENT0,_____,_____,_____,_____,],
+	1: [CENT1,HEAL0,LOYA0,TAX00,WORK0,],
+	2: [CENT2,HEAL1,LOYA1,TAX01,WORK1,],
+},

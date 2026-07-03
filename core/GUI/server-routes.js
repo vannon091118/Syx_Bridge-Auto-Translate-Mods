@@ -242,6 +242,21 @@ function registerRoutes(server) {
       });
       return;
     }
+    // Manually create a backup for a given mod-id on demand.
+    if (url.pathname === '/api/backups/create' && req.method === 'POST') {
+      let body = '';
+      req.on('data', chunk => body += chunk);
+      req.on('end', () => {
+        try {
+          const data = JSON.parse(body);
+          server.emit('create-backup', data.modId, (success, message) => {
+            res.writeHead(success ? 200 : 500, { 'Content-Type': 'application/json' });
+            res.end(JSON.stringify({ success, message }));
+          });
+        } catch (e) { res.writeHead(400); res.end('Invalid JSON'); }
+      });
+      return;
+    }
 
     // ── 8. DB Endpoints ───────────────────────────────────────────────
     if (url.pathname === '/api/db/search' && req.method === 'GET') {
@@ -590,8 +605,11 @@ function registerRoutes(server) {
 
     // ── 404 ───────────────────────────────────────────────────────────
     // ── 17c. Static Audio (Achievement / Run-Event MP3s) ──────
-    // Serves Audio/<File>.mp3 from project root at /audio/<File>.mp3
-    // Path-traversal guard: resolved path MUST stay under projectRoot/Audio/.
+    // Serves Audio/<File>.mp3 at /audio/<File>.mp3.
+    // Two physical roots supported for backward-compatibility:
+    //   1) core/GUI/Audio/   (legacy layout, referenced by inventory)
+    //   2) core/Audio/       (where the inventory script + INDEX.md live)
+    // Falls back to a 200/empty response only AFTER both candidates are tried.
     if (req.method === 'GET' && url.pathname.startsWith('/audio/')) {
       const rawName = url.pathname.slice('/audio/'.length);
       // Node URL keeps %C3%BC (umlaut) and %20 (space) encoded in pathname — decode before file lookup.
@@ -607,9 +625,27 @@ function registerRoutes(server) {
         res.end('Bad audio path');
         return;
       }
-      const audioRoot = path.join(__dirname, '..', '..', 'Audio'); // core/GUI/server-routes.js → ../../Audio
-      const fullPath = path.join(audioRoot, filename);
-      const rel = path.relative(audioRoot, fullPath);
+      // Try layout 1 first (core/GUI/Audio), then layout 2 (core/Audio).
+      const audioRoots = [
+        path.join(__dirname, '..', '..', 'Audio'),  // core/GUI/Audio
+        path.join(__dirname, '..', 'Audio')        // core/Audio
+      ];
+      let audioRoot = null;
+      let fullPath = null;
+      for (const candidate of audioRoots) {
+        const tryPath = path.join(candidate, filename);
+        const rel = path.relative(candidate, tryPath);
+        if (!rel.startsWith('..') && !path.isAbsolute(rel) && fs.existsSync(tryPath)) {
+          audioRoot = candidate;
+          fullPath = tryPath;
+          break;
+        }
+      }
+      if (!fullPath) {
+        res.writeHead(404, { 'Content-Type': 'text/plain' });
+        res.end('Audio not found: ' + filename);
+        return;
+      }
       if (rel.startsWith('..') || path.isAbsolute(rel)) {
         res.writeHead(403, { 'Content-Type': 'text/plain' });
         res.end('Forbidden');

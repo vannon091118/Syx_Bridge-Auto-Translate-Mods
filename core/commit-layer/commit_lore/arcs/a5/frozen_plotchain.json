@@ -1,0 +1,112 @@
+[
+  {
+    "p_id": "p174",
+    "id": "plot-2026-07-03T02:46:42",
+    "timestamp": "2026-07-03 02:46:42",
+    "summary": "Phase 2.5: GUI Polish, Mod Loader Lite, Custom Prompter, Prompt Optimization",
+    "narrator": "Ghost",
+    "model_id": "mimo-v2",
+    "composite": "c169j5n8a3p5",
+    "ref_to": "plot-2026-07-03T02:45:47",
+    "prev_narrator": "Squizzle"
+  },
+  {
+    "p_id": "p175",
+    "id": "plot-2026-07-03T03:21:08",
+    "timestamp": "2026-07-03 03:21:08",
+    "summary": "CI-2 Jest-Migration (81 Tests), CI-6 SECURITY.md+API-Doku, CI-7 Cross-Platform-CI, RW-14..16 RimWorld Phase 2 XML-Parser/Scanner, Router Circuit-Breaker Fix, PLAN.md Maintenance",
+    "narrator": "Basher",
+    "model_id": "mimo-v2",
+    "composite": "c170j23n2a2p19",
+    "ref_to": "plot-2026-07-03T02:46:42",
+    "prev_narrator": "Ghost"
+  },
+  {
+    "p_id": "p176",
+    "id": "plot-2026-07-03T05:40:20",
+    "timestamp": "2026-07-03 05:40:20",
+    "summary": "i18n cross-language contamination repair and unified smoke test",
+    "narrator": "Buffy",
+    "model_id": "mimo-v2.5-pro",
+    "composite": "c171j24n3a5p13",
+    "ref_to": "plot-2026-07-03T03:21:08",
+    "prev_narrator": "Basher"
+  },
+  {
+    "p_id": "p177",
+    "id": "plot-2026-07-03T05:40:42",
+    "timestamp": "2026-07-03 05:40:42",
+    "summary": "i18n cross-language contamination repair and unified smoke test",
+    "narrator": "Glitch",
+    "model_id": "mimo-v2.5-pro",
+    "composite": "c172j76n10a1p8",
+    "ref_to": "plot-2026-07-03T05:40:20",
+    "prev_narrator": "Buffy"
+  },
+  {
+    "p_id": "p178",
+    "id": "plot-2026-07-03T05:47:06",
+    "timestamp": "2026-07-03 05:47:06",
+    "summary": "i18n CI integration and ESLint fixes for unified smoke test",
+    "narrator": "Glitch",
+    "model_id": "mimo-v2.5-pro",
+    "composite": "c173j79n10a3p14",
+    "ref_to": "plot-2026-07-03T05:40:42",
+    "prev_narrator": "Buffy"
+  },
+  {
+    "p_id": "p179",
+    "id": "plot-2026-07-03T05:52:24",
+    "timestamp": "2026-07-03 05:52:24",
+    "summary": "GUI Mod Loader rework, Game Selector, Puter provider, backend fixes and cleanup",
+    "narrator": "Echo",
+    "model_id": "mimo-v2.5-pro",
+    "composite": "c174j44n12a4p6",
+    "ref_to": "plot-2026-07-03T05:47:06",
+    "prev_narrator": "Glitch"
+  },
+  {
+    "p_id": "p180",
+    "id": "plot-2026-07-03T05:53:06",
+    "timestamp": "2026-07-03 05:53:06",
+    "summary": "GUI Mod Loader rework, Game Selector, Puter provider, backend fixes and cleanup",
+    "narrator": "Thinker",
+    "model_id": "mimo-v2.5-pro",
+    "composite": "c175j25n3a2p17",
+    "ref_to": "plot-2026-07-03T05:52:24",
+    "prev_narrator": "Echo"
+  },
+  {
+    "p_id": "p181",
+    "id": "plot-2026-07-03T05:53:45",
+    "timestamp": "2026-07-03 05:53:45",
+    "summary": "GUI Mod Loader rework, Game Selector, Puter provider, backend fixes and cleanup",
+    "narrator": "Echo",
+    "model_id": "mimo-v2.5-pro",
+    "composite": "c176j17n12a1p4",
+    "ref_to": "plot-2026-07-03T05:53:06",
+    "prev_narrator": "Thinker"
+  },
+  {
+    "p_id": "p182",
+    "id": "plot-2026-07-03T06:38:34",
+    "timestamp": "2026-07-03 06:38:34",
+    "summary": "Doku-Update + Modularisierung + PROMPT-001",
+    "narrator": "Glitch",
+    "model_id": "mimo-v2.5-pro",
+    "composite": "c177j56n10a2p18",
+    "ref_to": "plot-2026-07-03T05:53:45",
+    "prev_narrator": "Echo"
+  },
+  {
+    "p_id": "p183",
+    "id": "plot-2026-07-03T06:50:57",
+    "timestamp": "2026-07-03 06:50:57",
+    "summary": "Doku-Update PROMPT-001 Status",
+    "narrator": "Devin",
+    "model_id": "mimo-v2.5-pro",
+    "composite": "c178j27n6a2p1",
+    "ref_to": "plot-2026-07-03T06:38:34",
+    "prev_narrator": "Glitch"
+  }
+]

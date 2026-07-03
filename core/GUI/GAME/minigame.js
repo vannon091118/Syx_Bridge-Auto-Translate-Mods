@@ -33,7 +33,7 @@ var MiniGame = (function() {
   // Score is per-hit only, no streak multiplier
   var _notes = [];
   var _laneCount = 4;
-  var _laneKeys = ['e', 'w', 'b', 'v'];
+  var _laneKeys = ['d', 'f', 'j', 'k', 'e', 'w', 'b', 'v']; // primary (Home Row) + legacy fallback for muscle-memory users
   var _laneColors = ['#ff6b9d', '#c084fc', '#67e8f9', '#fbbf24'];
   var _hitLineY = 0;
   var _spawnTimer = 0;
@@ -49,7 +49,6 @@ var MiniGame = (function() {
   var _onHudUpdate = null;
   var _leaderboardData = null;
   var _soundEnabled = true;
-  var _disabled = false; // opt-out flag — set via setDisabled()
   var _practiceDifficulty = 1;
   var _practiceSpawnAccum = 0;
   var _dbPool = [];       // translation strings for note labels
@@ -100,20 +99,8 @@ var MiniGame = (function() {
   function isSoundEnabled() { return _soundEnabled; }
   function setSoundTracksEnabled(val) { _soundTracksEnabled = !!val; }
   function isSoundTracksEnabled() { return _soundTracksEnabled; }
-  function setDisabled(val) {
-    _disabled = !!val;
-    if (_disabled && _active) {
-      _active = false;
-      _practiceMode = false;
-      if (_frameId) { cancelAnimationFrame(_frameId); _frameId = null; }
-      drawIdleScreen();
-    }
-  }
-  function isDisabled() { return _disabled; }
-
   // ─── Run Lifecycle ──────────────────────────────────────────────────────
   function onRunStart() {
-    if (_disabled) return; // user opted out
     if (_practiceMode) return; // don't interrupt practice
 
     var dbCanvas = document.getElementById('minigame-dashboard-canvas');
@@ -159,7 +146,6 @@ var MiniGame = (function() {
 
   // ─── Practice Mode ─────────────────────────────────────────────────────
   function startPractice() {
-    if (_disabled) return; // user opted out
     _practiceMode = true;
     _active = true;
     _score = 0;
@@ -226,16 +212,19 @@ var MiniGame = (function() {
   function onKeyDown(e) {
     if (!_active) return;
     var key = e.key.toLowerCase();
-    var lane = _laneKeys.indexOf(key);
-    if (lane === -1) return;
+    var index = _laneKeys.indexOf(key);
+    if (index === -1) return;
     e.preventDefault();
+    var lane = index % 4; // legacy E/W/B/V map onto the same lanes as D/F/J/K
     if (_keyStates[key]) return; // debounce
     _keyStates[key] = true;
     _hitFlash[lane] = 1;
     checkHit(lane);
 
-    // Flash lane key label
-    var laneKeyEl = document.getElementById('lane-key-' + key);
+    // Always flash the canonical Lane-Key card (D/F/J/K), never the literal key pressed.
+    // This keeps the on-screen highlight consistent regardless of which binding was used.
+    var visualKey = _laneKeys[lane];
+    var laneKeyEl = document.getElementById('lane-key-' + visualKey);
     if (laneKeyEl) {
       laneKeyEl.classList.add('flash');
       setTimeout(function() { laneKeyEl.classList.remove('flash'); }, 120);
@@ -729,7 +718,6 @@ var MiniGame = (function() {
   // ─── Pipeline Event Handler (only listens to run start/end) ─────────────
   function handlePipelineEvent(data) {
     if (!data || !data.type) return;
-    if (_disabled) return;
     if (data.type === 'status' && data.stats) {
       if (data.stats.isRunning && !_active && !_practiceMode) onRunStart();
       if (!data.stats.isRunning && _active && !_practiceMode) onRunEnd();
@@ -751,8 +739,6 @@ var MiniGame = (function() {
     isSoundEnabled: isSoundEnabled,
     setSoundTracksEnabled: setSoundTracksEnabled,
     isSoundTracksEnabled: isSoundTracksEnabled,
-    setDisabled: setDisabled,
-    isDisabled: isDisabled,
     ensureAudio: ensureAudio,
     _loadDbStrings: _loadDbStrings,
     isActive: function() { return _active; },

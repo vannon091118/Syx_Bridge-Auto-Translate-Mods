@@ -28,6 +28,13 @@
       'revisionUnknownError': 'Erreur inconnue',
       'settingsLockedDuringRun': 'Les paramètres ne peuvent pas être modifiés pendant une exécution active !'
     },
+    'backups': {
+      'createBtn': 'Créer une sauvegarde',
+      'createConfirm': 'Créer une sauvegarde pour "MOD_ID" maintenant ?',
+      'creating': '⏳ ...',
+      'created': 'Sauvegarde créée.',
+      'networkError': 'Erreur réseau lors de la création de la sauvegarde.'
+    },
     'dbBrowser': {
       'actionCol': 'Action',
       'editHint': '✏️ Cliquez sur une traduction pour la modifier. Texte multiligne pris en charge.',

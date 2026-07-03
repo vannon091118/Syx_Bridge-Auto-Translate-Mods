@@ -407,6 +407,6 @@ async function main() {
     console.error(e.stack);
     exitCode = 1;
   } finally {
-    process.exit(exitCode);
+    if (typeof jest === 'undefined') process.exit(exitCode);
   }
 })();

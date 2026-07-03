@@ -28,6 +28,13 @@
       'revisionUnknownError': 'Nieznany błąd',
       'settingsLockedDuringRun': 'Ustawienia nie mogą być zmienione w trakcie działania synchronizacji!'
     },
+    'backups': {
+      'createBtn': 'Utwórz kopię zapasową',
+      'createConfirm': 'Czy utworzyć kopię zapasową dla "MOD_ID" teraz?',
+      'creating': '⏳ ...',
+      'created': 'Kopia zapasowa utworzona.',
+      'networkError': 'Błąd sieci podczas tworzenia kopii zapasowej.'
+    },
     'dbBrowser': {
       'actionCol': 'Akcja',
       'editHint': '✏️ Kliknij tłumaczenie, aby je edytować. Obsługuje tekst wielolinijkowy.',

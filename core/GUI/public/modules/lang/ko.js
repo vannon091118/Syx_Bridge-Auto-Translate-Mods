@@ -28,6 +28,13 @@
       'revisionUnknownError': '알 수 없는 오류',
       'settingsLockedDuringRun': '실행 중에는 설정을 변경할 수 없습니다!'
     },
+    'backups': {
+      'createBtn': '백업 생성',
+      'createConfirm': '"MOD_ID"의 백업을 지금 생성하시겠습니까?',
+      'creating': '⏳ ...',
+      'created': '백업이 생성되었습니다.',
+      'networkError': '백업 생성 중 네트워크 오류가 발생했습니다.'
+    },
     'dbBrowser': {
       'actionCol': '작업',
       'editHint': '✏️ 번역을 클릭하여 편집하세요. 여러 줄(multi-line) 텍스트를 지원합니다.',

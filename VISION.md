@@ -1,142 +1,153 @@
-# 🔭 VISION — SyxBridge v0.25.0-alpha+
+# 🔭 VISION — SyxBridge v0.25.0-alpha+ → v1.0
 
-> **Stand:** 2026-07-03 | **Status:** Long-Term-Plattform-Wachstum
-> **Prinzip:** Tool → Platform. Alle offenen Repository-weiten Schritte, die das langfristige Wachstum **nicht aufhalten**, sondern **unterstützen**, landen hier.
+> **Stand:** 2026-07-03 | **Stand-Back:** 2026-W27 (Beginn Q3) | **Ziel-Horizont:** v1.0 stable = Q4 2027
+> **Prinzip:** Tool → Platform. Langfristiges Wachstum ohne Tool-Funktionalität zu blockieren.
+> **Verantwortung dieser Datei:** Datum-Ranges, Aufwand, Owner und Definition-of-Done für jedes offene Repo-weite Schritt-Item, das Multi-Game, Workshop-Pipeline, Community-Glossare oder Multi-Instance-Cloud adressiert.
 > **Sync-Zuordnung:**
 > - **Aktive kurz/mittelfristige Phasen** → [PLAN.md](PLAN.md)
 > - **Versionen / Timeline / Checkpoints** → [ROADMAP.md](ROADMAP.md)
 > - **Erledigte Items / Historische Snapshots** → `core/archive/docs/FREEZE/` + `core/archive/docs/reports/`
-> - **Was wir WERDEN wollen** → diese Datei (VISION.md)
+> - **Was wir WERDEN wollen + wie** → diese Datei (VISION.md)
 
 ---
 
 ## 🧭 Prinzip: Tool → Plattform
 
-SyXBridge startete als **Tool** (Mod → Sprache). Die Plattform-Vision erweitert das in folgende Richtungen:
+SyxBridge startete als **Tool** (Mod → Sprache). Die Plattform-Vision erweitert das in folgende Dimensionen:
 
-| Dimension | Tool (heute) | Plattform (Langzeit) |
+| Dimension | Tool (heute) | Plattform (v1.0+) |
 |:---|:---|:---|
-| **Spiele** | 1 aktiv (Songs of Syx), 1 Stub (RimWorld) | n Spiele (Kenshi, Stardew Valley, …) |
-| **Modder** | Konsumiert Mods | Erstellt + veröffentlicht Übersetzungen im Workshop |
-| **Glossare** | Pro Mod isoliert | Community-Glossare, geteilt zwischen Spielen |
-| **Distribution** | Lokal (Native + Patch Mode) | Workshop-Pipeline, Cloud-Worker, Multi-Tenant |
+| **Spiele** | 2 (Songs of Syx ✅, RimWorld 🟡 85%) | 4 (Songs of Syx, RimWorld, Kenshi, Stardew Valley) |
+| **Modder** | Konsumiert Mods | Erstellt + veröffentlicht Übersetzungen im Workshop (1-Click) |
+| **Glossare** | Pro Mod isoliert | Community-Glossare geteilt zwischen Spielen + Mods |
+| **Distribution** | Lokal (Native + Patch Mode) | Workshop-Pipeline + Docker-Compose + Optional Cloud |
 | **Knowledge** | Pro-Run-Score | Cross-User-Score, Lore-Drift-Erkennung |
-| **Self-Host** | Localhost | Docker-Compose, Multi-Instance |
+| **Self-Host** | Localhost | Docker-Compose + Multi-Instance-Locking |
 
-**Falsifikation (Langzeit):**
-1. **Messbar:** Jedes Platform-Wachstums-Metrik wird quartalsweise gemessen (Multi-Game-Sync-Rate, Community-Glossar-Trefferquote,…)
+**Falsifikations-Kriterien (Langzeit):**
+1. **Messbar:** Quartalsmessung Platform-Wachstum (Multi-Game-Sync-Rate, Community-Glossar-Trefferquote, Workshop-Upload-Rate).
 2. **Reproduzierbar:** Multi-Instance-Deployment in 3 Bereitstellungen ohne Drift.
-3. **Isoliert:** Platform-Features dürfen Tool-Funktionalität nicht brechen (Test-Suite bleibt 100% PASS).
-4. **Reversibel:** Migration von Cloud-Pipeline zurück zu Local-Mode immer möglich.
-5. **Negativ getestet:** Tool-only-Modus muss immer noch lauffähig bleiben (kein Feature-Blocker).
+3. **Isoliert:** Platform-Features dürfen Tool-Funktionalität nicht brechen (`npm test` + `check_syntax.js` 100% PASS bleiben).
+4. **Reversibel:** Cloud-Pipeline → Local-Mode Migration jederzeit möglich (kein Lock-in).
+5. **Negativ getestet:** Tool-only-Modus lauffähig ohne Platform-Features (kein required dependency).
 
 ---
 
-## 🟢 OFFENE Repository-weite Schritte (Land in VISION)
+## 📅 MEILENSTEIN-PLAN (v0.30a → v1.0)
 
-> **Konvention:** Was offen UND langfristig wachstumsunterstützend ist, lebt hier.
-> Was offen ABER rein kurzfristige Ausführung ist, lebt in [PLAN.md](PLAN.md).
-> Detailplan + ROI pro Item: siehe [PLAN.md](PLAN.md) Phase-Verweise.
+> **Velocity-Basis:** ~5h/Tag Solo-Plugin-Arbeit, ~3h/Tag Konsolidierung/Cleanup.
+> **Bearbeitungs-Reihenfolge:** Erst RimWorld → Kenshi/SDV → Workshop → Glossare → Cloud-Reife.
 
-### 🎯 Multi-Game Universe (Phase v0.27+ → v1.0)
+### 🎯 TABELLE 1 — Multi-Game Plugin-Meilensteine
 
-| Spiel | Adapter-Status | Sync-Status | Aufwand | Impact |
-|:---|:---|:---|:---:|:---|
-| **Songs of Syx** | ✅ Vollständig | ✅ Production | — | Foundation |
-| **RimWorld** | 🟡 16/19 Adapter+Scanner | 🟡 XML-Parser + Scanner ✅, E2E offen | ~3h | 🔴 |
-| **Kenshi** | ⚪ Design | ⚪ Stub | ~16h | 🔴 |
-| **Stardew Valley** | ⚪ Design | ⚪ Stub | ~16h | 🔴 |
+| Spiel | Version | Phasen | Aufwand | Ziel-Datum | Owner | DoD (Definition of Done) |
+|:---|:---|:---|:---:|:---|:---|:---|
+| **Songs of Syx** | `v0.25` | ✅ DONE — Production | — | 2026-07-02 erledigt | Basher | 100% Coverage, E2E PASS, alle 14 Sprachen übersetzbar |
+| **RimWorld** | `v0.30a` | 🟡 Phase 3 — Integration/Tests, Workshop-E2E, Boilerplate-Finalize | ~4h | **2026-07-05** (CP-5) | Vannon | E2E RimWorld-Mod PASS, Workshop-Ready (About.xml + PublishedFileId.txt erhalten) |
+| **Kenshi** | `v0.31+` | ⚪ Format-Hooks → Adapter-Hooks → Scanner → Exporter → Integration → Tests | ~16h | **2026-07-15** | Ghost | Lua/JSON-Hybrid parst korrekt, Exporter schreibt Workshop-kompatible .cfg-Dateien, Plugin-Boundary-Contract ≥ 90% Coverage |
+| **Stardew Valley** | `v0.32+` | ⚪ Hook-Design → Format-Mapping → Integration (JSON-Fokus, geringere Komplexität) | ~12h | **2026-07-25** | Devin | `.zh-CN.json` korrekt verarbeitet, SMAPI-i18n-Sync läuft isoliert, kein Doppel-Plugin-Conflict mit SoS-Glossar |
 
-### 🏗 Plattform-Infrastructure (Phase v0.25 Backlog → v1.0)
+**Owner-Rollen-Map (Naming Convention):** Basher = Bugfixer, Vannon = User/Regisseur, Ghost = Docs/Archive, Devin = Refactoring/Struktur, Thinker = Root-Cause-Analyse.
 
-| Task | Quelle | Beschreibung | Vision-Rolle |
+---
+
+### 📦 TABELLE 2 — Workshop-Pipeline (Steam Integration)
+
+> **Start nach v0.30a abschluss.** Sequenzielle Phasen — jede baut auf der vorherigen auf.
+
+| Phase | Funktionsumfang | Aufwand | Ziel-Datum | DoD |
+|:---|:---|:---:|:---|:---|
+| **1. Paket-Builder** | Patch-Mode-Output → Workshop-Asset-Paket (Zip-Struktur, Preview.png, About-Metadata, Translations-Folder) | 3h | **2026-08-05** | `npm run workshop:build` erzeugt kompatiblen Paket-Output ohne manuellen Eingriff |
+| **2. Auto-Validation** | README-Sanity, License-Check (MIT/CC-BY), String-Coverage-Map (per File-Type), GameKey-Konformität (RimWorld PackageId / SoS Author.Name) | 2h | **2026-08-10** | Pre-Publish-CI bricht mit aussagekräftiger Fehlermeldung ab, kein fehlerhafter Upload möglich |
+| **3. Metadata-Generator** | Auto-Credit-Snippet, Multi-Language-Tag-Generation (ISO 639-1), Asset-Preview-Bild-Generator (Text→Vorschau) | 4h | **2026-08-15** | Lokal erzeugte Assets + Tags in `./dist/workshop/` liegen strukturiert vor |
+| **4. One-Click-Publish** | Workshop-Login-API (via Steam Web API Key), Upload-Stream-Integration (Chunked-Upload für große Mods), Metadata-Sync (RimWorld About.xml ↔ SoS _Info.txt Mapping) | 5h | **2026-08-20** | Erfolgreicher Test-Upload auf Steam Workshop, Rückgabe-PublishedFileId, Modder-UX ≤ 3 Klicks |
+
+**Dependency:** Tabelle 1 Phase 4 (RimWorld v0.30a) MUSS DONE sein vor Workshop-Phase 1. Kenshi-v0.31+ und SDV-v0.32+ MÜSSEN vor Workshop-Phase 4 stable sein.
+
+---
+
+### 🌐 TABELLE 3 — Community-Glossare
+
+> **Start nach Workshop-Phase 2 DONE.** Schafft die Datenbasis für v1.0-Multi-Game-Wissen.
+
+| Feature | Architektur-Komponenten | Aufwand | Ziel-Datum | DoD |
+|:---|:---|:---:|:---|:---|
+| **1. Shared-Cache** | DB-Schema-Erweiterung (`community_glossar` Table mit TTL, Cross-Mod/Cross-Spiel IDs), TTL-Cache (24h Default), LRU-Eviction (max 10k Einträge) | 8h | **2026-10-15** | Fallback-Treffer in Fremd-Mods möglich, Glossar-Hit-Rate ≥ 30% gemessen via DB-Stats |
+| **2. Lore-Drift-Detection** | Levenshtein-Distance über Owner-Named-Sets, Cross-Mod-Cluster-Analyse (≥ 80% Similarity = Cluster-Member), Dashboard-Reporting | 10h | **2026-11-05** | Inkonsistenzen via Dashboard sichtbar, automatische Warn-Sidebar-Einträge bei Drift > 15% |
+| **3. User-Contribution-Flow** | User-Submit-Form (Validierungsregeln: max 200 chars/term), Voting-UI (Up-Vote / Down-Vote mit Reputation-Gating), Maintainer-Merge-Tool (Diff-View + Accept/Reject) | 8h | **2026-11-20** | UI erlaubt PR-ähnlichen Merge-Prozess ohne Datenbank-Zugang, Voting-State persistiert pro User |
+
+**Risks:** Glossar-Spam (Mitigation: Voting + Maintainer-Review), Cross-Game-Konflikte (Mitigation: Glossar-Scoped per GameKey).
+
+---
+
+### ☁️ TABELLE 4 — Multi-Instance + Cloud-Ready Infrastructure
+
+> **Start nach Glossar-Feature 3 DONE.** Bereitet v1.0 stable auf Self-Host- und Cloud-Edge-Cases vor.
+
+| Phase | Infrastruktur-Komponenten | Aufwand | Ziel-Datum | DoD |
+|:---|:---|:---:|:---|:---|
+| **1. Docker-Compose** | Server + DB (SQLite-Volume) + Argon-Server-Container + Ollama-Container, `docker-compose.yml` Template, `.env`-Propagation (env_file mount), healthchecks | 4h | **2027-02-01** | `docker compose up` startet komplette Umgebung ohne manuellen Schritt, Cleanup mit `docker compose down -v` |
+| **2. Multi-Instance-Locking** | DB-Table `instances` (PK + Heartbeat-Timestamp), `acquireInstanceLock()` Pre-flight-Check, Race-Condition-Prevention (transient + permanent Locks) | 6h | **2027-02-15** | Concurrent Syncs crashen Datenbank nicht, Lock-Timeout mit klarer Error-Message bei Kollision |
+| **3. Cloud-Worker** | Stateless-Webhook-Calls (Server-push statt Pull), Queue-basierter Translate (RabbitMQ/Redis kompatibel), `.env-Cloud-Mode` (Worker-Nodes via `CLOUD_WORKER_NODE_ID`) | 10h | **2027-04-01** | Jobs werden via Queue an Worker-Nodes übergeben, Server kann horizontal skalieren (Stateless) |
+
+**Dependency:** Glossar Shared-Cache MUSS DONE sein (Cloud-Worker braucht DB-Schema). Docker-Compose ist isoliert von Multi-Instance-Locking — kann parallel laufen.
+
+---
+
+## ✅ KRITISCHE ERFOLGSKRITERIEN (v1.0 stable target)
+
+| Kriterium | Warum | Messung | Ziel-Datum |
 |:---|:---|:---|:---|
-| **CI-3** sync-controller.js | PLAN Phase 4 | index.js Modularisierung (~120 LOC Rest) | Tool-Konsolidierung |
-| **CI-4** Security-Hardening | PLAN Phase 4 | CSP-Header, Token-Gate für GUI bei externer Exposition | Platform-Voraussetzung |
-| **OPT-1** Async-DB-Worker | PLAN + VISION alt | Better-sqlite3 in Worker-Thread | Platform-Performance |
-| **OPT-2** Argos Warm-Server | PLAN + VISION alt | Persistenter Python-Prozess | Tool-Polish (Hybride Platform-Vorbereitung) |
-| **OPT-3** 429-Cascade | PLAN | Circuit-Breaker (✅ DONE 2026-07-03, war VISION-Source) | n/a |
-| **OPT-4** Runtime-Log-Level | PLAN | Dynamische Filterung (✅ DONE 2026-07-03) | n/a |
-| **OPT-5** GateCounter-Trends | PLAN | Auto-Eskalation (✅ DONE 2026-07-03) | n/a |
-
-### ✍ Commit-Layer Evolution (Phase 2 Stubs aus TEMPLATE_ENGINE_REWORK)
-
-> **Quelle:** `core/archive/docs/reports/2026-07-03/COMMIT_LAYER_REWORK_CHECKLIST.md` Phase 2 (offene Stubs).
-
-| Feature | Status | Vision-Rolle |
-|:---|:---|:---|
-| **Character Learning System** | ⚪ Design | Domain-Affinity lernt aus History; Beziehungs-Scores evolvieren |
-| **Theme Detection System** | ⚪ Design | Narrative-Arc-Erkennung über Commit-Chains |
-| **Relationship-Score Evolution** | ⚪ Design | Plotchain-basiertes Scoring statt Heuristik |
-| **Mood-History Analysis** | ⚪ Design | Sequenzielle Mood-Konsistenz über Sessions |
-| **Arc-Progress Calculation** | ⚪ Design | Theme-Continuity-Tracking |
-
-### 🌐 Community-Glossare (Phase v0.30+ → v1.0)
-
-| Feature | Status | Vision-Rolle |
-|:---|:---|:---|
-| **Shared Glossary Cache** | ⚪ Design | Cross-Mod, Cross-Spiel Glossar-Mapping |
-| **Lore-Drift-Detection** | ⚪ Design | Erkennt inkonsistente Übersetzungen über Mods hinweg |
-| **Workshop-Translation-Pipeline** | ⚪ Design | EN→DE Patch-Mode → Workshop-Upload direkt aus GUI |
-| **Community-Contribution-Flow** | ⚪ Design | User-Validierung, Voting, Merge-Requests für Glossare |
-
-### 🔍 Roadmap zu v1.0
-
-```
-v0.25 (jetzt)         GUI, i18n, DB-Härtung, Vendor-Sync, Visual Polish
-   ↓
-v0.27-0.30a           RimWorld vollständig
-   ↓
-v1.0 alpha            + Kenshi OR Stardew Valley Plugin
-                      + Shared Community-Glossare
-                      + Workshop-Pipeline
-   ↓
-v1.0 stable           + Multi-Instance
-                      + Cloud-Pipeline (optional)
-                      + Cross-User Score-System
-```
+| **Provider-Robustheit ≥ 95%** | 10+ Provider → keine Single-Point-of-Failures | `runs.jsonl` Aggregat monatlich | Bereits erfüllt v0.25 ✅ |
+| **Cache-Hit-Rate ≥ 70%** | Second-Run ≈ kostenlos | DB-Stats pro Run | 2026-Q4 (nach Glossar) |
+| **Multi-Game-Plugin-Boundary ≥ 90%** | Kenshi/SDV-RimWorld-Konform | `plugin-boundary-contract` per game | 2026-Q3 (Tabelle 1) |
+| **Test-Suite 100% PASS** | Niemand baut Platform gegen Tests | CI Matrix 3 OS × 3 Node | Bereits erfüllt v0.25 ✅ |
+| **Provider-Drift-Detection ≤ 5min** | User merkt Degradation schnell | Runtime-Score-Trend | 2026-Q3 |
+| **Workshop-Publish-Flow ≤ 3 Klicks** | Modder-UX Akzeptanz | Workflow-Metriken + Modder-Feedback | 2026-08-20 (Tabelle 2 Phase 4) |
+| **Community-Glossar-Hit-Rate ≥ 30%** | Reduziert Übersetzungskosten | DB-Cache-Stats nach Glossar-Deployment | 2026-10-15 (Tabelle 3 Phase 1) |
+| **Multi-Instance Concurrent-Syncs kein Crash** | Race-Condition-Free | CI-Test mit 2 parallelen Instanzen | 2027-02-15 (Tabelle 4 Phase 2) |
 
 ---
 
-## ✅ KRITISCHE ERFOLGSKRITERIEN (Langzeit)
+## 🧊 ARCHIVIERUNG (Snapshot-Policy)
 
-| Kriterium | Warum | Wer misst |
-|:---|:---|:---|
-| **Provider-Robustheit ≥ 95%** | 10+ Provider → keine Single-Point-of-Failures | Router-Stats, aggregated by month |
-| **Cache-Hit-Rate ≥ 70%** | Second-run = nearly-free | DB stats, runs.jsonl |
-| **Multi-Game-Plugin-Boundary ≥ 90%** | Kenshi/Stardew müssen ≤ Songs-of-Syx sein | plugin-boundary-contract per game |
-| **Test-Suite 100% PASS** | Niemand darf Platform-Features gegen Tests bauen | CI (3 OS × 3 Node) |
-| **Provider-Drift-Detection in ≤ 5min** | Wenn ein Provider degradiert → User merkt es schnell | Runtime-Score Trend |
-| **Workshop-Publish-Flow ≤ 3 Klicks** | Modder-UX | Workflow-Metriken |
-
----
-
-## 🧊 Archivierung (Snapshot-Policy)
-
-> **Was wandert wohin wenn fertig?**
+> **Was wandert wohin, wenn ein Item als DONE markiert wird?**
 
 | Was | Wohin | Trigger |
 |:---|:---|:---|
 | Abgeschlossene Task-Detail-Reports | `core/archive/docs/reports/YYYY-MM-DD/` | Nach DONE |
 | Erledigte PLAN-Phasen-Details | `core/archive/docs/FREEZE/PLAN_MASTER_YYYY-MM-DD.md` | Nach Phasen-Abschluss |
-| COMMIT_LAYER Phase 1 (✅) | `core/archive/docs/reports/2026-07-03/` | 2026-07-03 (DONE) |
+| COMMIT_LAYER Phase 1 (✅ DONE) | `core/archive/docs/reports/2026-07-03/` | 2026-07-03 (DONE) |
+| Veraltete VISION-Snapshots | `core/archive/docs/FREEZE/VISION_<datum>_<trigger>.md` | Bei Supersession (z.B. nach v1.0) |
 | DB-Audit-Reports | `core/archive/docs/reports/YYYY-MM-DD/` | Nach DB-Reset |
 | Alte CHANGELOG-Bulk-Einträge | `core/archive/docs/FREEZE/CHANGELOG_FREEZE_*.md` | Nach Major-Phase |
 | Veraltete PLANs / Strategien | `core/archive/docs/FREEZE/PLAN_<name>_<date>.md` | Nach Supersession |
 
-**Wichtig:** Root bleibt SSOT. Archive ist **historische Referenz**, niemals Quelle für aktive Tasks.
+**Wichtig:** Root bleibt SSOT. Archive ist **historische Referenz**, niemals Quelle für aktive Items.
 
 ---
 
 ## 📊 Synergie mit anderen Root-Dateien
 
-| Datei | Verantwortung | NICHT-Verantwortung (Vision owns) |
+| Datei | Verantwortung | NICHT-Verantwortung (VISION owns) |
 |:---|:---|:---|
-| **PLAN.md** | Aktive Phasen-Tasks, ROI, Reihenfolge | Langzeit-Items außerhalb aktiver Phasen |
-| **ROADMAP.md** | Versions-IDs, Checkpoints, Timeline | Was-WERDEN-wir (Zielzustand-Beschreibung) |
+| **PLAN.md** | Aktive Phasen-Tasks, ROI, Reihenfolge | Datum-Ranges, Owner (außerhalb aktiver Phasen) |
+| **ROADMAP.md** | Versions-IDs, Checkpoints, Timeline | Aufwand-Schätzungen pro Phase |
 | **CHANGELOG.md** | Auto-managed Commit-Historie | Was-WIRD-gemacht (geplant) |
-| **VISION.md** ⬅️ | Langzeit-Items, Multi-Game-v1.0+, Plattform-Wachstum, Tool→Platform | Detaillierte Phasen-Ausführung (→ PLAN) |
+| **VISION.md** ⬅️ | Datum-Ranges, Owner, DoD pro Langzeit-Item, Milestone-Tabellen | Detaillierte Phasen-Ausführung (→ PLAN) |
 
 ---
 
-*Restructured 2026-07-03 — Root Cleanup Consolidation. Vorher: stale "Aktueller Stand"-Sync mit veralteten Zahlen (8 Provider, 84 Tests, 5 Bugs). Nachher: Saubere Tool→Platform-Architektur mit expliziter OFFEN-LISTE.*
+## 📋 Action-Checkliste für den nächsten Agent
+
+> **Wenn du als nächster Agent dieses Repository übernimmst, gehe so vor:**
+
+1. **Prüfe aktives Datum:** Ist 2026-07-05 erreicht (CP-5)? Falls ja → RimWorld DONE in PLAN.md verschieben.
+2. **Prüfe Kenshi:** Wurde `core/Translation/plugins/KenshiPlugin.js` + `plugin-registry.js` Eintrag erstellt? Falls nein → Tabelle 1 Phase 1 starten.
+3. **Prüfe Workshop:** Existiert `core/scripts/workshop-builder.js`? Falls nein → Tabelle 2 Phase 1 vorbereiten.
+4. **Prüfe Glossar:** Existiert `community_glossar` Table im Schema? Falls nein → Migration vor Tabelle 3 Phase 1.
+5. **Prüfe Push-Status:** Wurde `ca87760` (Konsolidierungs-Commit) an `origin/main` gepusht? Falls nein → `git push origin main` zuerst (sonst inkonsistente lokale+remote History).
+
+---
+
+*Rebuilt 2026-07-03 — Actionable Langzeit-Roadmap. Vorher: vague "~16h"-Schätzungen ohne Datum/Owner. Nachher: 4 konkrete Milestone-Tabellen mit Datum 2026-07-05 → 2027-04-01, Owner, Aufwand und Definition-of-Done pro Phase — direkter Handlungs-Pfad für den nächsten Agent.*

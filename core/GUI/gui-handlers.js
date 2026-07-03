@@ -3,7 +3,7 @@
 const path = require('path');
 
 // ── Extrahiert nach backup-utils.js (v0.23.0 Modularisierung) ─────
-const { scanModsForBackup, restoreBackupForMod } = require('./backup-utils');
+const { scanModsForBackup, restoreBackupForMod, createBackupForMod } = require('./backup-utils');
 
 // ── Extrahiert nach run-evaluation.js (v0.23.0 Modularisierung) ───
 const computeRunEvaluation = require('./run-evaluation').computeRunEvaluation;
@@ -181,6 +181,18 @@ function registerGuiHandlers(ctx) {
     } catch (e) {
       console.error(`[!] Fehler bei restore-backup: ${e.message}`);
       callback(false, `Fehler beim Wiederherstellen: ${e.message}`);
+    }
+  });
+
+  // On-demand backup creation — triggered by user clicking 'Backup erstellen' in the Insight Panel.
+  // Creates .backup_<safeId>_ORIGINAL/ under BACKUP_ROOT and writes a .backup_info.json for restore.
+  global.guiServer.on('create-backup', async (modId, callback) => {
+    try {
+      const result = await createBackupForMod(modId, config);
+      callback(result.success, result.message || (result.success ? 'Backup erstellt.' : 'Backup fehlgeschlagen.'));
+    } catch (e) {
+      console.error(`[!] Fehler bei create-backup: ${e.message}`);
+      callback(false, `Fehler beim Erstellen: ${e.message}`);
     }
   });
 

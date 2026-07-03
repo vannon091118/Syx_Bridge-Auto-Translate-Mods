@@ -486,18 +486,19 @@ function fetchRuntimeScore() {
 function loadBackups() {
   var container = document.getElementById('backup-list');
   if (!container) return;
+  var tk = window.t || function(k) { return k; };
   apiClient('/api/backups')
     .then(function(mods) {
-      if (!mods) { container.innerHTML = '<div style="color: var(--danger); text-align: center; padding: 10px;">Fehler beim Laden</div>'; return; }
-      if (mods.length === 0) { container.innerHTML = '<div style="color: var(--muted); text-align: center; padding: 10px;">Keine Mods gefunden</div>'; return; }
+      if (!mods) { container.innerHTML = '<div style="color: var(--danger); text-align: center; padding: 10px;">' + tk('stats.loadingError') + '</div>'; return; }
+      if (mods.length === 0) { container.innerHTML = '<div style="color: var(--muted); text-align: center; padding: 10px;">' + tk('stats.noModsFound') + '</div>'; return; }
       container.innerHTML = mods.map(function(mod) {
         return '<div style="display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.02); padding: 6px 8px; border-radius: 4px; border: 1px solid var(--border);">' +
           '<div style="flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-right: 10px;">' +
             '<span style="font-weight: 500; color: var(--text);" title="' + mod.displayName + '">' + mod.displayName + '</span>' +
             '<div style="font-size: 0.65rem; color: var(--muted);">ID: ' + mod.id + '</div></div>' +
-          '<div>' + (mod.backupExists 
-          ? '<button onclick="restoreBackup(\'' + mod.id + '\')" style="background: rgba(100, 213, 196, 0.15); color: var(--success); border: 1px solid rgba(100, 213, 196, 0.3); font-size: 0.65rem; padding: 3px 8px; width: auto;">Restore</button>'
-          : '<span style="font-size: 0.65rem; color: var(--muted); padding: 3px 8px; border: 1px solid transparent; display: inline-block;">Kein Backup</span>') +
+          '<div style="display:flex; gap:4px;">' + (mod.backupExists
+          ? '<button onclick="window.restoreBackup(\'' + escapeHtmlAttr(mod.id) + '\')" style="background: rgba(100, 213, 196, 0.15); color: var(--success); border: 1px solid rgba(100, 213, 196, 0.3); font-size: 0.65rem; padding: 3px 8px; width: auto;">' + tk('revisionModal.restoreBtn') + '</button>'
+          : '<button onclick="window.createBackup(\'' + escapeHtmlAttr(mod.id) + '\', this)" style="background: rgba(216, 151, 60, 0.12); color: var(--accent); border: 1px solid rgba(216, 151, 60, 0.4); font-size: 0.65rem; padding: 3px 8px; width: auto;">' + tk('backups.createBtn') + '</button>') +
           '</div></div>';
       }).join('');
     });
@@ -514,6 +515,52 @@ function restoreBackup(modId) {
     });
 }
 window.restoreBackup = restoreBackup;
+
+// Create an on-demand backup for a single mod. Server endpoint registers backup
+// under BACKUP_ROOT/.backup_<safeId>_ORIGINAL/ mirrored from MOD_ROOT/<modId>/.
+// After success the list reloads so the new state shows the Restore button.
+// Accepts an optional btn reference passed via onclick="createBackup(id, this)" — falls back
+// gracefully if undefined (e.g. when called from automatic flows).
+function createBackup(modId, btn) {
+  if (!modId) return;
+  var tk = window.t || function(k) { return k; };
+  var confirmation = tk('backups.createConfirm').replace('MOD_ID', modId);
+  if (!confirm(confirmation)) return;
+  var labelOn = tk('backups.createBtn');
+  var labelBusy = tk('backups.creating');
+  if (btn) { btn.disabled = true; btn.textContent = labelBusy; }
+  apiClient('/api/backups/create', { body: { modId: modId } })
+    .then(function(result) {
+      if (!result) {
+        alert(tk('backups.networkError'));
+        if (btn) { btn.disabled = false; btn.textContent = labelOn; }
+        return;
+      }
+      if (result.success) {
+        alert(result.message || tk('backups.created'));
+        loadBackups();
+      } else {
+        alert(tk('alerts.revisionError') + ' ' + (result.message || tk('misc.unknownError')));
+        if (btn) { btn.disabled = false; btn.textContent = labelOn; }
+      }
+    })
+    .catch(function() {
+      alert(tk('backups.networkError'));
+      if (btn) { btn.disabled = false; btn.textContent = labelOn; }
+    });
+}
+window.createBackup = createBackup;
+
+// Helper: escape a value so it's safe to embed inside an HTML attribute delimited by single quotes.
+// Prevents XSS / broken HTML when mod.id contains ', ", <, >, or &.
+function escapeHtmlAttr(value) {
+  return String(value == null ? '' : value)
+    .replace(/&/g, '&amp;')
+    .replace(/'/g, '&#39;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
 
 // ===========================================================================
 // SECTION 9: Table Sorting — Requirements 4.1–4.9

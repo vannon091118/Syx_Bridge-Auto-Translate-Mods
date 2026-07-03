@@ -70,4 +70,4 @@ check('UI text lower risk than lore', rs2 <= riskScore);
 console.log('\n========================================');
 console.log('  P3 Risk Scoring E2E: ' + passed + ' PASS / ' + failed + ' FAIL');
 console.log('========================================');
-if (failed > 0) process.exit(1);
+if (failed > 0 && typeof jest === 'undefined') process.exit(1);

@@ -1,0 +1,7 @@
+VERSION: "2.0.0",
+GAME_VERSION_MAJOR: 70,
+GAME_VERSION_MINOR: 14,
+NAME: "Better Resource Tooltips",
+DESC: "Improves resource tooltips, adding average daily production and consumption.",
+AUTHOR: "Duny",
+INFO: "Press ctrl while hovering to show detailed production and consumption.",

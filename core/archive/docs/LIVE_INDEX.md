@@ -10,7 +10,7 @@
 |---|----------|-------|
 | 1 | `CHANGELOG.md` (Root) | Versionshistorie — letzte ~10 Commits (SSOT) |
 | 2 | `MASTER_DOC.md` | SSOT: aktueller Stand, Architektur, Roadmap |
-| 3 | `KNOWN_BUGS_REPORT.md` | Bug-Triage — 2 aktive Bugs (BU-019, BU-025) |
+| 3 | `KNOWN_BUGS_REPORT.md` | Bug-Triage — 0 aktive Bugs (alle 31 behoben) |
 | 4 | `LIVE_INDEX.md` | ← DIESES DOKUMENT |
 | 5 | `PLOT_LORE.md` | → Verschoben nach `core/commit-layer/PLOT_LORE.md` |
 

@@ -28,6 +28,13 @@
       'revisionUnknownError': 'Bilinmeyen hata',
       'settingsLockedDuringRun': 'Ayarlar aktif bir çalıştırma sırasında değiştirilemez!'
     },
+    'backups': {
+      'createBtn': 'Yedek oluştur',
+      'createConfirm': '"MOD_ID" için şimdi yedek oluşturulsun mu?',
+      'creating': '⏳ ...',
+      'created': 'Yedek oluşturuldu.',
+      'networkError': 'Yedek oluşturulurken ağ hatası oluştu.'
+    },
     'dbBrowser': {
       'actionCol': 'Eylem',
       'editHint': '✏️ Düzenlemek için bir çeviriye tıklayın. Çok satırlı (multi-line) metin desteklenir.',

@@ -576,6 +576,6 @@ async function main() {
     } catch (e) {
       console.error(`[SAFETY] Konnte .env nicht wiederherstellen: ${e.message}`);
     }
-    process.exit(exitCode);
+    if (typeof jest === 'undefined') process.exit(exitCode);
   }
 })();

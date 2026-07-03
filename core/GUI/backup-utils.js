@@ -141,6 +141,49 @@ async function scanModsForBackup(config) {
 }
 
 /**
+ * Creates an on-demand backup for a single mod. Copies the entire mod
+ * directory under MOD_ROOT/<modId>/ into BACKUP_ROOT/.backup_<safe>_ORIGINAL/.
+ * Writes `.backup_info.json` so `restoreBackupForMod()` can locate the
+ * original target path on restore (matches runtime-ops.js convention).
+ * @param {string} modId - mod folder name to back up
+ * @param {object} config - { MOD_ROOT, BACKUP_ROOT }
+ * @returns {Promise<{success:boolean, message:string, backupPath?:string}>}
+ */
+async function createBackupForMod(modId, config) {
+  if (!modId || !config || !config.MOD_ROOT || !config.BACKUP_ROOT) {
+    return { success: false, message: 'modId/MOD_ROOT/BACKUP_ROOT missing' };
+  }
+  const sourceDir = path.join(config.MOD_ROOT, modId);
+  if (!fs.existsSync(sourceDir)) {
+    return { success: false, message: 'Source-Mod-Ordner existiert nicht: ' + sourceDir };
+  }
+  const safeId = modId.replace(/[^a-z0-9_.-]/gi, '_');
+  const backupDir = path.join(config.BACKUP_ROOT, `.backup_${safeId}_ORIGINAL`);
+  // Guard against silent overwrite — a backup represents the LAST-GOOD state before translation.
+  // Refusing here forces an explicit decision (Restore first, then re-backup) instead of clobbering.
+  if (fs.existsSync(backupDir)) {
+    return { success: false, message: `Backup existiert bereits für ${modId}. Erst Restore (ersetzt die Quell-Mods), dann dieses Backup neu erstellen.` };
+  }
+  await fsp.mkdir(backupDir, { recursive: true });
+
+  const sourceFiles = await collectAllFiles(sourceDir);
+  for (const file of sourceFiles) {
+    const src = path.join(sourceDir, file.relativePath);
+    const dst = path.join(backupDir, file.relativePath);
+    await fsp.mkdir(path.dirname(dst), { recursive: true });
+    await fsp.copyFile(src, dst);
+  }
+
+  // Authoritative info file — restoreBackupForMod reads this first.
+  await fsp.writeFile(
+    path.join(backupDir, '.backup_info.json'),
+    JSON.stringify({ originalPath: sourceDir, modId: modId, createdAt: new Date().toISOString() }, null, 2),
+    'utf-8'
+  );
+  return { success: true, message: `Backup erstellt für ${modId} (${sourceFiles.length} Dateien).`, backupPath: backupDir };
+}
+
+/**
  * Restores a backup for a single mod. Locates the backup directory from
  * BACKUP_ROOT, resolves the original target path from .backup_info.json
  * (or reconstructs from MOD_ROOT), restores all files, and clears
@@ -193,4 +236,4 @@ async function restoreBackupForMod(modId, config, dbRun) {
   return { success: true, message: 'Backup erfolgreich wiederhergestellt.' };
 }
 
-module.exports = { readDisplayName, restoreBackup, collectAllFiles, scanModsForBackup, restoreBackupForMod };
+module.exports = { readDisplayName, restoreBackup, collectAllFiles, scanModsForBackup, restoreBackupForMod, createBackupForMod };

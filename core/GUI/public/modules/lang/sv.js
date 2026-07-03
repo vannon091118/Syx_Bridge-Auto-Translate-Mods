@@ -28,6 +28,13 @@
       'revisionUnknownError': 'Okänt fel',
       'settingsLockedDuringRun': 'Inställningar kan inte ändras under en aktiv körning!'
     },
+    'backups': {
+      'createBtn': 'Skapa säkerhetskopia',
+      'createConfirm': 'Skapa säkerhetskopia för "MOD_ID" nu?',
+      'creating': '⏳ ...',
+      'created': 'Säkerhetskopia skapad.',
+      'networkError': 'Nätverksfel vid skapande av säkerhetskopia.'
+    },
     'dbBrowser': {
       'actionCol': 'Åtgärd',
       'editHint': '✏️ Klicka på en översättning för att redigera. Text med flera rader (multi-line) stöds.',

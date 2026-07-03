@@ -6,9 +6,9 @@
 
 <!-- BADGES — STATUS BOARD -->
 <a href="https://github.com/vannon091118/Syx_Bridge-Auto-Translate-Mods/releases"><img src="https://img.shields.io/badge/version-v0.25.0--alpha-7C3AED?style=for-the-badge&logo=git&logoColor=white" alt="Version"/></a>&nbsp;
-<a href="#"><img src="https://img.shields.io/badge/tests-287%20PASS%20%C2%B7%200%20FAIL-10B981?style=for-the-badge&logo=checkmarx&logoColor=white" alt="Tests"/></a>&nbsp;
+<a href="#"><img src="https://img.shields.io/badge/tests-140%20PASS%20%C2%B7%200%20FAIL-10B981?style=for-the-badge&logo=checkmarx&logoColor=white" alt="Tests"/></a>&nbsp;
 <a href="#-quality-metrics--qualit%C3%A4tsmetriken"><img src="https://img.shields.io/badge/runtime%20score-90.1%25-F59E0B?style=for-the-badge" alt="Score"/></a>&nbsp;
-<a href="#"><img src="https://img.shields.io/badge/cache-3%2C288%20strings-8B5CF6?style=for-the-badge" alt="Cache"/></a>&nbsp;
+<a href="#"><img src="https://img.shields.io/badge/cache-2%2C575%20strings-8B5CF6?style=for-the-badge" alt="Cache"/></a>&nbsp;
 <a href="#"><img src="https://img.shields.io/badge/watermarks-0-10B981?style=for-the-badge" alt="Watermarks"/></a>&nbsp;
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-6B7280?style=for-the-badge" alt="MIT License"/></a>
 
@@ -42,7 +42,7 @@
 SyxBridge ist eine vollautomatische Mod-Übersetzungs-Pipeline für Strategiespiele. Du wirfst einen Mod-Ordner rein — raus kommt dieselbe Mod, auf Deutsch (oder jede andere Sprache). Keine manuelle Arbeit, keine zerstörten Lore-Begriffe, kein API-Rätselraten.
 
 > [!IMPORTANT]
-> **Das hier ist kein Wrapper um Google Translate.** Es ist eine vollständige Pipeline mit Placeholder-Schutz, Glossar-System, LLM-Audit-Pass, SQLite-Cache, Smart-Routing über 9 Provider und einem Web-Dashboard das live zeigt was passiert.
+> **Das hier ist kein Wrapper um Google Translate.** Es ist eine vollständige Pipeline mit Placeholder-Schutz, Glossar-System, LLM-Audit-Pass, SQLite-Cache, Smart-Routing über 10 Provider und einem Web-Dashboard das live zeigt was passiert.
 
 <details>
 <summary><b>🎯 Drei reale Use-Cases</b></summary>
@@ -73,7 +73,7 @@ Keine Black Box. Das Dashboard zeigt live welcher String gerade läuft, welcher 
 
 ---
 
-## ⚡ Smart Routing — 9 Provider
+## ⚡ Smart Routing — 10 Provider
 
 Das System hat eine interne Capability-Matrix. Du gibst Strings rein, es wählt automatisch den besten verfügbaren Provider. Automatische Key-Rotation gegen Rate-Limits. Keys liegen nur lokal in deiner `.env`.
 
@@ -83,7 +83,7 @@ Das System hat eine interne Capability-Matrix. Du gibst Strings rein, es wählt 
 |:---:|:---|:---|
 | 🟢 **Free** | Google Translate *(Built-in)* | Nix — läuft sofort |
 | 🟡 **Offline** | Argos Translate | Nix — lokale Modelle, kein Internet |
-| 🔵 **API** | Groq, OpenRouter, Gemini, NVIDIA NIM, OpenAI, Custom API | API-Key in `.env` |
+| 🔵 **API** | Groq, OpenRouter, Gemini, NVIDIA NIM, OpenAI, Custom API, Puter | API-Key in `.env` |
 | ⚡ **Local AI** | Ollama | Lokale KI + GPU |
 
 </div>
@@ -181,10 +181,10 @@ start.bat
 
 | Metrik | Wert | Status |
 |:---|:---:|:---:|
-| Übersetzte Strings im Cache | **3.288** | 🟢 |
+| Übersetzte Strings im Cache | **2.575** | 🟢 |
 | Watermarks / LLM-Artefakte | **0** | 🟢 |
 | Runtime Score | **90.1%** | 🟢 |
-| Test-Suite | **287 PASS · 0 FAIL** | 🟢 |
+| Test-Suite | **140 PASS · 0 FAIL** | 🟢 |
 | Plattform | **Windows** *(Linux experimentell)* | 🟡 |
 
 </div>
@@ -225,7 +225,7 @@ start.bat
 
 | Metrik | v0.23 | v0.25.0-alpha |
 |:---|:---:|:---:|
-| Provider | 11 | **11** |
+| Provider | 11 | **10** |
 | UI-Sprachen | 1 | **14** |
 | Test-Assertions | 119 | **287** |
 | ESLint Warnings | ~100 | **96** (0 Errors) |
@@ -366,7 +366,7 @@ start.bat
 SyxBridge is a fully automated mod translation pipeline for strategy games. Drop in a mod folder — out comes the same mod, in German (or any other language). No manual work, no destroyed lore terms, no API guesswork.
 
 > [!IMPORTANT]
-> **This is not a Google Translate wrapper.** It's a complete pipeline with placeholder protection, glossary system, LLM audit pass, SQLite cache, smart routing across 11 providers, and a web dashboard that shows you live what's happening.
+> **This is not a Google Translate wrapper.** It's a complete pipeline with placeholder protection, glossary system, LLM audit pass, SQLite cache, smart routing across 10 providers, and a web dashboard that shows you live what's happening.
 
 <details>
 <summary><b>🎯 Three real use-cases</b></summary>
@@ -382,7 +382,7 @@ SyxBridge is a fully automated mod translation pipeline for strategy games. Drop
 
 ---
 
-## ⚡ Smart Routing — 9 Providers
+## ⚡ Smart Routing — 10 Providers
 
 The system has an internal capability matrix. Feed it strings, it automatically picks the best available provider. Automatic key rotation against rate limits. Keys live only locally in your `.env`.
 
@@ -392,7 +392,7 @@ The system has an internal capability matrix. Feed it strings, it automatically 
 |:---:|:---|:---|
 | 🟢 **Free** | Google Translate *(Built-in)* | Nothing — works immediately |
 | 🟡 **Offline** | Argos Translate | Nothing — local models, no internet |
-| 🔵 **API** | Groq, OpenRouter, Gemini, NVIDIA NIM, OpenAI, Custom API | API key in `.env` |
+| 🔵 **API** | Groq, OpenRouter, Gemini, NVIDIA NIM, OpenAI, Custom API, Puter | API key in `.env` |
 | ⚡ **Local AI** | Ollama | Local AI + GPU |
 
 </div>
@@ -448,10 +448,10 @@ start.bat
 
 | Metric | Value | Status |
 |:---|:---:|:---:|
-| Cached strings | **3,288** | 🟢 |
+| Cached strings | **2,575** | 🟢 |
 | Watermarks / LLM artifacts | **0** | 🟢 |
 | Runtime Score | **90.1%** | 🟢 |
-| Test suite | **287 PASS · 0 FAIL** | 🟢 |
+| Test suite | **140 PASS · 0 FAIL** | 🟢 |
 | Platform | **Windows** *(Linux experimental)* | 🟡 |
 
 </div>
@@ -492,7 +492,7 @@ start.bat
 
 | Metric | v0.23 | v0.25.0-alpha |
 |:---|:---:|:---:|
-| Providers | 11 | **11** |
+| Providers | 11 | **10** |
 | UI Languages | 1 | **14** |
 | Test Assertions | 119 | **287** |
 | ESLint Warnings | ~100 | **96** (0 Errors) |

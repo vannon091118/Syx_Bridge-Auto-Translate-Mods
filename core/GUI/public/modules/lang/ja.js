@@ -28,6 +28,13 @@
       'revisionUnknownError': '不明なエラー',
       'settingsLockedDuringRun': '実行中は設定を変更できません！'
     },
+    'backups': {
+      'createBtn': 'バックアップを作成',
+      'createConfirm': '「MOD_ID」のバックアップを今すぐ作成しますか?',
+      'creating': '⏳ ...',
+      'created': 'バックアップを作成しました。',
+      'networkError': 'バックアップ作成中にネットワークエラーが発生しました。'
+    },
     'dbBrowser': {
       'actionCol': '操作',
       'editHint': '✏️ 翻訳をクリックして編集。複数行テキスト対応。',

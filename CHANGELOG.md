@@ -1,5 +1,17 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-03 22:04:27] Push-Blocker geloest: core/.envf aus Tracking entfernt, alle *_KEY/Cloud-URL nach core/.env (gitignored), .gitignore abgesichert; vorausgegangene UX-Konsolidierung inhaltlich erhalten
+**Narrator:** Squizzle | **Model:** minimax-m3 | **Composite:** `c201j90n5a5p22`
+- 1843 Datei(en) geändert.
+
+### [2026-07-03 21:52:23] Multi-Issue UX-Konsolidierung: Favicon-Inline-SVG, Audio-Pfad-Fallback, Backup-Button-End-to-End, i18n-Keys 15 Sprachen
+**Narrator:** Thinker | **Model:** minimax-m3 | **Composite:** `c200j49n3a5p20`
+- 1843 Datei(en) geändert.
+
+### [2026-07-03 21:51:43] Multi-Issue UX-Konsolidierung: Favicon-Inline-SVG, Audio-Pfad-Fallback, Backup-Button-End-to-End, i18n-Keys 15 Sprachen
+**Narrator:** Basher | **Model:** minimax-m3 | **Composite:** `c199j17n2a5p14`
+- 1839 Datei(en) geändert.
+
 ### [2026-07-03 20:31:41] Plan-Konsolidierung + INDEX-Snapshot
 **Narrator:** Glitch | **Model:** minimax-m3 | **Composite:** `c198j98n10a2p5`
 - 17 Datei(en) geändert.

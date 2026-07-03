@@ -1,0 +1,51 @@
+ICON: 32->SERVICE->3,
+RESOURCES: [STONE,],
+AREA_COSTS: [0,],
+FLOOR: STONE2,
+MINI_COLOR: 70_0_255,
+ITEMS: [
+	{
+		COSTS: [20,],
+		STATS: [1,50,],
+	},
+],
+WORK: {
+	SHIFT_OFFSET: 0.1,
+	SOUND: DUMMY,
+	USES_TOOL: false,
+	FULFILLMENT: 1.0,
+	NIGHT_SHIFT: true,
+},
+SERVICE: {
+	DEFAULT_ACCESS: 1,
+	STANDING: {
+		CITIZEN: 1,
+		SLAVE: 0,
+		NOBLE: 0,
+		PRIO: 50,
+	},
+	SOUND: DUMMY,
+	RADIUS: 200,
+	NEED: SPEAKER,
+},
+SPRITES: {
+	CENTER_COMBO: [
+		{	
+			TINT: true,
+			SHADOW_LENGTH: 8,
+			FRAMES: [
+				COMBO_PODEUM: 2,
+			],
+		},
+	],
+	FRAME_COMBO: [
+		{	
+			TINT: true,
+			SHADOW_LENGTH: 1,
+			FRAMES: [
+				FRAMES: 0,	
+			],
+		},
+	],
+},
+

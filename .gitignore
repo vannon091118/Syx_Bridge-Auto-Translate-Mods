@@ -78,3 +78,6 @@ core/archive/dbold_archive_*.tar.gz
 .kiro/
 # Kilo spec files (nicht auf GitHub)
 .kilo/
+
+# core/.envf moved to core/.env (Secret-Protection-Compliant)
+core/.envf

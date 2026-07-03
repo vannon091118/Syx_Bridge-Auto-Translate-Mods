@@ -1,0 +1,5 @@
+TREE: {
+	0: [FISH0,BONU1,BONU2,BALT0,],
+	1: [FISH1,_____,_____,BALT1,],
+	2: [_____,HUNT0,_____,BALT2,],
+},

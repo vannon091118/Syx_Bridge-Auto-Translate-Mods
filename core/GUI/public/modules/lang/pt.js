@@ -28,6 +28,13 @@
       'revisionUnknownError': 'Erro desconhecido',
       'settingsLockedDuringRun': 'As configurações não podem ser alteradas durante uma execução ativa!'
     },
+    'backups': {
+      'createBtn': 'Criar cópia de segurança',
+      'createConfirm': 'Criar cópia de segurança para "MOD_ID" agora?',
+      'creating': '⏳ ...',
+      'created': 'Cópia de segurança criada.',
+      'networkError': 'Erro de rede ao criar cópia de segurança.'
+    },
     'dbBrowser': {
       'actionCol': 'Ação',
       'editHint': '✏️ Clique numa tradução para editar. Texto multilinha suportado.',

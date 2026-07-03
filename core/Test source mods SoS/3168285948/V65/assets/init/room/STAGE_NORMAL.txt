@@ -1,0 +1,93 @@
+ICON: 32->SERVICE->4,
+RESOURCES: [WOOD,FURNITURE,STONE_CUT,],
+AREA_COSTS: [0,0,0,],
+FLOOR: STONE_MEDIUM_FINE,
+MINI_COLOR: 70_0_255,
+ITEMS: [
+	{
+		COSTS: [10,10,10,],
+		STATS: [4,40,],
+	},
+],
+
+UPGRADES: [
+	{
+		RESOURCE_MASK: [1,1,0,],
+		BOOST: 0,
+	},
+	{
+		RESOURCE_MASK: [1,1,1,],
+		BOOST: 1,
+	},
+],
+
+WORK: {
+	SHIFT_OFFSET: 0.1,
+	SOUND: FABRIC,
+	USES_TOOL: false,
+	FULFILLMENT: 0.0,
+	NIGHT_SHIFT: true,
+},
+SERVICE: {
+	DEFAULT_ACCESS: 1,
+	STANDING: {
+		CITIZEN: 1.5,
+		SLAVE: 0,
+		NOBLE: 0,
+		PRIO: 22,
+	},
+	SOUND: SLEEP,
+	RADIUS: 300,
+	NEED: STAGE,
+},
+SPRITES: {
+	A_BOX: [
+		{	
+			TINT: true,
+			SHADOW_LENGTH: 5,
+			FRAMES: [
+				PODIUM: 7,	
+			],
+		},
+		{	
+			TINT: true,
+			SHADOW_LENGTH: 5,
+			FRAMES: [
+				PODIUM: 0,	
+			],
+		},
+	],
+	B_BOX: [
+		{	
+			TINT: true,
+			SHADOW_LENGTH: 5,
+			FRAMES: [
+				PODIUM: 7,	
+			],
+		},
+		{	
+			TINT: true,
+			SHADOW_LENGTH: 5,
+			FRAMES: [
+				PODIUM: 1,	
+			],
+		},
+	],
+	C_BOX: [
+		{	
+			TINT: true,
+			SHADOW_LENGTH: 5,
+			FRAMES: [
+				PODIUM: 7,	
+			],
+		},
+		{	
+			TINT: true,
+			SHADOW_LENGTH: 5,
+			FRAMES: [
+				PODIUM: 2,	
+			],
+		},
+	],
+},
+

@@ -28,6 +28,13 @@
       'revisionUnknownError': 'Errore sconosciuto',
       'settingsLockedDuringRun': 'Le impostazioni non possono essere modificate durante un\'esecuzione attiva!'
     },
+    'backups': {
+      'createBtn': 'Crea backup',
+      'createConfirm': 'Creare il backup per "MOD_ID" adesso?',
+      'creating': '⏳ ...',
+      'created': 'Backup creato.',
+      'networkError': 'Errore di rete durante la creazione del backup.'
+    },
     'dbBrowser': {
       'actionCol': 'Azione',
       'editHint': '✏️ Clicca su una traduzione per modificarla. Testo multi-riga supportato.',

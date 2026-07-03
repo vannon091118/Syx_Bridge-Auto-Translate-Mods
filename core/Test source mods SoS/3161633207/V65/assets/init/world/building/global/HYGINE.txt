@@ -1,0 +1,33 @@
+AI_BUILDS: true,
+LEVELS: [
+	{
+		ICON: 32->HEALTH->1, 
+		CREDITS: 200,
+		BOOST: {
+			WORLD_BUILD_POINTS>ADD: -5,
+		},
+		BOOST_GLOBAL: {
+			WORLD_HEALTH>ADD: 0.5,
+		},
+	},
+	{
+		ICON: 32->HEALTH->1, 
+		CREDITS: 200,
+		BOOST: {
+			WORLD_BUILD_POINTS>ADD: -10,
+		},
+		BOOST_GLOBAL: {
+			WORLD_HEALTH>ADD: 1.0,
+		},
+	},
+	{
+		ICON: 32->HEALTH->1, 
+		CREDITS: 200,
+		BOOST: {
+			WORLD_BUILD_POINTS>ADD: -20,
+		},
+		BOOST_GLOBAL: {
+			WORLD_HEALTH>ADD: 2,
+		},
+	},
+],

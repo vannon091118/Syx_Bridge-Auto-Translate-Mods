@@ -28,6 +28,13 @@
       'revisionUnknownError': 'Unknown error',
       'settingsLockedDuringRun': 'Settings cannot be changed during an active run!'
     },
+    'backups': {
+      'createBtn': 'Create backup',
+      'createConfirm': 'Create backup for "MOD_ID" now?',
+      'creating': '⏳ ...',
+      'created': 'Backup created.',
+      'networkError': 'Network error while creating backup.'
+    },
     'dbBrowser': {
       'actionCol': 'Action',
       'editHint': '✏️ Click a translation to edit. Multi-line text supported.',

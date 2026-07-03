@@ -28,6 +28,13 @@
       'revisionUnknownError': '未知错误',
       'settingsLockedDuringRun': '运行时无法更改设置！'
     },
+    'backups': {
+      'createBtn': '创建备份',
+      'createConfirm': '现在为 "MOD_ID" 创建备份？',
+      'creating': '⏳ ...',
+      'created': '备份已创建。',
+      'networkError': '创建备份时网络错误。'
+    },
     'dbBrowser': {
       'actionCol': '操作',
       'editHint': '✏️ 点击译文进行编辑。支持多行文本。',

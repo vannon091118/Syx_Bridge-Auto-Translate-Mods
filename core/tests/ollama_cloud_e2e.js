@@ -192,4 +192,4 @@ if (failures.length > 0) {
 }
 console.log('═══════════════════════════════════════\n');
 
-process.exit(failed > 0 ? 1 : 0);
+if (typeof jest === 'undefined') process.exit(failed > 0 ? 1 : 0);

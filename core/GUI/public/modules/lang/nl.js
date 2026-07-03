@@ -28,6 +28,13 @@
       'revisionUnknownError': 'Onbekende fout',
       'settingsLockedDuringRun': 'Instellingen kunnen niet worden gewijzigd tijdens een actieve sessie!'
     },
+    'backups': {
+      'createBtn': 'Back-up maken',
+      'createConfirm': 'Nu een back-up maken voor "MOD_ID"?',
+      'creating': '⏳ ...',
+      'created': 'Back-up gemaakt.',
+      'networkError': 'Netwerkfout bij het maken van de back-up.'
+    },
     'dbBrowser': {
       'actionCol': 'Actie',
       'editHint': '✏️ Klik op een vertaling om te bewerken. Tekst met meerdere regels (multi-line) wordt ondersteund.',
