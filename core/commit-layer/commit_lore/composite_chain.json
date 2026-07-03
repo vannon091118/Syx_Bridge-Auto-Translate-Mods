@@ -1687,6 +1687,42 @@
       "narrator": "Basher",
       "model_id": "deepseek-v4-pro",
       "date": "2026-07-03 15:58:53"
+    },
+    {
+      "seq": 193,
+      "hash": "7743b6f",
+      "composite": "c193j35n11a5p20",
+      "mood": "neugierig",
+      "narrator": "Null",
+      "model_id": "minimax-m3",
+      "date": "2026-07-03 19:55:58"
+    },
+    {
+      "seq": 194,
+      "hash": "7743b6f",
+      "composite": "c194j98n12a4p6",
+      "mood": "trocken",
+      "narrator": "Echo",
+      "model_id": "minimax-m3",
+      "date": "2026-07-03 19:58:27"
+    },
+    {
+      "seq": 195,
+      "hash": "7743b6f",
+      "composite": "c195j2n10a5p2",
+      "mood": "erschöpft",
+      "narrator": "Glitch",
+      "model_id": "minimax-m3",
+      "date": "2026-07-03 20:02:51"
+    },
+    {
+      "seq": 196,
+      "hash": "7743b6f",
+      "composite": "c196j62n3a3p2",
+      "mood": "triumphierend",
+      "narrator": "Thinker",
+      "model_id": "minimax-m3",
+      "date": "2026-07-03 20:04:16"
     }
   ]
 }

@@ -1,5 +1,21 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-03 20:04:16] Root-Cleanup-Konsolidierung: 3 Reports archiviert, VISION.md erweitert, PLAN/ROADMAP/AGENTS/INDEX Cross-Links
+**Narrator:** Thinker | **Model:** minimax-m3 | **Composite:** `c196j62n3a3p2`
+- 14 Datei(en) geändert.
+
+### [2026-07-03 20:02:51] Root-Cleanup-Konsolidierung: 3 Reports archiviert, VISION.md erweitert, PLAN/ROADMAP/AGENTS/INDEX Cross-Links
+**Narrator:** Glitch | **Model:** minimax-m3 | **Composite:** `c195j2n10a5p2`
+- 14 Datei(en) geändert.
+
+### [2026-07-03 19:58:27] Root-Cleanup-Konsolidierung: 3 Reports archiviert, VISION.md erweitert, PLAN/ROADMAP/AGENTS/INDEX Cross-Links
+**Narrator:** Echo | **Model:** minimax-m3 | **Composite:** `c194j98n12a4p6`
+- 13 Datei(en) geändert.
+
+### [2026-07-03 19:55:58] Root-Cleanup-Konsolidierung: 3 Reports archiviert, VISION.md erweitert, PLAN/ROADMAP/AGENTS/INDEX Cross-Links
+**Narrator:** Null | **Model:** minimax-m3 | **Composite:** `c193j35n11a5p20`
+- 9 Datei(en) geändert.
+
 ### [2026-07-03 15:58:53] Console-Fixes: Minigame-Syntax, Audio-System, Tree-View, Boot-Timing
 **Narrator:** Basher | **Model:** deepseek-v4-pro | **Composite:** `c192j22n2a2p13`
 - 6 Datei(en) geändert.

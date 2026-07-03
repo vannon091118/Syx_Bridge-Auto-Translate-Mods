@@ -2944,5 +2944,660 @@
       "3aa1388: Ghost verzeichnet: Commit-Layer Rework Checklist erstellt",
       "deb44c5: Ghost verzeichnet: Utility Scripts: Audio Inventory + Backup Cleanup + CI"
     ]
+  },
+  {
+    "p_id": "p198",
+    "id": "plot-2026-07-03T19:55:58",
+    "timestamp": "2026-07-03 19:55:58",
+    "summary": "Root-Cleanup-Konsolidierung: 3 Reports archiviert, VISION.md erweitert, PLAN/ROADMAP/AGENTS/INDEX Cross-Links",
+    "narrator": "Null",
+    "model_id": "minimax-m3",
+    "composite": "c193j35n11a5p20",
+    "ref_to": "plot-2026-07-03T15:58:53",
+    "prev_narrator": "Basher",
+    "data_changes": [
+      {
+        "file": "AGENTS.md",
+        "insertions": 13,
+        "deletions": 0
+      },
+      {
+        "file": "CHANGELOG.md",
+        "insertions": 4,
+        "deletions": 0
+      },
+      {
+        "file": "INDEX.md",
+        "insertions": 15,
+        "deletions": 7
+      },
+      {
+        "file": "PLAN.md",
+        "insertions": 8,
+        "deletions": 2
+      },
+      {
+        "file": "ROADMAP.md",
+        "insertions": 7,
+        "deletions": 7
+      },
+      {
+        "file": "VISION.md",
+        "insertions": 114,
+        "deletions": 146
+      },
+      {
+        "file": "core/.body_text.txt",
+        "insertions": 53,
+        "deletions": 38
+      },
+      {
+        "file": "COMMIT_LAYER_REWORK_CHECKLIST.md => core/archive/docs/reports/2026-07-03/COMMIT_LAYER_REWORK_CHECKLIST.md",
+        "insertions": 0,
+        "deletions": 0
+      },
+      {
+        "file": "core/archive/docs/reports/2026-07-03/DB_AUDIT_REPORT.md",
+        "insertions": 332,
+        "deletions": 0
+      },
+      {
+        "file": "TEMPLATE_ENGINE_QUALITY_REPORT.md => core/archive/docs/reports/2026-07-03/TEMPLATE_ENGINE_QUALITY_REPORT.md",
+        "insertions": 0,
+        "deletions": 0
+      }
+    ],
+    "recent_commits": [
+      {
+        "hash": "7743b6f",
+        "subject": "[NARRATOR:Basher] [MODEL:deepseek-v4-pro] [IMPULSE:Console-Fixes: Minigame-Syntax, Audio-System, Tree-View, Boot-Timing]",
+        "date": "2026-07-03 18:01:26 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/GUI/GAME/minigame.js",
+          "core/GUI/public/index.html",
+          "core/GUI/public/modules/audio-engine.js",
+          "core/GUI/public/modules/ui-data.js",
+          "core/GUI/public/modules/ui-sse.js",
+          "core/GUI/server-routes.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "66073ba",
+        "subject": "Devin sagt: Bugfix+UI/UX: GAME Tab, API-Key-Maskierung, Terminal-JSON, DB-Pagination, Farb-Konsistenz",
+        "date": "2026-07-03 15:41:59 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/GUI/public/index.html",
+          "core/GUI/public/modules/ui-core.js",
+          "core/GUI/public/modules/ui-data.js",
+          "core/GUI/public/modules/ui-sse.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "21ef40d",
+        "subject": "Template-Engine Phase 1 Quality…",
+        "date": "2026-07-03 14:06:36 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "COMMIT_LAYER_REWORK_CHECKLIST.md",
+          "TEMPLATE_ENGINE_QUALITY_REPORT.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "c2a5330",
+        "subject": "Template-Engine Phase 1: Core…",
+        "date": "2026-07-03 14:04:53 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/author_system.js",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/narrative_templates.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/commit-layer/commit_lore/template_engine.js",
+          "core/commit-layer/commit_lore/template_schema.json",
+          "core/commit-layer/commit_lore/test_template_engine.js"
+        ]
+      },
+      {
+        "hash": "3aa1388",
+        "subject": "Ghost verzeichnet: Commit-Layer Rework Checklist erstellt",
+        "date": "2026-07-03 13:58:54 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "COMMIT_LAYER_REWORK_CHECKLIST.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      }
+    ],
+    "causal_chain_summary": [
+      "7743b6f: [NARRATOR:Basher] [MODEL:deepseek-v4-pro] [IMPULSE:Console-Fixes: Minigame-Syntax, Audio-System, Tree-View, Boot-Timing]",
+      "66073ba: Devin sagt: Bugfix+UI/UX: GAME Tab, API-Key-Maskierung, Terminal-JSON, DB-Pagination, Farb-Konsistenz",
+      "21ef40d: Template-Engine Phase 1 Quality…",
+      "c2a5330: Template-Engine Phase 1: Core…",
+      "3aa1388: Ghost verzeichnet: Commit-Layer Rework Checklist erstellt"
+    ]
+  },
+  {
+    "p_id": "p199",
+    "id": "plot-2026-07-03T19:58:27",
+    "timestamp": "2026-07-03 19:58:27",
+    "summary": "Root-Cleanup-Konsolidierung: 3 Reports archiviert, VISION.md erweitert, PLAN/ROADMAP/AGENTS/INDEX Cross-Links",
+    "narrator": "Echo",
+    "model_id": "minimax-m3",
+    "composite": "c194j98n12a4p6",
+    "ref_to": "plot-2026-07-03T19:55:58",
+    "prev_narrator": "Null",
+    "data_changes": [
+      {
+        "file": "AGENTS.md",
+        "insertions": 13,
+        "deletions": 0
+      },
+      {
+        "file": "CHANGELOG.md",
+        "insertions": 8,
+        "deletions": 0
+      },
+      {
+        "file": "INDEX.md",
+        "insertions": 15,
+        "deletions": 7
+      },
+      {
+        "file": "PLAN.md",
+        "insertions": 8,
+        "deletions": 2
+      },
+      {
+        "file": "ROADMAP.md",
+        "insertions": 7,
+        "deletions": 7
+      },
+      {
+        "file": "VISION.md",
+        "insertions": 114,
+        "deletions": 146
+      },
+      {
+        "file": "core/.body_text.txt",
+        "insertions": 53,
+        "deletions": 38
+      },
+      {
+        "file": "COMMIT_LAYER_REWORK_CHECKLIST.md => core/archive/docs/reports/2026-07-03/COMMIT_LAYER_REWORK_CHECKLIST.md",
+        "insertions": 0,
+        "deletions": 0
+      },
+      {
+        "file": "core/archive/docs/reports/2026-07-03/DB_AUDIT_REPORT.md",
+        "insertions": 332,
+        "deletions": 0
+      },
+      {
+        "file": "TEMPLATE_ENGINE_QUALITY_REPORT.md => core/archive/docs/reports/2026-07-03/TEMPLATE_ENGINE_QUALITY_REPORT.md",
+        "insertions": 0,
+        "deletions": 0
+      },
+      {
+        "file": "core/commit-layer/PLOT_LORE.md",
+        "insertions": 57,
+        "deletions": 0
+      },
+      {
+        "file": "core/commit-layer/commit_lore/composite_chain.json",
+        "insertions": 9,
+        "deletions": 0
+      },
+      {
+        "file": "core/commit-layer/commit_lore/plotchain.json",
+        "insertions": 150,
+        "deletions": 0
+      }
+    ],
+    "recent_commits": [
+      {
+        "hash": "7743b6f",
+        "subject": "[NARRATOR:Basher] [MODEL:deepseek-v4-pro] [IMPULSE:Console-Fixes: Minigame-Syntax, Audio-System, Tree-View, Boot-Timing]",
+        "date": "2026-07-03 18:01:26 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/GUI/GAME/minigame.js",
+          "core/GUI/public/index.html",
+          "core/GUI/public/modules/audio-engine.js",
+          "core/GUI/public/modules/ui-data.js",
+          "core/GUI/public/modules/ui-sse.js",
+          "core/GUI/server-routes.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "66073ba",
+        "subject": "Devin sagt: Bugfix+UI/UX: GAME Tab, API-Key-Maskierung, Terminal-JSON, DB-Pagination, Farb-Konsistenz",
+        "date": "2026-07-03 15:41:59 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/GUI/public/index.html",
+          "core/GUI/public/modules/ui-core.js",
+          "core/GUI/public/modules/ui-data.js",
+          "core/GUI/public/modules/ui-sse.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "21ef40d",
+        "subject": "Template-Engine Phase 1 Quality…",
+        "date": "2026-07-03 14:06:36 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "COMMIT_LAYER_REWORK_CHECKLIST.md",
+          "TEMPLATE_ENGINE_QUALITY_REPORT.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "c2a5330",
+        "subject": "Template-Engine Phase 1: Core…",
+        "date": "2026-07-03 14:04:53 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/author_system.js",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/narrative_templates.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/commit-layer/commit_lore/template_engine.js",
+          "core/commit-layer/commit_lore/template_schema.json",
+          "core/commit-layer/commit_lore/test_template_engine.js"
+        ]
+      },
+      {
+        "hash": "3aa1388",
+        "subject": "Ghost verzeichnet: Commit-Layer Rework Checklist erstellt",
+        "date": "2026-07-03 13:58:54 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "COMMIT_LAYER_REWORK_CHECKLIST.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      }
+    ],
+    "causal_chain_summary": [
+      "7743b6f: [NARRATOR:Basher] [MODEL:deepseek-v4-pro] [IMPULSE:Console-Fixes: Minigame-Syntax, Audio-System, Tree-View, Boot-Timing]",
+      "66073ba: Devin sagt: Bugfix+UI/UX: GAME Tab, API-Key-Maskierung, Terminal-JSON, DB-Pagination, Farb-Konsistenz",
+      "21ef40d: Template-Engine Phase 1 Quality…",
+      "c2a5330: Template-Engine Phase 1: Core…",
+      "3aa1388: Ghost verzeichnet: Commit-Layer Rework Checklist erstellt"
+    ]
+  },
+  {
+    "p_id": "p200",
+    "id": "plot-2026-07-03T20:02:51",
+    "timestamp": "2026-07-03 20:02:51",
+    "summary": "Root-Cleanup-Konsolidierung: 3 Reports archiviert, VISION.md erweitert, PLAN/ROADMAP/AGENTS/INDEX Cross-Links",
+    "narrator": "Glitch",
+    "model_id": "minimax-m3",
+    "composite": "c195j2n10a5p2",
+    "ref_to": "plot-2026-07-03T19:58:27",
+    "prev_narrator": "Echo",
+    "data_changes": [
+      {
+        "file": "AGENTS.md",
+        "insertions": 13,
+        "deletions": 0
+      },
+      {
+        "file": "CHANGELOG.md",
+        "insertions": 12,
+        "deletions": 0
+      },
+      {
+        "file": "INDEX.md",
+        "insertions": 15,
+        "deletions": 7
+      },
+      {
+        "file": "PLAN.md",
+        "insertions": 8,
+        "deletions": 2
+      },
+      {
+        "file": "ROADMAP.md",
+        "insertions": 7,
+        "deletions": 7
+      },
+      {
+        "file": "VISION.md",
+        "insertions": 114,
+        "deletions": 146
+      },
+      {
+        "file": "core/.body_text.txt",
+        "insertions": 53,
+        "deletions": 38
+      },
+      {
+        "file": "COMMIT_LAYER_REWORK_CHECKLIST.md => core/archive/docs/reports/2026-07-03/COMMIT_LAYER_REWORK_CHECKLIST.md",
+        "insertions": 0,
+        "deletions": 0
+      },
+      {
+        "file": "core/archive/docs/reports/2026-07-03/DB_AUDIT_REPORT.md",
+        "insertions": 332,
+        "deletions": 0
+      },
+      {
+        "file": "TEMPLATE_ENGINE_QUALITY_REPORT.md => core/archive/docs/reports/2026-07-03/TEMPLATE_ENGINE_QUALITY_REPORT.md",
+        "insertions": 0,
+        "deletions": 0
+      },
+      {
+        "file": "core/commit-layer/PLOT_LORE.md",
+        "insertions": 76,
+        "deletions": 0
+      },
+      {
+        "file": "core/commit-layer/author_system.js",
+        "insertions": 13,
+        "deletions": 5
+      },
+      {
+        "file": "core/commit-layer/commit_lore/composite_chain.json",
+        "insertions": 18,
+        "deletions": 0
+      },
+      {
+        "file": "core/commit-layer/commit_lore/plotchain.json",
+        "insertions": 315,
+        "deletions": 0
+      }
+    ],
+    "recent_commits": [
+      {
+        "hash": "7743b6f",
+        "subject": "[NARRATOR:Basher] [MODEL:deepseek-v4-pro] [IMPULSE:Console-Fixes: Minigame-Syntax, Audio-System, Tree-View, Boot-Timing]",
+        "date": "2026-07-03 18:01:26 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/GUI/GAME/minigame.js",
+          "core/GUI/public/index.html",
+          "core/GUI/public/modules/audio-engine.js",
+          "core/GUI/public/modules/ui-data.js",
+          "core/GUI/public/modules/ui-sse.js",
+          "core/GUI/server-routes.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "66073ba",
+        "subject": "Devin sagt: Bugfix+UI/UX: GAME Tab, API-Key-Maskierung, Terminal-JSON, DB-Pagination, Farb-Konsistenz",
+        "date": "2026-07-03 15:41:59 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/GUI/public/index.html",
+          "core/GUI/public/modules/ui-core.js",
+          "core/GUI/public/modules/ui-data.js",
+          "core/GUI/public/modules/ui-sse.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "21ef40d",
+        "subject": "Template-Engine Phase 1 Quality…",
+        "date": "2026-07-03 14:06:36 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "COMMIT_LAYER_REWORK_CHECKLIST.md",
+          "TEMPLATE_ENGINE_QUALITY_REPORT.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "c2a5330",
+        "subject": "Template-Engine Phase 1: Core…",
+        "date": "2026-07-03 14:04:53 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/author_system.js",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/narrative_templates.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/commit-layer/commit_lore/template_engine.js",
+          "core/commit-layer/commit_lore/template_schema.json",
+          "core/commit-layer/commit_lore/test_template_engine.js"
+        ]
+      },
+      {
+        "hash": "3aa1388",
+        "subject": "Ghost verzeichnet: Commit-Layer Rework Checklist erstellt",
+        "date": "2026-07-03 13:58:54 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "COMMIT_LAYER_REWORK_CHECKLIST.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      }
+    ],
+    "causal_chain_summary": [
+      "7743b6f: [NARRATOR:Basher] [MODEL:deepseek-v4-pro] [IMPULSE:Console-Fixes: Minigame-Syntax, Audio-System, Tree-View, Boot-Timing]",
+      "66073ba: Devin sagt: Bugfix+UI/UX: GAME Tab, API-Key-Maskierung, Terminal-JSON, DB-Pagination, Farb-Konsistenz",
+      "21ef40d: Template-Engine Phase 1 Quality…",
+      "c2a5330: Template-Engine Phase 1: Core…",
+      "3aa1388: Ghost verzeichnet: Commit-Layer Rework Checklist erstellt"
+    ]
+  },
+  {
+    "p_id": "p201",
+    "id": "plot-2026-07-03T20:04:16",
+    "timestamp": "2026-07-03 20:04:16",
+    "summary": "Root-Cleanup-Konsolidierung: 3 Reports archiviert, VISION.md erweitert, PLAN/ROADMAP/AGENTS/INDEX Cross-Links",
+    "narrator": "Thinker",
+    "model_id": "minimax-m3",
+    "composite": "c196j62n3a3p2",
+    "ref_to": "plot-2026-07-03T20:02:51",
+    "prev_narrator": "Glitch",
+    "data_changes": [
+      {
+        "file": "AGENTS.md",
+        "insertions": 13,
+        "deletions": 0
+      },
+      {
+        "file": "CHANGELOG.md",
+        "insertions": 16,
+        "deletions": 0
+      },
+      {
+        "file": "INDEX.md",
+        "insertions": 15,
+        "deletions": 7
+      },
+      {
+        "file": "PLAN.md",
+        "insertions": 8,
+        "deletions": 2
+      },
+      {
+        "file": "ROADMAP.md",
+        "insertions": 7,
+        "deletions": 7
+      },
+      {
+        "file": "VISION.md",
+        "insertions": 114,
+        "deletions": 146
+      },
+      {
+        "file": "core/.body_text.txt",
+        "insertions": 17,
+        "deletions": 38
+      },
+      {
+        "file": "COMMIT_LAYER_REWORK_CHECKLIST.md => core/archive/docs/reports/2026-07-03/COMMIT_LAYER_REWORK_CHECKLIST.md",
+        "insertions": 0,
+        "deletions": 0
+      },
+      {
+        "file": "core/archive/docs/reports/2026-07-03/DB_AUDIT_REPORT.md",
+        "insertions": 332,
+        "deletions": 0
+      },
+      {
+        "file": "TEMPLATE_ENGINE_QUALITY_REPORT.md => core/archive/docs/reports/2026-07-03/TEMPLATE_ENGINE_QUALITY_REPORT.md",
+        "insertions": 0,
+        "deletions": 0
+      },
+      {
+        "file": "core/commit-layer/PLOT_LORE.md",
+        "insertions": 95,
+        "deletions": 0
+      },
+      {
+        "file": "core/commit-layer/author_system.js",
+        "insertions": 13,
+        "deletions": 5
+      },
+      {
+        "file": "core/commit-layer/commit_lore/composite_chain.json",
+        "insertions": 27,
+        "deletions": 0
+      },
+      {
+        "file": "core/commit-layer/commit_lore/plotchain.json",
+        "insertions": 485,
+        "deletions": 0
+      }
+    ],
+    "recent_commits": [
+      {
+        "hash": "7743b6f",
+        "subject": "[NARRATOR:Basher] [MODEL:deepseek-v4-pro] [IMPULSE:Console-Fixes: Minigame-Syntax, Audio-System, Tree-View, Boot-Timing]",
+        "date": "2026-07-03 18:01:26 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/GUI/GAME/minigame.js",
+          "core/GUI/public/index.html",
+          "core/GUI/public/modules/audio-engine.js",
+          "core/GUI/public/modules/ui-data.js",
+          "core/GUI/public/modules/ui-sse.js",
+          "core/GUI/server-routes.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "66073ba",
+        "subject": "Devin sagt: Bugfix+UI/UX: GAME Tab, API-Key-Maskierung, Terminal-JSON, DB-Pagination, Farb-Konsistenz",
+        "date": "2026-07-03 15:41:59 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/GUI/public/index.html",
+          "core/GUI/public/modules/ui-core.js",
+          "core/GUI/public/modules/ui-data.js",
+          "core/GUI/public/modules/ui-sse.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "21ef40d",
+        "subject": "Template-Engine Phase 1 Quality…",
+        "date": "2026-07-03 14:06:36 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "COMMIT_LAYER_REWORK_CHECKLIST.md",
+          "TEMPLATE_ENGINE_QUALITY_REPORT.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "c2a5330",
+        "subject": "Template-Engine Phase 1: Core…",
+        "date": "2026-07-03 14:04:53 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/author_system.js",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/narrative_templates.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/commit-layer/commit_lore/template_engine.js",
+          "core/commit-layer/commit_lore/template_schema.json",
+          "core/commit-layer/commit_lore/test_template_engine.js"
+        ]
+      },
+      {
+        "hash": "3aa1388",
+        "subject": "Ghost verzeichnet: Commit-Layer Rework Checklist erstellt",
+        "date": "2026-07-03 13:58:54 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "COMMIT_LAYER_REWORK_CHECKLIST.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      }
+    ],
+    "causal_chain_summary": [
+      "7743b6f: [NARRATOR:Basher] [MODEL:deepseek-v4-pro] [IMPULSE:Console-Fixes: Minigame-Syntax, Audio-System, Tree-View, Boot-Timing]",
+      "66073ba: Devin sagt: Bugfix+UI/UX: GAME Tab, API-Key-Maskierung, Terminal-JSON, DB-Pagination, Farb-Konsistenz",
+      "21ef40d: Template-Engine Phase 1 Quality…",
+      "c2a5330: Template-Engine Phase 1: Core…",
+      "3aa1388: Ghost verzeichnet: Commit-Layer Rework Checklist erstellt"
+    ]
   }
 ]

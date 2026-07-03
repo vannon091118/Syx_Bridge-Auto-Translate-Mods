@@ -23,13 +23,21 @@
 
 ---
 
-## Routing-Kurzinfo
+## Root-Level Dokument-Verantwortlichkeiten
 
-- **Pointer:** `AGENTS.md` — Pflichtlese-Reihenfolge
-- **Regeln:** `RULES.md` — User-Vorgaben + Globale Regeln
-- **Workflows:** `WORKFLOWS.md` — Task-Abarbeitung
-- **Architektur:** `ARCHITECTURE.md` — Plugin, GUI, System
-- **Canary:** `ROUTING.md` — LLM Routing + Selbst-Bestätigung
+| Datei | Verantwortung | Wenn zu lesen? |
+|:---|:---|:---|
+| **AGENTS.md** | Pflichtlese-Reihenfolge, Commit-Layer | **Immer zuerst** |
+| **ROUTING.md** | LLM Routing, Canary-Selbst-Bestätigung | Bei Task-Start |
+| **RULES.md** | User-Vorgaben (U-1–U-6) + Globale Regeln (1–13) | Bei jeder Entscheidung |
+| **INDEX.md** ⬅️ | Domain-Navigation, diese Datei | Wenn Code-Domain unklar |
+| **WORKFLOWS.md** | Task-Abarbeitung (CODE-FIX, SYSTEM-BUILD, …) | Vor jeder Aufgabe |
+| **ARCHITECTURE.md** | Plugin/GUI/DB-Architektur | Bei Code-Design |
+| **PLAN.md** | Aktive Phasen-Tasks, ROI, Aufwand | Wann arbeite ich? |
+| **ROADMAP.md** | Versionen, Checkpoints, Timeline | Wo stehen wir? |
+| **VISION.md** | Langzeit-Open-Items, Tool→Platform | Wohin entwickeln wir? |
+| **SECURITY.md** | Vulnerability-Reporting-Policy | Bei Security-Fragen |
+| **CHANGELOG.md** | Commit-Historie (auto-managed) | Was ist passiert? |
 
 ---
 

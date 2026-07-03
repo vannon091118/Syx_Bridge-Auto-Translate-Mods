@@ -1,174 +1,142 @@
 # 🔭 VISION — SyxBridge v0.25.0-alpha+
 
-> **Stand:** 2026-06-25 | **Autor:** Buffy (Orchestrator) + Sub-Agents
-> **Basis:** KNOWN_BUGS_REPORT.md, PLAN.md, 12 Sub-Pläne, Code-Review, Falsifikations-Check
-> **Prinzip:** Jeder Fix wird nach WIRKUNG × AUFWAND bewertet, nicht nach Dringlichkeit allein.
+> **Stand:** 2026-07-03 | **Status:** Long-Term-Plattform-Wachstum
+> **Prinzip:** Tool → Platform. Alle offenen Repository-weiten Schritte, die das langfristige Wachstum **nicht aufhalten**, sondern **unterstützen**, landen hier.
+> **Sync-Zuordnung:**
+> - **Aktive kurz/mittelfristige Phasen** → [PLAN.md](PLAN.md)
+> - **Versionen / Timeline / Checkpoints** → [ROADMAP.md](ROADMAP.md)
+> - **Erledigte Items / Historische Snapshots** → `core/archive/docs/FREEZE/` + `core/archive/docs/reports/`
+> - **Was wir WERDEN wollen** → diese Datei (VISION.md)
 
 ---
 
-## 📊 Aktueller Stand
+## 🧭 Prinzip: Tool → Plattform
 
-| Metrik | Wert |
-|--------|------|
-| Provider | 8 (Player2 entfernt, Ollama Cloud hinzu) |
-| Plugin-Schicht | 3 Ebenen (Adapter → GamePlugin → SoS/RimWorld) |
-| Tests | 84 Contract + 35 E2E = 119 Checks, alle PASS |
-| Syntax | 87 Dateien, 0 Fehler |
-| DB | SQLite WAL, 0 kritische Issues |
-| LOC-Max | 793 (gui-handlers.js), Ziel <900 ✅ |
-| Bugs aktiv | 5 (2× P2, 3× P3) |
-| Bugs archiviert | 27 behoben |
+SyXBridge startete als **Tool** (Mod → Sprache). Die Plattform-Vision erweitert das in folgende Richtungen:
 
----
+| Dimension | Tool (heute) | Plattform (Langzeit) |
+|:---|:---|:---|
+| **Spiele** | 1 aktiv (Songs of Syx), 1 Stub (RimWorld) | n Spiele (Kenshi, Stardew Valley, …) |
+| **Modder** | Konsumiert Mods | Erstellt + veröffentlicht Übersetzungen im Workshop |
+| **Glossare** | Pro Mod isoliert | Community-Glossare, geteilt zwischen Spielen |
+| **Distribution** | Lokal (Native + Patch Mode) | Workshop-Pipeline, Cloud-Worker, Multi-Tenant |
+| **Knowledge** | Pro-Run-Score | Cross-User-Score, Lore-Drift-Erkennung |
+| **Self-Host** | Localhost | Docker-Compose, Multi-Instance |
 
-## 🎯 STRATEGISCHE ZIELE (nach Impact sortiert)
-
-### ZIEL 1: RimWorld-Integration (~16h)
-**Impact:** Zweites Spiel = doppelter Userkreis
-**Risiko:** 🔴 Hoch (13 Adapter-Hooks, XML-Parser, neue Mod-Struktur)
-**Status:** 0/19 Tasks, PLAN_RIMWORLD.md existiert
-
-| Phase | Tasks | Aufwand | Priorität |
-|-------|-------|---------|-----------|
-| Adapter-Hooks | 13 | ~8h | P0 |
-| Scanner/Parser | 3 | ~4h | P1 |
-| Integration/Tests | 3 | ~4h | P2 |
-
-**Effort-Bewertung:** Hoch, aber gut strukturiert. Die Plugin-Architektur macht es erweiterbar. Einfachste Hooks zuerst (RW-4, RW-9, RW-10 = ~30min), komplexeste zuletzt (RW-6 applyPatchModifications = ~2h).
+**Falsifikation (Langzeit):**
+1. **Messbar:** Jedes Platform-Wachstums-Metrik wird quartalsweise gemessen (Multi-Game-Sync-Rate, Community-Glossar-Trefferquote,…)
+2. **Reproduzierbar:** Multi-Instance-Deployment in 3 Bereitstellungen ohne Drift.
+3. **Isoliert:** Platform-Features dürfen Tool-Funktionalität nicht brechen (Test-Suite bleibt 100% PASS).
+4. **Reversibel:** Migration von Cloud-Pipeline zurück zu Local-Mode immer möglich.
+5. **Negativ getestet:** Tool-only-Modus muss immer noch lauffähig bleiben (kein Feature-Blocker).
 
 ---
 
-### ZIEL 2: Bug-Fixes (5 aktiv, ~10h)
-**Impact:** System-Stabilität, Daten-Integrität
-**Risiko:** 🟡 Mittel
+## 🟢 OFFENE Repository-weite Schritte (Land in VISION)
 
-| Bug | Prio | Aufwand | Wirkung | Fix-Ansatz |
-|-----|------|---------|---------|------------|
-| BU-004 Race-Condition | 🟡 P2 | 2h | Daten-Integrität | File-Locking via `proper-lockfile` oder Advisory-Lock |
-| BU-025 Vendor-Drift | 🟡 P2 | 3h | Release-Qualität | Bidirektionaler Sync in vendor-sync.js |
-| BU-019 Mutable State | 🟡 P2 | 1h | Korrektheit | `consecutiveGrammarFailures` als Ref-Objekt (bereits teilweise in translation-phases.js) |
-| BU-030 Nicht-modulare Scripts | 🟢 P3 | 2h | Wartbarkeit | `module.exports` für 17 Scripts |
-| BU-026 Kein Test-Framework | 🟢 P3 | 2h | Qualität | Vitest oder Node.js Test Runner einführen |
+> **Konvention:** Was offen UND langfristig wachstumsunterstützend ist, lebt hier.
+> Was offen ABER rein kurzfristige Ausführung ist, lebt in [PLAN.md](PLAN.md).
+> Detailplan + ROI pro Item: siehe [PLAN.md](PLAN.md) Phase-Verweise.
 
-**Effort-Bewertung:**
-- BU-019 (1h, hohe Wirkung) — SOFORT machbar, bereits Ref-Pattern in translation-phases.js
-- BU-004 (2h, kritisch) — `proper-lockfile` npm Paket, ~20 LOC Änderung
-- BU-025 (3h, mittel) — Checksum-basierter Bidirektional-Sync
-- BU-030+026 (4h, low-prio) — Kann inkrementell über Sprints laufen
+### 🎯 Multi-Game Universe (Phase v0.27+ → v1.0)
 
----
+| Spiel | Adapter-Status | Sync-Status | Aufwand | Impact |
+|:---|:---|:---|:---:|:---|
+| **Songs of Syx** | ✅ Vollständig | ✅ Production | — | Foundation |
+| **RimWorld** | 🟡 16/19 Adapter+Scanner | 🟡 XML-Parser + Scanner ✅, E2E offen | ~3h | 🔴 |
+| **Kenshi** | ⚪ Design | ⚪ Stub | ~16h | 🔴 |
+| **Stardew Valley** | ⚪ Design | ⚪ Stub | ~16h | 🔴 |
 
-### ZIEL 3: Ollama Cloud Toggle perfektionieren (~2h)
-**Impact:** Remote-Ollama für Teams/Server
-**Risiko:** 🟢 Niedrig
+### 🏗 Plattform-Infrastructure (Phase v0.25 Backlog → v1.0)
 
-| Task | Aufwand | Status |
-|------|---------|--------|
-| resolveOllamaUrl() in index.js | 15min | ✅ DONE |
-| GUI Toggle (HTML + app.js) | 30min | ✅ DONE |
-| Validation: leere URL bei aktiviertem Cloud | 15min | 🟡 OFFEN |
-| Toggle-Slider Styling (grün statt rot) | 10min | 🟡 OFFEN |
-| persistConfig: resolved URL in .env schreiben | 15min | 🟡 OFFEN |
-| End-to-End Test: Local→Cloud→Local Switch | 30min | 🟡 OFFEN |
+| Task | Quelle | Beschreibung | Vision-Rolle |
+|:---|:---|:---|:---|
+| **CI-3** sync-controller.js | PLAN Phase 4 | index.js Modularisierung (~120 LOC Rest) | Tool-Konsolidierung |
+| **CI-4** Security-Hardening | PLAN Phase 4 | CSP-Header, Token-Gate für GUI bei externer Exposition | Platform-Voraussetzung |
+| **OPT-1** Async-DB-Worker | PLAN + VISION alt | Better-sqlite3 in Worker-Thread | Platform-Performance |
+| **OPT-2** Argos Warm-Server | PLAN + VISION alt | Persistenter Python-Prozess | Tool-Polish (Hybride Platform-Vorbereitung) |
+| **OPT-3** 429-Cascade | PLAN | Circuit-Breaker (✅ DONE 2026-07-03, war VISION-Source) | n/a |
+| **OPT-4** Runtime-Log-Level | PLAN | Dynamische Filterung (✅ DONE 2026-07-03) | n/a |
+| **OPT-5** GateCounter-Trends | PLAN | Auto-Eskalation (✅ DONE 2026-07-03) | n/a |
 
-**Effort-Bewertung:** Niedrig, schnell umsetzbar. Die Kern-Logik steht.
+### ✍ Commit-Layer Evolution (Phase 2 Stubs aus TEMPLATE_ENGINE_REWORK)
 
----
+> **Quelle:** `core/archive/docs/reports/2026-07-03/COMMIT_LAYER_REWORK_CHECKLIST.md` Phase 2 (offene Stubs).
 
-### ZIEL 4: Doku-Bereinigung (~3h)
-**Impact:** Wartbarkeit, Onboarding
-**Risiko:** 🟢 Niedrig
+| Feature | Status | Vision-Rolle |
+|:---|:---|:---|
+| **Character Learning System** | ⚪ Design | Domain-Affinity lernt aus History; Beziehungs-Scores evolvieren |
+| **Theme Detection System** | ⚪ Design | Narrative-Arc-Erkennung über Commit-Chains |
+| **Relationship-Score Evolution** | ⚪ Design | Plotchain-basiertes Scoring statt Heuristik |
+| **Mood-History Analysis** | ⚪ Design | Sequenzielle Mood-Konsistenz über Sessions |
+| **Arc-Progress Calculation** | ⚪ Design | Theme-Continuity-Tracking |
 
-| Task | Aufwand | Status |
-|------|---------|--------|
-| AGENTS.md Sync (Root ↔ Archive) | 15min | ✅ DONE |
-| PLAN.md Fortschritt updaten | 15min | 🟡 OFFEN |
-| 3 ungetrackte Pläne archivieren/prüfen | 30min | 🟡 OFFEN |
-| Folder-INDEX.md Dateien aktualisieren | 1h | 🟡 OFFEN |
-| CHANGELOG.md Eintrag für Phase 1+2 | 15min | 🟡 OFFEN |
-| PLAN_BUG_TRIAGE.md Status updaten | 15min | 🟡 OFFEN |
+### 🌐 Community-Glossare (Phase v0.30+ → v1.0)
 
----
+| Feature | Status | Vision-Rolle |
+|:---|:---|:---|
+| **Shared Glossary Cache** | ⚪ Design | Cross-Mod, Cross-Spiel Glossar-Mapping |
+| **Lore-Drift-Detection** | ⚪ Design | Erkennt inkonsistente Übersetzungen über Mods hinweg |
+| **Workshop-Translation-Pipeline** | ⚪ Design | EN→DE Patch-Mode → Workshop-Upload direkt aus GUI |
+| **Community-Contribution-Flow** | ⚪ Design | User-Validierung, Voting, Merge-Requests für Glossare |
 
-### ZIEL 5: GUI-Hardcode entfernen (~1h)
-**Impact:** Multi-Game-Readiness
-**Risiko:** 🟢 Niedrig
+### 🔍 Roadmap zu v1.0
 
-6 Songs-of-Syx-Referenzen in `gui/public/app.js` dynamisieren via `plugin.getPromptContext().gameName`. Einfach, aber wichtig für RimWorld.
-
----
-
-## 📈 LANGFRISTIGE OPTIMIERUNGEN (VISION 2026 Q3-Q4)
-
-### OPT-1: Async-DB-Worker (8h, 🔴)
-Better-sqlite3 in Worker-Thread statt Sync-Block. Relevanz: Steam Deck, schwache HW.
-**Falsifikation:** Würde den P_global für Use-Case 4 (Schwache HW) von 70-78% auf ≥85% heben.
-
-### OPT-2: Argos-Warm-Server (4h, 🟡)
-Argos-Translate als persistenter Python-Prozess statt Cold-Start pro Translate.
-**Falsifikation:** Würde Use-Case 3+8 (no-keys, offline) von 55-65% auf ≥75% heben.
-
-### OPT-3: 429-Cascade-Detection (1h, 🟢)
-Proaktive Erkennung von Rate-Limit-Kaskaden in router.js.
-**Falsifikation:** Würde NVIDIA-Provider-Ausfallzeit um ~60% reduzieren.
-
-### OPT-4: Runtime-Log-Level (1h, 🟢)
-Dynamisches LOG_LEVEL via Config statt Hardcoded.
-**Falsifikation:** Debugging-Zeit für Produktionssinken um ~30%.
-
-### OPT-5: GateCounter-Trends (2h, 🟢)
-Automatische Eskalation bei steigender Shield-Leak-Rate.
-**Falsifikation:** Früherkennung von Qualitätseinbrüchen vor User-Beschwerden.
+```
+v0.25 (jetzt)         GUI, i18n, DB-Härtung, Vendor-Sync, Visual Polish
+   ↓
+v0.27-0.30a           RimWorld vollständig
+   ↓
+v1.0 alpha            + Kenshi OR Stardew Valley Plugin
+                      + Shared Community-Glossare
+                      + Workshop-Pipeline
+   ↓
+v1.0 stable           + Multi-Instance
+                      + Cloud-Pipeline (optional)
+                      + Cross-User Score-System
+```
 
 ---
 
-## ⏱️ GESAMT-EFFORT-ÜBERSICHT
+## ✅ KRITISCHE ERFOLGSKRITERIEN (Langzeit)
 
-| Kategorie | Aufwand | Impact | Risiko | Empfehlung |
-|-----------|---------|--------|--------|------------|
-| Ollama Cloud Toggle (Rest) | ~2h | 🟡 | 🟢 | SOFORT |
-| Bug-Fixes (P2) | ~6h | 🔴 | 🟡 | Nächster Sprint |
-| Bug-Fixes (P3) | ~4h | 🟢 | 🟢 | Inkrementell |
-| RimWorld Phase 1 | ~8h | 🔴 | 🔴 | Nach Bug-Fixes |
-| RimWorld Phase 2+3 | ~8h | 🔴 | 🟡 | Nach Phase 1 |
-| Doku-Bereinigung | ~3h | 🟡 | 🟢 | Parallel |
-| GUI-Hardcode | ~1h | 🟡 | 🟢 | Parallel |
-| Optimierungen (OPT-1-5) | ~16h | 🟡 | 🟡 | Q3/Q4 |
-| **TOTAL** | **~48h** | | | |
+| Kriterium | Warum | Wer misst |
+|:---|:---|:---|
+| **Provider-Robustheit ≥ 95%** | 10+ Provider → keine Single-Point-of-Failures | Router-Stats, aggregated by month |
+| **Cache-Hit-Rate ≥ 70%** | Second-run = nearly-free | DB stats, runs.jsonl |
+| **Multi-Game-Plugin-Boundary ≥ 90%** | Kenshi/Stardew müssen ≤ Songs-of-Syx sein | plugin-boundary-contract per game |
+| **Test-Suite 100% PASS** | Niemand darf Platform-Features gegen Tests bauen | CI (3 OS × 3 Node) |
+| **Provider-Drift-Detection in ≤ 5min** | Wenn ein Provider degradiert → User merkt es schnell | Runtime-Score Trend |
+| **Workshop-Publish-Flow ≤ 3 Klicks** | Modder-UX | Workflow-Metriken |
 
 ---
 
-## 🔍 FALSIFIZIERUNGS-KRITERIEN
+## 🧊 Archivierung (Snapshot-Policy)
 
-Jede Optimierung muss diese Fragen beantworten:
+> **Was wandert wohin wenn fertig?**
 
-1. **Messbar:** Kann ich den Effekt in Zahlen zeigen? (z.B. Response-Zeit, Error-Rate)
-2. **Reproduzierbar:** Tritt der Effekt bei 3 aufeinanderfolgenden Runs auf?
-3. **Isoliert:** Ist der Effekt auf MEINE Änderung zurückzuführen (nicht Konfounding)?
-4. **Reversibel:** Kann ich die Änderung rückgängig machen und den alten Zustand reproduzieren?
-5. **Negativ getestet:** Gibt es einen Fall wo die Änderung SCHLECHTER ist?
+| Was | Wohin | Trigger |
+|:---|:---|:---|
+| Abgeschlossene Task-Detail-Reports | `core/archive/docs/reports/YYYY-MM-DD/` | Nach DONE |
+| Erledigte PLAN-Phasen-Details | `core/archive/docs/FREEZE/PLAN_MASTER_YYYY-MM-DD.md` | Nach Phasen-Abschluss |
+| COMMIT_LAYER Phase 1 (✅) | `core/archive/docs/reports/2026-07-03/` | 2026-07-03 (DONE) |
+| DB-Audit-Reports | `core/archive/docs/reports/YYYY-MM-DD/` | Nach DB-Reset |
+| Alte CHANGELOG-Bulk-Einträge | `core/archive/docs/FREEZE/CHANGELOG_FREEZE_*.md` | Nach Major-Phase |
+| Veraltete PLANs / Strategien | `core/archive/docs/FREEZE/PLAN_<name>_<date>.md` | Nach Supersession |
 
----
-
-## 📋 COMMIT-PLAN (Phase 1+2)
-
-**Änderungen (14 Dateien):**
-- `core/src/router.js` — Player2 aus PROVIDER_REGISTRY entfernt (9→8 Provider)
-- `core/src/config-keys.js` — PLAYER2_DEFAULT_URL → OLLAMA_CLOUD_URL
-- `core/src/config-runtime.js` — fetchPlayer2Models entfernt, checkLocalProvider vereinfacht
-- `core/src/config-persist.js` — Player2 Env-Vars → OLLAMA_CLOUD_*
-- `core/index.js` — resolveOllamaUrl() hinzugefügt, Player2-Config ersetzt
-- `core/src/providers/client-factory.js` — Player2 PROVIDER_CHAT_CONFIG entfernt
-- `core/src/polish-arbiter.js` — Player2 aus Family-Arrays entfernt
-- `core/src/gui/public/app.js` — Player2-Referenzen entfernt, Cloud-Toggle Read/Write
-- `core/src/gui/public/index.html` — Player2-Option entfernt, Cloud-Toggle UI
-- `tests/fulltest_run.js` — Player2-Config ersetzt
-- `core/tests/translation-runtime-smoke.js` — Player2-Config ersetzt
-- `core/tests/item0a_auto_freeze_test.js` — Player2-Config ersetzt
-- `core/scripts/reconstruct.js` — Player2-Referenzen entfernt
-- `core/scripts/test_providers.js` — Player2-Kommentar bereinigt
+**Wichtig:** Root bleibt SSOT. Archive ist **historische Referenz**, niemals Quelle für aktive Tasks.
 
 ---
 
-*VISION.md erstellt 2026-06-25 — Basierend auf Bug-Triage, Code-Review, Plan-Analyse.*
-*Nächster Schritt: Ollama Cloud Rest-Fixes + Bug BU-019 (1h, höchster Effort/Bang).*
+## 📊 Synergie mit anderen Root-Dateien
+
+| Datei | Verantwortung | NICHT-Verantwortung (Vision owns) |
+|:---|:---|:---|
+| **PLAN.md** | Aktive Phasen-Tasks, ROI, Reihenfolge | Langzeit-Items außerhalb aktiver Phasen |
+| **ROADMAP.md** | Versions-IDs, Checkpoints, Timeline | Was-WERDEN-wir (Zielzustand-Beschreibung) |
+| **CHANGELOG.md** | Auto-managed Commit-Historie | Was-WIRD-gemacht (geplant) |
+| **VISION.md** ⬅️ | Langzeit-Items, Multi-Game-v1.0+, Plattform-Wachstum, Tool→Platform | Detaillierte Phasen-Ausführung (→ PLAN) |
+
+---
+
+*Restructured 2026-07-03 — Root Cleanup Consolidation. Vorher: stale "Aktueller Stand"-Sync mit veralteten Zahlen (8 Provider, 84 Tests, 5 Bugs). Nachher: Saubere Tool→Platform-Architektur mit expliziter OFFEN-LISTE.*

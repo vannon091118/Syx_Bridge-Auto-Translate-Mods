@@ -14,10 +14,23 @@ SOBALD DU DIESE DATEI GELESEN HAST BIST DU VERPFLICHTET MIT
 4. Domain-INDEX (z.B. `core/Translation/INDEX.md`) — Welche Datei/Funktion?
 5. Ziel-Datei — Jetzt erst den Code lesen.
 
+## ROOT-DOKU-VERANTWORTLICHKEITEN (Rollen je Datei)
+- `AGENTS.md` ⬅️ Diese Datei — Pflichtlese-Reihenfolge + Commit-Layer
+- `ROADMAP.md` — Versions-IDs, Checkpoints, Timeline (was WURDE released?)
+- `PLAN.md` — Aktive Phasen-Tasks, Aufwand, ROI (was WIRD gerade gemacht?)
+- `VISION.md` — Langzeit-Open-Items, Multi-Game v1.0+, Tool→Platform (was WERDEN wir?)
+- `CHANGELOG.md` — Auto-managed Commit-Historie (was WURDE committed?)
+- `RULES.md` — Unveränderliche User-Vorgaben + Globale Regeln
+- `WORKFLOWS.md` — Task-Abarbeitung-Checklisten
+- `ARCHITECTURE.md` — Plugin/GUI/DB-Architektur
+- `SECURITY.md` — Security Policy, Vulnerability-Reporting
+- `INDEX.md` — Domain-Navigation
+
 ## ARCHITEKTUR & WORKFLOWS
 - Technische Architektur: `ARCHITECTURE.md`
 - Task-Workflows (Code-Fix, System-Build, …): `WORKFLOWS.md`
 - Versionen & Plan: `ROADMAP.md` + `PLAN.md`
+- Langzeit-Open & Platform-Wachstum: `VISION.md`
 - Historie: `CHANGELOG.md`
 
 ## DOKUMENTATIONS-PRINZIP

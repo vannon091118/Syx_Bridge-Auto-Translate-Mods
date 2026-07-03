@@ -102,14 +102,14 @@ timeline
 | **v0.22** | Crunch Time | Crash-Fixes, 11 Provider | 11 | 119 | 🟢 DONE |
 | **v0.23** | Polish Pass | Refactoring, RimWorld-Basis | 11 | 111 | 🟢 DONE |
 | **v0.24** | Hardening | ESLint, DAOs, PREF-IGNORE | 10* | 119 | 🟢 DONE |
-| **v0.25** | **GUI, i18n & SoS** | **3-Tab-GUI, 14 Sprachen, DB-Härtung, Vendor-Sync, Visual Polish** | **9*** | **287** | 🟣 **AKTIV** |
-| **v0.27** | RW Adapter | 13 Adapter-Hooks | 9* | 287+ | 🟡 GEPLANT |
-| **v0.28** | RW Scanner | XML-Parser, Exporter | 9* | 287+ | 🟡 GEPLANT |
-| **v0.29** | RW Integration | E2E-Test, Workshop | 9* | 300+ | 🟡 GEPLANT |
-| **v0.30a** | **RW Alpha** | **Erster RimWorld-Sync** | **9*** | **300+** | 🔮 ZUKUNFT |
+| **v0.25** | **GUI, i18n & SoS** | **3-Tab-GUI, 14 Sprachen, DB-Härtung, Vendor-Sync, Visual Polish** | **10*** | **287** | 🟣 **AKTIV** |
+| **v0.27** | RW Adapter | 13 Adapter-Hooks | 10* | 287+ | 🟡 GEPLANT |
+| **v0.28** | RW Scanner | XML-Parser, Exporter | 10* | 287+ | 🟡 GEPLANT |
+| **v0.29** | RW Integration | E2E-Test, Workshop | 10* | 300+ | 🟡 GEPLANT |
+| **v0.30a** | **RW Alpha** | **Erster RimWorld-Sync** | **10*** | **300+** | 🔮 ZUKUNFT |
 | **v1.0** | Multi-Game | Kenshi, Stardew Valley | TBD | TBD | 🔮 VISION |
 
-> \* FCM in v0.24 entfernt, Player2 in v0.25 entfernt. 11→10→9 Provider.
+> \* FCM in v0.24 entfernt, Player2 in v0.25 entfernt, Puter in v0.25 hinzugefügt. 11→10 Provider (10 aktiv).
 >
 > **Version-Hinweis:** Release-Tag bleibt `v0.25.0-alpha`. Kein Bump auf v0.26 — DB-Härtung, Vendor-Sync, GUI-Arbeit und i18n gehören zum v0.25-Scope.
 
@@ -212,7 +212,7 @@ gantt
 - **Aktueller Plan:** [PLAN.md](PLAN.md) — Detaillierte Task-Liste mit Aufwandschätzungen
 - **Changelog:** [CHANGELOG.md](CHANGELOG.md) — Vollständige Commit-Historie
 - **Architektur:** [ARCHITECTURE.md](ARCHITECTURE.md) — Plugin-Schicht, GUI, Projekt-Struktur
-- **Vision:** [VISION.md](VISION.md) — Multi-Game Langzeit-Scope (READ-ONLY)
+- **Vision (Langzeit-Open):** [VISION.md](VISION.md) — Multi-Game, Tool→Platform-Wachstum, alle offenen Repo-weiten Schritte
 
 ---
 

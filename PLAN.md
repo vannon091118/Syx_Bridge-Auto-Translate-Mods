@@ -287,10 +287,10 @@ RW-17..RW-19 — Plugin-Boundary, E2E-Test, Dokumentation
 |-------|-------|----------|-------|--------|
 | DB-HÄRTUNG (P0–P2) | 8 | 8 | 0 | 🟢 v0.25 |
 | SOS-POLISH | 4 | 4 | 0 | 🟢 v0.25 |
-| PERFORMANCE (OPT-1–5) | 5 | 4 | 1 | 🔵 OPT-1 analysiert, Implementation Q3/Q4 |
+| PERFORMANCE (OPT-1–5) | 5 | 4 | 1 | 🔵 OPT-1 analysiert, Implementation Q3/Q4 → [VISION.md](VISION.md) |
 | RIMWORLD | 19 | 16 | 3 | 🟢 Phase 1+2 fertig, Phase 3 offen |
 | GUI-POLISH | 5 | 5 | 0 | 🟢 v0.25 |
-| **TOTAL** | **42** | **42** | **0** | **100%** |
+| **v0.25-Kern-Subtotal** | **41** | **37** | **4** | **~90%** |
 
 ---
 
@@ -362,6 +362,7 @@ RW-17..RW-19 — Plugin-Boundary, E2E-Test, Dokumentation
 - **Fix:** `SECURITY.md` (Reporting-Policy). CSP-Header in `server.js`. Optionales Token-Gate für GUI bei externer Exposition.
 - **Betroffen:** `SECURITY.md` (NEU), `core/GUI/server.js`
 - **Status:** npm audit 5→0 bereits erledigt (SEC-AUDIT, 2026-06-25) ✅
+- **Langzeit-Perspektive:** → [VISION.md](VISION.md) (Platform-Voraussetzung für Public Exhibition)
 
 ### P3 — Wichtig
 
@@ -416,3 +417,8 @@ RW-17..RW-19 — Plugin-Boundary, E2E-Test, Dokumentation
 
 *MAX-EFFORT-Restrukturierung 2026-07-02 — P4-P10 → 3 Phasen mit klarer Priorität.*
 *P9+P10 als Backlog. Doku-Arbeit in Code-Commits integriert (U-1).*
+*
+* **2026-07-03 Root-Cleanup-Konsolidierung:**
+* - 3 Task-spezifische Reports verschoben → `core/archive/docs/reports/2026-07-03/` (DB\_AUDIT, TEMPLATE\_ENGINE, COMMIT\_LAYER\_REWORK)
+* - `VISION.md` erweitert: Tool → Platform-Wachstums-Vision, alle offenen Repo-weiten Schritte
+* - **Synergie:** [VISION.md](VISION.md) = Langzeit-Open-Items · [PLAN.md](PLAN.md) = aktive Phasen · [ROADMAP.md](ROADMAP.md) = Versionen/Timeline

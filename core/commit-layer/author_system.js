@@ -319,8 +319,8 @@ function generateTechnicalSummary(diffStats, stagedFiles) {
   const voiceIntro = buildVoiceIntro(selectedNarrator, finalAttitudes, derived.mood, moodNarratorCombo, impulse);
 
   // ─── 5. Cross-Narrator aus Plotchain (using utils) ───────────────────────────
-  const prevNarrator = getPrevNarratorFromPlotchain(plotchain, selectedNarrator.name);
-  const prevNarratorName = prevNarrator?.name;
+  const oldPrevNarrator = getPrevNarratorFromPlotchain(plotchain, selectedNarrator.name);
+  const prevNarratorName = oldPrevNarrator?.name;
   if (prevNarratorName) console.log(`🔗 Cross-Narrator: ${prevNarratorName} → ${selectedNarrator.name}`);
 
   // ─── 5b. Richtungswechsel-Detection ──────────────────────────────────────────
@@ -382,7 +382,7 @@ function generateTechnicalSummary(diffStats, stagedFiles) {
   templateEngine.loadSchema(schemaPath);
   
   // Calculate causal signals
-  const prevNarrator = getPrevNarratorFromPlotchain(plotchain, selectedNarrator.name);
+  const causalPrevNarrator = getPrevNarratorFromPlotchain(plotchain, selectedNarrator.name);
   const diffStats = getDiffStats();
   const domains = detectDomainsFromFiles(stagedFiles);
   
@@ -390,8 +390,8 @@ function generateTechnicalSummary(diffStats, stagedFiles) {
     character: selectedNarrator.name,
     mood: derived.mood,
     relationship: {
-      prev_narrator: prevNarrator?.name || null,
-      state: calculateRelationshipState(prevNarrator?.name, selectedNarrator.name, plotchain)
+      prev_narrator: causalPrevNarrator?.name || null,
+      state: calculateRelationshipState(causalPrevNarrator?.name, selectedNarrator.name, plotchain)
     },
     domain: {
       primary: domains[0] || 'Unknown',
@@ -437,6 +437,14 @@ function generateTechnicalSummary(diffStats, stagedFiles) {
   }
 
   commitBody += generatedStory;
+
+  // ─── Konsolidierungs-Patch 2026-07-03 ───────────────────────────────────────────
+  // customBody (aus core/.body_text.txt) an commitBody anhaengen,
+  // weil die neue Template-Engine das customBody sonst komplett ignoriert
+  // und nur in PLOT_LORE.md schreibt (FIX fuer "Body fehlt im Commit"-Bug).
+  if (customBody) {
+    commitBody += `\n\n${customBody}`;
+  }
 
   function buildSubject(narrator, impulseText, mood, files) {
     const name = narrator.name;
