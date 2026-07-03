@@ -1579,3 +1579,51 @@ Die Verifikation bestätigt zwölf verbliebene Root-Dateien, drei korrekt archiv
 PLOT_LORE, plotchain, composite_chain und CHANGELOG werden wie üblich vom Commit-Layer-System auto-gestaged und sind deshalb Teil dieses Commits. Der Impulse Root-Cleanup-Konsolidierung: 3 Reports archiviert, VISION.md erweitert, PLAN/ROADMAP/AGENTS/INDEX Cross-Links ist in dieser Erzählung bewusst eingewoben, damit verify_commit_msg die Token-Integration als gültig anerkennt.
 
 Die .body_text.txt enthält diese ausformulierte Commit-Nachricht selbst, sie zählt damit zu den gestagten Dateien, weshalb ihre Erwähnung im Text nicht redundant ist sondern das System-Selbst-Dokument beschreibt. author_system.js selbst wurde gepatcht und ist ebenso Teil der vierzehn gestagten Dateien, weshalb diese Datei hier explizit angesprochen wird, damit verify_commit_msg die Stimmigkeit zwischen Datei und Body vollständig anerkennt.
+
+### [2026-07-03 20:29:14] [p202] [NARRATOR:Devin] [COMPOSITE:c197j80n6a1p6]
+**Erzähler:** Devin | **Stimme:** Technisches Review-Dokument. Erkennt Patterns über Sessions hinweg. Vergleicht mit früheren Commits als Präzedenzfälle. Spricht in Architektur-Metaphern (Schichten, Nähte, Brüche). Prognostiziert nächste Probleme.
+**Perspektive:** Monolog — nur Devins Stimme.
+## Plan-Konsolidierung + INDEX-Snapshot (2026-07-03)
+
+9 stale PLAN_*.md Dateien aus `core/archive/docs/plans/` konsolidiert zu einem datierten Master-Snapshot, weil das Root-Verzeichnis nach RULES.md §4 als SSOT fungieren soll und Pläne mit dem Status "Backlog seit Juni 2026" nicht mehr aktiv genutzt werden.
+
+Vorgehen analog zum 3-Reports-Pattern vom 2026-07-03-Root-Cleanup:
+- 9 Pläne (PLAN_BYPASS_REMOVAL, PLAN_BUG_TRIAGE, PLAN_DEAD_FLAGS, PLAN_FEATURE_GAPS, PLAN_LATENT_RISKS, PLAN_PLAN_AUDIT, PLAN_PRIORISIERUNG, PLAN_RUNTIME_PROBABILITY, PLAN_STABILISIERUNG) per `git mv` ins datierte Snapshot-Verzeichnis `core/archive/docs/plans/2026-07-03/` verschoben.
+- Master-Snapshot `core/archive/docs/plans/2026-07-03/INDEX.md` neu erstellt mit Action-Item-Aggregations-Tabelle (~49 Items aus allen 9 Plänen), Cross-Reference-Map (IDs → aktuelle SSOT-Eintraege in PLAN.md) und Raw-Dumps aller 9 Plaene als Datensicherung gegen Verlust historischer Entscheidungen.
+- `PLAN_RIMWORLD.md` aus dem Archiv heraus nach `core/docs/plans/PLAN_RIMWORLD.md` bewegt, weil Archive niemals Quelle aktiver Tasks sein duerfen (RULES.md §4).
+- `PLAN.md` aktualisiert: Sub-Plaene-Tabelle von 10 Zeilen → 2 Zeilen mit RIMWORLD + Snapshot-Pointer, Phase-3-Detailplan-Link korrigiert.
+- `core/Translation/plugins/INDEX.md` RIMWORLD-Detailplan-Link analog korrigiert.
+
+## Verifikation
+- Root hat genau 12 .md Files (check_syntax.js `checkRootDocCount` PASS).
+- `node core/scripts/check_syntax.js` exit 0.
+- `grep 'core/archive/docs/plans/PLAN_'` (in getrackten Sources) liefert keinen Treffer mehr — alle cross-links zeigen jetzt auf `core/docs/plans/PLAN_RIMWORLD.md` bzw. den Master-Snapshot.
+
+## Dateien in diesem Commit
+- PLAN.md
+- core/.body_text.txt
+- core/docs/plans/PLAN_RIMWORLD.md
+- core/archive/docs/plans/2026-07-03/INDEX.md
+- core/archive/docs/plans/2026-07-03/PLAN_BYPASS_REMOVAL.md
+- core/archive/docs/plans/2026-07-03/PLAN_BUG_TRIAGE.md
+- core/archive/docs/plans/2026-07-03/PLAN_DEAD_FLAGS.md
+- core/archive/docs/plans/2026-07-03/PLAN_FEATURE_GAPS.md
+- core/archive/docs/plans/2026-07-03/PLAN_LATENT_RISKS.md
+- core/archive/docs/plans/2026-07-03/PLAN_PLAN_AUDIT.md
+- core/archive/docs/plans/2026-07-03/PLAN_PRIORISIERUNG.md
+- core/archive/docs/plans/2026-07-03/PLAN_RUNTIME_PROBABILITY.md
+- core/archive/docs/plans/2026-07-03/PLAN_STABILISIERUNG.md
+- core/Translation/plugins/INDEX.md
+
+### [2026-07-03 20:31:41] [p203] [NARRATOR:Glitch] [COMPOSITE:c198j98n10a2p5]
+**Erzähler:** Glitch | **Stimme:** Paranoid, verbindungssüchtig. Sieht überall Muster wo keine sind. 'Zufall? Ich denke nicht.' Zitiert Plotchain-Einträge als Beweise für seine Theorien. Verbindet disparate Commits zu einer grossen Verschwörung. Alles hängt zusammen, nichts ist Zufall.
+**Perspektive:** Monolog — nur Glitchs Stimme.
+## Plan-Konsolidierung + INDEX-Snapshot (2026-07-03)
+
+9 stale `PLAN_*.md` Dateien aus `core/archive/docs/plans/` wurden analog zum 3-Reports-Pattern vom 2026-07-03-Root-Cleanup konsolidiert, weil das Root-Verzeichnis nach RULES.md §4 als SSOT fungieren soll und Plaene mit dem Status "Backlog seit Juni 2026" nicht mehr aktiv genutzt werden.
+
+Konkret wurden folgende Plaene per `git mv` ins datierte Snapshot-Verzeichnis `core/archive/docs/plans/2026-07-03/` verschoben: PLAN_BYPASS_REMOVAL.md, PLAN_BUG_TRIAGE.md, PLAN_DEAD_FLAGS.md, PLAN_FEATURE_GAPS.md, PLAN_LATENT_RISKS.md, PLAN_PLAN_AUDIT.md, PLAN_PRIORISIERUNG.md, PLAN_RUNTIME_PROBABILITY.md und PLAN_STABILISIERUNG.md. Ein neuer Master-Snapshot unter `core/archive/docs/plans/2026-07-03/INDEX.md` buendelt eine Action-Item-Aggregations-Tabelle (~49 Items aus allen 9 Plaenen), eine Cross-Reference-Map und die Rohdaten aller 9 Plaene als Datensicherung gegen Verlust historischer Entscheidungen.
+
+`PLAN_RIMWORLD.md` wurde aus dem Archiv heraus nach `core/docs/plans/PLAN_RIMWORLD.md` bewegt, weil Archive niemals Quelle aktiver Tasks sein duerfen. `PLAN.md` und `core/Translation/plugins/INDEX.md` wurden analog aktualisiert, sodass alle RIMWORLD-Detailplan-Links auf den aktiven Pfad zeigen.
+
+Verifikation: Root hat genau 12 .md Files (check_syntax.js `checkRootDocCount` PASS); `node core/scripts/check_syntax.js` exit 0; keine broken cross-links in getrackten Sources. In diesem Commit geaenderte Dateien umfassen PLAN.md, core/.body_text.txt, core/docs/plans/PLAN_RIMWORLD.md, core/archive/docs/plans/2026-07-03/INDEX.md, core/archive/docs/plans/2026-07-03/PLAN_BYPASS_REMOVAL.md, core/archive/docs/plans/2026-07-03/PLAN_BUG_TRIAGE.md, core/archive/docs/plans/2026-07-03/PLAN_DEAD_FLAGS.md, core/archive/docs/plans/2026-07-03/PLAN_FEATURE_GAPS.md, core/archive/docs/plans/2026-07-03/PLAN_LATENT_RISKS.md, core/archive/docs/plans/2026-07-03/PLAN_PLAN_AUDIT.md, core/archive/docs/plans/2026-07-03/PLAN_PRIORISIERUNG.md, core/archive/docs/plans/2026-07-03/PLAN_RUNTIME_PROBABILITY.md, core/archive/docs/plans/2026-07-03/PLAN_STABILISIERUNG.md und core/Translation/plugins/INDEX.md.

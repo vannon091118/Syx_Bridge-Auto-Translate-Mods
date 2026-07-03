@@ -190,7 +190,7 @@ Standalone Batch-Test (`core/scripts/quality_benchmark.js`): 12 Testfälle × 6 
 
 ## 🟢 PHASE 3 — RIMWORLD (v0.27–v0.30a) ⏱️ ~16h
 
-> **Detailplan:** `core/archive/docs/plans/PLAN_RIMWORLD.md`
+> **Detailplan:** `core/docs/plans/PLAN_RIMWORLD.md`
 > **Status:** 13/19 Tasks — Format-Hooks komplett (11/11), Adapter-Hooks IMPLEMENTIERT (13/13) ✅
 
 ### Phase 3.1: Adapter-Hooks ⏱️ ~8h ✅ 2026-07-03
@@ -308,18 +308,12 @@ RW-17..RW-19 — Plugin-Boundary, E2E-Test, Dokumentation
 
 ## 📖 Sub-Pläne (nur aktive)
 
-| Plan | Offen | Status |
-|------|-------|--------|
-| `PLAN_RIMWORLD.md` | 19 | 🟡 Phase 3 |
-| `PLAN_BUG_TRIAGE.md` | → BT-2 done, Rest als Backlog |
-| `PLAN_BYPASS_REMOVAL.md` | 5 | 🔵 Backlog |
-| `PLAN_DEAD_FLAGS.md` | 5 | 🔵 Backlog |
-| `PLAN_FEATURE_GAPS.md` | 4 | 🔵 Backlog |
-| `PLAN_LATENT_RISKS.md` | 5 | 🔵 Backlog |
-| `PLAN_PLAN_AUDIT.md` | 5 | 🔵 Backlog |
-| `PLAN_PRIORISIERUNG.md` | 6 | 🔵 Backlog |
-| `PLAN_RUNTIME_PROBABILITY.md` | 5 | 🔵 Backlog |
-| `PLAN_STABILISIERUNG.md` | 7 | 🔵 Backlog |
+> **Konsolidierung 2026-07-03:** 9 stale Pläne (BYPASS_REMOVAL, DEAD_FLAGS, FEATURE_GAPS, LATENT_RISKS, PLAN_AUDIT, PRIORISIERUNG, RUNTIME_PROBABILITY, STABILISIERUNG, BUG_TRIAGE) aus `core/archive/docs/plans/` zu **Master-Snapshot** konsolidiert inkl. Action-Item-Aggregation + Cross-Reference-Map → `core/archive/docs/plans/2026-07-03/INDEX.md`. `PLAN_RIMWORLD.md` aus dem Archiv heraus nach `core/docs/plans/PLAN_RIMWORLD.md` bewegt (Archive = niemals Quelle aktiver Tasks gem. RULES.md §4).
+
+| Plan | Offen | Status | Pfad |
+|------|-------|--------|------|
+| `PLAN_RIMWORLD.md` | 19 | 🟡 Phase 3 | `core/docs/plans/PLAN_RIMWORLD.md` |
+| 9 stale Pläne | ~49 | 🔵 Backlog (konsolidiert 2026-07-03) | `core/archive/docs/plans/2026-07-03/INDEX.md` |
 
 > **MAX-EFFORT-Entscheidung:** P9 (Hardening, ~25h) und P10 (Runtime, ~15h) sind als **Backlog** markiert. Kein aktiver Aufwand — erst nach RimWorld v0.30a relevant.
 

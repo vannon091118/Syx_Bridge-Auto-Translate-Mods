@@ -89,7 +89,7 @@
 | 170+ | RW-1..RW-13 Adapter-Hooks | `scanMod`, `parseMetadata`, `formatMetadata`, `applyPatchModifications`, etc. |
 
 **Status:** ✅ KOMPLETT — Format-Hooks (11/11) + Adapter-Hooks (13/13) + RW-14/15 Parser/Scanner.
-**Detailplan:** `core/archive/docs/plans/PLAN_RIMWORLD.md` — Phase 1+2 erledigt, Phase 3 (Tests) offen.
+**Detailplan:** `core/docs/plans/PLAN_RIMWORLD.md` — Phase 1+2 erledigt, Phase 3 (Tests) offen.
 
 ---
 
