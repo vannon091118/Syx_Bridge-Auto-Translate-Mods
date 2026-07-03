@@ -1,5 +1,9 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-03 11:49:46] Utility Scripts: Audio Inventory + Backup Cleanup + CI
+**Narrator:** Ghost | **Model:** claude-sonnet-4-6-thinking | **Composite:** `c185j56n8a3p8`
+- 6 Datei(en) geändert.
+
 ### [2026-07-03 11:48:51] Backup System: Single .bak-latest + Config Guard
 **Narrator:** Devin | **Model:** claude-sonnet-4-6-thinking | **Composite:** `c184j86n6a3p22`
 - 3 Datei(en) geändert.

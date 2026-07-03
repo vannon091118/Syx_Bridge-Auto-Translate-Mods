@@ -1,0 +1,38 @@
+name: Weekly Backup Cleanup
+
+on:
+  schedule:
+    # Every Sunday at 03:00 UTC
+    - cron: '0 3 * * 0'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Run in dry-run mode (no deletions)'
+        required: false
+        default: 'false'
+        type: boolean
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Run backup cleanup
+        run: |
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            echo "Running in DRY-RUN mode..."
+            node scripts/cleanup-bak.js core/backups --dry-run
+          else
+            echo "Running LIVE cleanup..."
+            node scripts/cleanup-bak.js core/backups
+          fi
+
+      - name: Summary
+        run: echo "Weekly backup cleanup completed."
