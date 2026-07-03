@@ -26,7 +26,7 @@
 | 11 | **GUI-002: Minigame Flow Fix** | GUI-POLISH | 2h | 🟡 UX | P1 | 🟡 |
 | 12 | **GUI-003: Mod Loader Lite** | GUI-POLISH | 4h | 🟢 Funktionalität | P1 | 🟡 |
 | 13 | **GUI-004: Custom Prompter** | GUI-POLISH | 3h | 🟡 UX | P1 | 🟡 |
-| 14 | **PROMPT-001: LLM Prompt Optimierung** | PROMPT-ENGINEERING | 3h | 🟢 Qualität | P1 | 🟡 |
+| 14 | **PROMPT-001: LLM Prompt Optimierung** | PROMPT-ENGINEERING | 3h | 🟢 Qualität | P1 | ✅ |
 | 15 | OPT-3: 429-Cascade-Detection | PERFORMANCE | 1h | 🟡 Stabilität | P2 | ✅ |
 | 16 | OPT-4: Runtime-Log-Level | PERFORMANCE | 1h | 🟢 Debugging | P2 | ✅ |
 | 17 | OPT-5: GateCounter-Trends | PERFORMANCE | 2h | 🟢 Qualität | P2 | ✅ |
@@ -148,10 +148,10 @@ Standalone Batch-Test (`core/scripts/quality_benchmark.js`): 12 Testfälle × 6 
 1. ~~GUI ist ~60% fertig~~ → ✅ GUI Visual Improvements abgeschlossen (Gradienten, Design-Tokens, Kontrast)
 2. ~~Minigame hat Flow-Probleme~~ → ✅ Minigame Flow Fix abgeschlossen (Start/End-Screen, Score, Practice)
 3. ~~Kein Mod-Selection/Load-Order~~ → ✅ Mod Loader Lite + Game Selector implementiert
-4. LLM-Prompts sind lang und könnten präziser sein → 🔵 PROMPT-001 offen
+4. ~~LLM-Prompts sind lang und könnten präziser sein~~ → ✅ PROMPT-001 abgeschlossen (Duplikat-Bug gefixt, ~50% Token-Einsparung, striktere Rules)
 5. ~~Kein Custom-Prompter~~ → ✅ Custom Prompter implementiert (200 Chars, Config-Persistenz)
 
-**Status:** 4/5 Analysen abgeschlossen. Nur PROMPT-001 (LLM Prompt Optimization) offen.
+**Status:** 5/5 Analysen abgeschlossen.
 
 ---
 
@@ -177,12 +177,13 @@ Standalone Batch-Test (`core/scripts/quality_benchmark.js`): 12 Testfälle × 6 
 - **Fix:** Custom-Prompter implementiert (max 200 Zeichen), Config-Persistenz, Integration in text-prompts.js.
 - **Betroffen:** `core/GUI/public/modules/`, `core/GUI/server-routes.js`, `core/Translation/text-prompts.js`
 
-#### [ ] PROMPT-001: LLM Prompt Optimization ⏱️ 3h 🟢
-- **Problem:** Prompts sind zu lang, nicht streng genug
+#### [x] PROMPT-001: LLM Prompt Optimization ⏱️ 3h 🟢 ✅ 2026-07-03
+- **Problem:** Prompts sind zu lang, nicht streng genug. `numbered` wurde doppelt eingefügt (doppelte API-Kosten). `metaLine` wurde berechnet aber nie verwendet.
 - **Fix:**
-  - Kürze alle Prompts auf das Wesentliche
-  - Füge strenge Regeln hinzu: KEINE EMPFEHLUNGEN, KEINE MEHRFACHWAHL, NUR 1 ÜBERSETZUNG
-  - Teste Prompt-Qualität
+  - Duplikat-Bug entfernt: `numbered` wird jetzt nur noch 1× eingefügt (~50% Token-Einsparung pro Request)
+  - `metaLine` → `metaSuffix`: Kontext-Metadaten (field=, ctx:) jetzt tatsächlich im Prompt enthalten
+  - Striktere RULES: "EXACTLY 1 translation. NO recommendations. NO multiple choices. NO explanations."
+  - Response-Format in Rules integriert (statt separate Sektion)
 - **Betroffen:** `core/Translation/text-prompts.js`
 
 ---
@@ -276,6 +277,7 @@ RW-17..RW-19 — Plugin-Boundary, E2E-Test, Dokumentation
 | GUI-004 | Custom Prompter (200 Chars, Config-Persistenz) | 2026-07-03 |
 | OLLAMA-CLOUD | Ollama Cloud Toggle (UI, Persistenz, i18n 15 Sprachen) | 2026-07-03 |
 | PUTER-GUI | Puter API Key Support in GUI (Key-Modal, Onboarding) | 2026-07-03 |
+| PROMPT-001 | LLM Prompt Optimization (Duplikat-Bug, metaSuffix, striktere Rules, ~50% Token-Einsparung) | 2026-07-03 |
 
 ---
 
@@ -288,7 +290,7 @@ RW-17..RW-19 — Plugin-Boundary, E2E-Test, Dokumentation
 | PERFORMANCE (OPT-1–5) | 5 | 4 | 1 | 🔵 OPT-1 analysiert, Implementation Q3/Q4 |
 | RIMWORLD | 19 | 16 | 3 | 🟢 Phase 1+2 fertig, Phase 3 offen |
 | GUI-POLISH | 5 | 5 | 0 | 🟢 v0.25 |
-| **TOTAL** | **42** | **41** | **1** | **~98%** |
+| **TOTAL** | **42** | **42** | **0** | **100%** |
 
 ---
 
@@ -353,7 +355,7 @@ RW-17..RW-19 — Plugin-Boundary, E2E-Test, Dokumentation
   - `sync-controller.js` (~120 LOC): createSyncController(deps) → { synchronize, managePatches }. RECOVERY-Logik, PREFLIGHT-Check, WAL-Checkpoint.
 - **Ergebnis:** index.js → ~200 LOC (Imports, Global State, DB-Wiring, main() als Orchestrator). **-70% Reduktion.**
 - **Betroffen:** `core/index.js`, neue Dateien `core/Translation/config-builder.js`, `core/Translation/sync-controller.js`
-- **Status:** Plan erstellt ✅, Implementation offen
+- **Status:** Partial ✅ — `config-builder.js` (207 LOC) extrahiert. `sync-controller.js` (~120 LOC) noch offen.
 
 #### [ ] CI-4: Security Hardening ⏱️ ~1 Tag 🔵
 - **Problem:** Kein `SECURITY.md`, keine CSP-Header, GUI-Server ohne Auth.
@@ -398,8 +400,8 @@ RW-17..RW-19 — Plugin-Boundary, E2E-Test, Dokumentation
 | GUI-POLISH | 5 | 5 | 0 | 🟢 v0.25 |
 | PERFORMANCE (OPT-1–5) | 5 | 4 | 1 | 🔵 OPT-1 analysiert, Implementation Q3/Q4 |
 | CODE-QUALITÄT (CI-1–CI-7) | 7 | 5 | 2 | 🟢 CI-3/CI-4 offen |
-| PROMPT-ENGINEERING | 1 | 0 | 1 | 🔵 PROMPT-001 offen |
-| **TOTAL** | **49** | **42** | **7** | **~86%** |
+| PROMPT-ENGINEERING | 1 | 1 | 0 | 🟢 v0.25 |
+| **TOTAL** | **49** | **43** | **6** | **~88%** |
 
 ---
 

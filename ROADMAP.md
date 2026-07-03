@@ -1,6 +1,6 @@
 # 🗺 SyxBridge — Roadmap
 
-> **Stand:** 2026-07-02 | **Aktuelle Version:** v0.25.0-alpha
+> **Stand:** 2026-07-03 | **Aktuelle Version:** v0.25.0-alpha
 > **SSOT:** Diese Datei ist die Single Source of Truth für die Projekt-Roadmap.
 > README.md, PLAN.md, AGENTS.md referenzieren diese Datei.
 
@@ -139,6 +139,7 @@ timeline
 | GUI-004 | Custom Prompter (200 Chars, Config-Persistenz) | `text-prompts.js`, `server-routes.js` |
 | OLLAMA-CLOUD | Ollama Cloud Toggle (UI, Persistenz, i18n) | `ui-settings.js`, `index.html`, 15× `lang/*.js` |
 | PUTER-GUI | Puter API Key Support im GUI | `ui-data.js`, `ui-settings.js` |
+| PROMPT-001 | LLM Prompt Optimization (Duplikat-Bug, metaSuffix, striktere Rules, ~50% Token-Einsparung) | `text-prompts.js` |
 
 **npm:** `vendor:check` · `vendor:sync` · `vendor:sync:dry`
 
