@@ -240,5 +240,71 @@
     "composite": "c190j94n4a5p11",
     "ref_to": "plot-2026-07-03T12:04:50",
     "prev_narrator": "Null"
+  },
+  {
+    "p_id": "p196",
+    "id": "plot-2026-07-03T13:33:54",
+    "timestamp": "2026-07-03 13:33:54",
+    "summary": "Bugfix+UI/UX: GAME Tab, API-Key-Maskierung, Terminal-JSON, DB-Pagination, Farb-Konsistenz",
+    "narrator": "Devin",
+    "model_id": "deepseek-v4-pro",
+    "composite": "c191j16n6a5p23",
+    "ref_to": "plot-2026-07-03T12:06:34",
+    "prev_narrator": "Vannon"
+  },
+  {
+    "p_id": "p197",
+    "id": "plot-2026-07-03T15:58:53",
+    "timestamp": "2026-07-03 15:58:53",
+    "summary": "Console-Fixes: Minigame-Syntax, Audio-System, Tree-View, Boot-Timing",
+    "narrator": "Basher",
+    "model_id": "deepseek-v4-pro",
+    "composite": "c192j22n2a2p13",
+    "ref_to": "plot-2026-07-03T13:33:54",
+    "prev_narrator": "Devin"
+  },
+  {
+    "p_id": "p198",
+    "id": "plot-2026-07-03T19:55:58",
+    "timestamp": "2026-07-03 19:55:58",
+    "summary": "Root-Cleanup-Konsolidierung: 3 Reports archiviert, VISION.md erweitert, PLAN/ROADMAP/AGENTS/INDEX Cross-Links",
+    "narrator": "Null",
+    "model_id": "minimax-m3",
+    "composite": "c193j35n11a5p20",
+    "ref_to": "plot-2026-07-03T15:58:53",
+    "prev_narrator": "Basher"
+  },
+  {
+    "p_id": "p199",
+    "id": "plot-2026-07-03T19:58:27",
+    "timestamp": "2026-07-03 19:58:27",
+    "summary": "Root-Cleanup-Konsolidierung: 3 Reports archiviert, VISION.md erweitert, PLAN/ROADMAP/AGENTS/INDEX Cross-Links",
+    "narrator": "Echo",
+    "model_id": "minimax-m3",
+    "composite": "c194j98n12a4p6",
+    "ref_to": "plot-2026-07-03T19:55:58",
+    "prev_narrator": "Null"
+  },
+  {
+    "p_id": "p200",
+    "id": "plot-2026-07-03T20:02:51",
+    "timestamp": "2026-07-03 20:02:51",
+    "summary": "Root-Cleanup-Konsolidierung: 3 Reports archiviert, VISION.md erweitert, PLAN/ROADMAP/AGENTS/INDEX Cross-Links",
+    "narrator": "Glitch",
+    "model_id": "minimax-m3",
+    "composite": "c195j2n10a5p2",
+    "ref_to": "plot-2026-07-03T19:58:27",
+    "prev_narrator": "Echo"
+  },
+  {
+    "p_id": "p201",
+    "id": "plot-2026-07-03T20:04:16",
+    "timestamp": "2026-07-03 20:04:16",
+    "summary": "Root-Cleanup-Konsolidierung: 3 Reports archiviert, VISION.md erweitert, PLAN/ROADMAP/AGENTS/INDEX Cross-Links",
+    "narrator": "Thinker",
+    "model_id": "minimax-m3",
+    "composite": "c196j62n3a3p2",
+    "ref_to": "plot-2026-07-03T20:02:51",
+    "prev_narrator": "Glitch"
   }
 ]

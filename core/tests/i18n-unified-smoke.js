@@ -8,6 +8,7 @@
  *   1. SYNTAX     — File loads without errors, exports a valid dict object
  *   2. COMPLETENESS — Same leaf keys as English reference (no missing/extra)
  *   3. LANGUAGE TOKENS — No cross-language contamination (words from wrong language)
+ *   4. DUPLICATE DETECTION — No verbatim English strings in non-English files
  *
  * Run:  node core/tests/i18n-unified-smoke.js
  * Part of: npm run testline (via test:smoke)
@@ -267,6 +268,15 @@ const MARKER_WORDS = {
     { word: '设置', ctx: 'settings' },
   ],
 };
+
+// ── Keys intentionally identical across languages (brands, versions) ─────────
+
+var UNTRANSLATED_WHITELIST = [
+  'header.versionBtn',
+  'footer.versionLabel',
+  'header.brandTitle',
+  'header.brandByline'
+];
 
 // ── Per-word cognate whitelist (NOT blanket family exclusion) ────────────────
 // Only specific words known to be shared between specific language pairs.
@@ -576,6 +586,57 @@ function main() {
   }
 
   // ═══════════════════════════════════════════════════════════════════════════
+  // PHASE 4: UNTRANSLATED ENGLISH DETECTION — Verbatim copies from en.js
+  // ═══════════════════════════════════════════════════════════════════════════
+  console.log('─── Phase 4: Untranslated Duplicate Detection ─');
+  console.log('');
+
+  var untranslatedViolations = 0;
+  var untranslatedDetails = [];
+
+  // Build English lookup map: { 'alerts.actionFailed': 'Action failed:', ... }
+  var enKvMap = {};
+  for (var ek = 0; ek < enData.leaves.length; ek++) {
+    enKvMap[enData.leaves[ek].path] = enData.leaves[ek].value;
+  }
+
+  for (var li3 = 0; li3 < langCodes.length; li3++) {
+    var code3 = langCodes[li3];
+    if (code3 === 'en') continue;
+
+    var entry3 = langData[code3];
+    var dupes = [];
+
+    for (var dk = 0; dk < entry3.leaves.length; dk++) {
+      var dleaf = entry3.leaves[dk];
+      var enValue = enKvMap[dleaf.path];
+
+      // Exact match with English?
+      if (enValue !== undefined && dleaf.value === enValue) {
+        // Skip whitelisted keys (brands, versions)
+        if (UNTRANSLATED_WHITELIST.indexOf(dleaf.path) !== -1) continue;
+        // Skip short strings ("OK", "TEST", "+ Key", numbers)
+        if (dleaf.value.length < 8) continue;
+        // Must contain at least one space (multi-word phrase)
+        if (dleaf.value.indexOf(' ') === -1) continue;
+
+        dupes.push({ key: dleaf.path, value: dleaf.value });
+      }
+    }
+
+    var dupLabel = entry3.name + ' (' + code3 + '.js)';
+    if (dupes.length === 0) {
+      check(dupLabel + ' — no untranslated duplicates', true);
+    } else {
+      check(dupLabel + ' — no untranslated duplicates (' + dupes.length + ' found)', false);
+      untranslatedViolations += dupes.length;
+      untranslatedDetails.push({ lang: dupLabel, dupes: dupes });
+    }
+  }
+
+  console.log('');
+
+  // ═══════════════════════════════════════════════════════════════════════════
   // SUMMARY
   // ═══════════════════════════════════════════════════════════════════════════
   console.log('');
@@ -588,6 +649,7 @@ function main() {
   console.log('  Total missing keys:   ' + totalMissing);
   console.log('  Total extra keys:     ' + totalExtra);
   console.log('  Token violations:     ' + tokenViolations);
+  console.log('  Untranslated dupes:   ' + untranslatedViolations);
   console.log('');
 
   // Phase summaries
@@ -597,13 +659,14 @@ function main() {
   console.log('  │ 1. Syntax       │ ' + (syntaxErrors === 0 ? '✅ PASS' : '❌ FAIL (' + syntaxErrors + ' errors)') + (syntaxErrors === 0 ? '       ' : '') + '│');
   console.log('  │ 2. Completeness │ ' + (totalMissing === 0 ? '✅ PASS' : '❌ FAIL (' + totalMissing + ' missing)') + (totalMissing === 0 ? '       ' : '') + '│');
   console.log('  │ 3. Token Check  │ ' + (tokenViolations === 0 ? '✅ PASS' : '❌ FAIL (' + tokenViolations + ' violations)') + (tokenViolations === 0 ? '       ' : '') + '│');
+  console.log('  │ 4. Duplication  │ ' + (untranslatedViolations === 0 ? '✅ PASS' : '❌ FAIL (' + untranslatedViolations + ' dupes)') + (untranslatedViolations === 0 ? '       ' : '') + '│');
   console.log('  └─────────────────┴─────────┘');
   console.log('');
 
   // Violation details
   if (violationDetails.length > 0) {
-    console.log('  VIOLATIONS:');
-    console.log('  ───────────');
+    console.log('  TOKEN VIOLATIONS:');
+    console.log('  ─────────────────');
     for (var v = 0; v < violationDetails.length; v++) {
       var d = violationDetails[v];
       console.log('');
@@ -613,6 +676,22 @@ function main() {
         console.log('     Key:   ' + vl.key);
         console.log('     Word:  "' + vl.word + '" (' + vl.ctx + ') ← ' + vl.foreignLang);
         console.log('     Text:  "' + vl.snippet + '"');
+      }
+    }
+    console.log('');
+  }
+
+  if (untranslatedDetails.length > 0) {
+    console.log('  UNTRANSLATED DUPLICATES:');
+    console.log('  ────────────────────────');
+    for (var u = 0; u < untranslatedDetails.length; u++) {
+      var ud = untranslatedDetails[u];
+      console.log('');
+      console.log('  ❌ ' + ud.lang + ' — ' + ud.dupes.length + ' verbatim English string(s):');
+      for (var ui = 0; ui < ud.dupes.length; ui++) {
+        var dup = ud.dupes[ui];
+        console.log('     Key:   ' + dup.key);
+        console.log('     Text:  "' + dup.value.substring(0, 100) + (dup.value.length > 100 ? '...' : '') + '"');
       }
     }
     console.log('');
