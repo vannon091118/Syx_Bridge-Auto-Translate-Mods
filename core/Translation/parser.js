@@ -12,7 +12,7 @@
  * Extensible via registerFormat() for future games (Rimworld XML, etc.).
  */
 
-const { extractStrings, classifyString, getHash, unescapeTextValue } = require('./extractor');
+const { extractStrings, classifyString, getHash, unescapeTextValue, stripWatermarks } = require('./extractor');
 
 // ── Format Registry ────────────────────────────────────────────────────────
 
@@ -124,12 +124,51 @@ registerFormat('json', function parseJson(content, options) {
   return entries;
 });
 
+/**
+ * XML parser: RimWorld <tag>text</tag> format (DefInjected + Keyed files).
+ * Handles both simple keys (<label>text</label>) and composite keys
+ * (<ThingDef.label>text</ThingDef.label>). Skips self-closing and empty tags.
+ * Unescapes XML entities via stripWatermarks + basic entity reversal.
+ */
+registerFormat('xml', function parseXml(content, options) {
+  const regex = /<([A-Za-z0-9_.\-]+)(?:\s[^>]*)?>([^<]+)<\/\1>/g;
+  const entries = [];
+  let match;
+  while ((match = regex.exec(content)) !== null) {
+    const key = match[1];
+    const rawValue = match[2];
+    // Unescape XML entities
+    const unescapedValue = stripWatermarks(rawValue)
+      .replace(/&amp;/g, '&')
+      .replace(/&lt;/g, '<')
+      .replace(/&gt;/g, '>')
+      .replace(/&quot;/g, '"')
+      .replace(/&apos;/g, "'")
+      .trim();
+    if (!unescapedValue) continue;
+    entries.push({
+      key,
+      raw: rawValue,
+      value: unescapedValue,
+      source: unescapedValue,
+      hash: getHash(unescapedValue),
+      type: classifyString(key, unescapedValue) || 'GENERIC_STRING',
+      relativePath: (options && options.filePath) || '',
+      // Positional fields for write-back
+      full: match[0],
+      index: match.index
+    });
+  }
+  return entries;
+});
+
 // ── Format Detection ───────────────────────────────────────────────────────
 
 const EXTENSION_MAP = {
   '.txt': 'sos',
   '.text': 'raw',
-  '.json': 'json'
+  '.json': 'json',
+  '.xml': 'xml'
 };
 
 /**

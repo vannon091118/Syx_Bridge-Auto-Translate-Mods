@@ -3718,5 +3718,180 @@
       "1ffd174: fix: Add 60s result cache to getAvailableArgosLanguages — prevents Python spawn every 10s GUI poll",
       "999b0d9: fix: Add windowsHide:true to all check_argos.js execSync/spawnSync calls"
     ]
+  },
+  {
+    "p_id": "p175",
+    "id": "plot-2026-07-03T03:21:08",
+    "timestamp": "2026-07-03 03:21:08",
+    "summary": "CI-2 Jest-Migration (81 Tests), CI-6 SECURITY.md+API-Doku, CI-7 Cross-Platform-CI, RW-14..16 RimWorld Phase 2 XML-Parser/Scanner, Router Circuit-Breaker Fix, PLAN.md Maintenance",
+    "narrator": "Basher",
+    "model_id": "mimo-v2",
+    "composite": "c170j23n2a2p19",
+    "ref_to": "plot-2026-07-03T02:46:42",
+    "prev_narrator": "Ghost",
+    "data_changes": [
+      {
+        "file": "CHANGELOG.md",
+        "insertions": 4,
+        "deletions": 0
+      },
+      {
+        "file": "PLAN.md",
+        "insertions": 45,
+        "deletions": 30
+      },
+      {
+        "file": "core/.body_text.txt",
+        "insertions": 34,
+        "deletions": 5
+      },
+      {
+        "file": "core/Translation/parser.js",
+        "insertions": 41,
+        "deletions": 2
+      },
+      {
+        "file": "core/Translation/plugins/INDEX.md",
+        "insertions": 9,
+        "deletions": 8
+      },
+      {
+        "file": "core/Translation/plugins/RimWorldPlugin.js",
+        "insertions": 51,
+        "deletions": 0
+      },
+      {
+        "file": "core/archive/docs/PREFLIGHT_LATEST.md",
+        "insertions": 21,
+        "deletions": 9
+      },
+      {
+        "file": "core/commit-layer/commit_lore/arcs/a1/frozen_plotchain.json",
+        "insertions": 1573,
+        "deletions": 0
+      },
+      {
+        "file": "core/commit-layer/commit_lore/freeze_plotchain.js",
+        "insertions": 137,
+        "deletions": 0
+      },
+      {
+        "file": "core/commit-layer/commit_lore/lore_arcs.json",
+        "insertions": 16,
+        "deletions": 6
+      },
+      {
+        "file": "core/commit-layer/commit_lore/migrate_to_arcs.js",
+        "insertions": 56,
+        "deletions": 0
+      },
+      {
+        "file": "core/commit-layer/commit_lore/utils.js",
+        "insertions": 39,
+        "deletions": 1
+      },
+      {
+        "file": "core/commit-layer/verify_commit_msg.js",
+        "insertions": 39,
+        "deletions": 15
+      },
+      {
+        "file": "core/tests/parser.test.js",
+        "insertions": 2,
+        "deletions": 2
+      }
+    ],
+    "recent_commits": [
+      {
+        "hash": "f6375d0",
+        "subject": "Ghost verzeichnet: Phase 2.5: GUI Polish, Mod Loader Lite, Custom…",
+        "date": "2026-07-03 04:46:45 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          ".github/workflows/ci.yml",
+          "CHANGELOG.md",
+          "GUI_ENTERPRISE_CHECKLIST.md",
+          "HANDSHAKE.md",
+          "PLAN.md",
+          "SECURITY.md",
+          "core/DB/db.js",
+          "core/DB/mod-tracker-db.js",
+          "core/GUI/gui-handlers.js",
+          "core/GUI/public/app.js",
+          "core/GUI/public/index.html",
+          "core/GUI/public/modules/state.js",
+          "core/GUI/public/modules/ui-data.js",
+          "core/GUI/public/modules/ui-settings.js",
+          "core/Translation/gate-counter.js"
+        ]
+      },
+      {
+        "hash": "e4ed1e1",
+        "subject": "Null: GUI entrümpelt — Minigame nur im Game-Ta…",
+        "date": "2026-07-03 03:25:30 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/GUI/GAME/minigame.js",
+          "core/GUI/gui-handlers.js",
+          "core/GUI/public/app.js",
+          "core/GUI/public/index.html",
+          "core/GUI/public/modules/audio-engine.js",
+          "core/GUI/public/modules/ui-core.js",
+          "core/GUI/public/modules/ui-pipeline.js",
+          "core/GUI/public/modules/ui-sse.js",
+          "core/archive/docs/PREFLIGHT_LATEST.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "9b6d940",
+        "subject": "fix: Global path consistency audit — 3 issues fixed",
+        "date": "2026-07-03 01:22:36 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "core/DB/db_snapshot.js",
+          "core/GUI/server-routes.js",
+          "core/Translation/calibrate_runtime.js",
+          "core/Translation/runtime_score.js",
+          "core/Translation/test_providers.js",
+          "core/scripts/check_syntax.js",
+          "core/scripts/quality_benchmark.js",
+          "core/tests/e2e_p5_sprachauswahl.js"
+        ]
+      },
+      {
+        "hash": "58a7f41",
+        "subject": "Spark entdeckt: GUI ist halbfertig, sieht nach Template aus —…",
+        "date": "2026-07-03 01:21:17 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/GUI/public/index.html",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "1ffd174",
+        "subject": "fix: Add 60s result cache to getAvailableArgosLanguages — prevents Python spawn every 10s GUI poll",
+        "date": "2026-07-03 01:14:31 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "core/scripts/check_argos.js"
+        ]
+      }
+    ],
+    "causal_chain_summary": [
+      "f6375d0: Ghost verzeichnet: Phase 2.5: GUI Polish, Mod Loader Lite, Custom…",
+      "e4ed1e1: Null: GUI entrümpelt — Minigame nur im Game-Ta…",
+      "9b6d940: fix: Global path consistency audit — 3 issues fixed",
+      "58a7f41: Spark entdeckt: GUI ist halbfertig, sieht nach Template aus —…",
+      "1ffd174: fix: Add 60s result cache to getAvailableArgosLanguages — prevents Python spawn every 10s GUI poll"
+    ]
   }
 ]

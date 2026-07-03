@@ -1056,3 +1056,45 @@ Phase 2.5 abgeschlossen!
 - **Mod Loader Lite**: Mod enabled/load order management
 - **Custom Prompter (Max 200 chars)**: Added custom prompt in settings
 - **Prompt Optimization**: Concise, strict, no multiple choices
+
+### [2026-07-03 03:21:08] [p175] [NARRATOR:Basher] [COMPOSITE:c170j23n2a2p19]
+**Erzähler:** Basher | **Stimme:** kurz, maschinell, CLI-fokussiert. Spricht in Befehlen und Ergebnissen. Zitiert Shell-Output. Fakten statt Meinungen.
+**Perspektive:** Monolog — nur Bashers Stimme.
+## Session 2026-07-03 — CI-2/CI-6/CI-7 + RW-14..16 + PLAN.md Maintenance
+
+### CI-2: Jest Migration (COMPLETED)
+- parser.test.js: 42 Tests in 8 describe-Blöcken (Format Detection, SOS/RAW/XML Parser, Edge Cases)
+- validator.test.js: 26 Tests in 10 describe-Blöcken (Tags, Placeholders, Shield Restore, Edge Cases)
+- translation-runtime.test.js: 7 Tests, DRY-refactored (shared getOrCreateRuntime + generateTestItems)
+- jest.config.js: *smoke* aus testMatch entfernt (process.exit crasht Jest-Worker)
+- 81/81 Tests PASS, 3 kritische Code-Review-Issues gefixt
+
+### CI-6: Dokumentation (COMPLETED)
+- SECURITY.md: Reporting-Policy, Response-Timeline, Cross-Platform Empfehlungen
+- API_REFERENCE.md: Alle 30 REST-Endpunkte aus server-routes.js dokumentiert (13 Kategorien)
+
+### CI-7: Cross-Platform CI (COMPLETED)
+- ci.yml: Matrix 3 OS × 3 Node = 9 Jobs, fail-fast:false, Smoke/E2E nur Ubuntu
+
+### RW-14..RW-16: RimWorld Phase 2 Scanner/Parser (COMPLETED)
+- parser.js: registerFormat('xml') — Regex <tag>text</tag> mit Backreference, XML-Entity-Unescaping
+- RimWorldPlugin.js: getParserFormat(), classifyFile(), isTranslatableFile(), getTranslationCredit()
+- PATCH_FILE Typ eingeführt (Patches werden NICHT übersetzt)
+- plugins/INDEX.md: Status STUB → KOMPLETT
+
+### OPT-1: Async-DB-Worker (ANALYSE COMPLETE, IMPLEMENTATION LOST)
+- Hybrider Ansatz analysiert und geplant (Worker für init()+Writes, Reads auf Main-Thread)
+- db-worker.js + db.js Rewrite wurde implementiert aber NICHT persisted (Session-Verlust)
+- Re-Implementierung in Q3/Q4 geplant
+
+### Router.js: Circuit-Breaker Fix
+- isCircuitOpen() war definiert aber nie in buildRoutePlan() geprüft
+- Jetzt: Cloud-Provider werden bei 429-Kaskade übersprungen, lokale Provider exempt
+- var→const Konsistenz-Fix
+
+### PLAN.md Maintenance
+- CI-2, CI-6, CI-7 als erledigt markiert
+- DONE-INDEX: +7 Einträge (CI-2, CI-6, CI-7, OPT-1-ANALYSE, RW-14, RW-15, RW-16)
+- Fortschritt: 30→35 Tasks, ~63%→~73%
+- RimWorld: 13→16 Tasks, Phase 1+2 KOMPLETT
+- Verifikation: check_syntax 125/125, Jest 81/81, Code-Review 3 Runden

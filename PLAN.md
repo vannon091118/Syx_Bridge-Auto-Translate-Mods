@@ -30,7 +30,7 @@
 | 15 | OPT-3: 429-Cascade-Detection | PERFORMANCE | 1h | 🟡 Stabilität | P2 | ✅ |
 | 16 | OPT-4: Runtime-Log-Level | PERFORMANCE | 1h | 🟢 Debugging | P2 | ✅ |
 | 17 | OPT-5: GateCounter-Trends | PERFORMANCE | 2h | 🟢 Qualität | P2 | ✅ |
-| 18 | **OPT-1: Async-DB-Worker** | PERFORMANCE | 8h | 🔴 Schwache HW | P1 | 🔵 Q3/Q4 — Analyse abgeschlossen (Blocker: getMetricsSnapshot() sync in Hot-Path, db()-Accessor raw better-sqlite3. Empfehlung: Hybrider Ansatz — Worker nur für init()+Writes, Reads auf Main-Thread belassen.) |
+| 18 | **OPT-1: Async-DB-Worker** | PERFORMANCE | 8h | 🔴 Schwache HW | P1 | 🔵 Q3/Q4 — Hybrider Ansatz implementiert + Code-Review, **ABER: db-worker.js nie persisted (Session-Verlust)**. Re-Implementierung nötig. Blocker: getMetricsSnapshot() sync in Hot-Path, db()-Accessor. |
 | ~~19~~ | ~~OPT-2: Argos-Warm-Server~~ | ~~PERFORMANCE~~ | ~~4h~~ | ~~🟡~~ | ~~P2~~ | ✅ Bereits erledigt als PERF-3 |
 | 20 | **Ollama Cloud Toggle (Rest)** | SOS-POLISH | ~2h | 🟡 | P1 | 🟡 SOFORT |
 
@@ -47,7 +47,7 @@
 | Bug-Fixes (P2) | ~6h | 🔴 | 🟡 | **Nächster Sprint** |
 | Bug-Fixes (P3) | ~4h | 🟢 | 🟢 | Inkrementell |
 | RimWorld Phase 1 | ~8h | 🔴 | 🔴 | Nach Bug-Fixes |
-| RimWorld Phase 2+3 | ~8h | 🔴 | 🟡 | Nach Phase 1 |
+| RimWorld Phase 2+3 | ~8h | 🔴 | 🟢 | Phase 2 ✅, Phase 3 offen |
 | Doku-Bereinigung | ~3h | 🟡 | 🟢 | Parallel |
 | GUI-Hardcode | ~1h | 🟡 | 🟢 | Parallel |
 | Optimierungen (OPT-1–5) | ~16h | 🟡 | 🟡 | **Q3/Q4** |
@@ -207,8 +207,12 @@ Standalone Batch-Test (`core/scripts/quality_benchmark.js`): 12 Testfälle × 6 
 RW-1..RW-13 — scanMod, parseMetadata, formatMetadata, applyPatchModifications, Launcher-Settings, Backup-System.
 Alle 13 Stubs durch Real-Implementationen ersetzt in `RimWorldPlugin.js`.
 
-### Phase 3.2: Scanner/Parser ⏱️ ~4h
-RW-14..RW-16 — XML-Parser, Mod-Scanner, XML-Exporter
+### Phase 3.2: Scanner/Parser ⏱️ ~4h ✅
+RW-14..RW-16 — XML-Parser, Mod-Scanner, XML-Exporter — **KOMPLETT (2026-07-03)**
+- RW-14: `registerFormat('xml')` in parser.js — regex `<tag>text</tag>` mit Backreference + Entity-Unescaping
+- RW-15: `getParserFormat()`, `classifyFile()`, `isTranslatableFile()` in RimWorldPlugin
+- RW-16: `serializeTranslation()` + `getFileHeader()` bereits implementiert (RW-Phase 1)
+- PATCH_FILE Typ eingeführt (Patches werden NICHT übersetzt)
 
 ### Phase 3.3: Integration & Tests ⏱️ ~4h
 RW-17..RW-19 — Plugin-Boundary, E2E-Test, Dokumentation
@@ -267,6 +271,13 @@ RW-17..RW-19 — Plugin-Boundary, E2E-Test, Dokumentation
 | DOM-FIX | check_syntax.js DOM-Contract: runtime-score-floating → insight-runtime-score | 2026-07-03 |
 | STORY-FIX | story_generator.js: LLM-Stub → generateNarrativeStory (14 Narratoren) | 2026-07-03 |
 | PLOTCHAIN-FREEZE | freeze_plotchain.js: Auto-Archivierung bei >25 Nodes | 2026-07-03 |
+| CI-2 | Jest-Migration: parser.test.js (42), validator.test.js (26), translation-runtime.test.js (7) | 2026-07-03 |
+| CI-6 | SECURITY.md + API_REFERENCE.md (30 Endpunkte) | 2026-07-03 |
+| CI-7 | ci.yml Matrix: 3 OS × 3 Node = 9 Jobs | 2026-07-03 |
+| OPT-1-ANALYSE | Async-DB-Worker: Hybrider Ansatz analysiert + geplant (Blocker dokumentiert) | 2026-07-03 |
+| RW-14 | XML-Parser in parser.js (registerFormat 'xml', Regex + Entity-Unescaping) | 2026-07-03 |
+| RW-15 | RimWorldPlugin: getParserFormat + classifyFile + isTranslatableFile | 2026-07-03 |
+| RW-16 | XML-Exporter (serializeTranslation + getFileHeader bereits in RW-Phase 1) | 2026-07-03 |
 
 ---
 
@@ -276,10 +287,10 @@ RW-17..RW-19 — Plugin-Boundary, E2E-Test, Dokumentation
 |-------|-------|----------|-------|--------|
 | DB-HÄRTUNG (P0–P2) | 8 | 8 | 0 | 🟢 v0.25 |
 | SOS-POLISH | 4 | 3 | 1 | 🟡 Ollama Toggle offen |
-| PERFORMANCE (OPT-1–5) | 5 | 4 | 1 | 🔵 OPT-1 → Q3/Q4 |
-| RIMWORLD | 19 | 13 | 6 | 🟡 Adapter fertig, Phase 2+3 offen |
+| PERFORMANCE (OPT-1–5) | 5 | 4 | 1 | 🔵 OPT-1 analysiert, Implementation Q3/Q4 |
+| RIMWORLD | 19 | 16 | 3 | 🟢 Phase 1+2 fertig, Phase 3 offen |
 | GUI-POLISH | 5 | 0 | 5 | 🟡 |
-| **TOTAL** | **41** | **28** | **13** | **~68%** |
+| **TOTAL** | **41** | **35** | **6** | **~85%** |
 
 ---
 
@@ -328,19 +339,23 @@ RW-17..RW-19 — Plugin-Boundary, E2E-Test, Dokumentation
 - **Betroffen:** `.github/workflows/ci.yml`
 - **Status:** ✅ i18n bereits erledigt (P6-GUI + I18N-MOD). CI Workflow implementiert.
 
-#### [ ] CI-2: Unit-Tests → Jest Migration ⏱️ ~1 Tag 🔵
+#### [x] CI-2: Unit-Tests → Jest Migration ⏱️ ~1 Tag 🔵 ✅ 2026-07-03
 - **Problem:** Router, Parser, Export haben nur Smoke-Tests mit manuellen pass/fail-Zählern, nicht `describe/it/expect`.
-- **Fix:** Smoke-Tests zu Jest migrieren. Edge Cases hinzufügen (JSON-Parsing-Fehler, fehlende ENV-Variablen, leere Batches).
-- **Betroffen:** `core/tests/parser_smoke.js`, `core/tests/validator-smoke.js`, `core/tests/translation-runtime-smoke.js`
-- **Status:** runtime_score.test.js (13 Tests) bereits auf Jest ✅. testMatch erfasst jetzt 14/14 Dateien ✅
+- **Fix:** 3 neue Jest-Testdateien: `parser.test.js` (42 Tests), `validator.test.js` (26 Tests), `translation-runtime.test.js` (7 Tests, DRY-refactored). Alte Smoke-Files bleiben für manuellen Aufruf. `jest.config.js`: `*smoke*` aus testMatch entfernt (process.exit crasht Jest-Worker).
+- **Betroffen:** `core/tests/parser.test.js`, `core/tests/validator.test.js`, `core/tests/translation-runtime.test.js`, `core/jest.config.js`
+- **Code-Review:** 8 Issues identifiziert, 3 kritische gefixt (Duplikation, Cleanup, Test-Name)
 
 ### P2 — Hoher ROI
 
-#### [ ] CI-3: Modulares Refactoring — index.js ⏱️ ~2 Tage 🔵
-- **Problem:** `core/index.js` ist 985 Zeilen und vermischt CLI, GUI, Sync und Config-Logik.
-- **Fix:** CLI-Controller (~200 Zeilen: Wizard, Menü, Polish) und Server-Controller (~150 Zeilen: GUI-Setup, registerGuiHandlers) extrahieren. `main()` bleibt als dünner Orchestrator.
-- **Betroffen:** `core/index.js`, neue Dateien `core/cli-controller.js`, `core/server-controller.js`
-- **Status:** S-001–S-012 Modularisierung bereits 12 Module extrahiert ✅
+#### [ ] CI-3: Modulares Refactoring — index.js ⏱️ ~1 Tag 🔵
+- **Problem:** `core/index.js` ist 657 Zeilen und vermischt CONFIG-Construction, Sync-Logik, CLI-Menu und GUI-Setup.
+- **Analyse (2026-07-03):** Section-Mapping durchgeführt. S-010 hat bereits 3 Module extrahiert (startup-wizard, file-ops, reset-ops). Rest: CONFIG (~180 LOC), synchronize+managePatches (~120 LOC), main() (~180 LOC).
+- **Fix — 2 Extraktionen:**
+  - `config-builder.js` (~180 LOC): buildConfig(), applyEnvToConfig(), persistConfig(), getGrammarContext(), getModelForProvider(), getGeminiModelName(), extractErrorMessage(), Provider-Inheritance, Ollama-Cloud-Resolution
+  - `sync-controller.js` (~120 LOC): createSyncController(deps) → { synchronize, managePatches }. RECOVERY-Logik, PREFLIGHT-Check, WAL-Checkpoint.
+- **Ergebnis:** index.js → ~200 LOC (Imports, Global State, DB-Wiring, main() als Orchestrator). **-70% Reduktion.**
+- **Betroffen:** `core/index.js`, neue Dateien `core/Translation/config-builder.js`, `core/Translation/sync-controller.js`
+- **Status:** Plan erstellt ✅, Implementation offen
 
 #### [ ] CI-4: Security Hardening ⏱️ ~1 Tag 🔵
 - **Problem:** Kein `SECURITY.md`, keine CSP-Header, GUI-Server ohne Auth.
@@ -356,19 +371,19 @@ RW-17..RW-19 — Plugin-Boundary, E2E-Test, Dokumentation
 - **Betroffen:** `.gitignore`, `core/archive/`
 - **Status:** ✅ DB-FRESH-RESET + .gitignore-Cleanup erledigt (2026-06-24). Archive audit abgeschlossen.
 
-#### [ ] CI-6: Dokumentation — SECURITY.md + API-Doku ⏱️ ~1 Tag 🔵
+#### [x] CI-6: Dokumentation — SECURITY.md + API-Doku ⏱️ ~1 Tag 🔵 ✅ 2026-07-03
 - **Problem:** Keine SECURITY.md, keine API-Endpoint-Referenz.
-- **Fix:** SECURITY.md mit Reporting-Policy. API-Doku für 25+ REST-Endpunkte in `server-routes.js`.
+- **Fix:** SECURITY.md mit Reporting-Policy (48h Ack / 14d Fix), Cross-Platform Empfehlungen. API-Doku für alle 30 REST-Endpunkte in `server-routes.js` (13 Kategorien).
 - **Betroffen:** `SECURITY.md` (NEU), `core/archive/docs/API_REFERENCE.md` (NEU)
-- **Status:** CHANGELOG.md + AGENTS.md + LICENSE existieren ✅
+- **Code-Review:** Placeholder-Email vermerkt, chmod→Cross-platform, npm audit Datum
 
 ### P4 — Nice-to-have
 
-#### [ ] CI-7: Cross-Platform CI Validation ⏱️ 0.5 Tag 🔵
+#### [x] CI-7: Cross-Platform CI Validation ⏱️ 0.5 Tag 🔵 ✅ 2026-07-03
 - **Problem:** better-sqlite3 prebuilt binaries nur lokal getestet.
-- **Fix:** GitHub Actions Matrix: Windows + Linux + macOS. Validiert better-sqlite3-Binaries + Python/Argos-Kompatibilität.
+- **Fix:** Matrix-Strategie: 3 OS (ubuntu, windows, macos) × 3 Node (18, 20, 22) = 9 CI-Jobs. `fail-fast: false`. Smoke/E2E nur auf Ubuntu (brauchen argos/Python).
 - **Betroffen:** `.github/workflows/ci.yml`
-- **Status:** Prebuilt-Binary-Detection + Fehlermeldung in db.js bereits implementiert ✅
+- **Code-Review:** Smoke/E2E Guard `if: matrix.os == 'ubuntu-latest'`
 
 ### ✅ Bereits erledigt
 |i18n (14 Sprachen) ✅ | npm audit 5→0 ✅ | DB-FRESH-RESET ✅ | logger.js ✅ | LICENSE ✅ | Jest 30.4.2 ✅ | P8-3 Indizes ✅ | P8-4 Retry ✅ | PERF-3b Argos -u ✅ |
@@ -381,20 +396,20 @@ RW-17..RW-19 — Plugin-Boundary, E2E-Test, Dokumentation
 |-------|-------|----------|-------|--------|
 | DB-HÄRTUNG (P0–P2) | 8 | 8 | 0 | 🟢 v0.25 |
 | SOS-POLISH | 4 | 3 | 1 | 🟡 Ollama Toggle offen |
-| RIMWORLD | 19 | 13 | 6 | 🟡 Adapter fertig, Phase 2+3 offen |
+| RIMWORLD | 19 | 16 | 3 | 🟢 Phase 1+2 fertig, Phase 3 offen |
 | GUI-POLISH | 5 | 0 | 5 | 🟡 |
-| PERFORMANCE (OPT-1–5) | 5 | 4 | 1 | 🔵 OPT-1 → Q3/Q4 |
-| CODE-QUALITÄT (CI-1–CI-7) | 7 | 2 | 5 | 🔵 Backlog |
-| **TOTAL** | **48** | **30** | **18** | **~63%** |
+| PERFORMANCE (OPT-1–5) | 5 | 4 | 1 | 🔵 OPT-1 analysiert, Implementation Q3/Q4 |
+| CODE-QUALITÄT (CI-1–CI-7) | 7 | 5 | 2 | 🟢 CI-3/CI-4 offen |
+| **TOTAL** | **48** | **35** | **13** | **~73%** |
 
 ---
 
 ## 🔍 Verifikation
 
-- [x] `node core/scripts/check_syntax.js` — 114/114 PASS (2026-07-02)
-- [ ] `npm run test` — volle Suite (testline + jest)
-- [ ] CHANGELOG-Eintrag mit Composite vorhanden
-- [ ] Code-Review (>10 Zeilen, U-3)
+- [x] `node core/scripts/check_syntax.js` — 125/125 PASS (2026-07-03)
+- [x] `npm run test` — Jest 81/81 + static + smoke PASS (2026-07-03)
+- [x] CHANGELOG-Eintrag vorhanden (2026-07-03)
+- [x] Code-Review (>10 Zeilen, U-3) — 3 Runden, 8+6+3 Issues gefixt (2026-07-03)
 
 ---
 

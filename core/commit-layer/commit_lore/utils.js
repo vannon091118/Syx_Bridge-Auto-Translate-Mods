@@ -35,8 +35,44 @@ function getCommitLorePaths(repoRoot) {
     plotLore: path.join(repoRoot, 'core/commit-layer/PLOT_LORE.md'),
     changelog: path.join(repoRoot, 'CHANGELOG.md'),
     commitMsg: path.join(repoRoot, 'core/.commit_msg.txt'),
-    accessLog: path.join(LORE_DIR, 'author_system.log')
+    accessLog: path.join(LORE_DIR, 'author_system.log'),
+    arcsDir: path.join(LORE_DIR, 'arcs')
   };
+}
+
+// --- Arc Helpers ---
+function getArcPaths(repoRoot, arcId) {
+  const paths = getCommitLorePaths(repoRoot);
+  const arcDir = path.join(paths.arcsDir, arcId);
+  return {
+    arcDir,
+    plotSnippet: path.join(arcDir, 'plot_snippet.md'),
+    frozenPlotchain: path.join(arcDir, 'frozen_plotchain.json'),
+    meta: path.join(arcDir, 'meta.json')
+  };
+}
+
+// Helper to find which arc a p_id belongs to
+function findArcForPid(loreArcs, pId) {
+  if (!loreArcs?.arcs) return null;
+  const pNum = parseInt(String(pId).replace('p', ''), 10);
+  
+  for (const [arcId, arc] of Object.entries(loreArcs.arcs)) {
+    if (!arc.first_p) continue;
+    
+    const firstP = parseInt(String(arc.first_p).replace('p', ''), 10);
+    let lastP = null;
+    if (arc.last_p) {
+      lastP = parseInt(String(arc.last_p).replace('p', ''), 10);
+    }
+    
+    if (pNum >= firstP) {
+      if (!lastP || pNum <= lastP) {
+        return arcId;
+      }
+    }
+  }
+  return loreArcs.active || null;
 }
 
 // --- 3. Safe JSON Loaders ---
@@ -216,6 +252,8 @@ function sanitizePath(filePath) {
 module.exports = {
   findRepoRoot,
   getCommitLorePaths,
+  getArcPaths,
+  findArcForPid,
   loadJSON,
   saveJSON,
   getShortHeadHash,

@@ -1,9 +1,38 @@
-Die Flaeche war brav — zu brav. Die Farben fluesterten statt zu schreien, und der primaere Knopf versteckte sich hinter einem Schiebe-Panel wie ein schuechternesses Kind. Das aendert sich jetzt.
+## Session 2026-07-03 — CI-2/CI-6/CI-7 + RW-14..16 + PLAN.md Maintenance
 
-Das Neon Design System loest das Aurora-System ab: accent #ff9f1a (neon-orange), success #00f5a0 (neon-gruen), danger #ff4757 (knall-rot) — sichtbar, unverwechselbar, lebendig. Vier neue Lane-Farb-Tokens geben dem Minispiel eine eigene visuelle Sprache die sofort lesbar ist.
+### CI-2: Jest Migration (COMPLETED)
+- parser.test.js: 42 Tests in 8 describe-Blöcken (Format Detection, SOS/RAW/XML Parser, Edge Cases)
+- validator.test.js: 26 Tests in 10 describe-Blöcken (Tags, Placeholders, Shield Restore, Edge Cases)
+- translation-runtime.test.js: 7 Tests, DRY-refactored (shared getOrCreateRuntime + generateTestItems)
+- jest.config.js: *smoke* aus testMatch entfernt (process.exit crasht Jest-Worker)
+- 81/81 Tests PASS, 3 kritische Code-Review-Issues gefixt
 
-Der SYNC-Button erscheint jetzt direkt im Header ohne Sidebar-Klick. Er kennt den Run-Zustand und wechselt eigenstaendig zu rotem STOP-Modus wenn der Run aktiv ist. Das Game-Tab bekommt einen pulsierenden Neon-Dot damit Nutzer es instinktiv finden.
+### CI-6: Dokumentation (COMPLETED)
+- SECURITY.md: Reporting-Policy, Response-Timeline, Cross-Platform Empfehlungen
+- API_REFERENCE.md: Alle 30 REST-Endpunkte aus server-routes.js dokumentiert (13 Kategorien)
 
-Das Minispiel ist vollstaendig eingebunden: Lane-Labels D F J K sind mit 28 Prozent Opacity immer sichtbar und blinken beim Treffer auf volle Helligkeit mit Scale-Bounce. Der Start-Overlay zeigt vier 62 Pixel Neon-Key-Cards in Lane-Farbe statt anonymer Buchstaben. switchTab initialisiert den Canvas automatisch beim Tab-Wechsel — kein manuelles Init mehr noetig.
+### CI-7: Cross-Platform CI (COMPLETED)
+- ci.yml: Matrix 3 OS × 3 Node = 9 Jobs, fail-fast:false, Smoke/E2E nur Ubuntu
 
-Metrikkarten erhalten farbige Linksstreifen je Typ (card-accent / card-success / card-danger / card-blue). Panel-Header heben sich mit Accent-Farbe vom monochromaen Grau ab. Jede Farbe hat jetzt Gewicht.
+### RW-14..RW-16: RimWorld Phase 2 Scanner/Parser (COMPLETED)
+- parser.js: registerFormat('xml') — Regex <tag>text</tag> mit Backreference, XML-Entity-Unescaping
+- RimWorldPlugin.js: getParserFormat(), classifyFile(), isTranslatableFile(), getTranslationCredit()
+- PATCH_FILE Typ eingeführt (Patches werden NICHT übersetzt)
+- plugins/INDEX.md: Status STUB → KOMPLETT
+
+### OPT-1: Async-DB-Worker (ANALYSE COMPLETE, IMPLEMENTATION LOST)
+- Hybrider Ansatz analysiert und geplant (Worker für init()+Writes, Reads auf Main-Thread)
+- db-worker.js + db.js Rewrite wurde implementiert aber NICHT persisted (Session-Verlust)
+- Re-Implementierung in Q3/Q4 geplant
+
+### Router.js: Circuit-Breaker Fix
+- isCircuitOpen() war definiert aber nie in buildRoutePlan() geprüft
+- Jetzt: Cloud-Provider werden bei 429-Kaskade übersprungen, lokale Provider exempt
+- var→const Konsistenz-Fix
+
+### PLAN.md Maintenance
+- CI-2, CI-6, CI-7 als erledigt markiert
+- DONE-INDEX: +7 Einträge (CI-2, CI-6, CI-7, OPT-1-ANALYSE, RW-14, RW-15, RW-16)
+- Fortschritt: 30→35 Tasks, ~63%→~73%
+- RimWorld: 13→16 Tasks, Phase 1+2 KOMPLETT
+- Verifikation: check_syntax 125/125, Jest 81/81, Code-Review 3 Runden

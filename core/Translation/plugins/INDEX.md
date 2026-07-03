@@ -68,12 +68,12 @@
 
 ---
 
-## RimWorldPlugin.js (221 LOC, 28 Methoden)
-*Klasse: `RimWorldPlugin extends GamePlugin` — RimWorld-Stub (Format-Hooks implementiert, Adapter-Methoden werfen)*
+## RimWorldPlugin.js (~260 LOC, 32 Methoden)
+*Klasse: `RimWorldPlugin extends GamePlugin` — RimWorld vollständig (Adapter-Hooks RW-1..RW-13 + Format-Hooks + RW-14/15 Parser/Scanner)*
 
 | Zeile | Funktion | Beschreibung |
 |-------|----------|--------------|
-| 15 | `class RimWorldPlugin extends GamePlugin` | RimWorld-Stub |
+| 15 | `class RimWorldPlugin extends GamePlugin` | RimWorld Plugin |
 | 25 | `serializeTranslation(translated, entry)` | XML: Entity-Escaping + Tag-Wrapping |
 | 40 | `extractTextValue(rawValue)` | XML: Entity-Unescaping |
 | 55 | `validateFileSyntax(sourceContent, targetContent)` | **[R-VAL]** XML: Tag-Count + Closing-Tag + Line-Count |
@@ -83,12 +83,13 @@
 | 120 | `getPathRules()` | Defs/, Languages/, Patches/ |
 | 130 | `getFileHeader(filePath, version)` | XML: `<?xml version="1.0"?>` |
 | 137 | `getParserFormat(filePath)` | → `'xml'`/`'raw'` |
-| 145 | `classifyFile(relativePath)` | XML_FILE |
-| 150 | `isTranslatableFile(relativePath, fileType)` | XML_FILE → true |
-| 155-185 | Adapter stubs | Werfen `not yet implemented` |
+| ~150 | `classifyFile(relativePath)` | Defs/ → XML_FILE, Languages/ → XML_FILE, About/ → INFO_FILE |
+| ~155 | `isTranslatableFile(relativePath, fileType)` | XML_FILE → true |
+| ~160 | `getTranslationCredit()` | SyxBridge Credit |
+| 170+ | RW-1..RW-13 Adapter-Hooks | `scanMod`, `parseMetadata`, `formatMetadata`, `applyPatchModifications`, etc. |
 
-**Status:** STUB — Format-Hooks (11/11) implementiert, Adapter-Hooks (13/13) werfen "not yet implemented".
-**Detailplan:** `core/archive/docs/plans/PLAN_RIMWORLD.md` — 0/19 Tasks, ~16h Aufwand.
+**Status:** ✅ KOMPLETT — Format-Hooks (11/11) + Adapter-Hooks (13/13) + RW-14/15 Parser/Scanner.
+**Detailplan:** `core/archive/docs/plans/PLAN_RIMWORLD.md` — Phase 1+2 erledigt, Phase 3 (Tests) offen.
 
 ---
 

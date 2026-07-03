@@ -33,8 +33,8 @@ describe('parser — Format Detection', () => {
     expect(detectFormat('')).toBe('raw');
   });
 
-  test('detect .xml → raw (no xml format registered)', () => {
-    expect(detectFormat('file.xml')).toBe('raw');
+  test('detect .xml → xml (rimworld format registered)', () => {
+    expect(detectFormat('file.xml')).toBe('xml');
   });
 
   test('adapter.getParserFormat overrides detection', () => {

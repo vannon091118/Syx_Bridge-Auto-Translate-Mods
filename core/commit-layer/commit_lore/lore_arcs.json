@@ -7,28 +7,36 @@
       "name": "Der Turmbau zu Babel",
       "version": "v0.19-v0.20",
       "theme": "Aus 'drei Schritte' wurde ein KI-Übersetzungssystem mit 9 Providern, Web-Dashboard und Watermark-Defense.",
-      "status": "archived"
+      "status": "archived",
+      "first_p": "p1",
+      "last_p": "p153"
     },
     "a2": {
       "id": "a2",
       "name": "Die unsichtbaren Feinde",
       "version": "v0.20-v0.21",
       "theme": "Watermarks, stille Catches, Bugs die wochenlang unentdeckt blieben.",
-      "status": "archived"
+      "status": "archived",
+      "first_p": "p154",
+      "last_p": "p154"
     },
     "a3": {
       "id": "a3",
       "name": "Die große Aufräumaktion",
       "version": "v0.21-v0.22",
       "theme": "Doku-Konsolidierung, Dead-Code-Exorzismus, Architektur-Korrekturen.",
-      "status": "archived"
+      "status": "archived",
+      "first_p": "p155",
+      "last_p": "p159"
     },
     "a4": {
       "id": "a4",
       "name": "Der User weiß es besser",
       "version": "v0.20-heute",
       "theme": "Vannons Architektur-Korrekturen die sich jedes Mal als richtig erwiesen.",
-      "status": "archived"
+      "status": "archived",
+      "first_p": "p160",
+      "last_p": "p173"
     },
     "a5": {
       "id": "a5",
@@ -36,7 +44,9 @@
       "version": "v0.22",
       "theme": "Cleanup, Konsolidierung und Stabilisierung des Systems nach dem massiven v0.21 Audit. Repo aufräumen, Commit-Layer vereinfachen, Doku-Struktur schaffen.",
       "span": "2026-06-22 → heute",
-      "status": "active"
+      "status": "active",
+      "first_p": "p174",
+      "last_p": null
     }
   }
 }

@@ -311,6 +311,57 @@ class RimWorldPlugin extends GamePlugin {
     };
   }
 
+  // ═══ RW-14/15: Parser Format + File Classification ═══════════════════
+
+  getParserFormat(filePath) {
+    if (!filePath) return 'raw';
+    const ext = String(filePath).split('.').pop().toLowerCase();
+    if (ext === 'xml') return 'xml';
+    return 'raw';
+  }
+
+  classifyFile(relativePath) {
+    const lowerPath = relativePath.toLowerCase();
+    const parts = lowerPath.split(/[/\\]/);
+
+    // About.xml — metadata
+    if (parts.includes('about') && lowerPath.endsWith('about.xml')) return 'INFO_FILE';
+
+    // Defs/ — XML definition files (translatable)
+    if (parts.includes('defs')) {
+      if (lowerPath.endsWith('.xml')) return 'XML_FILE';
+      return 'ASSET';
+    }
+
+    // Languages/ — translation files (translatable)
+    if (parts.includes('languages')) {
+      if (lowerPath.endsWith('.xml')) return 'XML_FILE';
+      return 'ASSET';
+    }
+
+    // Patches/ — XML patches (structural, NOT translatable)
+    if (parts.includes('patches')) {
+      if (lowerPath.endsWith('.xml')) return 'PATCH_FILE';
+    }
+
+    // Binary/asset files
+    if (['.png', '.dds', '.bmp', '.jpg', '.ogg', '.wav', '.dll'].some(ext => lowerPath.endsWith(ext))) {
+      return 'ASSET';
+    }
+
+    if (lowerPath.endsWith('.xml')) return 'XML_FILE';
+    return 'UNKNOWN';
+  }
+
+  isTranslatableFile(relativePath, fileType) {
+    const translatable = new Set(['XML_FILE']);
+    return translatable.has(fileType);
+  }
+
+  getTranslationCredit() {
+    return 'Translation by Vannon with SyxBridge';
+  }
+
   // ═══ Defaults ════════════════════════════════════════════════════════
 
   getDefaultModRoot() {
