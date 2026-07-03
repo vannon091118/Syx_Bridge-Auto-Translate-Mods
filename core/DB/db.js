@@ -148,6 +148,26 @@ async function init() {
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
   )`);
+
+  // Bugfix: Always-run column recovery for `mods` table (idempotent, table-safe).
+  // Some DBs were at schema_version='10' but missing the `enabled` and
+  // `load_order` columns — the original addColumnIfMissing() calls lived
+  // inside the version-gated migration block, so a DB that reached v10 via
+  // a different path never picked them up. Without these columns,
+  // /api/mods/enable and /api/mods/loadorder throw
+  // `SqliteError: no such column: enabled` and `load_order`.
+  // Catch only swallows "no such table" cases (mods not yet created on fresh
+  // install; CREATE TABLE mods below defines the columns with correct DEFAULTs).
+  // Any OTHER error (locked DB, disk full, schema corruption) re-throws so
+  // we fail loudly instead of silently breaking the GUI.
+  for (const [col, type] of [['enabled', 'INTEGER NOT NULL DEFAULT 1'], ['load_order', 'INTEGER NOT NULL DEFAULT 0']]) {
+    try { await addColumnIfMissing('mods', col, type); }
+    catch (e) {
+      if (!/no such table/i.test(e.message)) throw e;
+      console.warn(`[DB] mods.${col} recovery deferred — table not yet created (covered by CREATE TABLE below)`);
+    }
+  }
+
   const versionRow = db.prepare('SELECT value FROM _schema_meta WHERE key = \'schema_version\'').get();
   if (versionRow && versionRow.value === CURRENT_SCHEMA_VERSION) {
     console.log(`[DB] Schema v${CURRENT_SCHEMA_VERSION} aktuell — überspringe Migrationen (HDD-Optimierung).`);
@@ -223,6 +243,9 @@ async function init() {
   // --- V2 Tables (Relational Schema) ---
     
   // 1. Mods
+  // (Recovery migration for `enabled` and `load_order` lives OUTSIDE the
+  // version-gated block at the top of init() — those idempotent column-add
+  // checks were removed from here to avoid dead-code duplication.)
   await run(`CREATE TABLE IF NOT EXISTS mods (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         mod_id TEXT UNIQUE,
@@ -235,10 +258,6 @@ async function init() {
         enabled INTEGER NOT NULL DEFAULT 1,
         load_order INTEGER NOT NULL DEFAULT 0
     )`);
-
-  // Migration: add new columns to mods table
-  await addColumnIfMissing('mods', 'enabled', 'INTEGER NOT NULL DEFAULT 1');
-  await addColumnIfMissing('mods', 'load_order', 'INTEGER NOT NULL DEFAULT 0');
 
   // 2. Files
   await run(`CREATE TABLE IF NOT EXISTS files (

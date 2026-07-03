@@ -1,5 +1,9 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-03 11:47:44] DB Schema Recovery Fix: mods table enabled/load_order columns
+**Narrator:** Basher | **Model:** claude-sonnet-4-6-thinking | **Composite:** `c182j29n2a2p4`
+- 1 Datei(en) geändert.
+
 ### [2026-07-03 11:40:21] Multi-Bug-Fix: Modloader, Minigame-Dashboard, Keybindings, Performance, CSS
 **Narrator:** Basher | **Model:** claude-sonnet-4-6-thinking | **Composite:** `c181j94n2a4p7`
 - 5 Datei(en) geändert.
