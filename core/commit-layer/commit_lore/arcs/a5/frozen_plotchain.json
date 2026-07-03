@@ -174,5 +174,71 @@
     "composite": "c184j86n6a3p22",
     "ref_to": "plot-2026-07-03T11:48:14",
     "prev_narrator": "Vannon"
+  },
+  {
+    "p_id": "p190",
+    "id": "plot-2026-07-03T11:49:46",
+    "timestamp": "2026-07-03 11:49:46",
+    "summary": "Utility Scripts: Audio Inventory + Backup Cleanup + CI",
+    "narrator": "Ghost",
+    "model_id": "claude-sonnet-4-6-thinking",
+    "composite": "c185j56n8a3p8",
+    "ref_to": "plot-2026-07-03T11:48:51",
+    "prev_narrator": "Devin"
+  },
+  {
+    "p_id": "p191",
+    "id": "plot-2026-07-03T11:58:52",
+    "timestamp": "2026-07-03 11:58:52",
+    "summary": "Commit-Layer Rework Checklist erstellt",
+    "narrator": "Ghost",
+    "model_id": "claude-sonnet-4-6-thinking",
+    "composite": "c186j48n8a5p3",
+    "ref_to": "plot-2026-07-03T11:49:46",
+    "prev_narrator": "Devin"
+  },
+  {
+    "p_id": "p192",
+    "id": "plot-2026-07-03T12:04:15",
+    "timestamp": "2026-07-03 12:04:15",
+    "summary": "Template-Engine Phase 1: Core Module + Integration + Tests",
+    "narrator": "Basher",
+    "model_id": "claude-sonnet-4-6-thinking",
+    "composite": "c187j68n3a4p5",
+    "ref_to": "plot-2026-07-03T11:58:52",
+    "prev_narrator": "Ghost"
+  },
+  {
+    "p_id": "p193",
+    "id": "plot-2026-07-03T12:04:33",
+    "timestamp": "2026-07-03 12:04:33",
+    "summary": "Template-Engine Phase 1: Core Module + Integration + Tests",
+    "narrator": "Null",
+    "model_id": "claude-sonnet-4-6-thinking",
+    "composite": "c188j25n11a4p18",
+    "ref_to": "plot-2026-07-03T12:04:15",
+    "prev_narrator": "Basher"
+  },
+  {
+    "p_id": "p194",
+    "id": "plot-2026-07-03T12:04:50",
+    "timestamp": "2026-07-03 12:04:50",
+    "summary": "Template-Engine Phase 1: Core Module + Integration + Tests",
+    "narrator": "Vannon",
+    "model_id": "claude-sonnet-4-6-thinking",
+    "composite": "c189j50n4a5p14",
+    "ref_to": "plot-2026-07-03T12:04:33",
+    "prev_narrator": "Null"
+  },
+  {
+    "p_id": "p195",
+    "id": "plot-2026-07-03T12:06:34",
+    "timestamp": "2026-07-03 12:06:34",
+    "summary": "Template-Engine Phase 1 Quality Report: All Tests Passed",
+    "narrator": "Vannon",
+    "model_id": "claude-sonnet-4-6-thinking",
+    "composite": "c190j94n4a5p11",
+    "ref_to": "plot-2026-07-03T12:04:50",
+    "prev_narrator": "Null"
   }
 ]

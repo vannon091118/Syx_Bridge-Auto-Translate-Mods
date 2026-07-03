@@ -60,6 +60,7 @@ var MiniGame = (function() {
   var _missTimes = [];              // recent miss timestamps (sliding 6s window for Broken_Minute trigger)
   var _oneCoinPlayed = false;       // idempotent flag for One_Coin_Left
   var HI_SCORE_KEY = 'mini-game-hi-score'; // localStorage key
+  var tk = (typeof window !== 'undefined' && window.t) ? window.t : function(k){return k;};
 
   // Pentatonic lane pitches for hit sounds (via AudioEngine.playGameHit)
   var LANE_PITCHES = [261.63, 329.63, 392.00, 523.25]; // C4, E4, G4, C5
@@ -504,14 +505,14 @@ var MiniGame = (function() {
 
       ctx.font = '10px Inter, sans-serif';
       ctx.fillStyle = 'rgba(255,255,255,0.4)';
-      ctx.fillText('SCORE', W - 16, 44);
+      ctx.fillText(tk('minigame.score'), W - 16, 44);
 
       // Multiplier
       if (_multiplier > 1) {
         ctx.font = '700 14px JetBrains Mono, monospace';
         ctx.fillStyle = '#67e8f9';
         ctx.textAlign = 'left';
-        ctx.fillText('x' + _multiplier.toFixed(1), 16, 30);
+        ctx.fillText(tk('minigame.multiplierPrefix') + _multiplier.toFixed(1), 16, 30);
       }
     }
 
@@ -522,7 +523,7 @@ var MiniGame = (function() {
       ctx.font = '11px JetBrains Mono, monospace';
       ctx.fillStyle = 'rgba(255,255,255,0.25)';
       ctx.textAlign = 'center';
-      ctx.fillText(acc + '% ACCURACY', W / 2, H - 14);
+      ctx.fillText(tk('minigame.accuracy').replace('{n}', acc), W / 2, H - 14);
     }
 
     // Timer (practice mode)
@@ -532,7 +533,7 @@ var MiniGame = (function() {
       ctx.font = '11px JetBrains Mono, monospace';
       ctx.fillStyle = remaining < 15 ? 'rgba(248,113,113,0.6)' : 'rgba(255,255,255,0.25)';
       ctx.textAlign = 'right';
-      ctx.fillText(Math.floor(remaining) + 's', W - 16, H - 14);
+      ctx.fillText(tk('minigame.seconds').replace('{n}', Math.floor(remaining)), W - 16, H - 14);
     }
   }
 
@@ -578,8 +579,8 @@ var MiniGame = (function() {
 
       ctx.font = '11px Inter, sans-serif';
       ctx.fillStyle = 'rgba(255,255,255,0.4)';
-      ctx.fillText('FINAL SCORE', W / 2, H / 2 + 2);
-      ctx.fillText(_hits + ' hits / ' + _misses + ' misses', W / 2, H / 2 + 20);
+      ctx.fillText(tk('minigame.finalScore'), W / 2, H / 2 + 2);
+      ctx.fillText(_hits + ' ' + tk('minigame.hits') + ' / ' + _misses + ' ' + tk('minigame.misses'), W / 2, H / 2 + 20);
     }
   }
 
@@ -606,9 +607,9 @@ var MiniGame = (function() {
     if (missesEl) missesEl.textContent = _misses;
     if (accEl) {
       var total = _hits + _misses;
-      accEl.textContent = total > 0 ? ((_hits / total) * 100).toFixed(0) + '%' : '—';
+      accEl.textContent = total > 0 ? tk('minigame.accuracy').replace('{n}', ((_hits / total) * 100).toFixed(0)) : tk('minigame.emptyAccuracy');
     }
-    if (multiEl) multiEl.textContent = 'x' + _multiplier;
+    if (multiEl) multiEl.textContent = tk('minigame.multiplierPrefix') + _multiplier;
   }
 
   // ─── Score ──────────────────────────────────────────────────────────────

@@ -1,5 +1,13 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-03 23:08:39] GUI i18n: Minigame Hardcoded-Strings uebersetzt
+**Narrator:** Echo | **Model:** minimax-m3 | **Composite:** `c212j6n12a1p10`
+- 21 Datei(en) geändert.
+
+### [2026-07-03 23:07:43] GUI i18n: Minigame Hardcoded-Strings uebersetzt
+**Narrator:** Devin | **Model:** minimax-m3 | **Composite:** `c211j57n6a2p20`
+- 17 Datei(en) geändert.
+
 ### [2026-07-03 23:01:05] GUI i18n: ui-pages.js Hardcoded-Strings uebersetzt
 **Narrator:** Thinker | **Model:** minimax-m3 | **Composite:** `c210j97n3a5p16`
 - 16 Datei(en) geändert.

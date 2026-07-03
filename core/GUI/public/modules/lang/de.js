@@ -78,6 +78,16 @@
         'loadOrderLabel': 'LOAD',
         'modCount': '{count} Mods'
     },
+    'minigame': {
+        'score': 'PUNKTE',
+        'multiplierPrefix': 'x',
+        'accuracy': '{n}% GENAUIGKEIT',
+        'seconds': '{n}s',
+        'finalScore': 'ERGEBNIS',
+        'hits': 'Treffer',
+        'misses': 'Fehler',
+        'emptyAccuracy': '—'
+    },
     'leaderboard': {
         'networkError': 'Network error',
         'hallOfFame': '🏆 Hall of Fame',
