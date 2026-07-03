@@ -68,23 +68,24 @@
 
 
     function renderMods() {
+        var tk = window.t || function(k) { return k; };
         var container = document.getElementById('mods-list');
         var countEl = document.getElementById('mods-count');
         if (!container) return;
-        if (countEl) countEl.textContent = modsList.length + ' Mods';
+        if (countEl) countEl.textContent = tk('modManager.modCount').replace('{count}', modsList.length);
 
         if (modsList.length === 0) {
             var gameLabel = _currentGame === 'rimworld' ? 'RimWorld' : 'Songs of Syx';
             container.innerHTML = '<div style="color:var(--muted);text-align:center;padding:40px 20px;">' +
                 '<div style="font-size:2rem;margin-bottom:10px;">📦</div>' +
-                '<div style="font-size:0.8rem;font-weight:600;">Noch keine Mods fuer ' + gameLabel + ' geladen</div>' +
-                '<div style="font-size:0.68rem;margin-top:4px;">Starte einen SYNC um Mods zu scannen und in der DB zu registrieren.</div>' +
+                '<div style="font-size:0.8rem;font-weight:600;">' + tk('modManager.noModsLoaded').replace('{game}', gameLabel) + '</div>' +
+                '<div style="font-size:0.68rem;margin-top:4px;">' + tk('modManager.startSyncHint') + '</div>' +
                 '</div>';
             return;
         }
 
         container.innerHTML = modsList.map(function(mod) {
-            var name = mod.display_name || mod.mod_id || mod.folder_name || 'Unknown Mod';
+            var name = mod.display_name || mod.mod_id || mod.folder_name || tk('modManager.unknownMod');
             var isEnabled = mod.enabled !== false;
             var loadOrder = mod.load_order || 0;
             var modId = mod.mod_id || mod.id || '';
@@ -103,7 +104,7 @@
                 '</div>' +
                 '<div style="display:flex;align-items:center;gap:10px;flex-shrink:0;">' +
                     '<div style="display:flex;align-items:center;gap:4px;">' +
-                        '<span style="font-size:0.58rem;color:var(--muted);font-weight:600;">LOAD:</span>' +
+                        '<span style="font-size:0.58rem;color:var(--muted);font-weight:600;">' + tk('modManager.loadOrderLabel') + ':</span>' +
                         '<input type="number" value="' + loadOrder + '" min="0" max="100" ' +
                             'onchange="updateModLoadOrder(\'' + modId + '\', this.value)" ' +
                             'style="width:40px;padding:3px 6px;font-size:0.7rem;text-align:center;background:var(--surface-3);border:1px solid var(--border);border-radius:4px;color:var(--text);">' +

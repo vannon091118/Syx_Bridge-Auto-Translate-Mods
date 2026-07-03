@@ -1,5 +1,9 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-03 23:01:05] GUI i18n: ui-pages.js Hardcoded-Strings uebersetzt
+**Narrator:** Thinker | **Model:** minimax-m3 | **Composite:** `c210j97n3a5p16`
+- 16 Datei(en) geändert.
+
 ### [2026-07-03 22:54:55] Plugin Boundary Contract: RimWorldPlugin aktiviert
 **Narrator:** Buffy | **Model:** minimax-m3 | **Composite:** `c209j46n1a1p6`
 - 6 Datei(en) geändert.

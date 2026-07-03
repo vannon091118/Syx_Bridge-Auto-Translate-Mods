@@ -71,6 +71,13 @@
     'providerStats': {
         'empty': 'Keine Provider-Daten'
     },
+    'modManager': {
+        'noModsLoaded': 'Noch keine Mods fuer {game} geladen',
+        'startSyncHint': 'Starte einen SYNC um Mods zu scannen und in der DB zu registrieren.',
+        'unknownMod': 'Unbekannte Mod',
+        'loadOrderLabel': 'LOAD',
+        'modCount': '{count} Mods'
+    },
     'leaderboard': {
         'networkError': 'Network error',
         'hallOfFame': '🏆 Hall of Fame',
