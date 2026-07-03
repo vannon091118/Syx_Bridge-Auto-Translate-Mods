@@ -502,6 +502,7 @@
         .tab-pane { display: none; flex: 1; overflow: hidden; }
         body[data-active-tab="dashboard"] #dashboard-view-container { display: flex; }
         body[data-active-tab="game"]      #minigame-view-container { display: flex; }
+        body[data-active-tab="mods"]      #mods-view-container     { display: flex; }
         body[data-active-tab="terminal"]  #terminal-view-container  { display: flex; }
         body[data-active-tab="database"]  #db-browser-container     { display: flex; }
 
@@ -2013,15 +2014,43 @@
         </div>
 
         <!-- ════════════════════════════════════════
-             MODS TAB
+             MODS TAB — Game Selector + Mod Manager
         ════════════════════════════════════════ -->
-        <div id="mods-view-container" class="tab-pane" style="flex-direction:column; padding:14px; gap:10px;">
-            <div class="db-wrap">
-                <div class="db-toolbar">
-                    <h3>Mod Loader Lite</h3>
-                    <button class="btn-primary" onclick="refreshMods()" style="width:auto;padding:8px 16px;">🔄 Refresh</button>
+        <div id="mods-view-container" class="tab-pane" style="flex-direction:column; padding:14px; gap:12px;">
+            <!-- Game Selector Card -->
+            <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-shrink:0;">
+                <div style="display:flex;align-items:center;gap:12px;">
+                    <div style="font-size:1.4rem;">🎮</div>
+                    <div>
+                        <div style="font-size:0.8rem;font-weight:700;color:var(--text);" id="game-selector-title">Songs of Syx</div>
+                        <div style="font-size:0.62rem;color:var(--muted);margin-top:2px;">Aktives Spiel — wechsle hier zwischen Spielen</div>
+                    </div>
                 </div>
-                <div id="mods-list" style="display:flex;flex-direction:column;gap:10px;overflow-y:auto;flex:1;"></div>
+                <div style="display:flex;align-items:center;gap:10px;">
+                    <select id="game-selector-dropdown" onchange="onGameChange(this.value)" style="background:var(--surface-3);border:1px solid var(--border);color:var(--text);padding:8px 14px;border-radius:8px;font-size:0.78rem;font-weight:600;cursor:pointer;min-width:180px;">
+                        <option value="songs_of_syx">🎵 Songs of Syx</option>
+                        <option value="rimworld">🌍 RimWorld</option>
+                    </select>
+                    <div id="game-restart-notice" style="display:none;font-size:0.62rem;color:var(--warning);font-weight:600;background:var(--warning-dim);padding:4px 10px;border-radius:6px;">⚠ Neustart nötig</div>
+                </div>
+            </div>
+
+            <!-- Mod List -->
+            <div class="db-wrap" style="flex:1;">
+                <div class="db-toolbar">
+                    <h3>📦 Mod Manager</h3>
+                    <div style="display:flex;align-items:center;gap:8px;">
+                        <span id="mods-count" class="txt-mono txt-accent" style="font-size:0.7rem;">0 Mods</span>
+                        <button class="btn-primary" onclick="refreshMods()" style="width:auto;padding:8px 16px;">🔄 Refresh</button>
+                    </div>
+                </div>
+                <div id="mods-list" style="display:flex;flex-direction:column;gap:8px;overflow-y:auto;flex:1;padding:12px;">
+                    <div style="color:var(--muted);text-align:center;padding:40px 20px;">
+                        <div style="font-size:2rem;margin-bottom:10px;">📦</div>
+                        <div style="font-size:0.8rem;font-weight:600;">Noch keine Mods geladen</div>
+                        <div style="font-size:0.68rem;margin-top:4px;">Starte einen SYNC oder klicke Refresh um Mods zu laden.</div>
+                    </div>
+                </div>
             </div>
         </div>
 
@@ -2431,119 +2460,135 @@
      INLINE SCRIPTS
 ═══════════════════════════════════════════════════════════ -->
 <script>
-    // Mod Loader Lite functions
-    let modsList = [];
+    // ═══ Game Selector + Mod Manager ═══════════════════════════════════
+    var _currentGame = 'songs_of_syx';
+    var modsList = [];
+    var _availableGames = [];
 
-    function refreshMods() {
-        if (typeof gui !== 'undefined') {
-            gui.send('get-mods', (mods) => {
-                modsList = mods;
-                renderMods();
-            });
-        }
-    }
+    // Load current game + available games from server on init
+    document.addEventListener('DOMContentLoaded', function() {
+        apiClient('/api/game').then(function(data) {
+            if (!data) return;
+            _currentGame = data.game || 'songs_of_syx';
+            _availableGames = data.available || [];
+            var dd = document.getElementById('game-selector-dropdown');
+            if (dd && _availableGames.length > 0) {
+                dd.innerHTML = '';
+                _availableGames.forEach(function(g) {
+                    var opt = document.createElement('option');
+                    opt.value = g.id;
+                    opt.textContent = (g.id === 'rimworld' ? '\u{1F30D} ' : '\u{1F3B5} ') + g.label;
+                    dd.appendChild(opt);
+                });
+                dd.value = _currentGame;
+            }
+            var title = document.getElementById('game-selector-title');
+            if (title) {
+                var match = _availableGames.find(function(g) { return g.id === _currentGame; });
+                if (match) title.textContent = match.label;
+            }
+        }).catch(function() {});
+    });
+
+    window.onGameChange = function(gameId) {
+        if (gameId === _currentGame) return;
+        apiClient('/api/game', { body: { game: gameId } }).then(function(data) {
+            if (data && data.ok) {
+                _currentGame = gameId;
+                var title = document.getElementById('game-selector-title');
+                if (title) {
+                    var match = _availableGames.find(function(g) { return g.id === gameId; });
+                    if (match) title.textContent = match.label;
+                }
+                var notice = document.getElementById('game-restart-notice');
+                if (notice) notice.style.display = 'inline-block';
+                refreshMods();
+            }
+        }).catch(function() {});
+    };
+
+    window.refreshMods = function() {
+        apiClient('/api/mods').then(function(mods) {
+            modsList = mods || [];
+            renderMods();
+        }).catch(function() {
+            modsList = [];
+            renderMods();
+        });
+    };
+
+
+
+
+
+
+
+
+
+
+
 
     function renderMods() {
-        const container = document.getElementById('mods-list');
+        var container = document.getElementById('mods-list');
+        var countEl = document.getElementById('mods-count');
         if (!container) return;
+        if (countEl) countEl.textContent = modsList.length + ' Mods';
 
-        container.innerHTML = '';
         if (modsList.length === 0) {
-            container.innerHTML = '<div style="color: var(--muted); padding: 20px; text-align: center;">No mods found - Run a sync first!</div>';
+            var gameLabel = _currentGame === 'rimworld' ? 'RimWorld' : 'Songs of Syx';
+            container.innerHTML = '<div style="color:var(--muted);text-align:center;padding:40px 20px;">' +
+                '<div style="font-size:2rem;margin-bottom:10px;">📦</div>' +
+                '<div style="font-size:0.8rem;font-weight:600;">Noch keine Mods fuer ' + gameLabel + ' geladen</div>' +
+                '<div style="font-size:0.68rem;margin-top:4px;">Starte einen SYNC um Mods zu scannen und in der DB zu registrieren.</div>' +
+                '</div>';
             return;
         }
 
-        modsList.forEach((mod, index) => {
-            const div = document.createElement('div');
-            div.className = 'settings-panel';
-            div.style.display = 'flex';
-            div.style.flexDirection = 'column';
-            div.style.gap = '10px';
+        container.innerHTML = modsList.map(function(mod) {
+            var name = mod.display_name || mod.mod_id || mod.folder_name || 'Unknown Mod';
+            var isEnabled = mod.enabled !== false;
+            var loadOrder = mod.load_order || 0;
+            var modId = mod.mod_id || mod.id || '';
+            var version = mod.version || '';
+            var statusColor = isEnabled ? 'var(--success)' : 'var(--muted)';
+            var statusDot = isEnabled ? '●' : '○';
 
-            const modHeader = document.createElement('div');
-            modHeader.style.display = 'flex';
-            modHeader.style.justifyContent = 'space-between';
-            modHeader.style.alignItems = 'center';
-
-            const modName = document.createElement('span');
-            modName.style.fontWeight = '700';
-            modName.style.color = 'var(--text)';
-            modName.textContent = mod.display_name || mod.mod_id || mod.folder_name;
-
-            const enabledToggle = document.createElement('label');
-            enabledToggle.className = 'toggle-switch';
-
-            const toggleInput = document.createElement('input');
-            toggleInput.type = 'checkbox';
-            toggleInput.checked = mod.enabled !== 0;
-            toggleInput.onchange = () => updateModEnabled(mod.mod_id, toggleInput.checked);
-
-            const toggleSlider = document.createElement('span');
-            toggleSlider.className = 'toggle-slider';
-
-            enabledToggle.appendChild(toggleInput);
-            enabledToggle.appendChild(toggleSlider);
-
-            modHeader.appendChild(modName);
-            modHeader.appendChild(enabledToggle);
-
-            const modDetails = document.createElement('div');
-            modDetails.style.display = 'flex';
-            modDetails.style.gap = '20px';
-            modDetails.style.alignItems = 'center';
-            modDetails.style.flexWrap = 'wrap';
-
-            const loadOrderDiv = document.createElement('div');
-            loadOrderDiv.style.display = 'flex';
-            loadOrderDiv.style.alignItems = 'center';
-            loadOrderDiv.style.gap = '8px';
-
-            const loadOrderLabel = document.createElement('span');
-            loadOrderLabel.className = 'txt-xs';
-            loadOrderLabel.style.color = 'var(--muted)';
-            loadOrderLabel.textContent = 'Load Order:';
-
-            const loadOrderInput = document.createElement('input');
-            loadOrderInput.type = 'number';
-            loadOrderInput.value = mod.load_order || index;
-            loadOrderInput.style.width = '80px';
-            loadOrderInput.style.padding = '6px';
-            loadOrderInput.onchange = () => updateModLoadOrder(mod.mod_id, parseInt(loadOrderInput.value));
-
-            loadOrderDiv.appendChild(loadOrderLabel);
-            loadOrderDiv.appendChild(loadOrderInput);
-
-            const modIdDiv = document.createElement('div');
-            modIdDiv.className = 'txt-xs';
-            modIdDiv.style.color = 'var(--muted)';
-            modIdDiv.textContent = `ID: ${mod.mod_id}`;
-
-            modDetails.appendChild(loadOrderDiv);
-            modDetails.appendChild(modIdDiv);
-
-            div.appendChild(modHeader);
-            div.appendChild(modDetails);
-
-            container.appendChild(div);
-        });
+            return '<div style="background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;transition:border-color 0.2s ease;" ' +
+                'onmouseover="this.style.borderColor=\'var(--border-hi)\'" onmouseout="this.style.borderColor=\'var(--border)\'">' +
+                '<div style="flex:1;min-width:0;">' +
+                    '<div style="display:flex;align-items:center;gap:6px;">' +
+                        '<span style="color:' + statusColor + ';font-size:0.7rem;">' + statusDot + '</span>' +
+                        '<span style="font-size:0.82rem;font-weight:600;color:var(--text-hi);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + name + '</span>' +
+                    '</div>' +
+                    '<div style="font-size:0.62rem;color:var(--muted);margin-top:3px;margin-left:16px;">' + modId + (version ? ' · v' + version : '') + '</div>' +
+                '</div>' +
+                '<div style="display:flex;align-items:center;gap:10px;flex-shrink:0;">' +
+                    '<div style="display:flex;align-items:center;gap:4px;">' +
+                        '<span style="font-size:0.58rem;color:var(--muted);font-weight:600;">LOAD:</span>' +
+                        '<input type="number" value="' + loadOrder + '" min="0" max="100" ' +
+                            'onchange="updateModLoadOrder(\'' + modId + '\', this.value)" ' +
+                            'style="width:40px;padding:3px 6px;font-size:0.7rem;text-align:center;background:var(--surface-3);border:1px solid var(--border);border-radius:4px;color:var(--text);">' +
+                    '</div>' +
+                    '<label class="toggle-switch">' +
+                        '<input type="checkbox" ' + (isEnabled ? 'checked' : '') + ' onchange="updateModEnabled(\'' + modId + '\', this.checked)">' +
+                        '<span class="toggle-slider"></span>' +
+                    '</label>' +
+                '</div>' +
+            '</div>';
+        }).join('');
     }
 
-    function updateModEnabled(modId, enabled) {
-        if (typeof gui !== 'undefined') {
-            gui.send('update-mod-enabled', { modId, enabled }, () => {
-                refreshMods();
-            });
-        }
-    }
+    window.updateModEnabled = function(modId, enabled) {
+        apiClient('/api/mods/enable', { body: { modId: modId, enabled: enabled } }).then(function(result) {
+            if (result && result.success) refreshMods();
+        }).catch(function() {});
+    };
 
-    function updateModLoadOrder(modId, loadOrder) {
-        if (typeof gui !== 'undefined') {
-            gui.send('update-mod-loadorder', { modId, loadOrder }, () => {
-                refreshMods();
-            });
-        }
-    }
-
+    window.updateModLoadOrder = function(modId, loadOrder) {
+        apiClient('/api/mods/loadorder', { body: { modId: modId, loadOrder: parseInt(loadOrder) || 0 } }).then(function(result) {
+            if (result && result.success) refreshMods();
+        }).catch(function() {});
+    };
     // Minigame helper functions
     function startGamePractice() {
         if (typeof MiniGame !== 'undefined') {

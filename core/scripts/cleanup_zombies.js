@@ -21,6 +21,26 @@ function cleanup() {
     global.processRegistry.clear();
   }
 
+  // ── Kill by PID file (most reliable — catches port-changed instances) ──
+  const pidFile = require('path').join(__dirname, '..', '..', 'core', '.syxbridge.pid');
+  try {
+    if (require('fs').existsSync(pidFile)) {
+      const oldPid = parseInt(require('fs').readFileSync(pidFile, 'utf-8').trim(), 10);
+      if (oldPid && !isNaN(oldPid) && oldPid !== process.pid) {
+        try {
+          process.kill(oldPid, 0); // existence check
+          if (isWin) {
+            execSync(`taskkill /F /T /PID ${oldPid}`, WIN_HIDE);
+          } else {
+            process.kill(oldPid, 'SIGTERM');
+          }
+          console.log(`[OK] Alte Instanz via PID-Datei beendet (PID: ${oldPid}).`);
+        } catch {}
+      }
+      try { require('fs').unlinkSync(pidFile); } catch {}
+    }
+  } catch {}
+
   try {
     if (isWin) {
       // Use PowerShell as it's more modern than wmic
@@ -38,7 +58,13 @@ function cleanup() {
       procList.forEach(p => {
         const cmdLine = p.CommandLine || '';
         const pid = p.ProcessId;
-        if ((cmdLine.includes('core/index.js') || cmdLine.includes('core\\index.js')) && pid !== process.pid) {
+        // Broader matching: core/index.js, index.js --gui, or any SyxBridge backend
+        const isSyxBridge = (
+          cmdLine.includes('core/index.js') ||
+          cmdLine.includes('core\\index.js') ||
+          (cmdLine.includes('index.js') && cmdLine.includes('--gui'))
+        );
+        if (isSyxBridge && pid !== process.pid) {
           try {
             execSync(`taskkill /F /T /PID ${pid}`, WIN_HIDE);
             killed++;

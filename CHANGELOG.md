@@ -1,5 +1,17 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-03 05:53:45] GUI Mod Loader rework, Game Selector, Puter provider, backend fixes and cleanup
+**Narrator:** Echo | **Model:** mimo-v2.5-pro | **Composite:** `c176j17n12a1p4`
+- 15 Datei(en) geändert.
+
+### [2026-07-03 05:53:06] GUI Mod Loader rework, Game Selector, Puter provider, backend fixes and cleanup
+**Narrator:** Thinker | **Model:** mimo-v2.5-pro | **Composite:** `c175j25n3a2p17`
+- 15 Datei(en) geändert.
+
+### [2026-07-03 05:52:24] GUI Mod Loader rework, Game Selector, Puter provider, backend fixes and cleanup
+**Narrator:** Echo | **Model:** mimo-v2.5-pro | **Composite:** `c174j44n12a4p6`
+- 11 Datei(en) geändert.
+
 ### [2026-07-03 05:47:06] i18n CI integration and ESLint fixes for unified smoke test
 **Narrator:** Glitch | **Model:** mimo-v2.5-pro | **Composite:** `c173j79n10a3p14`
 - 2 Datei(en) geändert.

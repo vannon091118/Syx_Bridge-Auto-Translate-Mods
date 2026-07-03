@@ -24,6 +24,7 @@ const ROOT = __dirname;
 const CORE = path.join(ROOT, 'core');
 const GUI_PORT = 3000;
 const BROWSER_WAIT_MS = 500; // GUI server starts instantly — no need to wait for full init
+const PID_FILE = path.join(CORE, '.syxbridge.pid');
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
@@ -31,6 +32,37 @@ const BROWSER_WAIT_MS = 500; // GUI server starts instantly — no need to wait 
 function log(tag, msg) { console.log(`[${tag}] ${msg}`); }
 function warn(tag, msg) { console.warn(`[${tag}] ${msg}`); }
 function fail(tag, msg) { console.error(`[${tag}] ${msg}`); }
+
+/**
+ * Kill old backend process using the PID file written by a previous launch.
+ * This catches instances that moved to a different port (e.g. 3001) and
+ * would be invisible to killPortProcess().
+ */
+function killOldByPidFile() {
+  try {
+    if (!fs.existsSync(PID_FILE)) return;
+    const oldPid = parseInt(fs.readFileSync(PID_FILE, 'utf-8').trim(), 10);
+    if (!oldPid || isNaN(oldPid)) { fs.unlinkSync(PID_FILE); return; }
+    // Check if process is still alive
+    try {
+      process.kill(oldPid, 0); // signal 0 = existence check
+    } catch {
+      // Process is dead — clean up stale PID file
+      try { fs.unlinkSync(PID_FILE); } catch {}
+      return;
+    }
+    log('INFO', `Alte Instanz via PID-Datei gefunden (PID: ${oldPid}). Beende...`);
+    const platform = os.platform();
+    if (platform === 'win32') {
+      try { execSync(`taskkill /F /T /PID ${oldPid}`, { timeout: 5000, ...WIN_HIDE }); } catch {}
+    } else {
+      try { process.kill(oldPid, 'SIGTERM'); } catch {}
+    }
+    try { fs.unlinkSync(PID_FILE); } catch {}
+  } catch (e) {
+    warn('WARN', `PID-Cleanup fehlgeschlagen: ${e.message}`);
+  }
+}
 
 /**
  * Kill any process listening on GUI_PORT.
@@ -185,7 +217,9 @@ async function main() {
 
   // 1. Kill old process if requested (default: always clean up in GUI mode)
   if (killOld || isGui) {
-    await killPortProcess();
+    killOldByPidFile();   // Kill by PID file first (catches port-changed instances)
+    await new Promise(r => setTimeout(r, 1000)); // Wait for socket release after taskkill
+    await killPortProcess(); // Then kill by port (catches orphans without PID file)
   }
 
   // 2. Ensure dependencies
@@ -207,6 +241,12 @@ async function main() {
       detached: true,
       ...WIN_HIDE,
     });
+
+    // Write PID file so future starts can find and kill this instance
+    try {
+      fs.writeFileSync(PID_FILE, String(child.pid), 'utf-8');
+    } catch {}
+
     child.unref();
 
     // Wait for backend to initialize, then open browser

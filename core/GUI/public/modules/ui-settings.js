@@ -226,6 +226,7 @@ function loadInitialConfig() {
                      (currentConfig.OPENROUTER_KEYS && currentConfig.OPENROUTER_KEYS.length > 0) ||
                      (currentConfig.NVIDIA_KEYS && currentConfig.NVIDIA_KEYS.length > 0) ||
                      (currentConfig.OPENAI_KEYS && currentConfig.OPENAI_KEYS.length > 0) ||
+                     (currentConfig.PUTER_KEYS && currentConfig.PUTER_KEYS.length > 0) ||
                      currentConfig.PRIMARY_PROVIDER === 'ollama' ||
                      currentConfig.PRIMARY_PROVIDER === 'custom_api';
       
@@ -384,7 +385,9 @@ window.confirmOnboardingLang = function() {
                    (currentConfig.OPENROUTER_KEYS && currentConfig.OPENROUTER_KEYS.length > 0) ||
                    (currentConfig.NVIDIA_KEYS && currentConfig.NVIDIA_KEYS.length > 0) ||
                    (currentConfig.OPENAI_KEYS && currentConfig.OPENAI_KEYS.length > 0) ||
-                   currentConfig.PRIMARY_PROVIDER === 'ollama' ||                   currentConfig.PRIMARY_PROVIDER === 'custom_api';
+                   (currentConfig.PUTER_KEYS && currentConfig.PUTER_KEYS.length > 0) ||
+                   currentConfig.PRIMARY_PROVIDER === 'ollama' ||
+                   currentConfig.PRIMARY_PROVIDER === 'custom_api';
     if (!hasKeys && window.openKeyModal) {
       setTimeout(window.openKeyModal, 300);
     }

@@ -491,6 +491,71 @@ function registerRoutes(server) {
       return;
     }
 
+    // ── 17a. Mod Manager ──────────────────────────────────────────────────
+    if (url.pathname === '/api/mods' && req.method === 'GET') {
+      let handled = false;
+      server.emit('get-mods', (mods) => {
+        if (handled) return;
+        handled = true;
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify(mods || []));
+      });
+      setTimeout(() => {
+        if (!handled) {
+          handled = true;
+          res.writeHead(200, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify([]));
+        }
+      }, 5000);
+      return;
+    }
+    if (url.pathname === '/api/mods/enable' && req.method === 'POST') {
+      parseJsonBody(req).then(function(data) {
+        server.emit('update-mod-enabled', data, (result) => {
+          res.writeHead(200, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify(result || { success: false }));
+        });
+      });
+      return;
+    }
+    if (url.pathname === '/api/mods/loadorder' && req.method === 'POST') {
+      parseJsonBody(req).then(function(data) {
+        server.emit('update-mod-loadorder', data, (result) => {
+          res.writeHead(200, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify(result || { success: false }));
+        });
+      });
+      return;
+    }
+
+    // ── 17b. Game Selector ────────────────────────────────────────────────
+    if (url.pathname === '/api/game' && req.method === 'GET') {
+      const { PLUGIN_REGISTRY, DEFAULT_GAME } = require('../Translation/plugin-registry');
+      const currentGame = server.config.GAME || DEFAULT_GAME;
+      const availableGames = Object.keys(PLUGIN_REGISTRY).map(function(k) {
+        return { id: k, label: k === 'songs_of_syx' ? 'Songs of Syx' : k === 'rimworld' ? 'RimWorld' : k };
+      });
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ game: currentGame, available: availableGames, restartRequired: false }));
+      return;
+    }
+    if (url.pathname === '/api/game' && req.method === 'POST') {
+      parseJsonBody(req).then(function(data) {
+        var newGame = data.game || '';
+        if (!newGame || !require('../Translation/plugin-registry').PLUGIN_REGISTRY[newGame]) {
+          res.writeHead(400, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ ok: false, error: 'Unknown game: ' + newGame }));
+          return;
+        }
+        server.config.GAME = newGame;
+        server.emit('update-config', { GAME: newGame });
+        console.log('[GUI] Game geaendert auf: ' + newGame + ' (Neustart erforderlich)');
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: true, game: newGame, restartRequired: true }));
+      });
+      return;
+    }
+
     // ── 18. Game Strings (Minigame DB Pool) ──────────────────────────
     // Returns random translated strings from the local DB for the typing minigame.
     // No provider/API dependency — reads only what's already cached in the DB.

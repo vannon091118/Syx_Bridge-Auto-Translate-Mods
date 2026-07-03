@@ -531,7 +531,7 @@ function registerGuiHandlers(ctx) {
         global.guiServer.stop().catch(() => {});
       }
       process.exitCode = 0;
-      setTimeout(() => process.exit(0), 300);
+      setTimeout(() => process.exit(0), 2000);
     }
     else if (type === 'reload_config') {
       require('dotenv').config({ path: path.join(__dirname, '..', '.env'), override: true });

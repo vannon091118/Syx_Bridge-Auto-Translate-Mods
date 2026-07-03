@@ -1516,6 +1516,33 @@
       "narrator": "Glitch",
       "model_id": "mimo-v2.5-pro",
       "date": "2026-07-03 05:47:06"
+    },
+    {
+      "seq": 174,
+      "hash": "ea4cc03",
+      "composite": "c174j44n12a4p6",
+      "mood": "selbstironisch",
+      "narrator": "Echo",
+      "model_id": "mimo-v2.5-pro",
+      "date": "2026-07-03 05:52:24"
+    },
+    {
+      "seq": 175,
+      "hash": "ea4cc03",
+      "composite": "c175j25n3a2p17",
+      "mood": "neugierig",
+      "narrator": "Thinker",
+      "model_id": "mimo-v2.5-pro",
+      "date": "2026-07-03 05:53:06"
+    },
+    {
+      "seq": 176,
+      "hash": "ea4cc03",
+      "composite": "c176j17n12a1p4",
+      "mood": "alarmiert",
+      "narrator": "Echo",
+      "model_id": "mimo-v2.5-pro",
+      "date": "2026-07-03 05:53:45"
     }
   ]
 }

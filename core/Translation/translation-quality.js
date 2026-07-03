@@ -38,6 +38,12 @@ function createTranslationQuality(options) {
     'g'
   );
 
+  // EN→XX Fix: Expanded English word list (function + content words).
+  // Used by isLikelyTargetLanguageText to prevent English text from being
+  // falsely classified as French/Spanish/etc. by the suffix heuristic.
+  // Created once at closure level — hot path during batch translation.
+  const _enContentRegex = /\b(the|and|with|for|from|your|their|will|have|has|this|that|more|less|better|guide|are|was|were|been|being|can|could|would|should|shall|not|but|all|each|every|both|few|most|other|some|such|than|too|very|just|about|also|back|after|before|between|through|during|without|again|further|then|once|here|there|where|when|while|how|what|which|who|whom|why|its|our|his|her|they|them|these|those|into|over|only|even|new|first|last|long|great|little|own|old|right|big|high|different|small|large|next|early|young|important|public|bad|same|able)\b/g;
+
   function isLikelyTargetLanguageText(text) {
     const value = normalizeWhitespace(text);
     if (!value || value.length < 4) return false;
@@ -110,6 +116,15 @@ function createTranslationQuality(options) {
 
     const tokens = lower.match(/[a-zÀ-ž]+/g) || [];
     if (tokens.length === 0) return false;
+
+    // EN→XX Fix: English words like "government", "content", "formation"
+    // end in Romance suffixes (-ment, -ent, -tion) and falsely pass the
+    // suffix heuristic below. Catch them with an expanded English word check
+    // that includes common content words, not just function words.
+    if (['French', 'Spanish', 'Italian', 'Portuguese', 'Polish', 'Dutch', 'Swedish', 'Turkish'].includes(lang)) {
+      const enContentHits = (lower.match(_enContentRegex) || []).length;
+      if (enContentHits >= 2) return false;
+    }
 
     if (['German', 'French', 'Spanish', 'Italian', 'Portuguese', 'Polish', 'Dutch', 'Swedish', 'Turkish'].includes(lang)) {
       // Germanic suffix patterns

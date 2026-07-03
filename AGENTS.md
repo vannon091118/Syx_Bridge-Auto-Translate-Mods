@@ -22,3 +22,38 @@ SOBALD DU DIESE DATEI GELESEN HAST BIST DU VERPFLICHTET MIT
 
 ## DOKUMENTATIONS-PRINZIP
 Keine Doku-Divergenz. Root ist SSOT.
+
+## COMMIT-LAYER REGELN
+> **Pflicht für JEDEN Agenten, der Commits erstellt.**
+> Verweist auf: `core/commit-layer/author_system.js`, `core/commit-layer/verify_commit_msg.js`
+
+### Aufruf
+```bash
+node core/commit-layer/author_system.js \
+  --impulse="Kurzbeschreibung" \
+  --model="MODEL_NAME" \
+  --bodyfile="core/.body_text.txt" \
+  [--narrator=NAME] [--category=FEAT] [--lore="Text"]
+```
+
+### Pflicht-Tags im Commit-Footer
+Jede Commit-Message MUSS diese Tags am Ende enthalten:
+- `[NARRATOR:Name]` — Wird vom System gewählt oder manuell gesetzt
+- `[MODEL:modellname]` — Welches LLM genutzt wurde
+- `[IMPULSE:Kurztext]` — Muss im Body wiederholt werden
+- `[COMPOSITE:cXjXnXaXpX]` — Vom System generiert, MUSS in CHANGELOG.md verankert sein
+
+### Optionale Tags
+- `[CATEGORY:FEAT|HOTFIX|RESTRUCTURE|TRIVIAL|TEST-ASSET|LORE-ONLY]`
+- `[FILES:SKIP]` — NUR wenn >20 Dateien gestaged (sonst wird blockiert!)
+
+### Verify-Regeln (verify_commit_msg.js)
+1. **Datei-Referenzen:** Jede gestagte Datei MUSS mit vollem Pfad im Body erwähnt werden
+2. **Kausalität:** Mindestens ein deutsches Kausalwort: `weil`, `deshalb`, `daher`, `somit`, `folglich`, `denn`, `darum`, `Grund`, `Ursache`
+3. **Impulse-Integration:** Der `[IMPULSE]`-Text muss im Body vorkommen
+4. **CHANGELOG-Anker:** `[COMPOSITE]`-Wert muss in `CHANGELOG.md` als `**Composite:** cXjXnXaXpX` stehen
+5. **Auto-Managed Files:** `CHANGELOG.md`, `plotchain.json`, `plotlore.md` werden vom System gestaged
+
+### Häufiger Fehler
+`[FILES:SKIP]` funktioniert NUR bei >20 gestagten Dateien. Bei ≤20 Dateien:
+→ Alle Dateipfade explizit im Body erwähnen (z.B. in einer Aufzählung am Ende)

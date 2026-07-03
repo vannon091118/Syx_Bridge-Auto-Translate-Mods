@@ -235,6 +235,7 @@ function renderKeySections() {
     { id: 'gemini',     label: 'Google Gemini', hint: 'Gemini API Key',          keys: currentConfig.GEMINI_KEYS || [] },
     { id: 'nvidia',     label: 'NVIDIA NIM', hint: 'nvapi-... Key von build.nvidia.com', keys: currentConfig.NVIDIA_KEYS || [] },
     { id: 'openai',     label: 'OpenAI (GPT)', hint: 'platform.openai.com — GPT-4o, GPT-4o-mini, etc.', keys: currentConfig.OPENAI_KEYS || [] },
+    { id: 'puter',     label: 'Puter (Free Premium)', hint: 'api.puter.com — DeepSeek, Claude, Gemini, GPT (kostenlos!)', keys: currentConfig.PUTER_KEYS || [] },
     { id: 'custom_api', label: 'Custom API (OpenAI-kompatibel)', hint: 'Eigener Endpoint — LM Studio, vLLM, text-generation-webui, etc.', keys: currentConfig.CUSTOM_API_KEYS || [] }
   ];
 
@@ -292,6 +293,7 @@ function _saveKeysFromModal() {
   currentConfig.OPENROUTER_KEYS = getKeys('openrouter');
   currentConfig.NVIDIA_KEYS     = getKeys('nvidia');
   currentConfig.OPENAI_KEYS     = getKeys('openai');
+  currentConfig.PUTER_KEYS     = getKeys('puter');
   currentConfig.CUSTOM_API_KEYS = getKeys('custom_api');
   saveConfig(true);
   closeKeyModal();

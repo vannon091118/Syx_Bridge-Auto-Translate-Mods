@@ -443,7 +443,8 @@ function createRuntimeOps(options) {
             } else {
               try {
                 await fsp.access(resolvedDest);
-                const backupDest = resolvedDest + '.bak-' + Date.now();
+                await fsp.mkdir(config.BACKUP_ROOT, { recursive: true });
+                const backupDest = path.join(config.BACKUP_ROOT, modBasename + '.bak-' + Date.now());
                 console.log(`[NATIVE] Backup vor Ueberschreiben: ${backupDest}`);
                 await fsp.cp(resolvedDest, backupDest, { recursive: true });
               } catch (e) {
