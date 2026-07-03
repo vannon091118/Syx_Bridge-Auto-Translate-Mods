@@ -46,10 +46,6 @@
         'errorTitle': '❌ Repair failed: {error}',
         'unknownError': 'Unknown error'
     },
-    'settings': {
-        'loadingModels': 'Loading models...',
-        'loadModelsError': 'Error loading'
-    },
     'sse': {
         'waitingForResponse': 'Waiting for response...'
     },
@@ -245,6 +241,8 @@
       'deactivatedStandard': '⛔ DISABLED (Default)',
       'liveConfig': 'Live Config',
       'loadError': 'Load error',
+      'loadingModels': 'Loading models...',
+      'loadModelsError': 'Error loading',
       'loadModels': 'Loading models...',
       'localModelsHint': 'Ollama can overload hardware',
       'localModelsLocked': '⛔ Local LLMs locked (hardware protection)',

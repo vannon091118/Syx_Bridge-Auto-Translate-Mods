@@ -1,5 +1,13 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-03 23:58:59] i18n Phase-3 German Leak bereinigt: 117 Ersetzungen, en.js/de.js Duplicate-Block-Fix, Phase 3 von 104 auf 0 Verletzungen
+**Narrator:** Glitch | **Model:** mimo-v2.5-pro | **Composite:** `c220j98n10a4p4`
+- 20 Datei(en) geändert.
+
+### [2026-07-03 23:57:43] i18n Phase-3 German Leak bereinigt: 117 Ersetzungen, en.js/de.js Duplicate-Block-Fix, Phase 3 von 104 auf 0 Verletzungen
+**Narrator:** Spark | **Model:** mimo-v2.5-pro | **Composite:** `c219j78n9a2p7`
+- 16 Datei(en) geändert.
+
 ### [2026-07-03 23:44:18] Audio Inventory Drift bereinigt: INDEX.md resynced (21→20 Tracks), IdleoundMusic.mp3 Heuristik, LISTENING_WORKSHEET aktualisiert
 **Narrator:** Devin | **Model:** mimo-v2.5-pro | **Composite:** `c218j48n6a5p10`
 - 3 Datei(en) geändert.

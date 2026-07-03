@@ -36,15 +36,15 @@
       'networkError': 'Ошибка сети при создании резервной копии.'
     },
     'dbRepair': {
-        'confirmTitle': '🔧 DATENBANK-REPARATUR',
-        'confirmBody': '{criticalIssues} Einträge werden für Re-Translation markiert.\nKeine Übersetzungen gehen verloren!\n\n• {unflaggedStale} ungeflaggte Stale\n• {lowScore} Low-Score\n• {nativeStale} Native Stale\n\nFortfahren?',
+        'confirmTitle': '🔧 РЕМОНТ БАЗЫ ДАННЫХ',
+        'confirmBody': '{criticalIssues} записей будут помечены для повторного перевода.\nПереводы не будут потеряны!\n\n• {unflaggedStale} непомеченных устаревших\n• {lowScore} низкий балл\n• {nativeStale} нативных устаревших\n\nПродолжить?',
         'busyLabel': '⏳ REPARIERE...',
-        'networkError': '❌ Reparatur fehlgeschlagen: Netzwerkfehler',
+        'networkError': '❌ Ремонт не удался: ошибка сети',
         'btnLabel': '🔧 DB-REPARATUR',
-        'successTitle': '✅ Reparatur erfolgreich!',
+        'successTitle': '✅ Ремонт выполнен успешно!',
         'successBody': '{totalFixed} Einträge markiert:\n• {nativeStale} Native Stale\n• {unflaggedStale} Ungeflaggte Stale\n• {lowScore} Low-Score\n\nBeim nächsten Sync werden diese Einträge neu übersetzt.',
-        'errorTitle': '❌ Reparatur fehlgeschlagen: {error}',
-        'unknownError': 'Unbekannter Fehler'
+        'errorTitle': '❌ Ремонт не удался: {error}',
+        'unknownError': 'Неизвестная ошибка'
     },
     'sse': {
         'waitingForResponse': 'Warte auf Antwort...'
@@ -52,7 +52,7 @@
     'keys': {
         'noKeys': 'Keine Keys eingetragen.',
         'checking': 'Prüfe alle Keys...',
-        'result': 'Ergebnis: {passed}/{total} Keys gültig',
+        'result': 'Результат: {passed}/{total} ключей действительны',
         'testBtn': 'TEST',
         'testAllBtn': 'TEST ALL',
         'addKeyBtn': '+ Key',
@@ -62,7 +62,7 @@
     },
     'modelStatus': {
         'unavailable': 'Modell-Status nicht abrufbar.',
-        'errorPrefix': 'Fehler: '
+        'errorPrefix': 'Ошибка: '
     },
     'providerStats': {
         'empty': 'Keine Provider-Daten'
@@ -231,7 +231,7 @@
     },
     'settings': {
       'loadingModels': 'Lade Modelle...',
-      'loadModelsError': 'Fehler beim Laden',
+      'loadModelsError': 'Ошибка загрузки',
       'activeModel': 'Активная Модель',
       'applyChanges': 'Применить Изменения',
       'autoRefresh': 'Автообновление:',

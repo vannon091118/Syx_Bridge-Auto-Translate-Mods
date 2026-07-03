@@ -36,15 +36,15 @@
       'networkError': 'Error de red al crear la copia de seguridad.'
     },
     'dbRepair': {
-        'confirmTitle': '🔧 DATENBANK-REPARATUR',
-        'confirmBody': '{criticalIssues} Einträge werden für Re-Translation markiert.\nKeine Übersetzungen gehen verloren!\n\n• {unflaggedStale} ungeflaggte Stale\n• {lowScore} Low-Score\n• {nativeStale} Native Stale\n\nFortfahren?',
+        'confirmTitle': '🔧 REPARACIÓN DE BASE DE DATOS',
+        'confirmBody': '{criticalIssues} entradas serán marcadas para re-traducción.\n¡No se perderán traducciones!\n\n• {unflaggedStale} obsoletas sin marcar\n• {lowScore} puntuación baja\n• {nativeStale} nativas obsoletas\n\n¿Continuar?',
         'busyLabel': '⏳ REPARIERE...',
-        'networkError': '❌ Reparatur fehlgeschlagen: Netzwerkfehler',
+        'networkError': '❌ Error de reparación: error de red',
         'btnLabel': '🔧 DB-REPARATUR',
-        'successTitle': '✅ Reparatur erfolgreich!',
+        'successTitle': '¡✅ Reparación exitosa!',
         'successBody': '{totalFixed} Einträge markiert:\n• {nativeStale} Native Stale\n• {unflaggedStale} Ungeflaggte Stale\n• {lowScore} Low-Score\n\nBeim nächsten Sync werden diese Einträge neu übersetzt.',
-        'errorTitle': '❌ Reparatur fehlgeschlagen: {error}',
-        'unknownError': 'Unbekannter Fehler'
+        'errorTitle': '❌ Error de reparación: {error}',
+        'unknownError': 'Error desconocido'
     },
     'sse': {
         'waitingForResponse': 'Warte auf Antwort...'
@@ -52,7 +52,7 @@
     'keys': {
         'noKeys': 'Keine Keys eingetragen.',
         'checking': 'Prüfe alle Keys...',
-        'result': 'Ergebnis: {passed}/{total} Keys gültig',
+        'result': 'Resultado: {passed}/{total} claves válidas',
         'testBtn': 'TEST',
         'testAllBtn': 'TEST ALL',
         'addKeyBtn': '+ Key',
@@ -62,7 +62,7 @@
     },
     'modelStatus': {
         'unavailable': 'Modell-Status nicht abrufbar.',
-        'errorPrefix': 'Fehler: '
+        'errorPrefix': 'Error: '
     },
     'providerStats': {
         'empty': 'Keine Provider-Daten'
@@ -231,7 +231,7 @@
     },
     'settings': {
       'loadingModels': 'Lade Modelle...',
-      'loadModelsError': 'Fehler beim Laden',
+      'loadModelsError': 'Error al cargar',
       'activeModel': 'Modelo Activo',
       'applyChanges': 'Aplicar Cambios',
       'autoRefresh': 'Actualización automática:',

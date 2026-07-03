@@ -36,15 +36,15 @@
       'networkError': 'Errore di rete durante la creazione del backup.'
     },
     'dbRepair': {
-        'confirmTitle': '🔧 DATENBANK-REPARATUR',
-        'confirmBody': '{criticalIssues} Einträge werden für Re-Translation markiert.\nKeine Übersetzungen gehen verloren!\n\n• {unflaggedStale} ungeflaggte Stale\n• {lowScore} Low-Score\n• {nativeStale} Native Stale\n\nFortfahren?',
+        'confirmTitle': '🔧 RIPARAZIONE DATABASE',
+        'confirmBody': '{criticalIssues} voci saranno contrassegnate per la ri-traduzione.\nNessuna traduzione andrà persa!\n\n• {unflaggedStale} obsolete non segnalate\n• {lowScore} punteggio basso\n• {nativeStale} native obsolete\n\nProcedere?',
         'busyLabel': '⏳ REPARIERE...',
-        'networkError': '❌ Reparatur fehlgeschlagen: Netzwerkfehler',
+        'networkError': '❌ Riparazione fallita: errore di rete',
         'btnLabel': '🔧 DB-REPARATUR',
-        'successTitle': '✅ Reparatur erfolgreich!',
+        'successTitle': '✅ Riparazione riuscita!',
         'successBody': '{totalFixed} Einträge markiert:\n• {nativeStale} Native Stale\n• {unflaggedStale} Ungeflaggte Stale\n• {lowScore} Low-Score\n\nBeim nächsten Sync werden diese Einträge neu übersetzt.',
-        'errorTitle': '❌ Reparatur fehlgeschlagen: {error}',
-        'unknownError': 'Unbekannter Fehler'
+        'errorTitle': '❌ Riparazione fallita: {error}',
+        'unknownError': 'Errore sconosciuto'
     },
     'sse': {
         'waitingForResponse': 'Warte auf Antwort...'
@@ -52,7 +52,7 @@
     'keys': {
         'noKeys': 'Keine Keys eingetragen.',
         'checking': 'Prüfe alle Keys...',
-        'result': 'Ergebnis: {passed}/{total} Keys gültig',
+        'result': 'Risultato: {passed}/{total} chiavi valide',
         'testBtn': 'TEST',
         'testAllBtn': 'TEST ALL',
         'addKeyBtn': '+ Key',
@@ -62,7 +62,7 @@
     },
     'modelStatus': {
         'unavailable': 'Modell-Status nicht abrufbar.',
-        'errorPrefix': 'Fehler: '
+        'errorPrefix': 'Errore: '
     },
     'providerStats': {
         'empty': 'Keine Provider-Daten'
@@ -231,7 +231,7 @@
     },
     'settings': {
       'loadingModels': 'Lade Modelle...',
-      'loadModelsError': 'Fehler beim Laden',
+      'loadModelsError': 'Errore di caricamento',
       'activeModel': 'Modello Attivo',
       'applyChanges': 'Applica Modifiche',
       'autoRefresh': 'Aggiornamento automatico:',

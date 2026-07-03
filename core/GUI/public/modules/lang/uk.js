@@ -36,15 +36,15 @@
       'networkError': 'Помилка мережі під час створення резервної копії.'
     },
     'dbRepair': {
-        'confirmTitle': '🔧 DATENBANK-REPARATUR',
-        'confirmBody': '{criticalIssues} Einträge werden für Re-Translation markiert.\nKeine Übersetzungen gehen verloren!\n\n• {unflaggedStale} ungeflaggte Stale\n• {lowScore} Low-Score\n• {nativeStale} Native Stale\n\nFortfahren?',
+        'confirmTitle': '🔧 РЕМОНТ БАЗИ ДАНИХ',
+        'confirmBody': '{criticalIssues} записів будуть позначені для повторного перекладу.\nПереклади не будуть втрачені!\n\n• {unflaggedStale} непозначених застарілих\n• {lowScore} низький бал\n• {nativeStale} нативних застарілих\n\nПродовжити?',
         'busyLabel': '⏳ REPARIERE...',
-        'networkError': '❌ Reparatur fehlgeschlagen: Netzwerkfehler',
+        'networkError': '❌ Ремонт невдалий: помилка мережі',
         'btnLabel': '🔧 DB-REPARATUR',
-        'successTitle': '✅ Reparatur erfolgreich!',
+        'successTitle': '✅ Ремонт успішний!',
         'successBody': '{totalFixed} Einträge markiert:\n• {nativeStale} Native Stale\n• {unflaggedStale} Ungeflaggte Stale\n• {lowScore} Low-Score\n\nBeim nächsten Sync werden diese Einträge neu übersetzt.',
-        'errorTitle': '❌ Reparatur fehlgeschlagen: {error}',
-        'unknownError': 'Unbekannter Fehler'
+        'errorTitle': '❌ Ремонт невдалий: {error}',
+        'unknownError': 'Невідома помилка'
     },
     'sse': {
         'waitingForResponse': 'Warte auf Antwort...'
@@ -52,7 +52,7 @@
     'keys': {
         'noKeys': 'Keine Keys eingetragen.',
         'checking': 'Prüfe alle Keys...',
-        'result': 'Ergebnis: {passed}/{total} Keys gültig',
+        'result': 'Результат: {passed}/{total} ключів дійсні',
         'testBtn': 'TEST',
         'testAllBtn': 'TEST ALL',
         'addKeyBtn': '+ Key',
@@ -62,7 +62,7 @@
     },
     'modelStatus': {
         'unavailable': 'Modell-Status nicht abrufbar.',
-        'errorPrefix': 'Fehler: '
+        'errorPrefix': 'Помилка: '
     },
     'providerStats': {
         'empty': 'Keine Provider-Daten'
@@ -231,7 +231,7 @@
     },
     'settings': {
       'loadingModels': 'Lade Modelle...',
-      'loadModelsError': 'Fehler beim Laden',
+      'loadModelsError': 'Помилка завантаження',
       'activeModel': 'Активна модель',
       'applyChanges': 'Застосувати зміни',
       'autoRefresh': 'Автооновлення:',

@@ -46,10 +46,6 @@
         'errorTitle': '❌ Reparatur fehlgeschlagen: {error}',
         'unknownError': 'Unbekannter Fehler'
     },
-    'settings': {
-        'loadingModels': 'Lade Modelle...',
-        'loadModelsError': 'Fehler beim Laden'
-    },
     'sse': {
         'waitingForResponse': 'Warte auf Antwort...'
     },
@@ -245,6 +241,8 @@
       'deactivatedStandard': '⛔ DEAKTIVIERT (Standard)',
       'liveConfig': 'Live Config',
       'loadError': 'Fehler beim Laden',
+      'loadingModels': 'Lade Modelle...',
+      'loadModelsError': 'Fehler beim Laden',
       'loadModels': 'Lade Modelle...',
       'localModelsHint': 'Ollama kann Hardware überlasten',
       'localModelsLocked': '⛔ Lokale LLMs gesperrt (Hardware-Schutz)',

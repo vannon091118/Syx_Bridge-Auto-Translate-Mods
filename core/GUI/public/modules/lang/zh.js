@@ -36,15 +36,15 @@
       'networkError': '创建备份时网络错误。'
     },
     'dbRepair': {
-        'confirmTitle': '🔧 DATENBANK-REPARATUR',
-        'confirmBody': '{criticalIssues} Einträge werden für Re-Translation markiert.\nKeine Übersetzungen gehen verloren!\n\n• {unflaggedStale} ungeflaggte Stale\n• {lowScore} Low-Score\n• {nativeStale} Native Stale\n\nFortfahren?',
+        'confirmTitle': '🔧 数据库修复',
+        'confirmBody': '{criticalIssues} 个条目将被标记为重新翻译。\n翻译不会丢失！\n\n• {unflaggedStale} 未标记的过期条目\n• {lowScore} 低分\n• {nativeStale} 原生过期条目\n\n继续？',
         'busyLabel': '⏳ REPARIERE...',
-        'networkError': '❌ Reparatur fehlgeschlagen: Netzwerkfehler',
+        'networkError': '❌ 修复失败: 网络错误',
         'btnLabel': '🔧 DB-REPARATUR',
-        'successTitle': '✅ Reparatur erfolgreich!',
+        'successTitle': '✅ 修复成功！',
         'successBody': '{totalFixed} Einträge markiert:\n• {nativeStale} Native Stale\n• {unflaggedStale} Ungeflaggte Stale\n• {lowScore} Low-Score\n\nBeim nächsten Sync werden diese Einträge neu übersetzt.',
-        'errorTitle': '❌ Reparatur fehlgeschlagen: {error}',
-        'unknownError': 'Unbekannter Fehler'
+        'errorTitle': '❌ 修复失败: {error}',
+        'unknownError': '未知错误'
     },
     'sse': {
         'waitingForResponse': 'Warte auf Antwort...'
@@ -52,7 +52,7 @@
     'keys': {
         'noKeys': 'Keine Keys eingetragen.',
         'checking': 'Prüfe alle Keys...',
-        'result': 'Ergebnis: {passed}/{total} Keys gültig',
+        'result': '结果: {passed}/{total} 个密钥有效',
         'testBtn': 'TEST',
         'testAllBtn': 'TEST ALL',
         'addKeyBtn': '+ Key',
@@ -62,7 +62,7 @@
     },
     'modelStatus': {
         'unavailable': 'Modell-Status nicht abrufbar.',
-        'errorPrefix': 'Fehler: '
+        'errorPrefix': '错误: '
     },
     'providerStats': {
         'empty': 'Keine Provider-Daten'
@@ -231,7 +231,7 @@
     },
     'settings': {
       'loadingModels': 'Lade Modelle...',
-      'loadModelsError': 'Fehler beim Laden',
+      'loadModelsError': '加载错误',
       'activeModel': '活跃模型',
       'applyChanges': '应用更改',
       'autoRefresh': '自动刷新：',

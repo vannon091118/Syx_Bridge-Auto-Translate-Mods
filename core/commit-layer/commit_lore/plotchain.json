@@ -31581,5 +31581,380 @@
       "13cb013: [Buffy] Cleanup: ui-pipeline.js archiviert",
       "09375a0: Echo erinnert: GUI i18n: Minigame Hardcoded-Strings uebersetzt"
     ]
+  },
+  {
+    "p_id": "p224",
+    "id": "plot-2026-07-03T23:57:43",
+    "timestamp": "2026-07-03 23:57:43",
+    "summary": "i18n Phase-3 German Leak bereinigt: 117 Ersetzungen, en.js/de.js Duplicate-Block-Fix, Phase 3 von 104 auf 0 Verletzungen",
+    "narrator": "Spark",
+    "model_id": "mimo-v2.5-pro",
+    "composite": "c219j78n9a2p7",
+    "ref_to": "plot-2026-07-03T23:44:18",
+    "prev_narrator": "Devin",
+    "data_changes": [
+      {
+        "file": "CHANGELOG.md",
+        "insertions": 4,
+        "deletions": 0
+      },
+      {
+        "file": "core/GUI/public/modules/lang/de.js",
+        "insertions": 2,
+        "deletions": 4
+      },
+      {
+        "file": "core/GUI/public/modules/lang/en.js",
+        "insertions": 2,
+        "deletions": 4
+      },
+      {
+        "file": "core/GUI/public/modules/lang/es.js",
+        "insertions": 9,
+        "deletions": 9
+      },
+      {
+        "file": "core/GUI/public/modules/lang/fr.js",
+        "insertions": 9,
+        "deletions": 9
+      },
+      {
+        "file": "core/GUI/public/modules/lang/it.js",
+        "insertions": 9,
+        "deletions": 9
+      },
+      {
+        "file": "core/GUI/public/modules/lang/ja.js",
+        "insertions": 9,
+        "deletions": 9
+      },
+      {
+        "file": "core/GUI/public/modules/lang/ko.js",
+        "insertions": 9,
+        "deletions": 9
+      },
+      {
+        "file": "core/GUI/public/modules/lang/nl.js",
+        "insertions": 9,
+        "deletions": 9
+      },
+      {
+        "file": "core/GUI/public/modules/lang/pl.js",
+        "insertions": 9,
+        "deletions": 9
+      },
+      {
+        "file": "core/GUI/public/modules/lang/pt.js",
+        "insertions": 9,
+        "deletions": 9
+      },
+      {
+        "file": "core/GUI/public/modules/lang/ru.js",
+        "insertions": 9,
+        "deletions": 9
+      },
+      {
+        "file": "core/GUI/public/modules/lang/sv.js",
+        "insertions": 9,
+        "deletions": 9
+      },
+      {
+        "file": "core/GUI/public/modules/lang/tr.js",
+        "insertions": 9,
+        "deletions": 9
+      },
+      {
+        "file": "core/GUI/public/modules/lang/uk.js",
+        "insertions": 9,
+        "deletions": 9
+      },
+      {
+        "file": "core/GUI/public/modules/lang/zh.js",
+        "insertions": 9,
+        "deletions": 9
+      },
+      {
+        "file": "core/scripts/fix_i18n_german_leak.js",
+        "insertions": 203,
+        "deletions": 0
+      }
+    ],
+    "recent_commits": [
+      {
+        "hash": "25cdb23",
+        "subject": "Devin sagt: Audio Inventory Drift bereinigt: INDEX.md…",
+        "date": "2026-07-04 01:44:22 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/Audio/INDEX.md",
+          "core/Audio/LISTENING_WORKSHEET.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/tests/inventory-audio.js"
+        ]
+      },
+      {
+        "hash": "4e16063",
+        "subject": "Echo erinnert: i18n Smoke Test Phase 4: Untranslated Duplicate…",
+        "date": "2026-07-04 01:37:07 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/arcs/a5/frozen_plotchain.json",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/tests/i18n-unified-smoke.js"
+        ]
+      },
+      {
+        "hash": "7f77acd",
+        "subject": "[Buffy] Audio: Boot-Musik verkabelt + unused MP3s aus…",
+        "date": "2026-07-04 01:28:51 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/Audio/Beneath_the_Iron_Crown.mp3",
+          "core/Audio/Speck_in_der_Hosn.mp3",
+          "core/GUI/public/modules/audio-engine.js",
+          "core/GUI/public/modules/bootscreen.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "0d3f9eb",
+        "subject": "Echo erinnert: Cleanup: Temporaere Dateien entfernt",
+        "date": "2026-07-04 01:20:52 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "13cb013",
+        "subject": "[Buffy] Cleanup: ui-pipeline.js archiviert",
+        "date": "2026-07-04 01:13:20 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/GUI/public/modules/pipeline.js",
+          "core/GUI/public/modules/ui-pipeline.js",
+          "core/archive/ui-pipeline.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      }
+    ],
+    "causal_chain_summary": [
+      "25cdb23: Devin sagt: Audio Inventory Drift bereinigt: INDEX.md…",
+      "4e16063: Echo erinnert: i18n Smoke Test Phase 4: Untranslated Duplicate…",
+      "7f77acd: [Buffy] Audio: Boot-Musik verkabelt + unused MP3s aus…",
+      "0d3f9eb: Echo erinnert: Cleanup: Temporaere Dateien entfernt",
+      "13cb013: [Buffy] Cleanup: ui-pipeline.js archiviert"
+    ]
+  },
+  {
+    "p_id": "p225",
+    "id": "plot-2026-07-03T23:58:59",
+    "timestamp": "2026-07-03 23:58:59",
+    "summary": "i18n Phase-3 German Leak bereinigt: 117 Ersetzungen, en.js/de.js Duplicate-Block-Fix, Phase 3 von 104 auf 0 Verletzungen",
+    "narrator": "Glitch",
+    "model_id": "mimo-v2.5-pro",
+    "composite": "c220j98n10a4p4",
+    "ref_to": "plot-2026-07-03T23:57:43",
+    "prev_narrator": "Spark",
+    "data_changes": [
+      {
+        "file": "CHANGELOG.md",
+        "insertions": 8,
+        "deletions": 0
+      },
+      {
+        "file": "core/GUI/public/modules/lang/de.js",
+        "insertions": 2,
+        "deletions": 4
+      },
+      {
+        "file": "core/GUI/public/modules/lang/en.js",
+        "insertions": 2,
+        "deletions": 4
+      },
+      {
+        "file": "core/GUI/public/modules/lang/es.js",
+        "insertions": 9,
+        "deletions": 9
+      },
+      {
+        "file": "core/GUI/public/modules/lang/fr.js",
+        "insertions": 9,
+        "deletions": 9
+      },
+      {
+        "file": "core/GUI/public/modules/lang/it.js",
+        "insertions": 9,
+        "deletions": 9
+      },
+      {
+        "file": "core/GUI/public/modules/lang/ja.js",
+        "insertions": 9,
+        "deletions": 9
+      },
+      {
+        "file": "core/GUI/public/modules/lang/ko.js",
+        "insertions": 9,
+        "deletions": 9
+      },
+      {
+        "file": "core/GUI/public/modules/lang/nl.js",
+        "insertions": 9,
+        "deletions": 9
+      },
+      {
+        "file": "core/GUI/public/modules/lang/pl.js",
+        "insertions": 9,
+        "deletions": 9
+      },
+      {
+        "file": "core/GUI/public/modules/lang/pt.js",
+        "insertions": 9,
+        "deletions": 9
+      },
+      {
+        "file": "core/GUI/public/modules/lang/ru.js",
+        "insertions": 9,
+        "deletions": 9
+      },
+      {
+        "file": "core/GUI/public/modules/lang/sv.js",
+        "insertions": 9,
+        "deletions": 9
+      },
+      {
+        "file": "core/GUI/public/modules/lang/tr.js",
+        "insertions": 9,
+        "deletions": 9
+      },
+      {
+        "file": "core/GUI/public/modules/lang/uk.js",
+        "insertions": 9,
+        "deletions": 9
+      },
+      {
+        "file": "core/GUI/public/modules/lang/zh.js",
+        "insertions": 9,
+        "deletions": 9
+      },
+      {
+        "file": "core/commit-layer/PLOT_LORE.md",
+        "insertions": 5,
+        "deletions": 0
+      },
+      {
+        "file": "core/commit-layer/commit_lore/composite_chain.json",
+        "insertions": 9,
+        "deletions": 0
+      },
+      {
+        "file": "core/commit-layer/commit_lore/plotchain.json",
+        "insertions": 180,
+        "deletions": 0
+      },
+      {
+        "file": "core/scripts/fix_i18n_german_leak.js",
+        "insertions": 203,
+        "deletions": 0
+      }
+    ],
+    "recent_commits": [
+      {
+        "hash": "25cdb23",
+        "subject": "Devin sagt: Audio Inventory Drift bereinigt: INDEX.md…",
+        "date": "2026-07-04 01:44:22 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/Audio/INDEX.md",
+          "core/Audio/LISTENING_WORKSHEET.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/tests/inventory-audio.js"
+        ]
+      },
+      {
+        "hash": "4e16063",
+        "subject": "Echo erinnert: i18n Smoke Test Phase 4: Untranslated Duplicate…",
+        "date": "2026-07-04 01:37:07 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/arcs/a5/frozen_plotchain.json",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/tests/i18n-unified-smoke.js"
+        ]
+      },
+      {
+        "hash": "7f77acd",
+        "subject": "[Buffy] Audio: Boot-Musik verkabelt + unused MP3s aus…",
+        "date": "2026-07-04 01:28:51 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/Audio/Beneath_the_Iron_Crown.mp3",
+          "core/Audio/Speck_in_der_Hosn.mp3",
+          "core/GUI/public/modules/audio-engine.js",
+          "core/GUI/public/modules/bootscreen.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "0d3f9eb",
+        "subject": "Echo erinnert: Cleanup: Temporaere Dateien entfernt",
+        "date": "2026-07-04 01:20:52 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "13cb013",
+        "subject": "[Buffy] Cleanup: ui-pipeline.js archiviert",
+        "date": "2026-07-04 01:13:20 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/GUI/public/modules/pipeline.js",
+          "core/GUI/public/modules/ui-pipeline.js",
+          "core/archive/ui-pipeline.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      }
+    ],
+    "causal_chain_summary": [
+      "25cdb23: Devin sagt: Audio Inventory Drift bereinigt: INDEX.md…",
+      "4e16063: Echo erinnert: i18n Smoke Test Phase 4: Untranslated Duplicate…",
+      "7f77acd: [Buffy] Audio: Boot-Musik verkabelt + unused MP3s aus…",
+      "0d3f9eb: Echo erinnert: Cleanup: Temporaere Dateien entfernt",
+      "13cb013: [Buffy] Cleanup: ui-pipeline.js archiviert"
+    ]
   }
 ]
