@@ -4266,5 +4266,149 @@
       "9b6d940: fix: Global path consistency audit — 3 issues fixed",
       "58a7f41: Spark entdeckt: GUI ist halbfertig, sieht nach Template aus —…"
     ]
+  },
+  {
+    "p_id": "p178",
+    "id": "plot-2026-07-03T05:47:06",
+    "timestamp": "2026-07-03 05:47:06",
+    "summary": "i18n CI integration and ESLint fixes for unified smoke test",
+    "narrator": "Glitch",
+    "model_id": "mimo-v2.5-pro",
+    "composite": "c173j79n10a3p14",
+    "ref_to": "plot-2026-07-03T05:40:42",
+    "prev_narrator": "Buffy",
+    "data_changes": [
+      {
+        "file": ".github/workflows/ci.yml",
+        "insertions": 5,
+        "deletions": 0
+      },
+      {
+        "file": "CHANGELOG.md",
+        "insertions": 4,
+        "deletions": 0
+      },
+      {
+        "file": "core/tests/i18n-unified-smoke.js",
+        "insertions": 2,
+        "deletions": 6
+      }
+    ],
+    "recent_commits": [
+      {
+        "hash": "f62d85e",
+        "subject": "Glitch ermittelt: i18n cross-language contamination repair and…",
+        "date": "2026-07-03 07:40:43 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/GUI/public/modules/lang/de.js",
+          "core/GUI/public/modules/lang/en.js",
+          "core/GUI/public/modules/lang/es.js",
+          "core/GUI/public/modules/lang/fr.js",
+          "core/GUI/public/modules/lang/ko.js",
+          "core/GUI/public/modules/lang/nl.js",
+          "core/GUI/public/modules/lang/pl.js",
+          "core/GUI/public/modules/lang/zh.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/package.json",
+          "core/tests/i18n-completeness-smoke.js",
+          "core/tests/i18n-unified-smoke.js"
+        ]
+      },
+      {
+        "hash": "4627772",
+        "subject": "Basher (13 files): CI-2 Jest-Migration, CI-6 SECURITY+API-Doku, CI-7 Cross-Platform-CI, RW-14..16 RimWorld Phase 2, Circ",
+        "date": "2026-07-03 05:26:12 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "PLAN.md",
+          "core/.body_text.txt",
+          "core/Translation/parser.js",
+          "core/Translation/plugins/INDEX.md",
+          "core/Translation/plugins/RimWorldPlugin.js",
+          "core/archive/docs/PREFLIGHT_LATEST.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/arcs/a1/frozen_plotchain.json",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/freeze_plotchain.js",
+          "core/commit-layer/commit_lore/lore_arcs.json",
+          "core/commit-layer/commit_lore/migrate_to_arcs.js",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/commit-layer/commit_lore/utils.js"
+        ]
+      },
+      {
+        "hash": "f6375d0",
+        "subject": "Ghost verzeichnet: Phase 2.5: GUI Polish, Mod Loader Lite, Custom…",
+        "date": "2026-07-03 04:46:45 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          ".github/workflows/ci.yml",
+          "CHANGELOG.md",
+          "GUI_ENTERPRISE_CHECKLIST.md",
+          "HANDSHAKE.md",
+          "PLAN.md",
+          "SECURITY.md",
+          "core/DB/db.js",
+          "core/DB/mod-tracker-db.js",
+          "core/GUI/gui-handlers.js",
+          "core/GUI/public/app.js",
+          "core/GUI/public/index.html",
+          "core/GUI/public/modules/state.js",
+          "core/GUI/public/modules/ui-data.js",
+          "core/GUI/public/modules/ui-settings.js",
+          "core/Translation/gate-counter.js"
+        ]
+      },
+      {
+        "hash": "e4ed1e1",
+        "subject": "Null: GUI entrümpelt — Minigame nur im Game-Ta…",
+        "date": "2026-07-03 03:25:30 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/GUI/GAME/minigame.js",
+          "core/GUI/gui-handlers.js",
+          "core/GUI/public/app.js",
+          "core/GUI/public/index.html",
+          "core/GUI/public/modules/audio-engine.js",
+          "core/GUI/public/modules/ui-core.js",
+          "core/GUI/public/modules/ui-pipeline.js",
+          "core/GUI/public/modules/ui-sse.js",
+          "core/archive/docs/PREFLIGHT_LATEST.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "9b6d940",
+        "subject": "fix: Global path consistency audit — 3 issues fixed",
+        "date": "2026-07-03 01:22:36 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "core/DB/db_snapshot.js",
+          "core/GUI/server-routes.js",
+          "core/Translation/calibrate_runtime.js",
+          "core/Translation/runtime_score.js",
+          "core/Translation/test_providers.js",
+          "core/scripts/check_syntax.js",
+          "core/scripts/quality_benchmark.js",
+          "core/tests/e2e_p5_sprachauswahl.js"
+        ]
+      }
+    ],
+    "causal_chain_summary": [
+      "f62d85e: Glitch ermittelt: i18n cross-language contamination repair and…",
+      "4627772: Basher (13 files): CI-2 Jest-Migration, CI-6 SECURITY+API-Doku, CI-7 Cross-Platform-CI, RW-14..16 RimWorld Phase 2, Circ",
+      "f6375d0: Ghost verzeichnet: Phase 2.5: GUI Polish, Mod Loader Lite, Custom…",
+      "e4ed1e1: Null: GUI entrümpelt — Minigame nur im Game-Ta…",
+      "9b6d940: fix: Global path consistency audit — 3 issues fixed"
+    ]
   }
 ]

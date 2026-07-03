@@ -1,5 +1,9 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-03 05:47:06] i18n CI integration and ESLint fixes for unified smoke test
+**Narrator:** Glitch | **Model:** mimo-v2.5-pro | **Composite:** `c173j79n10a3p14`
+- 2 Datei(en) geändert.
+
 ### [2026-07-03 05:40:42] i18n cross-language contamination repair and unified smoke test
 **Narrator:** Glitch | **Model:** mimo-v2.5-pro | **Composite:** `c172j76n10a1p8`
 - 15 Datei(en) geändert.

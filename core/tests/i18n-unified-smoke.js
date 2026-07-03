@@ -395,7 +395,7 @@ function findForeignMarkers(text, foreignLangName, ownLangName) {
   for (var i = 0; i < markers.length; i++) {
     var marker = markers[i];
     if (isSharedWord(marker.word, foreignLangName, ownLangName)) continue;
-    var found = false;
+    var found;
     if (isCJK) {
       found = text.includes(marker.word);
     } else {
@@ -421,7 +421,6 @@ function main() {
   console.log('');
 
   var syntaxErrors = 0;
-  var completenessErrors = 0;
   var tokenViolations = 0;
   var langData = {};
 
@@ -444,7 +443,7 @@ function main() {
     }
 
     // 1b. File loads without syntax errors?
-    var dict = null;
+    var dict;
     try {
       delete require.cache[require.resolve(filePath)];
       dict = require(filePath);
@@ -513,11 +512,8 @@ function main() {
 
     var keyCountOk = langKeys.length === enKeys.length;
     check(lbl + ' — key count matches English (' + enKeys.length + ')', keyCountOk);
-    if (!keyCountOk) completenessErrors++;
-
     if (missing.length > 0) {
       check(lbl + ' — no missing keys (' + missing.length + ' missing)', false);
-      completenessErrors++;
       for (var m = 0; m < missing.length; m++) {
         console.log('    Missing: ' + missing[m]);
       }

@@ -38,6 +38,11 @@ jobs:
         working-directory: core
         run: npm run test:unit
 
+      # i18n validation is pure file-based — runs on all platforms
+      - name: i18n Language File Validation
+        working-directory: core
+        run: node tests/i18n-unified-smoke.js
+
       # Smoke + E2E tests need argos/Python/providers — only run on Ubuntu
       - name: Smoke Tests
         if: matrix.os == 'ubuntu-latest'
