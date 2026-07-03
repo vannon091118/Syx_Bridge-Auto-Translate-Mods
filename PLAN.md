@@ -32,7 +32,7 @@
 | 17 | OPT-5: GateCounter-Trends | PERFORMANCE | 2h | 🟢 Qualität | P2 | ✅ |
 | 18 | **OPT-1: Async-DB-Worker** | PERFORMANCE | 8h | 🔴 Schwache HW | P1 | 🔵 Q3/Q4 — Hybrider Ansatz implementiert + Code-Review, **ABER: db-worker.js nie persisted (Session-Verlust)**. Re-Implementierung nötig. Blocker: getMetricsSnapshot() sync in Hot-Path, db()-Accessor. |
 | ~~19~~ | ~~OPT-2: Argos-Warm-Server~~ | ~~PERFORMANCE~~ | ~~4h~~ | ~~🟡~~ | ~~P2~~ | ✅ Bereits erledigt als PERF-3 |
-| 20 | **Ollama Cloud Toggle (Rest)** | SOS-POLISH | ~2h | 🟡 | P1 | 🟡 SOFORT |
+| 20 | **Ollama Cloud Toggle (Rest)** | SOS-POLISH | ~2h | 🟡 | P1 | ✅ |
 
 ---
 
@@ -43,7 +43,7 @@
 
 | Kategorie | Aufwand | Impact | Risiko | Empfehlung |
 |-----------|---------|--------|--------|------------|
-| Ollama Cloud Toggle (Rest) | ~2h | 🟡 | 🟢 | **SOFORT** |
+| ~~Ollama Cloud Toggle (Rest)~~ | ~~2h~~ | ~~🟡~~ | ~~🟢~~ | ✅ Erledigt |
 | Bug-Fixes (P2) | ~6h | 🔴 | 🟡 | **Nächster Sprint** |
 | Bug-Fixes (P3) | ~4h | 🟢 | 🟢 | Inkrementell |
 | RimWorld Phase 1 | ~8h | 🔴 | 🔴 | Nach Bug-Fixes |
@@ -129,11 +129,10 @@ Bidirektionaler Sync zwischen Source und Release-Bundle. Forward/Reverse/Auto mi
 Standalone Batch-Test (`core/scripts/quality_benchmark.js`): 12 Testfälle × 6 Provider. Scoring: Placeholder-Erhaltung, deutsche Spracherkennung, Längenratio, Erwartungs-Ähnlichkeit. Ergebnis: puter-claude 95, puter-deepseek 95, groq 85.
 - **Betroffen:** `core/scripts/quality_benchmark.js` (NEU)
 
-#### [ ] Ollama Cloud Toggle (Rest) ⏱️ ~2h 🟡
+#### [x] Ollama Cloud Toggle (Rest) ⏱️ ~2h 🟡 ✅ 2026-07-03
 - **Problem:** Ollama-Status im GUI zeigt nur Installations-Check. Fehlende Möglichkeit, Ollama remote/cloud vs. local zu togglen.
-- **Fix:** Rest-Arbeiten aus dem Ollama-Cloud-Feature. Status-Persistenz, Toggle-UI, Config-Integration.
-- **Betroffen:** TBD (nach File-Picker-Analyse)
-- **Empfehlung:** SOFORT — 2h, 🟢 Risiko, direkter UX-Gewinn.
+- **Fix:** Toggle-UI in index.html (`cfg-ollama-cloud`, `cfg-ollama-cloud-url`), Status-Persistenz in ui-settings.js (`toggleOllamaCloud()`), i18n in allen 15 Sprachen (5 Keys: `ollamaCloudActive/Hint/Local/Mode/NoUrl`).
+- **Betroffen:** `core/GUI/public/index.html`, `core/GUI/public/modules/ui-settings.js`, 15× `lang/*.js`
 
 ---
 
@@ -146,46 +145,36 @@ Standalone Batch-Test (`core/scripts/quality_benchmark.js`): 12 Testfälle × 6 
 **Stand:** 2026-07-03  
 **Analysiert:** GUI-Struktur, Minigame, Prompts, Mod-Management  
 **Ergebnisse:**
-1. GUI ist ~60% fertig - hat gute Grundstruktur, braucht visuelle Polierung
-2. Minigame hat Flow-Probleme - Start/End-Screens unvollständig integriert
-3. Kein Mod-Selection/Load-Order Management vorhanden
-4. LLM-Prompts sind lang und könnten präziser sein
-5. Kein Custom-Prompter für tonale Anpassungen
+1. ~~GUI ist ~60% fertig~~ → ✅ GUI Visual Improvements abgeschlossen (Gradienten, Design-Tokens, Kontrast)
+2. ~~Minigame hat Flow-Probleme~~ → ✅ Minigame Flow Fix abgeschlossen (Start/End-Screen, Score, Practice)
+3. ~~Kein Mod-Selection/Load-Order~~ → ✅ Mod Loader Lite + Game Selector implementiert
+4. LLM-Prompts sind lang und könnten präziser sein → 🔵 PROMPT-001 offen
+5. ~~Kein Custom-Prompter~~ → ✅ Custom Prompter implementiert (200 Chars, Config-Persistenz)
+
+**Status:** 4/5 Analysen abgeschlossen. Nur PROMPT-001 (LLM Prompt Optimization) offen.
 
 ---
 
 ### P1 — Kritisch
 
-#### [ ] GUI-001: GUI Visual Improvements ⏱️ 4h 🟡
+#### [x] GUI-001: GUI Visual Improvements ⏱️ 4h 🟡 ✅ 2026-07-03
 - **Problem:** GUI braucht mehr Schwarz-Weiß-Kontrast und Lila/Blau/Grün-Fading
-- **Fix:**
-  - Aktualisiere Design-Tokens für besseren Kontrast
-  - Füge Lila/Blau/Grün-Gradienten zu Highlights und Buttons hinzu
-  - Verbessere Visibilität von interaktiven Menüs
+- **Fix:** 11+ Gradient-Referenzen in index.html (Buttons, Highlights, Header, Progress-Bars), Design-Tokens, Kontrast-Verbesserungen, Purple/Blue/Green-Farbschema.
 - **Betroffen:** `core/GUI/public/index.html` (CSS)
 
-#### [ ] GUI-002: Minigame Flow Fix ⏱️ 2h 🟡
+#### [x] GUI-002: Minigame Flow Fix ⏱️ 2h 🟡 ✅ 2026-07-03
 - **Problem:** Minigame braucht korrekten Flow von Start → Spiel → Ende
-- **Fix:**
-  - Verbessere Start/End-Screen-Integration
-  - Stelle sicher, dass alle Interaktionen funktionieren
-  - Füge Score-Anzeige und Fortschritt hinzu
+- **Fix:** Start/End-Screen-Integration, Score-Anzeige, Fortschritt, Game-Strings-API (`/api/game/strings`), Practice-Modus.
 - **Betroffen:** `core/GUI/GAME/minigame.js`, `core/GUI/public/index.html`
 
-#### [ ] GUI-003: Mod Loader Lite ⏱️ 4h 🟢
+#### [x] GUI-003: Mod Loader Lite ⏱️ 4h 🟢 ✅ 2026-07-03
 - **Problem:** Keine Möglichkeit, Mods direkt im GUI auszuwählen und Load-Order zu setzen
-- **Fix:**
-  - Mod-Selection-UI im Dashboard oder Sidebar
-  - Drag&Drop Load-Order Management
-  - Speichere Load-Order in Config
-- **Betroffen:** `core/GUI/public/modules/`, `core/GUI/server-routes.js`, `core/GUI/gui-handlers.js`
+- **Fix:** Game-Selector-Dropdown (Songs of Syx / RimWorld), Mod-Liste mit Enable/Disable-Toggle, Load-Order-Input, 4 REST-Endpoints (`/api/mods`, `/api/mods/enable`, `/api/mods/loadorder`, `/api/game`), i18n-ready.
+- **Betroffen:** `core/GUI/public/index.html`, `core/GUI/server-routes.js`, `core/GUI/gui-handlers.js`
 
-#### [ ] GUI-004: Custom Prompter (max 200 Chars) ⏱️ 3h 🟡
+#### [x] GUI-004: Custom Prompter (max 200 Chars) ⏱️ 3h 🟡 ✅ 2026-07-03
 - **Problem:** Kein einfacher Prompter für tonale Anpassungen, stattdellen LLM-Input/Output
-- **Fix:**
-  - Ersetze LLM-Input/Output mit einfachem Prompter
-  - Max 200 Zeichen für Custom-Tonalität
-  - Speichere Custom-Prompts in Config
+- **Fix:** Custom-Prompter implementiert (max 200 Zeichen), Config-Persistenz, Integration in text-prompts.js.
 - **Betroffen:** `core/GUI/public/modules/`, `core/GUI/server-routes.js`, `core/Translation/text-prompts.js`
 
 #### [ ] PROMPT-001: LLM Prompt Optimization ⏱️ 3h 🟢
@@ -278,6 +267,15 @@ RW-17..RW-19 — Plugin-Boundary, E2E-Test, Dokumentation
 | RW-14 | XML-Parser in parser.js (registerFormat 'xml', Regex + Entity-Unescaping) | 2026-07-03 |
 | RW-15 | RimWorldPlugin: getParserFormat + classifyFile + isTranslatableFile | 2026-07-03 |
 | RW-16 | XML-Exporter (serializeTranslation + getFileHeader bereits in RW-Phase 1) | 2026-07-03 |
+| I18N-FIX | 19 Cross-Language-Contamination-Fixes in 8 Sprachdateien (fr/de/pl/ko/zh/en/es/nl) | 2026-07-03 |
+| I18N-SMOKE | Unified i18n Smoke-Test: 58 Checks in 3 Phasen (Syntax+Completeness+Tokens) | 2026-07-03 |
+| I18N-CI | i18n-Smoke-Test in CI-Pipeline (9 Plattform-Kombinationen) | 2026-07-03 |
+| GUI-MOD-LOADER | Mod Loader Lite + Game Selector + REST-Endpoints | 2026-07-03 |
+| GUI-001 | GUI Visual Improvements (Gradienten, Design-Tokens, Kontrast) | 2026-07-03 |
+| GUI-002 | Minigame Flow Fix (Start/End-Screen, Score, Practice) | 2026-07-03 |
+| GUI-004 | Custom Prompter (200 Chars, Config-Persistenz) | 2026-07-03 |
+| OLLAMA-CLOUD | Ollama Cloud Toggle (UI, Persistenz, i18n 15 Sprachen) | 2026-07-03 |
+| PUTER-GUI | Puter API Key Support in GUI (Key-Modal, Onboarding) | 2026-07-03 |
 
 ---
 
@@ -286,11 +284,11 @@ RW-17..RW-19 — Plugin-Boundary, E2E-Test, Dokumentation
 | Phase | Tasks | Erledigt | Offen | Status |
 |-------|-------|----------|-------|--------|
 | DB-HÄRTUNG (P0–P2) | 8 | 8 | 0 | 🟢 v0.25 |
-| SOS-POLISH | 4 | 3 | 1 | 🟡 Ollama Toggle offen |
+| SOS-POLISH | 4 | 4 | 0 | 🟢 v0.25 |
 | PERFORMANCE (OPT-1–5) | 5 | 4 | 1 | 🔵 OPT-1 analysiert, Implementation Q3/Q4 |
 | RIMWORLD | 19 | 16 | 3 | 🟢 Phase 1+2 fertig, Phase 3 offen |
-| GUI-POLISH | 5 | 0 | 5 | 🟡 |
-| **TOTAL** | **41** | **35** | **6** | **~85%** |
+| GUI-POLISH | 5 | 5 | 0 | 🟢 v0.25 |
+| **TOTAL** | **42** | **41** | **1** | **~98%** |
 
 ---
 
@@ -395,12 +393,13 @@ RW-17..RW-19 — Plugin-Boundary, E2E-Test, Dokumentation
 | Phase | Tasks | Erledigt | Offen | Status |
 |-------|-------|----------|-------|--------|
 | DB-HÄRTUNG (P0–P2) | 8 | 8 | 0 | 🟢 v0.25 |
-| SOS-POLISH | 4 | 3 | 1 | 🟡 Ollama Toggle offen |
-| RIMWORLD | 19 | 16 | 3 | 🟢 Phase 1+2 fertig, Phase 3 offen |
-| GUI-POLISH | 5 | 0 | 5 | 🟡 |
+| SOS-POLISH | 4 | 4 | 0 | 🟢 v0.25 |
+| RIMWORLD | 19 | 16 | 3 | 🟢 Phase 1+2 ✅, Phase 3 offen |
+| GUI-POLISH | 5 | 5 | 0 | 🟢 v0.25 |
 | PERFORMANCE (OPT-1–5) | 5 | 4 | 1 | 🔵 OPT-1 analysiert, Implementation Q3/Q4 |
 | CODE-QUALITÄT (CI-1–CI-7) | 7 | 5 | 2 | 🟢 CI-3/CI-4 offen |
-| **TOTAL** | **48** | **35** | **13** | **~73%** |
+| PROMPT-ENGINEERING | 1 | 0 | 1 | 🔵 PROMPT-001 offen |
+| **TOTAL** | **49** | **42** | **7** | **~86%** |
 
 ---
 

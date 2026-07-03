@@ -111,7 +111,7 @@ timeline
 
 > \* FCM in v0.24 entfernt, Player2 in v0.25 entfernt. 11→10→9 Provider.
 >
-> **Version-Hinweis:** Release-Tag bleibt `v0.25.0-alpha`. Kein Bump auf v0.26 — DB-Härtung, Vendor-Sync und GUI-Arbeit gehören zum v0.25-Scope.
+> **Version-Hinweis:** Release-Tag bleibt `v0.25.0-alpha`. Kein Bump auf v0.26 — DB-Härtung, Vendor-Sync, GUI-Arbeit und i18n gehören zum v0.25-Scope.
 
 ---
 
@@ -130,6 +130,15 @@ timeline
 | P8-8 | `processed_files` Cascade-Trigger (Schema v10) | `db.js` |
 | START | `start.js` Cross-Platform-Launcher | `start.js`, `start.bat` |
 | DISP | Dispatch-Routing Score + Uptime-Tracking | `router.js`, `dispatcher.js`, `ui-core.js` |
+| I18N-FIX | 19 Cross-Language-Contamination-Fixes in 8 Sprachdateien | `lang/*.js` (8 Dateien) |
+| I18N-SMOKE | Unified i18n Smoke-Test (58 Checks: Syntax+Completeness+Tokens) | `tests/i18n-unified-smoke.js` |
+| I18N-CI | i18n-Smoke in CI-Pipeline (9 Plattform-Kombinationen) | `.github/workflows/ci.yml` |
+| MOD-LOADER | Mod Loader Lite + Game Selector + 4 REST-Endpoints | `index.html`, `server-routes.js`, `gui-handlers.js` |
+| GUI-001 | GUI Visual Improvements (Gradienten, Design-Tokens) | `index.html` |
+| GUI-002 | Minigame Flow Fix (Start/End-Screen, Score) | `minigame.js`, `index.html` |
+| GUI-004 | Custom Prompter (200 Chars, Config-Persistenz) | `text-prompts.js`, `server-routes.js` |
+| OLLAMA-CLOUD | Ollama Cloud Toggle (UI, Persistenz, i18n) | `ui-settings.js`, `index.html`, 15× `lang/*.js` |
+| PUTER-GUI | Puter API Key Support im GUI | `ui-data.js`, `ui-settings.js` |
 
 **npm:** `vendor:check` · `vendor:sync` · `vendor:sync:dry`
 

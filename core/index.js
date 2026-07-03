@@ -5,6 +5,15 @@ const axios = require('axios');
 const prompts = require('prompts');
 require('dotenv').config({ path: path.join(__dirname, '.env'), quiet: true });
 
+// ── config-builder: CONFIG construction + env helpers (extracted CI-3) ───
+const {
+  LANG_CODES, BATCH_SIZE, MAX_PARALLEL_FILES,
+  envFirst, buildConfig,
+  applyEnvToConfig: _applyEnvToConfig,
+  getGrammarContext: _getGrammarContext,
+  getGeminiModelName, extractErrorMessage,
+} = require('./Translation/config-builder');
+
 const Router = require('./Translation/router');
 const Planner = require('./Translation/planner');
 const exporter = require('./Translation/exporter');
@@ -73,118 +82,20 @@ const { runStartupWizard } = require('./Translation/startup-wizard');
 const { createFileOps } = require('./Translation/file-ops');
 const { createResetOps } = require('./Translation/reset-ops');
 
-// Constants & Defaults
-const DEFAULT_BATCH_SIZE = 24;
-const BATCH_SIZE = Math.max(1, Number(process.env.BATCH_SIZE || DEFAULT_BATCH_SIZE));
-const MAX_PARALLEL_FILES = Number(process.env.MAX_PARALLEL_FILES || 8);
-const LANG_CODES = { 
-  German: 'de', French: 'fr', Spanish: 'es', Polish: 'pl', Russian: 'ru', 
-  Italian: 'it', Portuguese: 'pt', Chinese: 'zh-CN', Japanese: 'ja', Korean: 'ko',
-  Ukrainian: 'uk', Turkish: 'tr', Dutch: 'nl', Swedish: 'sv'
-};
-
 // Global State
 let isAborting = false;
-// BU-020: AbortController for cancelling in-flight HTTP requests on SIGINT.
-// Each axios call in client-factory.js receives this signal. When the user
-// presses Ctrl+C, abortController.abort() cancels ALL pending API calls
-// immediately, saving API quota that would otherwise be wasted on timeouts.
 let abortController = new AbortController();
 let hasConfirmedNative = false;
 let runtimeOps;
 let translationRuntime;
-// BU-002: Single game-authority — the plugin IS the adapter. runtime-ops.js,
-// planner.js, and parser.js consume this through the GameAdapter interface,
-// while buildBatchPrompt / serializer hooks use it through the GamePlugin.
 let activePlugin = createPlugin(envFirst('GAME') || DEFAULT_GAME);
 let gameAdapter = activePlugin;
-// Wire plugin into buildBatchPrompt for game-specific LLM prompts
 buildBatchPrompt._plugin = activePlugin;
-// R-VAL: Wire plugin into validateFileSyntax for format-specific file validation
 validateFileSyntax._plugin = activePlugin;
-// R-SHIELD: Wire plugin into shieldPlaceholders for format-specific placeholder regex
 shieldPlaceholders._plugin = activePlugin;
 
-function envFirst(...names) {
-  for (const name of names) {
-    const value = process.env[name];
-    if (value !== undefined && value !== null && value !== '') return value;
-  }
-  return '';
-}
-
-
-// Game-specific default: delegated to plugin.getDefaultModRoot()
-// (no hardcoded game paths in engine code — P3 Modularisierung)
-const DEFAULT_GAME_MOD_ROOT = activePlugin.getDefaultModRoot();
-
-// Configuration
-let CONFIG = {
-  GAME: envFirst('GAME') || DEFAULT_GAME,    MOD_ROOT: envFirst('MOD_PATH', 'MOD_ROOT') || activePlugin.getWorkshopContentPath(),  // Steam Workshop AppID — platform constant, not game-specific
-  GAME_MOD_ROOT: envFirst('OUTPUT_PATH', 'GAME_MOD_ROOT') || DEFAULT_GAME_MOD_ROOT,
-  PATCH_ROOT: path.join(__dirname, 'patches'),
-  BACKUP_ROOT: path.join(__dirname, 'backups'),
-  TARGET_LANG: process.env.TARGET_LANG || 'German',
-  NATIVE_MODE: parseEnvFlag(process.env.NATIVE_MODE, true),
-  GRAMMAR_CHECK: process.env.GRAMMAR_CHECK !== 'false', // BUG-004: Default true — ensures Polish/Audit runs for all entries
-  PATCH_MODE_ENABLED: parseEnvFlag(process.env.PATCH_MODE_ENABLED, false), // P1-1: Patch Mode ist User-Opt-Out — default false weil SoS OVERRIDE-basiertes Mod-Loading verwendet (keine .patch-Dateien). Native Mode ist architektonisch korrekt.
-  GRAMMAR_PROMPT_FILE: 'grammar_context.txt',
-  LOCAL_MODELS_ENABLED: parseEnvFlag(process.env.LOCAL_MODELS_ENABLED, false),
-  // NMT_LOCAL_ENABLED removed (BU-040): was VERWAIST — no provider client, router entry,
-  // or dispatcher path existed. warm-model.js retained as Roadmap v0.23.
-  PRIMARY_PROVIDER: envFirst('PRIMARY_PROVIDER') || 'openrouter',
-  PRIMARY_MODEL: envFirst('PRIMARY_MODEL') || 'auto',
-  POLISHER_PROVIDER: envFirst('POLISHER_PROVIDER') || '',  // '' = inherit from PRIMARY_PROVIDER below
-  POLISHER_MODEL: envFirst('POLISHER_MODEL') || 'auto',
-  REPOLISH_BUDGET: Number(process.env.REPOLISH_BUDGET || 50),
-  // P1 Fix: Review-Limit konfigurierbar + Recovery-Mechanismus.
-  // MAX_REVIEW_COUNT: Wie viele Revisionen bevor ein Eintrag permanent terminiert wird.
-  // REVIEW_RECOVERY_HOURS: Nach wie vielen Stunden terminierte Einträge zurückgesetzt werden.
-  MAX_REVIEW_COUNT: Number(process.env.MAX_REVIEW_COUNT || 15),
-  REVIEW_RECOVERY_HOURS: Number(process.env.REVIEW_RECOVERY_HOURS || 24),
-  AUDITOR_PROVIDER: envFirst('AUDITOR_PROVIDER') || '',    // '' = inherit from PRIMARY_PROVIDER below
-  AUDITOR_MODEL: envFirst('AUDITOR_MODEL') || 'auto',
-    
-  BATCH_SIZE: BATCH_SIZE,
-
-  GEMINI_KEYS: parseKeys(envFirst('GEMINI_KEY', 'GEMINI_KEYS')),
-  GROQ_KEYS: parseKeys(envFirst('GROQ_KEY', 'GROQ_KEYS')),
-  OPENROUTER_KEYS: parseKeys(envFirst('OPENROUTER_KEY', 'OPENROUTER_KEYS')),
-  NVIDIA_KEYS: parseKeys(envFirst('NVIDIA_KEY', 'NVIDIA_KEYS')),
-  OLLAMA_KEYS: parseKeys(envFirst('OLLAMA_KEY', 'OLLAMA_KEYS')),
-  OPENAI_KEYS: parseKeys(envFirst('OPENAI_KEY', 'OPENAI_KEYS')),
-  OPENAI_URL: envFirst('OPENAI_URL') || 'https://api.openai.com/v1',
-  CUSTOM_API_KEYS: parseKeys(envFirst('CUSTOM_API_KEY', 'CUSTOM_API_KEYS')),
-  CUSTOM_API_URL: envFirst('CUSTOM_API_URL') || 'http://localhost:8080/v1',
-  CUSTOM_API_MODEL: envFirst('CUSTOM_API_MODEL') || 'auto',
-    
-  OLLAMA_URL: process.env.OLLAMA_URL || 'http://localhost:11434',
-  OLLAMA_CLOUD_ENABLED: parseEnvFlag(process.env.OLLAMA_CLOUD_ENABLED, false),
-  OLLAMA_CLOUD_URL: process.env.OLLAMA_CLOUD_URL || '',
-  GOOGLE_FREE_ENABLED: parseEnvFlag(process.env.GOOGLE_FREE_ENABLED, true),
-
-    
-  KEY_INDICES: { gemini: 0, groq: 0, openrouter: 0, nvidia: 0, ollama: 0 }
-};
-
-// ── Provider Inheritance: Polisher/Auditor inherit PRIMARY_PROVIDER if not set ──
-if (!CONFIG.POLISHER_PROVIDER) CONFIG.POLISHER_PROVIDER = CONFIG.PRIMARY_PROVIDER;
-if (!CONFIG.AUDITOR_PROVIDER) CONFIG.AUDITOR_PROVIDER = CONFIG.PRIMARY_PROVIDER;
-
-// ── Ollama Cloud Resolution: Effektive URL setzen ─────────────────
-// Wenn Cloud-Modus aktiv UND URL gesetzt: OLLAMA_URL auf Cloud-URL umleiten.
-// Alle Downstream-Consumer (client-factory, router, model-registry) nutzen
-// automatisch die aufgelöste URL via CONFIG.OLLAMA_URL.
-// BUGFIX: _OLLAMA_URL_RAW speichert die originale localhost-URL BEVOR die
-// Cloud-Auflösung CONFIG.OLLAMA_URL überschreibt. Ohne das würde
-// persistConfigToEnv die Cloud-URL als OLLAMA_URL in .env schreiben und
-// die localhost-URL unwiderruflich überschreiben.
-CONFIG._OLLAMA_URL_RAW = CONFIG.OLLAMA_URL;
-if (CONFIG.OLLAMA_CLOUD_ENABLED && CONFIG.OLLAMA_CLOUD_URL) {
-  CONFIG.OLLAMA_URL = CONFIG.OLLAMA_CLOUD_URL;
-  const _maskedCloudUrl = CONFIG.OLLAMA_CLOUD_URL.length > 16 ? CONFIG.OLLAMA_CLOUD_URL.substring(0, 8) + '...' + CONFIG.OLLAMA_CLOUD_URL.substring(CONFIG.OLLAMA_CLOUD_URL.length - 4) : CONFIG.OLLAMA_CLOUD_URL;
-  console.log(`[CLOUD] Ollama Cloud-Modus aktiv: ${_maskedCloudUrl}`);
-}
+// Configuration (built by config-builder.js)
+let CONFIG = buildConfig(activePlugin);
 
 const configRuntime = new ConfigRuntime(CONFIG);
 const routingEngine = new Router(CONFIG, {
@@ -261,76 +172,15 @@ async function initDbRo() {
 }
 
 function getGrammarContext() {
-  if (!CONFIG.GRAMMAR_CHECK) return '';
-  const lang = CONFIG.TARGET_LANG;
-  const grammarDir = path.join(__dirname, 'Translation', 'grammar-contexts');
-  try {
-    const specificPath = path.join(grammarDir, `grammar_context_${lang}.txt`);
-    if (fs.existsSync(specificPath)) return fs.readFileSync(specificPath, 'utf-8');
-    const defaultPath = path.join(grammarDir, CONFIG.GRAMMAR_PROMPT_FILE);
-    if (fs.existsSync(defaultPath)) return fs.readFileSync(defaultPath, 'utf-8');
-  } catch (e) {
-    console.warn(`[WARN] Fehler beim Lesen des Grammatik-Kontexts: ${e.message}`);
-  }
-  return '';
+  return _getGrammarContext(CONFIG);
 }
 
 function applyEnvToConfig() {
-  CONFIG.MOD_ROOT = envFirst('MOD_PATH', 'MOD_ROOT') || CONFIG.MOD_ROOT;
-  CONFIG.GAME_MOD_ROOT = envFirst('OUTPUT_PATH', 'GAME_MOD_ROOT') || CONFIG.GAME_MOD_ROOT;
-  CONFIG.TARGET_LANG = envFirst('TARGET_LANG') || CONFIG.TARGET_LANG;
-  CONFIG.GAME = envFirst('GAME') || CONFIG.GAME;
-  CONFIG.NATIVE_MODE = parseEnvFlag(process.env.NATIVE_MODE, CONFIG.NATIVE_MODE);
-  CONFIG.GRAMMAR_CHECK = parseEnvFlag(process.env.GRAMMAR_CHECK, CONFIG.GRAMMAR_CHECK);
-  CONFIG.PATCH_MODE_ENABLED = parseEnvFlag(process.env.PATCH_MODE_ENABLED, CONFIG.PATCH_MODE_ENABLED);
-  CONFIG.LOCAL_MODELS_ENABLED = parseEnvFlag(process.env.LOCAL_MODELS_ENABLED, CONFIG.LOCAL_MODELS_ENABLED);
-  // NMT_LOCAL_ENABLED removed (BU-040): see NMT_LOCAL_ENABLED comment in CONFIG block.
-  CONFIG.PRIMARY_PROVIDER = envFirst('PRIMARY_PROVIDER') || CONFIG.PRIMARY_PROVIDER;
-  CONFIG.PRIMARY_MODEL = envFirst('PRIMARY_MODEL') || CONFIG.PRIMARY_MODEL;
-  CONFIG.POLISHER_PROVIDER = envFirst('POLISHER_PROVIDER') || CONFIG.POLISHER_PROVIDER;
-  CONFIG.POLISHER_MODEL = envFirst('POLISHER_MODEL') || CONFIG.POLISHER_MODEL;
-  CONFIG.REPOLISH_BUDGET = Number(process.env.REPOLISH_BUDGET || CONFIG.REPOLISH_BUDGET);
-  CONFIG.AUDITOR_PROVIDER = envFirst('AUDITOR_PROVIDER') || CONFIG.AUDITOR_PROVIDER;
-  CONFIG.AUDITOR_MODEL = envFirst('AUDITOR_MODEL') || CONFIG.AUDITOR_MODEL;
-  // Re-inherit: if POLISHER/AUDITOR not explicitly set, fall back to PRIMARY
-  if (!envFirst('POLISHER_PROVIDER')) CONFIG.POLISHER_PROVIDER = CONFIG.PRIMARY_PROVIDER;
-  if (!envFirst('AUDITOR_PROVIDER')) CONFIG.AUDITOR_PROVIDER = CONFIG.PRIMARY_PROVIDER;
-  CONFIG.BATCH_SIZE = Number(process.env.BATCH_SIZE || CONFIG.BATCH_SIZE);
-  CONFIG.MAX_REVIEW_COUNT = Number(process.env.MAX_REVIEW_COUNT || CONFIG.MAX_REVIEW_COUNT);
-  CONFIG.REVIEW_RECOVERY_HOURS = Number(process.env.REVIEW_RECOVERY_HOURS || CONFIG.REVIEW_RECOVERY_HOURS);
-  CONFIG.GEMINI_KEYS = parseKeys(envFirst('GEMINI_KEY', 'GEMINI_KEYS'));
-  CONFIG.GROQ_KEYS = parseKeys(envFirst('GROQ_KEY', 'GROQ_KEYS'));
-  CONFIG.OPENROUTER_KEYS = parseKeys(envFirst('OPENROUTER_KEY', 'OPENROUTER_KEYS'));
-  CONFIG.NVIDIA_KEYS = parseKeys(envFirst('NVIDIA_KEY', 'NVIDIA_KEYS'));
-  CONFIG.OLLAMA_KEYS = parseKeys(envFirst('OLLAMA_KEY', 'OLLAMA_KEYS'));
-  CONFIG.OPENAI_KEYS = parseKeys(envFirst('OPENAI_KEY', 'OPENAI_KEYS'));
-  CONFIG.OPENAI_URL = envFirst('OPENAI_URL') || CONFIG.OPENAI_URL;
-  CONFIG.CUSTOM_API_KEYS = parseKeys(envFirst('CUSTOM_API_KEY', 'CUSTOM_API_KEYS'));
-  CONFIG.CUSTOM_API_URL = envFirst('CUSTOM_API_URL') || CONFIG.CUSTOM_API_URL;
-  CONFIG.CUSTOM_API_MODEL = envFirst('CUSTOM_API_MODEL') || CONFIG.CUSTOM_API_MODEL;
-  CONFIG.OLLAMA_CLOUD_ENABLED = parseEnvFlag(process.env.OLLAMA_CLOUD_ENABLED, CONFIG.OLLAMA_CLOUD_ENABLED);
-  CONFIG.OLLAMA_CLOUD_URL = envFirst('OLLAMA_CLOUD_URL') || CONFIG.OLLAMA_CLOUD_URL;
-  // Re-resolve: _OLLAMA_URL_RAW immer auf die rohe localhost-URL setzen
-  CONFIG._OLLAMA_URL_RAW = envFirst('OLLAMA_URL') || CONFIG._OLLAMA_URL_RAW || CONFIG.OLLAMA_URL;
-  if (CONFIG.OLLAMA_CLOUD_ENABLED && CONFIG.OLLAMA_CLOUD_URL) {
-    CONFIG.OLLAMA_URL = CONFIG.OLLAMA_CLOUD_URL;
-  } else {
-    CONFIG.OLLAMA_URL = CONFIG._OLLAMA_URL_RAW;
-  }
-  CONFIG.GOOGLE_FREE_ENABLED = parseEnvFlag(process.env.GOOGLE_FREE_ENABLED, CONFIG.GOOGLE_FREE_ENABLED);
-  CONFIG.OPENAI_ENABLED = parseEnvFlag(process.env.OPENAI_ENABLED, CONFIG.OPENAI_ENABLED !== false);
-  CONFIG.CUSTOM_API_ENABLED = parseEnvFlag(process.env.CUSTOM_API_ENABLED, CONFIG.CUSTOM_API_ENABLED !== false);
-
+  _applyEnvToConfig(CONFIG);
 }
 
 async function persistConfig(config) {
   await persistConfigToEnv(config);
-}
-
-function getGeminiModelName(name) {
-  if (!name) return 'auto';
-  if (name.startsWith('models/')) return name.replace('models/', '');
-  return name;
 }
 
 function getModelForProvider(provider, modelOverride = '') {
@@ -338,13 +188,6 @@ function getModelForProvider(provider, modelOverride = '') {
   const primModel = CONFIG.EFFECTIVE_PRIMARY_MODEL || CONFIG.PRIMARY_MODEL;
   if (provider === CONFIG.PRIMARY_PROVIDER && isUsableTextModel(primModel)) return primModel;
   return getDefaultModelForProvider(provider);
-}
-
-function extractErrorMessage(e) {
-  if (e.response && e.response.data && e.response.data.error) {
-    return e.response.data.error.message || JSON.stringify(e.response.data.error);
-  }
-  return e.message || String(e);
 }
 
 const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));

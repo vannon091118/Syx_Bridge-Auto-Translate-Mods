@@ -60,7 +60,7 @@ function createProviderClients(ctx) {
   // ── P0-5: Provider-Batch-Limits (aus PROVIDER_REGISTRY, SSOT) ──────
   // Limits werden dynamisch aus PROVIDER_REGISTRY bezogen — kein Hardcode mehr.
   // getBatchProfile() nutzt PROVIDER_REGISTRY[provider].limits als Base.
-  const { PROVIDER_REGISTRY: _PROVIDER_REGISTRY, isFreeModel: _isFreeModel } = require('../router');
+  const { PROVIDER_REGISTRY: _PROVIDER_REGISTRY, isFreeModel: _isFreeModel } = require('./provider-registry');
 
   // buildGeminiSchema + buildGeminiRequest importiert von gemini-utils.js (v0.25)
 

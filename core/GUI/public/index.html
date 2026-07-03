@@ -62,6 +62,16 @@
             --shadow-glow:  0 0 24px var(--accent-dim);
             --glass-bg:     rgba(10,10,15,0.92);
             --glass-border: rgba(255,255,255,0.12);
+            /* Glass-Gold Design System tokens (SSOT — no hex literals outside :root) */
+            --gold:               #d4a843;
+            --gold-dim:           rgba(212,168,67,0.15);
+            --gold-glow:          rgba(212,168,67,0.35);
+            --gold-border:        rgba(212,168,67,0.28);
+            --gold-border-active: rgba(212,168,67,0.55);
+            --gold-inset:         rgba(212,168,67,0.06);
+            --gold-inset-hi:      rgba(212,168,67,0.08);
+            --glass-blur:         blur(16px);
+            --glass-gold-bg:      rgba(8,8,12,0.88);
         }
 
         /* ═══════════════════════════════════════════════════════════
@@ -1595,6 +1605,22 @@
             align-items: center;
             justify-content: center;
         }
+
+        /* ═══════════════════════════════════════════════════════════
+           GLASS-GOLD DESIGN SYSTEM
+        ═══════════════════════════════════════════════════════════ */
+        .glass-gold {
+            background: var(--glass-gold-bg);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--gold-border);
+            box-shadow: inset 0 1px 0 rgba(212,168,67,0.06), 0 8px 32px rgba(0,0,0,0.5);
+        }
+
+        body.state-running .glass-gold {
+            border-color: rgba(212,168,67,0.55);
+            box-shadow: 0 0 20px rgba(212,168,67,0.15), inset 0 1px 0 rgba(212,168,67,0.08);
+        }
     </style>
 </head>
 <body data-active-tab="dashboard">
@@ -1608,17 +1634,23 @@
   align-items:center; justify-content:center; gap:20px;
   transition:opacity 0.6s ease;
 ">
-  <div style="display:flex;align-items:center;gap:12px;">
-    <div class="brand-logo">🎮</div>
-    <div>
-      <div class="brand-name" style="font-size:1.1rem;">SyxBridge</div>
-      <div class="brand-byline">AI Mod Translator · by Vannon</div>
-    </div>
+  <div id="boot-title-wrap">
+    <span class="boot-char bc-purple">S</span>
+    <span class="boot-char bc-blue">Y</span>
+    <span class="boot-char bc-green">X</span>
+    <span class="boot-char bc-gold">-</span>
+    <span class="boot-char bc-purple">B</span>
+    <span class="boot-char bc-blue">R</span>
+    <span class="boot-char bc-green">I</span>
+    <span class="boot-char bc-gold">D</span>
+    <span class="boot-char bc-purple">G</span>
+    <span class="boot-char bc-blue">E</span>
   </div>
-  <div style="width:280px;height:4px;background:var(--surface-3);border-radius:4px;overflow:hidden;">
-    <div id="init-progress-bar" style="height:100%;width:5%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:4px;transition:width 0.4s ease;"></div>
+  <div id="boot-byline">by Vannon</div>
+  <div id="boot-progress-wrap">
+    <div id="init-progress-bar"></div>
   </div>
-  <div id="init-status-text" style="font-size:0.75rem;color:var(--muted);font-family:var(--mono);">Verbinde mit Server…</div>
+  <div id="init-status-text">Initialisierung...</div>
 </div>
 
 <!-- Neon Progress Border SVG -->
@@ -1631,7 +1663,7 @@
 <!-- ═══════════════════════════════════════════════════════════
      HEADER
 ═══════════════════════════════════════════════════════════ -->
-<header id="app-header">
+<header id="app-header" class="glass-gold">
     <!-- Brand -->
     <div class="brand">
         <div class="brand-logo" style="background:linear-gradient(135deg,#2a0058,#7c3aed,#ff9f1a);box-shadow:0 0 22px rgba(124,58,237,0.6);font-size:1.1rem;letter-spacing:-1px;font-weight:900;color:#fff;font-family:var(--mono);">&#x26A1;</div>
@@ -1865,7 +1897,7 @@
                 <div id="pipeline-idle-dot" style="position:absolute;top:50%;left:50%;width:8px;height:8px;margin:-4px 0 0 -4px;background:var(--accent);border-radius:50%;animation:pulse-dot 2s ease-in-out infinite;box-shadow:0 0 12px var(--accent-glow);z-index:5;"></div>
 
                 <!-- Stats overlay (top-left) -->
-                <div id="pipeline-stats-overlay" class="pipeline-overlay" style="top:12px;left:12px;width:220px;">
+                <div id="pipeline-stats-overlay" class="pipeline-overlay glass-gold" style="top:12px;left:12px;width:220px;">
                     <div class="pipeline-overlay-header"><span>📊 Stats</span></div>
                     <div class="pipeline-overlay-body" style="padding:10px 12px;display:flex;flex-direction:column;gap:4px;">
                         <div class="status-row"><span class="status-key">Phase</span><span id="ui-phase" class="status-val accent">Idle</span></div>
@@ -1878,7 +1910,7 @@
                 </div>
 
                 <!-- Leaderboard overlay (top-right) -->
-                <div id="pipeline-leaderboard-overlay" class="pipeline-overlay" style="top:12px;right:12px;width:240px;max-height:320px;">
+                <div id="pipeline-leaderboard-overlay" class="pipeline-overlay glass-gold" style="top:12px;right:12px;width:240px;max-height:320px;">
                     <div class="pipeline-overlay-header"><span>🏆 Hall of Fame</span></div>
                     <div class="pipeline-overlay-body" style="padding:8px 12px;overflow-y:auto;max-height:240px;">
                         <div class="txt-muted txt-xs" style="text-align:center;padding:16px 0;">Noch keine Einträge.</div>
@@ -1886,7 +1918,7 @@
                 </div>
 
                 <!-- Activity overlay (bottom-left) -->
-                <div id="pipeline-activity-overlay" class="pipeline-overlay" style="bottom:12px;left:12px;width:300px;max-height:180px;">
+                <div id="pipeline-activity-overlay" class="pipeline-overlay glass-gold" style="bottom:12px;left:12px;width:300px;max-height:180px;">
                     <div class="pipeline-overlay-header">
                         <span>📡 Activity</span>
                         <button id="stream-toggle-btn" class="micro-btn" onclick="toggleStreamView()">DB →</button>
@@ -2215,7 +2247,7 @@
 <!-- ═══════════════════════════════════════════════════════════
      SETTINGS SLIDE-IN PANEL
 ═══════════════════════════════════════════════════════════ -->
-<div id="settings-dropdown">
+<div id="settings-dropdown" class="glass-gold">
     <div class="settings-heading">
         <h2>⚙️ Bridge Configuration</h2>
         <button onclick="toggleSettings()" class="micro-btn" style="padding:4px 10px;">✕ Close</button>
@@ -2370,17 +2402,22 @@
      VERSION HIGHLIGHTS MODAL
 ═══════════════════════════════════════════════════════════ -->
 <div id="version-modal" class="version-modal-overlay" onclick="if(event.target===this) closeVersionHighlights()">
-    <div class="version-modal">
+    <div class="version-modal glass-gold">
         <div class="vm-header">
             <div class="vm-title">
-                <span class="vm-version">v0.25.0-alpha</span>
-                <span class="vm-date">Released 2026-07-02 · GUI Rebuild & i18n & Tests</span>
+                <span class="vm-version" id="vm-version">v0.25.0-alpha</span>
+                <span class="vm-date" id="vm-date">Released 2026-07-03 · GUI Polish &amp; Bootscreen</span>
             </div>
             <button class="vm-close-btn" onclick="closeVersionHighlights()">✕</button>
         </div>
-        <div class="vm-subtitle">📌 Highlights seit v0.22.0 (2026-06-22)</div>
+        <div class="vm-subtitle" id="vm-subtitle">📌 Vollständiger Changelog seit v0.22.0</div>
         <ul class="vm-highlights">
             <li style="border-bottom:1px solid rgba(216,151,60,0.15);padding-bottom:10px;margin-bottom:4px;"><span class="vm-icon">🟣</span><span><strong style="color:var(--accent);font-size:0.7rem;">v0.25.0-alpha</strong> — 2026-07-02</span></li>
+            <li><span class="vm-icon">🎨</span><span><span class="vm-cat cat-feat">Polish</span>Bootscreen — SYX-BRIDGE Splash mit Glanz-Effekt + by Vannon Byline</span></li>
+            <li><span class="vm-icon">💎</span><span><span class="vm-cat cat-feat">Polish</span>Glass-Optik — goldene Ränder + backdrop-blur auf allen Panels</span></li>
+            <li><span class="vm-icon">✨</span><span><span class="vm-cat cat-feat">Polish</span>Syntax-Highlighting — SoS-Keys, JSON, Log-Tags farbig hervorgehoben</span></li>
+            <li><span class="vm-icon">📊</span><span><span class="vm-cat cat-feat">Polish</span>Sortierbare Provider-Stats — nach Erfolgsrate, Requests, Availability</span></li>
+            <li><span class="vm-icon">🎬</span><span><span class="vm-cat cat-feat">Polish</span>Pipeline-Canvas — String-Labels in Translate-Zone, Color-Trails</span></li>
             <li><span class="vm-icon">🏗️</span><span><span class="vm-cat cat-feat">Feature</span>GUI Rebuild — Dashboard-first Layout, 2-Column Grid, Sidebar Command Center, ehrliche Live-Daten.</span></li>
             <li><span class="vm-icon">🌍</span><span><span class="vm-cat cat-feat">Feature</span>i18n System — 15 Sprachen, per-Language-Module (89% weniger Bytes), Onboarding Modal, sprachspezifische LLM-Prompts.</span></li>
             <li><span class="vm-icon">🔬</span><span><span class="vm-cat cat-feat">Feature</span>E2E Tests — 166/166 PASS Multi-Language-Suite + Plugin-Boundary-Contract (86 Checks).</span></li>
@@ -2601,7 +2638,7 @@
             MiniGame.setSoundEnabled(newState);
             var btn = document.getElementById('game-sound-btn');
             if (btn) {
-                btn.textContent = newState ? '\uD83D\uDD0A;' : '\uD83D\uDD07;';
+                btn.textContent = newState ? '🔊' : '\uD83D\uDD07';
             }
         }
     }
@@ -2622,7 +2659,7 @@
     }
     function playPreviewJingle() {
         if (typeof AudioEngine !== 'undefined') {
-            AudioEngine.playPreviewJingle();
+            AudioEngine.playJingle('game');
         }
     }
 

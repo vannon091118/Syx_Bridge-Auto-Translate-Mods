@@ -3712,5 +3712,218 @@
       "f6375d0: Ghost verzeichnet: Phase 2.5: GUI Polish, Mod Loader Lite, Custom…",
       "e4ed1e1: Null: GUI entrümpelt — Minigame nur im Game-Ta…"
     ]
+  },
+  {
+    "p_id": "p182",
+    "id": "plot-2026-07-03T06:38:34",
+    "timestamp": "2026-07-03 06:38:34",
+    "summary": "Doku-Update + Modularisierung + PROMPT-001",
+    "narrator": "Glitch",
+    "model_id": "mimo-v2.5-pro",
+    "composite": "c177j56n10a2p18",
+    "ref_to": "plot-2026-07-03T05:53:45",
+    "prev_narrator": "Echo",
+    "data_changes": [
+      {
+        "file": "CHANGELOG.md",
+        "insertions": 4,
+        "deletions": 0
+      },
+      {
+        "file": "INDEX.md",
+        "insertions": 3,
+        "deletions": 3
+      },
+      {
+        "file": "PLAN.md",
+        "insertions": 38,
+        "deletions": 39
+      },
+      {
+        "file": "ROADMAP.md",
+        "insertions": 10,
+        "deletions": 1
+      },
+      {
+        "file": "core/GUI/public/index.html",
+        "insertions": 57,
+        "deletions": 20
+      },
+      {
+        "file": "core/GUI/public/modules/ui-data.js",
+        "insertions": 42,
+        "deletions": 0
+      },
+      {
+        "file": "core/Translation/config-builder.js",
+        "insertions": 207,
+        "deletions": 0
+      },
+      {
+        "file": "core/Translation/config/config-discovery.js",
+        "insertions": 3,
+        "deletions": 6
+      },
+      {
+        "file": "core/Translation/config/config-runtime.js",
+        "insertions": 2,
+        "deletions": 3
+      },
+      {
+        "file": "core/Translation/dispatcher.js",
+        "insertions": 1,
+        "deletions": 1
+      },
+      {
+        "file": "core/Translation/parser.js",
+        "insertions": 1,
+        "deletions": 1
+      },
+      {
+        "file": "core/Translation/providers/client-factory.js",
+        "insertions": 1,
+        "deletions": 1
+      },
+      {
+        "file": "core/Translation/providers/provider-registry.js",
+        "insertions": 189,
+        "deletions": 0
+      },
+      {
+        "file": "core/Translation/router.js",
+        "insertions": 8,
+        "deletions": 179
+      },
+      {
+        "file": "core/Translation/test_providers.js",
+        "insertions": 1,
+        "deletions": 1
+      },
+      {
+        "file": "core/Translation/text-prompts.js",
+        "insertions": 20,
+        "deletions": 33
+      },
+      {
+        "file": "core/index.js",
+        "insertions": 13,
+        "deletions": 170
+      }
+    ],
+    "recent_commits": [
+      {
+        "hash": "1a7a80b",
+        "subject": "Echo erinnert: GUI Mod Loader rework, Game Selector, Puter…",
+        "date": "2026-07-03 07:53:47 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "AGENTS.md",
+          "CHANGELOG.md",
+          "core/GUI/gui-handlers.js",
+          "core/GUI/public/index.html",
+          "core/GUI/public/modules/ui-data.js",
+          "core/GUI/public/modules/ui-settings.js",
+          "core/GUI/server-routes.js",
+          "core/Translation/runtime-ops.js",
+          "core/Translation/translation-quality.js",
+          "core/archive/docs/PREFLIGHT_LATEST.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/scripts/cleanup_zombies.js",
+          "start.js"
+        ]
+      },
+      {
+        "hash": "ea4cc03",
+        "subject": "Glitch ermittelt: i18n CI integration and ESLint fixes for unified…",
+        "date": "2026-07-03 07:47:08 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          ".github/workflows/ci.yml",
+          "CHANGELOG.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/tests/i18n-unified-smoke.js"
+        ]
+      },
+      {
+        "hash": "f62d85e",
+        "subject": "Glitch ermittelt: i18n cross-language contamination repair and…",
+        "date": "2026-07-03 07:40:43 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/GUI/public/modules/lang/de.js",
+          "core/GUI/public/modules/lang/en.js",
+          "core/GUI/public/modules/lang/es.js",
+          "core/GUI/public/modules/lang/fr.js",
+          "core/GUI/public/modules/lang/ko.js",
+          "core/GUI/public/modules/lang/nl.js",
+          "core/GUI/public/modules/lang/pl.js",
+          "core/GUI/public/modules/lang/zh.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/package.json",
+          "core/tests/i18n-completeness-smoke.js",
+          "core/tests/i18n-unified-smoke.js"
+        ]
+      },
+      {
+        "hash": "4627772",
+        "subject": "Basher (13 files): CI-2 Jest-Migration, CI-6 SECURITY+API-Doku, CI-7 Cross-Platform-CI, RW-14..16 RimWorld Phase 2, Circ",
+        "date": "2026-07-03 05:26:12 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "PLAN.md",
+          "core/.body_text.txt",
+          "core/Translation/parser.js",
+          "core/Translation/plugins/INDEX.md",
+          "core/Translation/plugins/RimWorldPlugin.js",
+          "core/archive/docs/PREFLIGHT_LATEST.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/arcs/a1/frozen_plotchain.json",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/freeze_plotchain.js",
+          "core/commit-layer/commit_lore/lore_arcs.json",
+          "core/commit-layer/commit_lore/migrate_to_arcs.js",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/commit-layer/commit_lore/utils.js"
+        ]
+      },
+      {
+        "hash": "f6375d0",
+        "subject": "Ghost verzeichnet: Phase 2.5: GUI Polish, Mod Loader Lite, Custom…",
+        "date": "2026-07-03 04:46:45 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          ".github/workflows/ci.yml",
+          "CHANGELOG.md",
+          "GUI_ENTERPRISE_CHECKLIST.md",
+          "HANDSHAKE.md",
+          "PLAN.md",
+          "SECURITY.md",
+          "core/DB/db.js",
+          "core/DB/mod-tracker-db.js",
+          "core/GUI/gui-handlers.js",
+          "core/GUI/public/app.js",
+          "core/GUI/public/index.html",
+          "core/GUI/public/modules/state.js",
+          "core/GUI/public/modules/ui-data.js",
+          "core/GUI/public/modules/ui-settings.js",
+          "core/Translation/gate-counter.js"
+        ]
+      }
+    ],
+    "causal_chain_summary": [
+      "1a7a80b: Echo erinnert: GUI Mod Loader rework, Game Selector, Puter…",
+      "ea4cc03: Glitch ermittelt: i18n CI integration and ESLint fixes for unified…",
+      "f62d85e: Glitch ermittelt: i18n cross-language contamination repair and…",
+      "4627772: Basher (13 files): CI-2 Jest-Migration, CI-6 SECURITY+API-Doku, CI-7 Cross-Platform-CI, RW-14..16 RimWorld Phase 2, Circ",
+      "f6375d0: Ghost verzeichnet: Phase 2.5: GUI Polish, Mod Loader Lite, Custom…"
+    ]
   }
 ]

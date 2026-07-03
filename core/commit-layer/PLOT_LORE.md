@@ -1158,3 +1158,61 @@ Diese Änderungen sammeln mehrere Verbesserungen die über mehrere Sessions ents
 Im Backend wurde ein Pfad-Fix in runtime-ops.js vorgenommen weil Backups bisher im Mod-Root statt im konfigurierten BACKUP_ROOT gespeichert wurden. In translation-quality.js wurde ein erweiterter englischer Wortfilter hinzugefügt weil Wörter wie "government" und "content" aufgrund ihrer romanischen Suffixe (-ment, -ent, -tion) fälschlich als französisch oder spanisch erkannt wurden. Das Cleanup-Script wurde um PID-File-Support erweitert weil bisher nur über Prozessname-Matching gesucht wurde was port-geänderte Instanzen nicht zuverlässig fand. Die start.js erzeugt jetzt beim Launch eine PID-Datei die beim nächsten Start zum Killen alter Instanzen verwendet wird.
 
 Die Commit-Layer-Regeln wurden in AGENTS.md dokumentiert damit jeder Agent die Anforderungen an Commit-Messages kennt. Der Timeout in gui-handlers.js wurde von 300ms auf 2000ms erhöht weil der kürzere Wert bei langsamen Servern zu vorzeitigen Abbrüchen führte. Die Preflight-Analyse in PREFLIGHT_LATEST.md wurde aktualisiert um die neuen DB-Statistiken widerzuspiegeln. Die ui-data.js und ui-settings.js wurden um Puter-Key-Support erweitert damit der neue Provider auch im Onboarding und in der Key-Verwaltung erscheint. In index.html wurde der Mods-Tab mit dem Game Selector und dem verbesserten Mod Manager implementiert. Das cleanup_zombies.js Script wurde um PID-File-basiertes Killen erweitert und erkennt jetzt auch Prozesse die mit --gui gestartet wurden.
+
+### [2026-07-03 06:38:34] [p182] [NARRATOR:Glitch] [COMPOSITE:c177j56n10a2p18]
+**Erzähler:** Glitch | **Stimme:** Paranoid, verbindungssüchtig. Sieht überall Muster wo keine sind. 'Zufall? Ich denke nicht.' Zitiert Plotchain-Einträge als Beweise für seine Theorien. Verbindet disparate Commits zu einer grossen Verschwörung. Alles hängt zusammen, nichts ist Zufall.
+**Perspektive:** Monolog — nur Glitchs Stimme.
+Doku-Update + Modularisierung + PROMPT-001 Prompt-Optimierung
+
+ÄNDERUNGEN:
+
+1. DOKUMENTATION (PLAN.md, ROADMAP.md, INDEX.md)
+   - PLAN.md: 5 Tasks auf ✅ gesetzt (GUI-001–004, Ollama Cloud). 10 neue DONE-INDEX-Einträge.
+     Beide Fortschrittstabellen korrigiert (86%/98%). PROMPT-001 als abgeschlossen markiert.
+   - ROADMAP.md: 9 neue v0.25-Deliverables eingetragen (I18N-FIX/SMOKE/CI, MOD-LOADER, GUI-001–004, OLLAMA-CLOUD, PUTER-GUI).
+   - INDEX.md: Stand auf 2026-07-03 aktualisiert, Test-Count 14→13, i18n-unified-smoke vermerkt.
+
+2. MODULARISIERUNG (LOC-Reduktion ~328 LOC)
+   - core/Translation/providers/provider-registry.js (NEU, 189 LOC): PROVIDER_REGISTRY, Free-Model-Caches, isFreeModel, estimateCostClass, translateHttpError, getDynamicScore aus router.js extrahiert.
+   - core/Translation/config-builder.js (NEU, 207 LOC): buildConfig, applyEnvToConfig, getGrammarContext, extractErrorMessage, LANG_CODES aus index.js extrahiert.
+   - router.js: 615→444 LOC (−171). Importiert aus provider-registry.js + re-exportiert für Backward-Compat.
+   - index.js: 657→500 LOC (−157). Importiert aus config-builder.js.
+   - dispatcher.js, config-runtime.js, config-discovery.js, client-factory.js, test_providers.js: Importe auf neue Module umgestellt.
+
+3. PROMPT-001 (LLM Prompt Optimization)
+   - text-prompts.js: Duplikat-Bug gefixt (numbered wurde zweimal eingefügt → ~50% Token-Einsparung pro Request).
+   - metaLine→metaSuffix: Ungenutzte Variable gefixt, Kontext-Metadaten jetzt im Prompt enthalten.
+   - Striktere RULES: "EXACTLY 1 translation. NO recommendations. NO multiple choices."
+
+4. ESLint-Fix
+   - parser.js:134: Unnötiges Escape \- im Regex-Character-Class entfernt.
+
+5. KLEINERE FIXES
+   - translation-quality.js: EN→XX Fix: Englische Content-Wörter erkennen, False-Positive bei französisch/spanisch verhindern.
+   - runtime-ops.js: Backup-Ziel in BACKUP_ROOT statt neben Originaldatei.
+   - cleanup_zombies.js: PID-Datei-basierte Prozesserkennung hinzugefügt.
+   - PREFLIGHT_LATEST.md: Aktualisiert.
+
+Grund: Alle diese Änderungen waren notwendig weil die Doku mit dem tatsächlichen Code-Status divergierte, die LOC-Reduktion die Wartbarkeit verbessert, und der PROMPT-001 Duplikat-Bug doppelte API-Kosten verursachte.
+
+Dateien:
+- INDEX.md
+- PLAN.md
+- ROADMAP.md
+- core/GUI/gui-handlers.js
+- core/GUI/public/index.html
+- core/GUI/public/modules/ui-data.js
+- core/GUI/public/modules/ui-settings.js
+- core/GUI/server-routes.js
+- core/Translation/config/config-discovery.js
+- core/Translation/config/config-runtime.js
+- core/Translation/config-builder.js
+- core/Translation/dispatcher.js
+- core/Translation/parser.js
+- core/Translation/providers/client-factory.js
+- core/Translation/providers/provider-registry.js
+- core/Translation/router.js
+- core/Translation/test_providers.js
+- core/Translation/text-prompts.js
+- core/Translation/translation-quality.js
+- core/index.js

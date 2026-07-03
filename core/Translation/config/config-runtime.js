@@ -19,9 +19,8 @@ const { createConfigPersist } = require('./config-persist');
 // ── S-007: CLI-Wizard aus config-wizard.js ──────────────────────────
 const { configureWizard } = require('./config-wizard');
 
-// ── Router-Imports (kein Zirkular-Import: router.js importiert NICHT von hier) ──
-const { translateHttpError, PROVIDER_REGISTRY } = require('../router');
-const { setOpenRouterFreeModels, setNvidiaFreeModels } = require('../router');
+// ── Provider-Registry-Imports (extrahiert nach providers/provider-registry.js) ──
+const { translateHttpError, PROVIDER_REGISTRY, setOpenRouterFreeModels, setNvidiaFreeModels } = require('../providers/provider-registry');
 const { DEFAULT_GAME } = require('../plugin-registry');
 
 // ── S-005: Persistenz-Funktionen mit DEFAULT_GAME injiziert ─────────

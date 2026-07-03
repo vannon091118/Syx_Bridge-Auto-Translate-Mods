@@ -1,6 +1,6 @@
 const { safeRecord } = require('./gate-counter');
 const { classifyPath } = require('./text-core');
-const { getDynamicScore } = require('./router');
+const { getDynamicScore } = require('./providers/provider-registry');
 
 function createDispatcher(options) {
   const {

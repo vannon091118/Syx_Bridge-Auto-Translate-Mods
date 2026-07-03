@@ -111,18 +111,15 @@ function getModelMetrics(provider, model, taskType = 'translate') {
 }
 
 /**
- * Filtert und sortiert Modelle nach Qualität.
- * Lazy require('../router') um Zirkular-Import bei Load-Time zu vermeiden.
+ * Filtert und sortiert Modelle nach Qualität.     * Lazy require('../providers/provider-registry') um Zirkular-Import bei Load-Time zu vermeiden.
  */
 function filterLLMs(models, freeOnly = false) {
   return [...new Set([...(freeOnly ? [OPENROUTER_FREE_MODEL] : []), ...(models || [])])]
-    .filter(isUsableTextModel)
-    .filter(model => !freeOnly || require('../router').isFreeModel('openrouter', model))
+    .filter(isUsableTextModel)      .filter(model => !freeOnly || require('../providers/provider-registry').isFreeModel('openrouter', model))
     .sort((a, b) => rankModel(b, 'openrouter') - rankModel(a, 'openrouter') || String(a).localeCompare(String(b)));
 }
 
-function getDefaultModelForProvider(provider) {
-  const { PROVIDER_REGISTRY } = require('../router');
+function getDefaultModelForProvider(provider) {      const { PROVIDER_REGISTRY } = require('../providers/provider-registry');
   const reg = PROVIDER_REGISTRY[provider];
   return reg ? reg.defaultModel : 'auto';
 }

@@ -87,7 +87,7 @@ function parseKeys(raw) {
 // ── translateHttpError import ───────────────────────────────────────────────
 let translateHttpError;
 try {
-  translateHttpError = require('./router').translateHttpError;
+  translateHttpError = require('./providers/provider-registry').translateHttpError;
 } catch (_) {
   // Fallback: inline minimal version
   translateHttpError = (status) => {

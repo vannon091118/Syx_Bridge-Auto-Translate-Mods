@@ -159,8 +159,8 @@ function buildBatchPrompt(items, targetLang, grammarContext = '', strictTerms = 
     const meta = [];
     if (item.key) meta.push(`field=${item.key}`);
     if (item.contextPacket) meta.push(`ctx:${item.contextPacket}`);
-    const metaLine = meta.length > 0 ? ` [${meta.join(' | ')}]` : '';
-    return `${index + 1}. Source: "${item.protectedText}"`;
+    const metaSuffix = meta.length > 0 ? ` [${meta.join(' | ')}]` : '';
+    return `${index + 1}. Source: "${item.protectedText}"${metaSuffix}`;
   }).join('\n');
 
   // Plugin-delegated prompt context: game name, style, rules.
@@ -189,32 +189,26 @@ function buildBatchPrompt(items, targetLang, grammarContext = '', strictTerms = 
     '',
     customPrompt ? customPrompt : '',
     'RULES:',
-    '1. DO NOT CHANGE __SHLD_0__, __SHLD_1__, etc. — leave them exactly as is.',
-    ...ctx.rules.map((r, i) => `${i + 2}. ${r}`),
-    ctx.styleGuide ? `${ctx.rules.length + 2}. ${ctx.styleGuide}` : '',
-    '',
-    'RESPONSE FORMAT ONLY: JSON array of exactly ' + items.length + ' ' + targetLang + ' strings, no other text.',
-    '',
-    'TEXT TO TRANSLATE:',
-    numbered
+    `1. EXACTLY 1 translation per string. NO recommendations. NO multiple choices. NO explanations.`,
+    '2. DO NOT modify placeholders (__SHLD_0__, __SHLD_1__, etc.) — leave them exactly as is.',
+    ...ctx.rules.map((r, i) => `${i + 3}. ${r}`),
+    ctx.styleGuide ? `${ctx.rules.length + 3}. ${ctx.styleGuide}` : '',
+    `${(ctx.styleGuide ? ctx.rules.length + 3 : ctx.rules.length + 2) + 1}. RETURN ONLY a JSON array of exactly ${items.length} ${targetLang} strings. No other text.`,
   ].filter(Boolean);
 
   if (strictTerms.length > 0) {
-    lines.push('STRICT TERMINOLOGY RULES (MANDATORY):');
+    lines.push('', 'TERMINOLOGY (MANDATORY):');
     strictTerms.forEach(t => {
-      lines.push(`- Always translate "${t.source_term}" as "${t.target_term}"`);
+      lines.push(`- "${t.source_term}" → "${t.target_term}"`);
     });
-    lines.push('');
   }
 
   if (condensedContext) {
-    lines.push('TERMINOLOGY & STYLE GUIDE:');
+    lines.push('', 'STYLE GUIDE:');
     lines.push(condensedContext);
-    lines.push('');
   }
 
-  lines.push('STRINGS TO TRANSLATE:');
-  lines.push(numbered);
+  lines.push('', 'STRINGS TO TRANSLATE:', numbered);
 
   return {
     prompt: lines.join('\n'),
@@ -247,9 +241,9 @@ function buildProofreadPrompt(items, targetLang, grammarContext = '', strictTerm
   const numbered = protectedItems.map((item, index) => {
     const meta = [];
     if (item.contextPacket) meta.push(`ctx:${item.contextPacket}`);
-    const metaLine = meta.length > 0 ? ` [${meta.join(' | ')}]` : '';
+    const metaSuffix = meta.length > 0 ? ` [${meta.join(' | ')}]` : '';
     const originalLine = item.originalSource ? `Original: "${item.originalSource}"\n` : '';
-    return `${index + 1}. ${originalLine}Current: "${item.protectedText}"`;
+    return `${index + 1}. ${originalLine}Current: "${item.protectedText}"${metaSuffix}`;
   }).join('\n');
 
   // Plugin-delegated prompt context for proofread prompts (v0.20 H1).
@@ -268,33 +262,26 @@ function buildProofreadPrompt(items, targetLang, grammarContext = '', strictTerm
     '',
     customPrompt ? customPrompt : '',
     'RULES:',
-    '1. Fix grammar, spelling, and awkward phrasing.',
-    '2. DO NOT CHANGE __SHLD_0__, __SHLD_1__, etc. — leave them exactly as is.',
+    `1. Fix grammar/spelling. EXACTLY 1 polished version per string. NO options. NO explanations.`,
+    '2. DO NOT modify placeholders (__SHLD_0__, __SHLD_1__, etc.) — leave them exactly as is.',
     proofCtx.styleGuide ? `3. ${proofCtx.styleGuide}` : '3. Keep consistent terminology and tone.',
     '4. Do NOT add new placeholders, tags, or markup.',
-    '',
-    'RESPONSE FORMAT ONLY: JSON array of exactly ' + items.length + ' polished ' + targetLang + ' strings, no other text.',
-    '',
-    'TEXT TO POLISH:',
-    numbered
+    `5. RETURN ONLY a JSON array of exactly ${items.length} strings. No other text.`,
   ];
 
   if (strictTerms.length > 0) {
-    lines.push('STRICT TERMINOLOGY RULES:');
+    lines.push('', 'TERMINOLOGY (MANDATORY):');
     strictTerms.forEach(t => {
-      lines.push(`- Must use "${t.target_term}" for "${t.source_term}"`);
+      lines.push(`- "${t.source_term}" → "${t.target_term}"`);
     });
-    lines.push('');
   }
 
   if (condensedContext) {
-    lines.push('POLISHING GUIDE:');
+    lines.push('', 'STYLE GUIDE:');
     lines.push(condensedContext);
-    lines.push('');
   }
 
-  lines.push('STRINGS TO POLISH:');
-  lines.push(numbered);
+  lines.push('', 'STRINGS TO POLISH:', numbered);
 
   return {
     prompt: lines.join('\n'),

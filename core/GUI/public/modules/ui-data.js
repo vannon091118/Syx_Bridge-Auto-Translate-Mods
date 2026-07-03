@@ -504,4 +504,46 @@ function restoreBackup(modId) {
 }
 window.restoreBackup = restoreBackup;
 
+// ===========================================================================
+// SECTION 9: Table Sorting — Requirements 4.1–4.9
+// ===========================================================================
+function sortTable(tableId, colIndex, direction) {
+    var table = document.getElementById(tableId);
+    if (!table) return;
+    var tbody = table.querySelector('tbody');
+    if (!tbody) return;
+
+    var rows = Array.from(tbody.querySelectorAll('tr'));
+
+    rows.sort(function(a, b) {
+        var cellA = a.cells[colIndex];
+        var cellB = b.cells[colIndex];
+        if (!cellA || !cellB) return 0;
+
+        var valA = cellA.getAttribute('data-sort-val') || cellA.textContent.trim();
+        var valB = cellB.getAttribute('data-sort-val') || cellB.textContent.trim();
+
+        var numA = parseFloat(valA);
+        var numB = parseFloat(valB);
+        if (isFinite(numA) && isFinite(numB)) {
+            return direction === 'asc' ? numA - numB : numB - numA;
+        }
+        return direction === 'asc'
+            ? valA.localeCompare(valB)
+            : valB.localeCompare(valA);
+    });
+
+    var frag = document.createDocumentFragment();
+    rows.forEach(function(r) { frag.appendChild(r); });
+    tbody.appendChild(frag);
+
+    table.querySelectorAll('th').forEach(function(th, i) {
+        th.classList.remove('sort-active', 'sort-asc', 'sort-desc');
+        if (i === colIndex) {
+            th.classList.add('sort-active', direction === 'asc' ? 'sort-asc' : 'sort-desc');
+        }
+    });
+}
+window.sortTable = sortTable;
+
 // NOTE: window.searchDb is set in app.js bootstrap (single source of truth)

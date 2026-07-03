@@ -131,7 +131,7 @@ registerFormat('json', function parseJson(content, options) {
  * Unescapes XML entities via stripWatermarks + basic entity reversal.
  */
 registerFormat('xml', function parseXml(content, options) {
-  const regex = /<([A-Za-z0-9_.\-]+)(?:\s[^>]*)?>([^<]+)<\/\1>/g;
+  const regex = /<([A-Za-z0-9_.-]+)(?:\s[^>]*)?>([^<]+)<\/\1>/g;
   const entries = [];
   let match;
   while ((match = regex.exec(content)) !== null) {
