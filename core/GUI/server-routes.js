@@ -621,7 +621,7 @@ function registerRoutes(server) {
         return;
       }
       const ext = path.extname(fullPath).toLowerCase();
-      const contentType = ext === '.mp3' ? 'audio/mpeg' : (ext === '.ogg' ? 'audio/ogg' : 'application/octet-stream');
+      const contentType = ext === '.mp3' ? 'audio/mpeg' : (ext === '.ogg' ? 'audio/ogg' : (ext === '.m4a' ? 'audio/mp4' : 'application/octet-stream'));
       const stat = fs.statSync(fullPath);
       res.writeHead(200, {
         'Content-Type': contentType,

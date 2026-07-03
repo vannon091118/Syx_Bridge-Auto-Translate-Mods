@@ -88,11 +88,11 @@ var AudioEngine = (function() {
   var _trackInFlight = {}; // { 'Name': Promise<AudioBuffer> } — dedupe concurrent loads
 
   /**
-   * Play an MP3 file from /audio/  (e.g. playTrack('Quest_Complete', { volume: 0.7 })).
-   * Auto-appends ".mp3". Decodes once, caches AudioBuffer, creates fresh
+   * Play an MP3/M4A file from /audio/  (e.g. playTrack('Quest_Complete', { volume: 0.7 })).
+   * Auto-appends ".mp3" or ".m4a". Decodes once, caches AudioBuffer, creates fresh
    * AudioBufferSourceNode per call (single-use). Resumes suspended ctx.
    * @param {string} name — filename stem (no extension)
-   * @param {object} [opts] — { volume=0.7, onComplete=null, basePath='/audio/' }
+   * @param {object} [opts] — { volume=0.7, fadeIn=0, onComplete=null, basePath='/audio/' }
    * @returns {Promise<boolean>} true if playback started
    */
   function playTrack(name, opts) {
@@ -103,8 +103,11 @@ var AudioEngine = (function() {
     var o = opts || {};
     var basePath = o.basePath || '/audio/';
     var volume = (typeof o.volume === 'number') ? Math.max(0, Math.min(1, o.volume)) : 0.7;
-    var stem = String(name).replace(/\.mp3$/i, '');
-    var url = basePath + encodeURIComponent(stem) + '.mp3';
+    var fadeIn = (typeof o.fadeIn === 'number') ? Math.max(0, o.fadeIn) : 0;
+    var rawName = String(name);
+    var ext = rawName.match(/\.(mp3|m4a)$/i) ? '' : '.mp3';
+    var stem = rawName.replace(/\.(mp3|m4a)$/i, '');
+    var url = basePath + encodeURIComponent(stem) + ext;
 
     var p;
     if (_trackCache[stem]) {
@@ -144,7 +147,12 @@ var AudioEngine = (function() {
         var src = _ctx.createBufferSource();
         src.buffer = audioBuf;
         var g = _ctx.createGain();
-        g.gain.value = volume;
+        if (fadeIn > 0) {
+          g.gain.setValueAtTime(0, _ctx.currentTime);
+          g.gain.linearRampToValueAtTime(volume, _ctx.currentTime + fadeIn);
+        } else {
+          g.gain.value = volume;
+        }
         src.connect(g);
         g.connect(_masterGain || _ctx.destination);
         src.start(0);

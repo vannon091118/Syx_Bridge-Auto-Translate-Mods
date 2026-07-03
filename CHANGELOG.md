@@ -1,5 +1,9 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-03 15:58:53] Console-Fixes: Minigame-Syntax, Audio-System, Tree-View, Boot-Timing
+**Narrator:** Basher | **Model:** deepseek-v4-pro | **Composite:** `c192j22n2a2p13`
+- 6 Datei(en) geändert.
+
 ### [2026-07-03 13:33:54] Bugfix+UI/UX: GAME Tab, API-Key-Maskierung, Terminal-JSON, DB-Pagination, Farb-Konsistenz
 **Narrator:** Devin | **Model:** deepseek-v4-pro | **Composite:** `c191j16n6a5p23`
 - 4 Datei(en) geändert.

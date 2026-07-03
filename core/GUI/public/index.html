@@ -807,6 +807,35 @@
             line-height: 1.5;
         }
 
+        /* JSON Tree View -- collapsible like DevTools Network tab */
+        .jt-container { font-family: var(--mono); font-size: 0.72rem; line-height: 1.55; color: #c8c8dc; user-select: none; }
+        .jt-container * { box-sizing: border-box; }
+        .jt-node { padding-left: 16px; position: relative; }
+        .jt-node-root { padding-left: 0; }
+        .jt-toggle { cursor: pointer; display: inline-block; width: 14px; height: 14px; text-align: center; line-height: 14px; font-size: 0.6rem; color: var(--muted); margin-right: 2px; border-radius: 3px; transition: all 0.15s; user-select: none; }
+        .jt-toggle:hover { color: var(--text-hi); background: rgba(255,255,255,0.06); }
+        .jt-toggle.collapsed::before { content: "▸"; }
+        .jt-toggle.expanded::before { content: "▾"; }
+        
+        .jt-key { color: var(--accent); font-weight: 600; }
+        .jt-str { color: var(--success); }
+        .jt-num { color: var(--blue); }
+        .jt-bool { color: var(--accent2); font-weight: 600; }
+        .jt-null { color: var(--muted); font-style: italic; }
+        .jt-bracket { color: #888; font-weight: 400; }
+        .jt-comma { color: #888; }
+        .jt-children { transition: max-height 0.2s ease; overflow: hidden; }
+        .jt-children.collapsed { max-height: 0 !important; }
+        .jt-copy { display: inline-block; margin-left: 4px; cursor: pointer; font-size: 0.55rem; opacity: 0; transition: opacity 0.15s; color: var(--muted); padding: 0 3px; border-radius: 3px; vertical-align: middle; }
+        .jt-copy:hover { color: var(--text-hi); background: rgba(255,255,255,0.08); }
+        .jt-line:hover > .jt-copy { opacity: 1; }
+        .jt-copy.copied { color: var(--success); opacity: 1 !important; }
+        .jt-count { color: var(--muted); font-size: 0.65rem; font-style: italic; }
+        .jt-line { white-space: nowrap; padding: 1px 0; }
+        .jt-line:hover { background: rgba(255,255,255,0.025); }
+        
+
+
         /* Log panel */
         #log { border-left: 3px solid var(--muted);
             height: 130px;
@@ -1632,22 +1661,22 @@
             display: inline-block;
             opacity: 0;
             transform: translateY(8px) scale(0.92);
-            animation: letter-appear 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.2) forwards;
+            animation: letter-appear 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.2) forwards;
         }
         .boot-char.bc-purple { color: var(--purple);   text-shadow: 0 0 12px rgba(155,89,255,0.6); }
         .boot-char.bc-blue   { color: var(--blue);     text-shadow: 0 0 12px rgba(77,171,255,0.6); }
         .boot-char.bc-green  { color: var(--green);    text-shadow: 0 0 12px rgba(0,245,160,0.6); }
         .boot-char.bc-gold   { color: var(--gold);     text-shadow: 0 0 14px rgba(212,168,67,0.7); }
         .boot-char:nth-child(1) { animation-delay: 0ms; }
-        .boot-char:nth-child(2) { animation-delay: 60ms; }
-        .boot-char:nth-child(3) { animation-delay: 120ms; }
-        .boot-char:nth-child(4) { animation-delay: 180ms; }
-        .boot-char:nth-child(5) { animation-delay: 240ms; }
-        .boot-char:nth-child(6) { animation-delay: 300ms; }
-        .boot-char:nth-child(7) { animation-delay: 360ms; }
-        .boot-char:nth-child(8) { animation-delay: 420ms; }
-        .boot-char:nth-child(9) { animation-delay: 480ms; }
-        .boot-char:nth-child(10){ animation-delay: 540ms; }
+        .boot-char:nth-child(2) { animation-delay: 40ms; }
+        .boot-char:nth-child(3) { animation-delay: 80ms; }
+        .boot-char:nth-child(4) { animation-delay: 120ms; }
+        .boot-char:nth-child(5) { animation-delay: 160ms; }
+        .boot-char:nth-child(6) { animation-delay: 200ms; }
+        .boot-char:nth-child(7) { animation-delay: 240ms; }
+        .boot-char:nth-child(8) { animation-delay: 280ms; }
+        .boot-char:nth-child(9) { animation-delay: 320ms; }
+        .boot-char:nth-child(10){ animation-delay: 360ms; }
         @keyframes letter-appear {
             to { opacity: 1; transform: translateY(0) scale(1); }
         }
@@ -1674,7 +1703,7 @@
             pointer-events: none;
         }
         #boot-title-wrap.boot-shine::before {
-            animation: shine-sweep 0.9s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+            animation: shine-sweep 1.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
         }
         @keyframes shine-sweep {
             0%   { left: -40%; opacity: 0; }
@@ -1691,7 +1720,7 @@
             border-radius: var(--radius);
             background: var(--glass-gold-bg);
             box-shadow: 0 0 40px rgba(212,168,67,0.18), inset 0 1px 0 rgba(212,168,67,0.08);
-            animation: gold-border-pulse 2.4s ease-in-out infinite;
+            animation: gold-border-pulse 4s ease-in-out infinite;
         }
         @keyframes gold-border-pulse {
             0%,100% { border-color: var(--gold-border); box-shadow: 0 0 24px rgba(212,168,67,0.12), inset 0 1px 0 rgba(212,168,67,0.05); }
@@ -1705,7 +1734,7 @@
             font-weight: 500;
             letter-spacing: 3px;
             text-transform: lowercase;
-            transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+            transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.1);
         }
         #boot-byline.boot-byline-visible {
             opacity: 1;
@@ -1795,6 +1824,7 @@
   align-items:center; justify-content:center; gap:20px;
   transition:opacity 0.6s ease;
 ">
+  <audio id="intro-audio" src="/audio/Intro_Syx_Bridge.m4a" preload="auto" style="display:none;"></audio>
   <div id="boot-title-wrap">
     <span class="boot-char bc-purple">S</span>
     <span class="boot-char bc-blue">Y</span>
@@ -2930,12 +2960,18 @@
   var tStart = (window.performance && performance.now) ? performance.now() : Date.now();
   var dismissed = false;
   var backendReady = false;
+  // ── Intro Audio: play immediately, silence if browser blocks autoplay ──
+  var introAudio = document.getElementById('intro-audio');
+  if (introAudio) {
+    introAudio.volume = 0.5;
+    introAudio.play().catch(function() {});
+  }
 
   function tryDismiss() {
     if (dismissed || !backendReady) return;
     var elapsed = ((window.performance && performance.now) ? performance.now() : Date.now()) - tStart;
-    if (elapsed < 2200) {
-      setTimeout(tryDismiss, 2200 - elapsed);
+    if (elapsed < 6200) {
+      setTimeout(tryDismiss, 6200 - elapsed);
       return;
     }
     dismissed = true;
@@ -2975,7 +3011,7 @@
     var w = document.getElementById('boot-title-wrap');
     if (w) {
       w.classList.add('boot-shine');
-      setTimeout(function() { w.classList.remove('boot-shine'); }, 900);
+      setTimeout(function() { w.classList.remove('boot-shine'); }, 5300);
     }
   }, 400);
 
@@ -2983,19 +3019,19 @@
   setTimeout(function() {
     var w = document.getElementById('boot-title-wrap');
     if (w) w.classList.add('boot-elegant');
-  }, 900);
+  }, 5300);
 
   // ── Phase 4: byline rise (1400ms)
   setTimeout(function() {
     var b = document.getElementById('boot-byline');
     if (b) b.classList.add('boot-byline-visible');
-  }, 1400);
+  }, 5200);
 
   // ── Phase 5: progress bar visibility (1800ms) — show only if backend reports progress
   setTimeout(function() {
     var wrap = document.getElementById('boot-progress-wrap');
     if (wrap) wrap.classList.add('boot-progress-shown');
-  }, 1800);
+  }, 5600);
 
   // ── Safety fallback: 8s timeout in case init_complete never fires
   setTimeout(function() {
@@ -3003,7 +3039,7 @@
       backendReady = true;
       tryDismiss();
     }
-  }, 8000);
+  }, 15000);
 })();
 </script>
 <script>

@@ -1429,3 +1429,37 @@ BETEILIGTE DATEIEN:
 - core/GUI/public/modules/ui-core.js (+2: window._dbTotal aus stats.meta.total)
 - core/GUI/public/modules/ui-data.js (+11/-5: Pagination, Button-Spacing, Rev-Icon, Key-Maskierung)
 - core/GUI/public/modules/ui-sse.js (+20/-1: _syntaxHighlightJson, innerHTML-Stream)
+
+### [2026-07-03 15:58:53] [p197] [NARRATOR:Basher] [COMPOSITE:c192j22n2a2p13]
+**Erzähler:** Basher | **Stimme:** kurz, maschinell, CLI-fokussiert. Spricht in Befehlen und Ergebnissen. Zitiert Shell-Output. Fakten statt Meinungen.
+**Perspektive:** Monolog — nur Bashers Stimme.
+Console-Errors behoben und Audio-System integriert, weil Syntax-Fehler in minigame.js alle anderen Scripts blockierten und die neuen Intro/Star-Loop-Dateien eingebunden werden mussten.
+
+MINIGAME (core/GUI/GAME/minigame.js):
+- setScoreCallback/setHudCallback als Setter-Funktionen definiert (fehlten im return-Objekt)
+- _onScoreUpdate/_onHudUpdate Variablen deklariert
+- elapsed in loop() repariert: (now - _startTime) / 1000 statt undefined
+
+BOOTSCREEN (core/GUI/public/index.html):
+- Intro-Audio (<audio id="intro-audio">) spielt direkt bei Seitenladen (50% Volume, kein Fade)
+- Timing komplett auf 6s optimiert: letter-appear 0.4s, shine-sweep 1.2s bei 4s, elegant+byline bei 5.2s
+- Mindestlaufzeit 6200ms, Fade-out 600ms, Safety-Fallback 15000ms
+
+JSON TREE-VIEW (core/GUI/public/index.html + core/GUI/public/modules/ui-sse.js):
+- _renderJsonTree(): collapsible DevTools-Style mit recursive DOM-Builder
+- Copy-to-Clipboard mit data-copy-raw + HTML-Entity-Decoding
+- Auto-collapse ab depth 2 und >20 Einträge (strings_to_translate)
+- Korrupte CSS-Variablen repariert (var(--\text-hi) → var(--text-hi) etc.)
+
+AUDIO-SYSTEM (core/GUI/server-routes.js + core/GUI/public/modules/audio-engine.js + core/GUI/public/modules/ui-sse.js):
+- .m4a MIME-Type audio/mp4 in server-routes.js
+- playTrack(): fadeIn-Unterstützung + .m4a-Erkennung + double-quote escaping
+- Star_Loop.m4a bei Pipeline-Start (AudioEngine.playTrack mit volume 0.7)
+
+DEDUP-BADGE (core/GUI/public/modules/ui-data.js):
+- Duplikat-Count in DB-Tabelle mit Amber-Warning-Badge + Footer-Zeile
+
+AUFRÄUMEN:
+- core/GUI/public/modules/bootscreen.js + ui-pages.js gelöscht (HTML-Wrapper-Artefakte)
+
+Dateien: core/GUI/GAME/minigame.js, core/GUI/public/index.html, core/GUI/public/modules/audio-engine.js, core/GUI/public/modules/ui-sse.js, core/GUI/public/modules/ui-data.js, core/GUI/server-routes.js

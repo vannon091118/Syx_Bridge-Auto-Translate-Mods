@@ -45,7 +45,8 @@ var MiniGame = (function() {
   var _startTime = 0;
   var _keyStates = {};
   var _hitFlash = {};
-  // _onScoreUpdate / _onHudUpdate removed — no callers in app.js (req 5.5)
+  var _onScoreUpdate = null;
+  var _onHudUpdate = null;
   var _leaderboardData = null;
   var _soundEnabled = true;
   var _disabled = false; // opt-out flag — set via setDisabled()
@@ -332,7 +333,8 @@ var MiniGame = (function() {
       }
 
       // One_Coin_Left: triggered once when remaining time first crosses ≤15s.
-      var remaining = 90 - elapsed;
+      var elapsedSec = (now - _startTime) / 1000;
+      var remaining = 90 - elapsedSec;
       // Fire-once via _oneCoinPlayed flag (the 14.6 lower-bound window was too narrow for throttled tabs).
       if (!_oneCoinPlayed && remaining <= 15) {
         _oneCoinPlayed = true;
@@ -733,6 +735,10 @@ var MiniGame = (function() {
       if (!data.stats.isRunning && _active && !_practiceMode) onRunEnd();
     }
   }
+
+  // ─── Callback Setters ──────────────────────────────────────────────
+  function setScoreCallback(fn) { _onScoreUpdate = fn; }
+  function setHudCallback(fn) { _onHudUpdate = fn; }
 
   // ─── Public API ─────────────────────────────────────────────────────────
   return {

@@ -22,11 +22,21 @@ function renderDbTable() {
   var count = document.getElementById('db-count');
   if (!body) return;
   var tk = window.t || function(k) { return k; };
+
+  // ── Dedup Map: count how often each source_text appears ───────────────
+  var dupMap = {};
+  dbSearchResults.forEach(function(row) {
+    dupMap[row.source_text] = (dupMap[row.source_text] || 0) + 1;
+  });
+  var dupCount = Object.values(dupMap).filter(function(n) { return n > 1; }).length;
+  var dupSummary = dupCount > 0 ? ' · ' + dupCount + ' Duplikat' + (dupCount !== 1 ? 'e' : '') : '';
     
   body.innerHTML = dbSearchResults.map(function(row, idx) {
     var escapedTrans = row.translation.replace(/"/g, '&quot;');
+    var isDup = dupMap[row.source_text] > 1;
+    var dupBadge = isDup ? ' <span class="dup-badge" title="Dieser Text erscheint ' + dupMap[row.source_text] + 'x in der DB — mögliches Duplikat" style="display:inline-block;background:var(--warning-dim);color:var(--warning);border:1px solid var(--warning);border-radius:3px;padding:0 4px;font-size:0.52rem;font-weight:700;vertical-align:middle;margin-left:4px;white-space:nowrap;">' + dupMap[row.source_text] + 'x</span>' : '';
     return '<tr>' +
-      '<td title="' + row.source_text + '">' + row.source_text.substring(0, 100) + (row.source_text.length > 100 ? '...' : '') + '</td>' +
+      '<td title="' + row.source_text + '">' + row.source_text.substring(0, 100) + (row.source_text.length > 100 ? '...' : '') + dupBadge + '</td>' +
       '<td><textarea class="db-edit-textarea" id="db-edit-' + idx + '" title="' + escapedTrans + '" oninput="this.style.height=\'auto\'; this.style.height=Math.min(this.scrollHeight, 300)+\'px\'" onchange="saveDbEntry(' + idx + ')" rows="1">' + escapedTrans + '</textarea></td>' +
       '<td>' + row.target_lang + '</td>' +
       '<td>' +
@@ -43,7 +53,7 @@ function renderDbTable() {
   });
     
   var totalEntries = window._dbTotal || dbSearchResults.length;
-  if (count) count.textContent = dbSearchResults.length + ' von ' + totalEntries + ' ' + tk('dbBrowser.entryCount');
+  if (count) count.textContent = dbSearchResults.length + ' von ' + totalEntries + ' ' + tk('dbBrowser.entryCount') + dupSummary;
 }
 
 function _saveDbEntry(idx) {

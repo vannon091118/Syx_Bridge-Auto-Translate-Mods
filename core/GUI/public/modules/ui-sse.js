@@ -131,6 +131,8 @@ function connectLogs() {
       // Run-mode jingle (bass-heavy) also plays at run start.
       if (typeof AudioEngine !== 'undefined') {
         if (!wasRunning && liveStats.isRunning) {
+          // ── Star Loop: user-prepared audio, 50%→100% fade over 3s ──
+          AudioEngine.playTrack('Star_Loop', { volume: 0.7 });
           // Bass-heavy intro jingle; onComplete advances to TRANSLATE only if no mode has been set yet
           // (avoids double-trigger when SSE phase updates already drove setMode).
           AudioEngine.playJingle('run', function() {
@@ -181,21 +183,24 @@ function connectLogs() {
 
     if (data.type === 'payload') {
       if (data.payloadType === 'REQUEST') {
-        termReq.textContent = data.content;
+        // Parse content to object for tree-view; fall back to raw text
+        var parsedContent = _jtParseContent(data.content);
+        termReq.innerHTML = _renderJsonTree(parsedContent, 2);
         reqProvider.textContent = data.provider.toUpperCase();
         termRes.textContent = 'Warte auf Antwort...';
         resTime.textContent = '-';
         var llmProv = document.getElementById('stream-llm-provider');
         var llmReq = document.getElementById('stream-llm-req-content');
         if (llmProv) llmProv.textContent = data.provider.toUpperCase();
-        if (llmReq) llmReq.innerHTML = typeof data.content === 'string' ? data.content.substring(0, 2000) : _syntaxHighlightJson(data.content);
+        if (llmReq) llmReq.innerHTML = _renderJsonTree(parsedContent, 2);
       } else {
-        termRes.textContent = data.content;
+        var parsedRes = _jtParseContent(data.content);
+        termRes.innerHTML = _renderJsonTree(parsedRes, 2);
         resTime.textContent = new Date().toLocaleTimeString();
         var llmTime = document.getElementById('stream-llm-time');
         var llmRes = document.getElementById('stream-llm-res-content');
         if (llmTime) llmTime.textContent = new Date().toLocaleTimeString();
-        if (llmRes) llmRes.innerHTML = typeof data.content === 'string' ? data.content.substring(0, 2000) : _syntaxHighlightJson(data.content);
+        if (llmRes) llmRes.innerHTML = _renderJsonTree(parsedRes, 2);
       }
     }
 
@@ -243,3 +248,171 @@ function _syntaxHighlightJson(obj) {
     });
 }
 window._syntaxHighlightJson = _syntaxHighlightJson;
+
+// ── Parse content for JSON tree ─────────────────────────────────────
+function _jtParseContent(content) {
+    if (typeof content === 'string') {
+        try { return JSON.parse(content); } catch(e) { return content; }
+    }
+    return content;
+}
+
+// ── JSON Tree View — collapsible like DevTools Network tab ──────────
+// Renders any JS value as an interactive tree with collapse/expand
+// and copy-to-clipboard buttons on every leaf value.
+// collapsedDepth: auto-collapse nodes at this depth and beyond (default 2)
+function _renderJsonTree(obj, collapsedDepth) {
+    if (collapsedDepth === undefined) collapsedDepth = 2;
+    var uid = '_jt_' + (++_jtUid);
+    var nodeCounter = 0; // safe counter-based IDs (avoids querySelector issues with special chars)
+
+    function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+    function renderVal(val, key, depth) {
+        if (val === null) {
+            return '<span class="jt-key">' + esc(key) + '</span>: <span class="jt-null">null</span>';
+        }
+        var t = typeof val;
+        if (t === 'boolean') {
+            return '<span class="jt-key">' + esc(key) + '</span>: <span class="jt-bool">' + val + '</span>';
+        }
+        if (t === 'number') {
+            return '<span class="jt-key">' + esc(key) + '</span>: <span class="jt-num">' + val + '</span>';
+        }
+        if (t === 'string') {
+            var raw = String(val);
+            var display = esc(val);
+            var tooLong = display.length > 80;
+            var short = tooLong ? display.substring(0, 77) + '…' : display;
+            var titleAttr = tooLong ? ' title="' + esc(val) + '"' : '';
+            return '<span class="jt-key">' + esc(key) + '</span>: <span class="jt-str"' + titleAttr + '>"' + short + '"</span>' +
+                '<span class="jt-copy" data-copy-raw="' + esc(raw) + '" title="Kopieren">📋</span>';
+        }
+        if (Array.isArray(val)) {
+            return renderContainer(val, key, depth, '[', ']');
+        }
+        if (t === 'object') {
+            return renderContainer(val, key, depth, '{', '}');
+        }
+        return '<span class="jt-key">' + esc(key) + '</span>: <span class="jt-str">"' + esc(String(val)) + '"</span>';
+    }
+
+    function renderContainer(obj, key, depth, openBracket, closeBracket) {
+        var nodeId = uid + '_n' + (++nodeCounter);
+        var keys = Object.keys(obj);
+        var isRoot = (key === undefined || key === null);
+        var entryCount = keys.length;
+        var childDepth = depth + 1; // always increment depth (FIX: was isRoot ? depth : depth + 1)
+        var shouldCollapse = (collapsedDepth > 0 && childDepth > collapsedDepth) || entryCount > 20;
+        var toggleClass = 'jt-toggle ' + (shouldCollapse ? 'collapsed' : 'expanded');
+        var childrenClass = 'jt-children' + (shouldCollapse ? ' collapsed' : '');
+
+        var header = '';
+        if (!isRoot) {
+            header = '<span class="jt-toggle ' + toggleClass + '" data-node="' + nodeId + '"></span>' +
+                '<span class="jt-key">' + esc(key) + '</span>: <span class="jt-bracket">' + openBracket + '</span>' +
+                (shouldCollapse ? ' <span class="jt-count">' + entryCount + ' items</span>' : '');
+        }
+
+        var lines = '';
+        if (!shouldCollapse) {
+            lines = keys.map(function(k, i) {
+                var comma = (i < keys.length - 1) ? '<span class="jt-comma">,</span>' : '';
+                return '<div class="jt-line" style="padding-left:' + (isRoot ? 0 : 16) + 'px">' +
+                    renderVal(obj[k], k, childDepth) + comma + '</div>';
+            }).join('');
+        }
+
+        var footer = '<span class="jt-bracket">' + closeBracket + '</span>';
+        var cls = isRoot ? 'jt-node jt-node-root' : 'jt-node';
+
+        if (isRoot) {
+            // Root: toggle + bracket ABOVE children
+            return '<div class="' + cls + '">' +
+                '<div class="jt-line"><span class="jt-toggle ' + toggleClass + '" data-node="' + nodeId + '"></span>' +
+                '<span class="jt-bracket">' + openBracket + '</span>' +
+                (shouldCollapse ? ' <span class="jt-count">' + entryCount + ' items</span>' : '') + '</div>' +
+                '<div class="' + childrenClass + '" data-children="' + nodeId + '">' + lines + '</div>' +
+                '<div class="jt-line"><span class="jt-bracket">' + closeBracket + '</span></div>' +
+                '</div>';
+        }
+        // Non-root: header line above children, bracket closes after
+        return '<div class="' + cls + '">' +
+            '<div class="jt-line">' + header + '</div>' +
+            '<div class="' + childrenClass + '" data-children="' + nodeId + '">' + lines + '</div>' +
+            '<div class="jt-line">' + footer + '</div>' +
+            '</div>';
+    }
+
+    // ── Handle top-level ──────────────────────────────────────────
+    if (obj === null) return '<div class="jt-container"><span class="jt-null">null</span></div>';
+    if (obj === undefined) return '<div class="jt-container"><span class="jt-null">undefined</span></div>';
+    var t = typeof obj;
+    if (t === 'string') {
+        var sRaw = String(obj);
+        var sDisplay = esc(obj);
+        var sTooLong = sDisplay.length > 80;
+        var sShort = sTooLong ? sDisplay.substring(0, 77) + '…' : sDisplay;
+        var sTitle = sTooLong ? ' title="' + esc(obj) + '"' : '';
+        return '<div class="jt-container"><span class="jt-str"' + sTitle + '>"' + sShort + '"</span>' +
+            '<span class="jt-copy" data-copy-raw="' + esc(sRaw) + '" title="Kopieren">📋</span></div>';
+    }
+    if (t === 'number') return '<div class="jt-container"><span class="jt-num">' + obj + '</span></div>';
+    if (t === 'boolean') return '<div class="jt-container"><span class="jt-bool">' + obj + '</span></div>';
+
+    try {
+        return '<div class="jt-container" onclick="_jtHandleTreeClick(event)">' +
+            renderContainer(obj, null, 0, Array.isArray(obj) ? '[' : '{', Array.isArray(obj) ? ']' : '}') +
+            '</div>';
+    } catch(e) {
+        return '<div class="jt-container"><span class="jt-str">' + esc(String(obj)) + '</span></div>';
+    }
+}
+var _jtUid = 0;
+
+// ── Tree click handler (delegated) ──────────────────────────────────
+function _jtHandleTreeClick(e) {
+    var target = e.target;
+    // Collapse / expand toggle
+    if (target.classList.contains('jt-toggle')) {
+        var nodeId = target.getAttribute('data-node');
+        var children = document.querySelector('[data-children="' + nodeId + '"]');
+        if (!children) return;
+        var isCollapsed = children.classList.toggle('collapsed');
+        target.classList.toggle('expanded', !isCollapsed);
+        target.classList.toggle('collapsed', isCollapsed);
+        // Update count display visibility in parent line
+        var parentLine = target.closest('.jt-line');
+        var countEl = parentLine ? parentLine.querySelector('.jt-count') : null;
+        if (countEl) countEl.style.display = isCollapsed ? 'inline' : 'none';
+        return;
+    }
+    // Copy button — uses data-copy-raw for unescaped clipboard text
+    if (target.classList.contains('jt-copy')) {
+        var copyVal = target.getAttribute('data-copy-raw');
+        if (!copyVal) return;
+        // Decode HTML entities for clipboard
+        var txt = document.createElement('textarea');
+        txt.innerHTML = copyVal;
+        var decoded = txt.value;
+        navigator.clipboard.writeText(decoded).then(function() {
+            target.classList.add('copied');
+            setTimeout(function() { target.classList.remove('copied'); }, 1200);
+        }).catch(function() {
+            // Fallback for older browsers
+            var ta = document.createElement('textarea');
+            ta.value = decoded;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            target.classList.add('copied');
+            setTimeout(function() { target.classList.remove('copied'); }, 1200);
+        });
+        return;
+    }
+}
+window._jtHandleTreeClick = _jtHandleTreeClick;
+window._renderJsonTree = _renderJsonTree;
