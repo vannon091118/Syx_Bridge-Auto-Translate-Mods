@@ -1,5 +1,9 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-03 11:48:14] Server Features: Audio Static Route + Session Pruning
+**Narrator:** Vannon | **Model:** claude-sonnet-4-6-thinking | **Composite:** `c183j89n4a3p5`
+- 2 Datei(en) geändert.
+
 ### [2026-07-03 11:47:44] DB Schema Recovery Fix: mods table enabled/load_order columns
 **Narrator:** Basher | **Model:** claude-sonnet-4-6-thinking | **Composite:** `c182j29n2a2p4`
 - 1 Datei(en) geändert.

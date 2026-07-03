@@ -3849,5 +3849,128 @@
       "ee77bc0: Glitch ermittelt: Doku-Update + Modularisierung + PROMPT-001",
       "1a7a80b: Echo erinnert: GUI Mod Loader rework, Game Selector, Puter…"
     ]
+  },
+  {
+    "p_id": "p188",
+    "id": "plot-2026-07-03T11:48:14",
+    "timestamp": "2026-07-03 11:48:14",
+    "summary": "Server Features: Audio Static Route + Session Pruning",
+    "narrator": "Vannon",
+    "model_id": "claude-sonnet-4-6-thinking",
+    "composite": "c183j89n4a3p5",
+    "ref_to": "plot-2026-07-03T11:47:44",
+    "prev_narrator": "Basher",
+    "data_changes": [
+      {
+        "file": "CHANGELOG.md",
+        "insertions": 4,
+        "deletions": 0
+      },
+      {
+        "file": "core/GUI/server-routes.js",
+        "insertions": 48,
+        "deletions": 1
+      },
+      {
+        "file": "core/GUI/server.js",
+        "insertions": 25,
+        "deletions": 0
+      }
+    ],
+    "recent_commits": [
+      {
+        "hash": "36fa386",
+        "subject": "Basher (1 files): DB Schema Recovery Fix: mods table…",
+        "date": "2026-07-03 13:47:46 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/DB/db.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "6a1dccd",
+        "subject": "Basher (5 files): Multi-Bug-Fix: Modloader, Minigame-Dashboard,…",
+        "date": "2026-07-03 13:40:26 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/GUI/GAME/minigame.js",
+          "core/GUI/public/index.html",
+          "core/GUI/public/modules/audio-engine.js",
+          "core/GUI/public/modules/ui-core.js",
+          "core/GUI/public/modules/ui-sse.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "dc14a73",
+        "subject": "Null: v0.25 GUI Polish and Bootscreen with Jes…",
+        "date": "2026-07-03 09:40:29 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/GUI/GAME/minigame.js",
+          "core/GUI/public/modules/pipeline.js",
+          "core/GUI/public/modules/ui-core.js",
+          "core/GUI/public/modules/ui-data.js",
+          "core/GUI/public/modules/ui-pipeline.js",
+          "core/GUI/public/modules/ui-sse.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/tests/v025_gui_polish.test.js"
+        ]
+      },
+      {
+        "hash": "4ef7192",
+        "subject": "Devin sagt: Doku-Update PROMPT-001 Status",
+        "date": "2026-07-03 08:50:58 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "PLAN.md",
+          "ROADMAP.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "ee77bc0",
+        "subject": "Glitch ermittelt: Doku-Update + Modularisierung + PROMPT-001",
+        "date": "2026-07-03 08:38:37 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "INDEX.md",
+          "PLAN.md",
+          "ROADMAP.md",
+          "core/GUI/public/index.html",
+          "core/GUI/public/modules/ui-data.js",
+          "core/Translation/config-builder.js",
+          "core/Translation/config/config-discovery.js",
+          "core/Translation/config/config-runtime.js",
+          "core/Translation/dispatcher.js",
+          "core/Translation/parser.js",
+          "core/Translation/providers/client-factory.js",
+          "core/Translation/providers/provider-registry.js",
+          "core/Translation/router.js",
+          "core/Translation/test_providers.js"
+        ]
+      }
+    ],
+    "causal_chain_summary": [
+      "36fa386: Basher (1 files): DB Schema Recovery Fix: mods table…",
+      "6a1dccd: Basher (5 files): Multi-Bug-Fix: Modloader, Minigame-Dashboard,…",
+      "dc14a73: Null: v0.25 GUI Polish and Bootscreen with Jes…",
+      "4ef7192: Devin sagt: Doku-Update PROMPT-001 Status",
+      "ee77bc0: Glitch ermittelt: Doku-Update + Modularisierung + PROMPT-001"
+    ]
   }
 ]

@@ -21,6 +21,12 @@ class GuiServer extends EventEmitter {
     this.shutdownTimer = null;
     this.logWatcher = null;
     this.lastStats = null;
+    this.sessionPruner = setInterval(() => {
+      this.pruneSessions();
+    }, 10000);
+    if (typeof this.sessionPruner.unref === 'function') {
+      this.sessionPruner.unref();
+    }
   }
 
   // ── Lifecycle ──────────────────────────────────────────────────────
@@ -46,6 +52,10 @@ class GuiServer extends EventEmitter {
 
   stop() {
     this.clearShutdownTimer();
+    if (this.sessionPruner) {
+      clearInterval(this.sessionPruner);
+      this.sessionPruner = null;
+    }
     if (this.logWatcherInterval) {
       clearInterval(this.logWatcherInterval);
       this.logWatcherInterval = null;
@@ -140,6 +150,21 @@ class GuiServer extends EventEmitter {
     if (!sessionId) return;
     this.sessions.delete(sessionId);
     if (this.sessions.size === 0) { this.scheduleShutdown(); }
+  }
+
+  pruneSessions() {
+    const now = Date.now();
+    const threshold = 45000; // 45 seconds
+    let changed = false;
+    for (const [id, lastSeen] of this.sessions.entries()) {
+      if (now - lastSeen > threshold) {
+        this.sessions.delete(id);
+        changed = true;
+      }
+    }
+    if (changed && this.sessions.size === 0) {
+      this.scheduleShutdown();
+    }
   }
 
   scheduleShutdown() {

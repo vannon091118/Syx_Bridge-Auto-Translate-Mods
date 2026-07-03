@@ -1275,3 +1275,8 @@ Sechs Bugs auf einmal. Der Code schrie, aber jetzt schläft er.
 **Erzähler:** Basher | **Stimme:** kurz, maschinell, CLI-fokussiert. Spricht in Befehlen und Ergebnissen. Zitiert Shell-Output. Fakten statt Meinungen.
 **Perspektive:** Monolog — nur Bashers Stimme.
 Ein Schema ohne Integrität ist wie ein Casino ohne Dealer — pure Entropie. Ich hab die Lücke gestopft bevor das Haus verliert.
+
+### [2026-07-03 11:48:14] [p188] [NARRATOR:Vannon] [COMPOSITE:c183j89n4a3p5]
+**Erzähler:** Vannon | **Stimme:** kurz, direktiv, entscheidungsorientiert. Spricht in Imperativen. Kein Bläh-Text. Sagt was gemacht werden soll und warum es richtig ist. Hat immer recht.
+**Perspektive:** Monolog — nur Vannons Stimme.
+Audio Assets sind Ressourcen, keine Kunst. Sessions die nicht sterben sind Memory Leaks in disguise. System-Effizienz pur.

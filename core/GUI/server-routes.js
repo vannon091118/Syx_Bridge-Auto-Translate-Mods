@@ -556,7 +556,7 @@ function registerRoutes(server) {
       return;
     }
 
-    // ── 18. Game Strings (Minigame DB Pool) ──────────────────────────
+    // ── 18. Game Strings (Minigame DB Pool) ──────────────────────
     // Returns random translated strings from the local DB for the typing minigame.
     // No provider/API dependency — reads only what's already cached in the DB.
     if (url.pathname === '/api/game/strings' && req.method === 'GET') {
@@ -589,6 +589,53 @@ function registerRoutes(server) {
     }
 
     // ── 404 ───────────────────────────────────────────────────────────
+    // ── 17c. Static Audio (Achievement / Run-Event MP3s) ──────
+    // Serves Audio/<File>.mp3 from project root at /audio/<File>.mp3
+    // Path-traversal guard: resolved path MUST stay under projectRoot/Audio/.
+    if (req.method === 'GET' && url.pathname.startsWith('/audio/')) {
+      const rawName = url.pathname.slice('/audio/'.length);
+      // Node URL keeps %C3%BC (umlaut) and %20 (space) encoded in pathname — decode before file lookup.
+      let filename;
+      try { filename = decodeURIComponent(rawName); }
+      catch (e) {
+        res.writeHead(400, { 'Content-Type': 'text/plain' });
+        res.end('Malformed audio path');
+        return;
+      }
+      if (!filename || filename.indexOf('..') !== -1 || filename.indexOf('/') !== -1 || filename.indexOf('\\') !== -1 || filename.endsWith('/')) {
+        res.writeHead(400, { 'Content-Type': 'text/plain' });
+        res.end('Bad audio path');
+        return;
+      }
+      const audioRoot = path.join(__dirname, '..', '..', 'Audio'); // core/GUI/server-routes.js → ../../Audio
+      const fullPath = path.join(audioRoot, filename);
+      const rel = path.relative(audioRoot, fullPath);
+      if (rel.startsWith('..') || path.isAbsolute(rel)) {
+        res.writeHead(403, { 'Content-Type': 'text/plain' });
+        res.end('Forbidden');
+        return;
+      }
+      if (!fs.existsSync(fullPath)) {
+        res.writeHead(404, { 'Content-Type': 'text/plain' });
+        res.end('Audio not found: ' + filename);
+        return;
+      }
+      const ext = path.extname(fullPath).toLowerCase();
+      const contentType = ext === '.mp3' ? 'audio/mpeg' : (ext === '.ogg' ? 'audio/ogg' : 'application/octet-stream');
+      const stat = fs.statSync(fullPath);
+      res.writeHead(200, {
+        'Content-Type': contentType,
+        'Content-Length': stat.size,
+        'Cache-Control': 'public, max-age=3600',
+        'Accept-Ranges': 'bytes'
+      });
+      const stream = fs.createReadStream(fullPath);
+      stream.pipe(res);
+      req.on('close', () => { try { stream.destroy(); } catch (e) {} });
+      stream.on('error', () => { try { res.destroy(); } catch (e) {} });
+      return;
+    }
+
     res.writeHead(404);
     res.end('Not Found');
   };
