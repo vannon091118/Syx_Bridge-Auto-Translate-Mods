@@ -516,11 +516,8 @@
         body[data-active-tab="terminal"]  #terminal-view-container  { display: flex; }
         body[data-active-tab="database"]  #db-browser-container     { display: flex; }
 
-        /* During runs: prefer terminal view but allow user tab switching.
-           JS (switchTab) overrides visibility when user explicitly clicks a tab. */
-        body.state-running #terminal-view-container  { display: flex; }
-        body.state-running #dashboard-view-container,
-        body.state-running #db-browser-container     { display: none; }
+        /* During runs: JS auto-switches to terminal tab (sets data-active-tab).
+           No separate CSS rule needed — data-active-tab handles visibility cleanly. */
 
         /* ═══════════════════════════════════════════════════════════
            DASHBOARD TAB
@@ -1429,10 +1426,10 @@
             opacity: 0.28;
             transition: opacity 0.1s, text-shadow 0.1s, transform 0.08s;
         }
-        #lane-key-d { color: var(--game-pink); }
-        #lane-key-f { color: var(--game-purple); }
-        #lane-key-j { color: var(--game-cyan); }
-        #lane-key-k { color: var(--game-yellow); }
+        #lane-key-e { color: var(--game-pink); }
+        #lane-key-w { color: var(--game-purple); }
+        #lane-key-b { color: var(--game-cyan); }
+        #lane-key-v { color: var(--game-yellow); }
         .game-lane-key.flash {
             opacity: 1;
             text-shadow: 0 0 20px currentColor;
@@ -1621,6 +1618,165 @@
             border-color: rgba(212,168,67,0.55);
             box-shadow: 0 0 20px rgba(212,168,67,0.15), inset 0 1px 0 rgba(212,168,67,0.08);
         }
+
+        /* ═══════════════════════════════════════════════════════════
+           BOOTSCREEN — SYX-BRIDGE Splash with Glanz-Sweep + By Vannon
+           Cluster A (req 1.*) — animation = indicator of phase
+        ═══════════════════════════════════════════════════════════ */
+        .boot-char {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(8px) scale(0.92);
+            animation: letter-appear 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.2) forwards;
+        }
+        .boot-char.bc-purple { color: var(--purple);   text-shadow: 0 0 12px rgba(155,89,255,0.6); }
+        .boot-char.bc-blue   { color: var(--blue);     text-shadow: 0 0 12px rgba(77,171,255,0.6); }
+        .boot-char.bc-green  { color: var(--green);    text-shadow: 0 0 12px rgba(0,245,160,0.6); }
+        .boot-char.bc-gold   { color: var(--gold);     text-shadow: 0 0 14px rgba(212,168,67,0.7); }
+        .boot-char:nth-child(1) { animation-delay: 0ms; }
+        .boot-char:nth-child(2) { animation-delay: 60ms; }
+        .boot-char:nth-child(3) { animation-delay: 120ms; }
+        .boot-char:nth-child(4) { animation-delay: 180ms; }
+        .boot-char:nth-child(5) { animation-delay: 240ms; }
+        .boot-char:nth-child(6) { animation-delay: 300ms; }
+        .boot-char:nth-child(7) { animation-delay: 360ms; }
+        .boot-char:nth-child(8) { animation-delay: 420ms; }
+        .boot-char:nth-child(9) { animation-delay: 480ms; }
+        .boot-char:nth-child(10){ animation-delay: 540ms; }
+        @keyframes letter-appear {
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        #boot-title-wrap {
+            font-size: 2.8rem;
+            font-weight: 900;
+            letter-spacing: 4px;
+            line-height: 1.1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            text-transform: uppercase;
+        }
+        #boot-title-wrap::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -40%;
+            height: 100%;
+            width: 30%;
+            background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.4) 50%, transparent 100%);
+            transform: skewX(-20deg);
+            opacity: 0;
+            pointer-events: none;
+        }
+        #boot-title-wrap.boot-shine::before {
+            animation: shine-sweep 0.9s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+        @keyframes shine-sweep {
+            0%   { left: -40%; opacity: 0; }
+            25%  { opacity: 0.9; }
+            100% { left: 110%; opacity: 0; }
+        }
+        #boot-title-wrap.boot-elegant .boot-char {
+            color: #ffffff !important;
+            text-shadow: 0 0 24px rgba(212,168,67,0.5), 0 0 8px rgba(255,255,255,0.4);
+        }
+        #boot-title-wrap.boot-elegant {
+            border: 1px solid var(--gold-border);
+            padding: 12px 36px;
+            border-radius: var(--radius);
+            background: var(--glass-gold-bg);
+            box-shadow: 0 0 40px rgba(212,168,67,0.18), inset 0 1px 0 rgba(212,168,67,0.08);
+            animation: gold-border-pulse 2.4s ease-in-out infinite;
+        }
+        @keyframes gold-border-pulse {
+            0%,100% { border-color: var(--gold-border); box-shadow: 0 0 24px rgba(212,168,67,0.12), inset 0 1px 0 rgba(212,168,67,0.05); }
+            50%     { border-color: var(--gold-border-active); box-shadow: 0 0 40px rgba(212,168,67,0.28), inset 0 1px 0 rgba(212,168,67,0.12); }
+        }
+        #boot-byline {
+            opacity: 0;
+            transform: translateY(20px);
+            font-size: 0.9rem;
+            color: var(--muted);
+            font-weight: 500;
+            letter-spacing: 3px;
+            text-transform: lowercase;
+            transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+        }
+        #boot-byline.boot-byline-visible {
+            opacity: 1;
+            transform: translateY(0);
+            text-shadow: 0 0 12px rgba(212,168,67,0.34);
+        }
+        #boot-progress-wrap {
+            width: 240px;
+            height: 3px;
+            background: rgba(255,255,255,0.06);
+            border-radius: 2px;
+            overflow: hidden;
+            margin-top: 12px;
+            display: none;
+        }
+        #boot-progress-wrap.boot-progress-shown { display: block; }
+        #init-progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--gold), var(--accent));
+            transition: width 0.4s ease;
+            box-shadow: 0 0 10px rgba(212,168,67,0.5);
+        }
+        #init-status-text {
+            color: var(--muted);
+            font-size: 0.7rem;
+            letter-spacing: 0.5px;
+            min-height: 14px;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .boot-char, #boot-title-wrap, #boot-byline {
+                animation: none !important;
+                transition: opacity 0.3s ease !important;
+            }
+            .boot-char { opacity: 1 !important; transform: none !important; }
+        }
+
+        /* ═══════════════════════════════════════════════════════════
+           SORTABLE TABLE HEADERS (Cluster D)
+        ═══════════════════════════════════════════════════════════ */
+        .db-table th.sortable {
+            cursor: pointer;
+            user-select: none;
+        }
+        .db-table th.sortable:hover { color: var(--text-hi); }
+        .db-table th.sort-active {
+            color: var(--accent);
+            box-shadow: inset 0 -2px 0 var(--accent);
+        }
+        .db-table th.sort-asc::after  { content: ' \25B2'; color: var(--accent); margin-left: 4px; }
+        .db-table th.sort-desc::after { content: ' \25BC'; color: var(--accent); margin-left: 4px; }
+
+        /* ═══════════════════════════════════════════════════════════
+           SYNTAX HIGHLIGHT (syxhl output formatting)
+        ═══════════════════════════════════════════════════════════ */
+        .hl-key { color: var(--accent); font-weight: 600; }
+        .hl-str { color: var(--success); }
+        .hl-val { color: var(--blue); }
+        .hl-tag { color: var(--muted); }
+        .hl-num { color: var(--accent2); }
+        .hl-err { color: var(--danger); font-weight: 700; }
+
+        /* ═══════════════════════════════════════════════════════════
+           FOOTER GITHUB LINK (Cluster G)
+        ═══════════════════════════════════════════════════════════ */
+        #footer-gh-link {
+            color: var(--muted);
+            font-size: 0.62rem;
+            text-decoration: none;
+            letter-spacing: 0.4px;
+            opacity: 0.55;
+            transition: opacity 0.2s ease, color 0.2s ease;
+            margin-left: 4px;
+            margin-right: 4px;
+        }
+        #footer-gh-link:hover { opacity: 0.95; color: var(--text-hi); }
     </style>
 </head>
 <body data-active-tab="dashboard">
@@ -1891,7 +2047,8 @@
             <!-- Pipeline Stage Canvas (full area) -->
             <div id="pipeline-stage-container" style="flex:1;position:relative;overflow:hidden;">
                 <canvas id="pipeline-canvas" style="display:block;width:100%;height:100%;"></canvas>
-                <!-- Dashboard minigame removed — game plays only in Game tab -->
+                <!-- Dashboard minigame canvas -->
+                <canvas id="minigame-dashboard-canvas" style="display:none;position:absolute;top:0;left:0;width:100%;height:100%;z-index:4;"></canvas>
 
                 <!-- CSS breathing dot (idle state — no rAF loop) -->
                 <div id="pipeline-idle-dot" style="position:absolute;top:50%;left:50%;width:8px;height:8px;margin:-4px 0 0 -4px;background:var(--accent);border-radius:50%;animation:pulse-dot 2s ease-in-out infinite;box-shadow:0 0 12px var(--accent-glow);z-index:5;"></div>
@@ -1951,7 +2108,6 @@
             <!-- Pipeline canvas + overlays. Dashboard uses full-bleed pipeline view.
                  Terminal and Database tabs retain their own containers. -->
         </div>
-        </div>
 
         <!-- ════════════════════════════════════════
              GAME TAB — Fully Integrated
@@ -1990,10 +2146,10 @@
 
             <!-- Lane key labels — always present, shown during game -->
             <div class="game-lane-label" id="game-lane-labels">
-                <div class="game-lane-key" id="lane-key-d">D</div>
-                <div class="game-lane-key" id="lane-key-f">F</div>
-                <div class="game-lane-key" id="lane-key-j">J</div>
-                <div class="game-lane-key" id="lane-key-k">K</div>
+                <div class="game-lane-key" id="lane-key-e">E</div>
+                <div class="game-lane-key" id="lane-key-w">W</div>
+                <div class="game-lane-key" id="lane-key-b">B</div>
+                <div class="game-lane-key" id="lane-key-v">V</div>
             </div>
 
             <!-- Start overlay — Premium Game Screen -->
@@ -2129,9 +2285,9 @@
                     <table class="db-table">
                         <thead>
                             <tr>
-                                <th style="width:42%;">Source String (English)</th>
-                                <th style="width:42%;">Translation</th>
-                                <th style="width:8%;">Lang</th>
+                                <th class="sortable" style="width:42%;" data-col="0" onclick="onDbThClick(this)">Source</th>
+                                <th class="sortable" style="width:42%;" data-col="1" onclick="onDbThClick(this)">Translation</th>
+                                <th class="sortable" style="width:8%;" data-col="2" onclick="onDbThClick(this)">Lang</th>
                                 <th style="width:8%; text-align:center;">Actions</th>
                             </tr>
                         </thead>
@@ -2240,7 +2396,7 @@
             <div id="stage-export" class="pipeline-stage" title="SAVE: Commit exports"></div>
         </div>
         <div class="footer-sep"></div>
-        <div style="font-family:var(--mono); font-size:0.65rem;" title="SyxBridge v0.25.0-alpha">v0.25.0-alpha</div>
+        <div style="font-family:var(--mono); font-size:0.65rem; display:flex; align-items:center; gap:8px;" title="SyxBridge v0.25.0-alpha"><span>v0.25.0-alpha</span><a id="footer-gh-link" href="https://github.com/vannon091118/Syx_bridge-" target="_blank" rel="noopener noreferrer">GitHub</a></div>
     </div>
 </footer>
 
@@ -2692,10 +2848,9 @@
             }, 80);
         }
         var isRunning = (typeof liveStats !== 'undefined' && liveStats && liveStats.isRunning);
-        if (isRunning && (tabId === 'dashboard' || tabId === 'database')) {
-            var forcedPane = document.getElementById(tabId + '-view-container');
-            if (forcedPane) forcedPane.style.display = 'flex';
-        }
+        // No forced inline display needed — CSS no longer hides dashboard during state-running.
+        // Terminal is shown via body.state-running rule, data-active-tab handles everything else.
+        void isRunning; // suppress lint
         try {
             if (window._resetHdrBtnCache) window._resetHdrBtnCache();
             if (typeof updateHdrSyncBtn === 'function') updateHdrSyncBtn();
@@ -2757,5 +2912,111 @@
 <script src="/public/modules/ui-data.js"></script>
 <script src="/public/modules/ui-sse.js"></script>
 <script src="/public/app.js"></script>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     BOOTSCREEN SEQUENCER — Cluster A (req 1.1–1.10)
+     Self-contained inline script. Owns animation timeline.
+     Hook from ui-sse.js: window._playBootSequenceOutro() called
+     on `init_complete` to coordinate backend-ready signal with
+     mindestlaufzeit (2200ms).
+═══════════════════════════════════════════════════════════ -->
+<script>
+(function() {
+  var tStart = (window.performance && performance.now) ? performance.now() : Date.now();
+  var dismissed = false;
+  var backendReady = false;
+
+  function tryDismiss() {
+    if (dismissed || !backendReady) return;
+    var elapsed = ((window.performance && performance.now) ? performance.now() : Date.now()) - tStart;
+    if (elapsed < 2200) {
+      setTimeout(tryDismiss, 2200 - elapsed);
+      return;
+    }
+    dismissed = true;
+    var overlay = document.getElementById('init-overlay');
+    if (overlay) {
+      overlay.style.opacity = '0';
+      setTimeout(function() { overlay.style.display = 'none'; }, 600);
+    }
+    if (typeof window._initApp === 'function') window._initApp();
+  }
+
+  function onBackendReady() {
+    if (backendReady) return;
+    backendReady = true;
+    var bar = document.getElementById('init-progress-bar');
+    if (bar) bar.style.width = '100%';
+    tryDismiss();
+  }
+  // Exposed globally so ui-sse.js can hand off the init_complete event
+  // Primary hook (design doc spec name) — front-end SSE/JIT ready signal
+  window._onBootBackendReady = onBackendReady;
+  // Backwards-compat alias (older sequencer naming)
+  window._playBootSequenceOutro = onBackendReady;
+  // Also expose a direct init-progress updater (used by ui-sse.js)
+  window._updateBootProgress = function(pct, msg) {
+    var wrap = document.getElementById('boot-progress-wrap');
+    if (wrap) wrap.classList.add('boot-progress-shown');
+    var bar = document.getElementById('init-progress-bar');
+    if (bar && pct != null) bar.style.width = pct + '%';
+    var txt = document.getElementById('init-status-text');
+    if (txt && msg) txt.textContent = msg;
+  };
+
+  // ── Phase 1: letters appear via CSS (0–600ms) — already handled by nth-child delays
+  // ── Phase 2: shine-sweep (400–900ms)
+  setTimeout(function() {
+    var w = document.getElementById('boot-title-wrap');
+    if (w) {
+      w.classList.add('boot-shine');
+      setTimeout(function() { w.classList.remove('boot-shine'); }, 900);
+    }
+  }, 400);
+
+  // ── Phase 3: elegant style swap (900ms) — letters → white + gold border
+  setTimeout(function() {
+    var w = document.getElementById('boot-title-wrap');
+    if (w) w.classList.add('boot-elegant');
+  }, 900);
+
+  // ── Phase 4: byline rise (1400ms)
+  setTimeout(function() {
+    var b = document.getElementById('boot-byline');
+    if (b) b.classList.add('boot-byline-visible');
+  }, 1400);
+
+  // ── Phase 5: progress bar visibility (1800ms) — show only if backend reports progress
+  setTimeout(function() {
+    var wrap = document.getElementById('boot-progress-wrap');
+    if (wrap) wrap.classList.add('boot-progress-shown');
+  }, 1800);
+
+  // ── Safety fallback: 8s timeout in case init_complete never fires
+  setTimeout(function() {
+    if (!dismissed) {
+      backendReady = true;
+      tryDismiss();
+    }
+  }, 8000);
+})();
+</script>
+<script>
+// ── Sortable DB Table helper (Cluster D) ──
+// Stateful click handler used by th.sortable elements in DB browser.
+function onDbThClick(th) {
+  var direction = th.classList.contains('sort-asc') ? 'desc' : 'asc';
+  var col = parseInt(th.getAttribute('data-col'), 10);
+  var table = th.closest('table');
+  if (!table || isNaN(col)) return;
+  // Use sortTable from ui-data.js (already wired to window.sortTable)
+  if (typeof window.sortTable === 'function') {
+    window.sortTable(table.id || ('db-' + Date.now()), col, direction);
+  }
+}
+window.onDbThClick = onDbThClick;
+</script>
+
 </body>
 </html>

@@ -80,6 +80,82 @@ var AudioEngine = (function() {
     [2, 800, 0.2, 0]    // F3 — final rest, trails off
   ];
 
+  // ─── MP3 Track Cache (Achievement / Run-Event audio) ──────────────────
+  // Lazy-loaded once per session. Key = filename w/o ".mp3".
+  // Decoded via AudioContext.decodeAudioData → AudioBuffer → BufferSource on play.
+  // Failures (404 / decode) are NOT cached — re-attempted each call (server-side fix should propagate).
+  var _trackCache = {};   // { 'Quest_Complete': AudioBuffer }
+  var _trackInFlight = {}; // { 'Name': Promise<AudioBuffer> } — dedupe concurrent loads
+
+  /**
+   * Play an MP3 file from /audio/  (e.g. playTrack('Quest_Complete', { volume: 0.7 })).
+   * Auto-appends ".mp3". Decodes once, caches AudioBuffer, creates fresh
+   * AudioBufferSourceNode per call (single-use). Resumes suspended ctx.
+   * @param {string} name — filename stem (no extension)
+   * @param {object} [opts] — { volume=0.7, onComplete=null, basePath='/audio/' }
+   * @returns {Promise<boolean>} true if playback started
+   */
+  function playTrack(name, opts) {
+    // Contract: caller must have invoked AudioEngine.enable() under a user gesture
+    // (otherwise the AudioContext stays 'suspended' and src.start() queues inaudible).
+    if (!_enabled || !_ctx) return Promise.resolve(false);
+    if (!name) return Promise.resolve(false);
+    var o = opts || {};
+    var basePath = o.basePath || '/audio/';
+    var volume = (typeof o.volume === 'number') ? Math.max(0, Math.min(1, o.volume)) : 0.7;
+    var stem = String(name).replace(/\.mp3$/i, '');
+    var url = basePath + encodeURIComponent(stem) + '.mp3';
+
+    var p;
+    if (_trackCache[stem]) {
+      p = Promise.resolve(_trackCache[stem]);
+    } else if (_trackInFlight[stem]) {
+      p = _trackInFlight[stem];
+    } else {
+      _trackInFlight[stem] = fetch(url)
+        .then(function(r) {
+          if (!r.ok) throw new Error('HTTP ' + r.status + ' for ' + url);
+          return r.arrayBuffer();
+        })
+        .then(function(buf) { return _ctx.decodeAudioData(buf); })
+        .then(function(audioBuf) {
+          _trackCache[stem] = audioBuf;
+          delete _trackInFlight[stem];
+          return audioBuf;
+        })
+        .catch(function(e) {
+          delete _trackInFlight[stem];
+          console.warn('[AUDIO] playTrack decode failed "' + stem + '":', e.message);
+          throw e;
+        });
+      p = _trackInFlight[stem];
+    }
+
+    return p.then(function(audioBuf) {
+      if (!_enabled || !_ctx) return false;
+      // Resume suspended ctx (returns Promise). If browser refuses without a user gesture,
+      // ctx.state stays 'suspended' — we surface that as false instead of silently queuing.
+      var resumeP = (_ctx.state === 'suspended') ? _ctx.resume() : Promise.resolve();
+      return resumeP.then(function() {
+        if (_ctx.state !== 'running') {
+          console.warn('[AUDIO] playTrack skipped "' + stem + '" \u2014 AudioContext not running');
+          return false;
+        }
+        var src = _ctx.createBufferSource();
+        src.buffer = audioBuf;
+        var g = _ctx.createGain();
+        g.gain.value = volume;
+        src.connect(g);
+        g.connect(_masterGain || _ctx.destination);
+        src.start(0);
+        if (typeof o.onComplete === 'function') {
+          src.onended = function() { try { o.onComplete(); } catch (e) {} };
+        }
+        return true;
+      });
+    }).catch(function() { return false; });
+  }
+
   // ─── Init (must be called from user gesture) ────────────────────────────
   function enable() {
     if (_enabled) return true;
@@ -89,6 +165,7 @@ var AudioEngine = (function() {
       _masterGain.gain.value = 0.3;
       _masterGain.connect(_ctx.destination);
       _enabled = true;
+      _initBgmGain();
       return true;
     } catch (e) {
       console.warn('[AUDIO] Web Audio API not available:', e.message);
@@ -100,6 +177,7 @@ var AudioEngine = (function() {
     _enabled = false;
     stopRuntimeMelody();
     stopJingle();
+    _stopBgm();
     if (_masterGain) _masterGain.gain.value = 0;
   }
 
@@ -424,6 +502,11 @@ var AudioEngine = (function() {
     _lastProgress = data.batchProgress != null ? data.batchProgress : _lastProgress;
     _lastFeedTime = now;
     _adaptRuntimeInterval(progressDelta, _runtimeData.batchSize);
+
+    // Rising-edge >5% errorRate → crossfade-interrupt current BGM with Broken_Minute.
+    if (typeof _runtimeData.errorRate === 'number' && _runtimeData.errorRate > 0.05) {
+      _interruptWithBrokenMinute();
+    }
   }
 
   /**
@@ -721,6 +804,224 @@ var AudioEngine = (function() {
     playHihat(0.05);
   }
 
+  // ══════════════════════════════════════════════════════════════════════
+  // MODE PLAYLISTS — 4-mode context-sensitive background music
+  // IDLE / TRANSLATE / QA / SAVE → each maps to a curated cluster of /audio/*.mp3 tracks.
+  // Single BGM gain node isolates crossfading from one-shot SFX (which still flows via masterGain).
+  // ui-sse.js drives setMode() on phase changes from the liveStats.activePhase stream.
+  // ══════════════════════════════════════════════════════════════════════
+  var MODE_PLAYLISTS = {
+    // IDLE: Ambient/reflective when no run is in progress.
+    IDLE: [
+      'Zwischen_Null_und_Eins',
+      'Ewigkeit_brennt',
+      'Der_Gipfel_ruft',
+      'When_the_Logic_Ends'
+    ],
+    // TRANSLATE: Boss/combat cluster for high-energy translation runs.
+    TRANSLATE: [
+      'Turbine_Overdrive',
+      'Iron_Pulse_Requiem',
+      'Im_Takt_der_Turbine',
+      'Sturm_\u00FCber_der_Arkade',
+      'Gewitter_und_Stahl',
+      'The_Final_Boss_Sprint',
+      'Veni_Sanctus_Machina'
+    ],
+    // QA: reflective/tense cluster (user did not specify → sensible mid-pressure default).
+    QA: [
+      'Ewigkeit_brennt',
+      'Schrei_nach_reiner_Kraft (1)',
+      'When_the_Logic_Ends'
+    ],
+    // SAVE: Achievement cluster celebrating successful locks.
+    SAVE: [
+      'Quest_Complete',
+      'High_Score_Secured',
+      'Gloria_Victoria',
+      'Last_Gate_Opened',
+      'Dawn_of_the_First_Gate',
+      'One_Coin_Left'
+    ]
+  };
+
+  // BGM slot state — at most ONE active source. Outgoing tracks moved to _dyingBgmSources.
+  var _bgmGainNode = null;
+  var _currentBgmSource = null;     // { src, gain, name, onEndedFn }
+  var _dyingBgmSources = [];         // force-stopped on each new transition (avoids orphan pile-up)
+  var _currentMode = null;           // 'IDLE'/'TRANSLATE'/'QA'/'SAVE' or null when silent
+  var _playlistIndex = 0;
+  var _crossfadeSecs = 1.5;
+  var _brokenMinuteCooldownMs = 30000;
+  var _lastBrokenMinuteMs = 0;
+  var _preInterruptMode = null;      // saved currentMode before Broken_Minute interrupt
+
+  // INIT BGM gain node (called from enable(); idempotent)
+  function _initBgmGain() {
+    if (_bgmGainNode || !_ctx) return;
+    _bgmGainNode = _ctx.createGain();
+    _bgmGainNode.gain.value = 0.45;
+    _bgmGainNode.connect(_masterGain || _ctx.destination);
+  }
+
+  // Resume ctx if suspended (returns Promise<boolean> where true=resumed+state==='running')
+  function _bgmResumeIfNeeded() {
+    if (!_ctx) return Promise.resolve(false);
+    if (_ctx.state === 'running') return Promise.resolve(true);
+    if (_ctx.state === 'closed') return Promise.resolve(false);
+    return _ctx.resume().then(function() { return _ctx.state === 'running'; });
+  }
+
+  // PUBLIC: setMode(modeName) — select a playlist mode and crossfade into its first track.
+  // If mode === current mode, restart from index 0. Otherwise fade-out + fade-in.
+  function setMode(modeName) {
+    if (!_enabled || !_ctx) return;
+    var mode = (typeof modeName === 'string') ? modeName.toUpperCase() : null;
+    if (!mode || !MODE_PLAYLISTS[mode]) {
+      console.warn('[AUDIO] setMode: unknown mode "' + modeName + '"');
+      return;
+    }
+    _initBgmGain();
+    _currentMode = mode;
+    _playlistIndex = 0;
+    _playBgmTrack(MODE_PLAYLISTS[mode][0], { fadeSec: _crossfadeSecs });
+  }
+
+  // PUBLIC: setCrossfade(secs) — adjust crossfade overlap duration.
+  function setCrossfade(secs) {
+    _crossfadeSecs = Math.max(0, Math.min(10, Number(secs) || 1.5));
+  }
+
+  function getCurrentMode() { return _currentMode; }
+  function isBgmPlaying() { return _currentBgmSource !== null; }
+
+  // INTERNAL: _playBgmTrack(name, opts) — load track, fade in via _bgmGainNode, fade out prior.
+  // opts: { fadeSec, volume, onEnded }
+  function _playBgmTrack(name, opts) {
+    if (!_enabled || !_ctx) return;
+    if (!name) return;
+    var o = opts || {};
+    var fade = (typeof o.fadeSec === 'number') ? Math.max(0, o.fadeSec) : _crossfadeSecs;
+    var vol = (typeof o.volume === 'number') ? Math.max(0, Math.min(1, o.volume)) : 1.0;
+    var stem = String(name).replace(/\.mp3$/i, '');
+    var url = '/audio/' + encodeURIComponent(stem) + '.mp3';
+
+    // AGGRESSIVE CLEANUP: stop all orphaned dying sources immediately to free CPU.
+    while (_dyingBgmSources.length > 0) {
+      var d = _dyingBgmSources.shift();
+      try { d.src.stop(0); } catch (e) {}
+      try { d.gain.disconnect(); } catch (e) {}
+      try { d.src.disconnect(); } catch (e) {}
+    }
+
+    var p;
+    if (_trackCache[stem]) p = Promise.resolve(_trackCache[stem]);
+    else if (_trackInFlight[stem]) p = _trackInFlight[stem];
+    else {
+      _trackInFlight[stem] = fetch(url)
+        .then(function(r) {
+          if (!r.ok) throw new Error('HTTP ' + r.status + ' for ' + url);
+          return r.arrayBuffer();
+        })
+        .then(function(buf) { return _ctx.decodeAudioData(buf); })
+        .then(function(audioBuf) {
+          _trackCache[stem] = audioBuf;
+          delete _trackInFlight[stem];
+          return audioBuf;
+        })
+        .catch(function(e) {
+          delete _trackInFlight[stem];
+          console.warn('[AUDIO] BGM decode failed "' + stem + '":', e.message);
+          throw e;
+        });
+      p = _trackInFlight[stem];
+    }
+
+    p.then(function(audioBuf) {
+      if (!_enabled || !_ctx) return;
+      _bgmResumeIfNeeded().then(function(resumed) {
+        if (!_enabled || !_ctx || !resumed) return;
+        var now = _ctx.currentTime;
+        var src = _ctx.createBufferSource();
+        src.buffer = audioBuf;
+        var g = _ctx.createGain();
+        // Incoming: 0 → vol over `fade`.
+        g.gain.setValueAtTime(0, now);
+        if (fade > 0) g.gain.linearRampToValueAtTime(vol, now + fade);
+        else g.gain.value = vol;
+        src.connect(g);
+        g.connect(_bgmGainNode);
+        src.start(0);
+
+        var prior = _currentBgmSource;
+        _currentBgmSource = { src: src, gain: g, name: stem };
+
+        // Outgoing: ramp prior down. If a fade is enabled, let it ring out; else stop fast.
+        if (prior && prior.src !== src) {
+          try {
+            prior.gain.gain.cancelScheduledValues(now);
+            prior.gain.gain.setValueAtTime(prior.gain.gain.value, now);
+            if (fade > 0) prior.gain.gain.linearRampToValueAtTime(0.0001, now + fade);
+            else prior.gain.gain.setValueAtTime(0.0001);
+            prior.src.stop(now + fade + 0.05);
+          } catch (e) {}
+          _dyingBgmSources.push(prior);
+        }
+
+        // Track-end handler: only fire if this slot is still current (avoids stale callback after interrupt).
+        src.onended = function() {
+          if (_currentBgmSource && _currentBgmSource.src === src) {
+            _currentBgmSource = null;
+            if (typeof o.onEnded === 'function') { try { o.onEnded(); } catch (e) {} }
+            if (_currentMode) _nextInPlaylist();
+          }
+        };
+      });
+    }).catch(function() { /* console.warn already in fetch chain */ });
+  }
+
+  // INTERNAL: advance playlist index and play next (loop on overflow). Short crossfade.
+  function _nextInPlaylist() {
+    if (!_currentMode || !MODE_PLAYLISTS[_currentMode]) return;
+    var pl = MODE_PLAYLISTS[_currentMode];
+    _playlistIndex = (_playlistIndex + 1) % pl.length;
+    _playBgmTrack(pl[_playlistIndex], { fadeSec: 0.4 });
+  }
+
+  // INTERNAL: crossfade-out current BGM and fade-in Broken_Minute (rising-edge + 30s cooldown).
+  function _interruptWithBrokenMinute() {
+    if (!_enabled || !_ctx) return;
+    var now = performance.now();
+    if ((now - _lastBrokenMinuteMs) < _brokenMinuteCooldownMs) return;
+    if (_currentBgmSource && _currentBgmSource.name === 'Broken_Minute') return;
+    _lastBrokenMinuteMs = now;
+    _preInterruptMode = _currentMode;
+    _playBgmTrack('Broken_Minute', { fadeSec: 0.5, onEnded: function() {
+      if (_preInterruptMode && MODE_PLAYLISTS[_preInterruptMode]) {
+        _currentMode = _preInterruptMode;
+        var pl = MODE_PLAYLISTS[_preInterruptMode];
+        _playlistIndex = (_playlistIndex + 1) % pl.length;
+        _playBgmTrack(pl[_playlistIndex] || pl[0], { fadeSec: _crossfadeSecs });
+      }
+    }});
+  }
+
+  // INTERNAL: stop all BGM activity (called from disable()).
+  function _stopBgm() {
+    // Disconnect/null the BGM gain node so enable->disable->enable cycles do not leak a stale AudioNode.
+    if (_bgmGainNode) { try { _bgmGainNode.disconnect(); } catch (e) {} _bgmGainNode = null; }
+    if (_currentBgmSource) {
+      try { _currentBgmSource.src.stop(0); } catch (e) {}
+      _currentBgmSource = null;
+    }
+    while (_dyingBgmSources.length > 0) {
+      var d = _dyingBgmSources.shift();
+      try { d.src.stop(0); } catch (e) {}
+    }
+    _currentMode = null;
+    _playlistIndex = 0;
+  }
+
   // ─── Public API ─────────────────────────────────────────────────────────
   return {
     enable: enable,
@@ -747,7 +1048,14 @@ var AudioEngine = (function() {
     playClap: playClap,
     playHihat: playHihat,
     playGameHit: playGameHit,
-    playGameMiss: playGameMiss
+    playGameMiss: playGameMiss,
+    // MP3 track player (Achievement / Run-Event SFX from /audio/*.mp3)
+    playTrack: playTrack,
+    // Mode-playlist engine (4-mode crossfade BGM)
+    setMode: setMode,
+    setCrossfade: setCrossfade,
+    getCurrentMode: getCurrentMode,
+    isBgmPlaying: isBgmPlaying
   };
 })();
 

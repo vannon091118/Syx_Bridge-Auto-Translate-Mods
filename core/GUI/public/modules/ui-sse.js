@@ -47,6 +47,10 @@ function syxhl(text, mode) {
 
 // =============================================================================
 
+// Pipeline-phase audio tracker — drives AudioEngine.setMode() on transitions.
+// Initialised to null so the first phase observation always triggers setMode().
+var _lastAudioPhase = null;
+
 function connectLogs() {
   if (evtSource) {
     try { evtSource.close(); } catch (e) {}
@@ -127,12 +131,35 @@ function connectLogs() {
       // Run-mode jingle (bass-heavy) also plays at run start.
       if (typeof AudioEngine !== 'undefined') {
         if (!wasRunning && liveStats.isRunning) {
-          AudioEngine.playJingle('run');        // bass-heavy intro jingle
+          // Bass-heavy intro jingle; onComplete advances to TRANSLATE only if no mode has been set yet
+          // (avoids double-trigger when SSE phase updates already drove setMode).
+          AudioEngine.playJingle('run', function() {
+            if (typeof AudioEngine.getCurrentMode === 'function' && AudioEngine.getCurrentMode() === null) {
+              if (typeof AudioEngine.setMode === 'function') AudioEngine.setMode('TRANSLATE');
+              _lastAudioPhase = 'TRANSLATE';
+            }
+          });
           AudioEngine.startRuntimeMelody(1000); // emergent DB sonification
         } else if (wasRunning && !liveStats.isRunning) {
           AudioEngine.stopRuntimeMelody();
         }
-        // Feed runtime data for emergent sonification
+        // Mode-driven BGM: detect phase transitions and call AudioEngine.setMode(...).
+        // Mapping: 'idle'/'scan' → IDLE; 'translate' → TRANSLATE; 'qa' → QA; 'save' → SAVE.
+        var ap;
+        if (!liveStats.isRunning) ap = 'IDLE';
+        else {
+          var rawPhase = String(liveStats.activePhase || 'translate').toLowerCase();
+          if (rawPhase === 'idle' || rawPhase === 'scan') ap = 'IDLE';
+          else if (rawPhase === 'translate') ap = 'TRANSLATE';
+          else if (rawPhase === 'qa') ap = 'QA';
+          else if (rawPhase === 'save') ap = 'SAVE';
+          else ap = 'IDLE'; // unknown phase -> safer fallback (TRANSLATE is jarring out-of-context)
+        }
+        if (ap !== _lastAudioPhase && typeof AudioEngine.setMode === 'function') {
+          _lastAudioPhase = ap;
+          AudioEngine.setMode(ap);
+        }
+        // Feed runtime data for emergent sonification (only while running); errorRate>5% triggers Broken_Minute interrupt in audio-engine.
         if (liveStats.isRunning) {
           AudioEngine.feedRuntimeData({
             qualityScore: liveStats.cacheHits > 0 ? Math.round((liveStats.cacheHits / Math.max(1, liveStats.newTranslations + liveStats.cacheHits)) * 100) : 50,

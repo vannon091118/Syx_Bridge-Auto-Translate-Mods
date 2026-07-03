@@ -256,11 +256,25 @@ function setBackgroundState(state, duration) {
 
 function updateBackgroundStatus() {
   var isRunning = liveStats.isRunning;
+
+  // Run just started → auto-switch to terminal (only if user hasn't navigated away intentionally)
+  if (!lastRunningState && isRunning) {
+    if (typeof switchTab === 'function') {
+      switchTab('terminal');
+    }
+    if (typeof MiniGame !== 'undefined' && MiniGame.onRunStart) {
+      MiniGame.onRunStart();
+    }
+  }
+
   if (lastRunningState && !isRunning) {
     if (liveStats.qaFailures === 0) {
       setBackgroundState('success', 5000);
     } else {
       setBackgroundState('error', 8000);
+    }
+    if (typeof MiniGame !== 'undefined' && MiniGame.onRunEnd) {
+      MiniGame.onRunEnd();
     }
   }
   if (isRunning) {

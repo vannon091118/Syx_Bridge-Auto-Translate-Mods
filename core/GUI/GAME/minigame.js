@@ -21,6 +21,7 @@
 var MiniGame = (function() {
   var canvas = null;
   var ctx = null;
+  var _listenersAdded = false;
   var W = 0, H = 0;
   var _active = false;
   var _practiceMode = false;
@@ -32,7 +33,7 @@ var MiniGame = (function() {
   // Score is per-hit only, no streak multiplier
   var _notes = [];
   var _laneCount = 4;
-  var _laneKeys = ['d', 'f', 'j', 'k'];
+  var _laneKeys = ['e', 'w', 'b', 'v'];
   var _laneColors = ['#ff6b9d', '#c084fc', '#67e8f9', '#fbbf24'];
   var _hitLineY = 0;
   var _spawnTimer = 0;
@@ -52,6 +53,13 @@ var MiniGame = (function() {
   var _practiceSpawnAccum = 0;
   var _dbPool = [];       // translation strings for note labels
   var _dbPoolLoaded = false;
+  // ── Milestone-sound hooks ────────────────────────────────
+  // Map MiniGame-runtime events to AudioEngine achievement tracks loaded from /audio/*.mp3.
+  // Tracks: 'Quest_Complete' = run/practice end; 'High_Score_Secured' = new localStorage-hi; 'Broken_Minute' = 3+ misses / 6s; 'One_Coin_Left' = practice-remain ≤15s (once).
+  var _soundTracksEnabled = true;  // master switch, set via setSoundTracksEnabled()
+  var _missTimes = [];              // recent miss timestamps (sliding 6s window for Broken_Minute trigger)
+  var _oneCoinPlayed = false;       // idempotent flag for One_Coin_Left
+  var HI_SCORE_KEY = 'mini-game-hi-score'; // localStorage key
 
   // Pentatonic lane pitches for hit sounds (via AudioEngine.playGameHit)
   var LANE_PITCHES = [261.63, 329.63, 392.00, 523.25]; // C4, E4, G4, C5
@@ -64,9 +72,12 @@ var MiniGame = (function() {
     canvas = canvasEl;
     ctx = canvas.getContext('2d');
     resize();
-    window.addEventListener('resize', resize);
-    window.addEventListener('keydown', onKeyDown);
-    window.addEventListener('keyup', onKeyUp);
+    if (!_listenersAdded) {
+      window.addEventListener('resize', resize);
+      window.addEventListener('keydown', onKeyDown);
+      window.addEventListener('keyup', onKeyUp);
+      _listenersAdded = true;
+    }
     drawIdleScreen();
   }
 
@@ -86,6 +97,8 @@ var MiniGame = (function() {
 
   function setSoundEnabled(val) { _soundEnabled = val; }
   function isSoundEnabled() { return _soundEnabled; }
+  function setSoundTracksEnabled(val) { _soundTracksEnabled = !!val; }
+  function isSoundTracksEnabled() { return _soundTracksEnabled; }
   function setDisabled(val) {
     _disabled = !!val;
     if (_disabled && _active) {
@@ -101,6 +114,13 @@ var MiniGame = (function() {
   function onRunStart() {
     if (_disabled) return; // user opted out
     if (_practiceMode) return; // don't interrupt practice
+
+    var dbCanvas = document.getElementById('minigame-dashboard-canvas');
+    if (dbCanvas) {
+      dbCanvas.style.display = 'block';
+      init(dbCanvas);
+    }
+
     _active = true;
     _score = 0;
     _hits = 0;
@@ -115,6 +135,8 @@ var MiniGame = (function() {
     _practiceDifficulty = 1;
     _startTime = performance.now();
     _lastTime = _startTime;
+    _missTimes = [];
+    _oneCoinPlayed = false;
     for (var k in _hitFlash) _hitFlash[k] = 0;
     startLoop();
   }
@@ -124,6 +146,14 @@ var MiniGame = (function() {
     _active = false;
     var result = getScore();
     if (_onScoreUpdate) _onScoreUpdate(result);
+    // Achievement SFX: Quest_Complete always; High_Score_Secured on localStorage-hi beat.
+    _playTrack('Quest_Complete', 0.7);
+    if (_isNewHighScore(result.score)) _playTrack('High_Score_Secured', 0.75);
+
+    var dbCanvas = document.getElementById('minigame-dashboard-canvas');
+    if (dbCanvas) {
+      dbCanvas.style.display = 'none';
+    }
   }
 
   // ─── Practice Mode ─────────────────────────────────────────────────────
@@ -145,6 +175,8 @@ var MiniGame = (function() {
     _practiceSpawnAccum = 0;
     _startTime = performance.now();
     _lastTime = _startTime;
+    _missTimes = [];
+    _oneCoinPlayed = false;
     for (var k in _hitFlash) _hitFlash[k] = 0;
 
     // Hide overlays
@@ -184,9 +216,12 @@ var MiniGame = (function() {
     if (laneLabels) laneLabels.style.display = 'none';
 
     if (_onScoreUpdate) _onScoreUpdate(result);
+    // Achievement SFX: same milestones as run-end, with practice-mode context.
+    _playTrack('Quest_Complete', 0.7);
+    if (_isNewHighScore(result.score)) _playTrack('High_Score_Secured', 0.75);
   }
 
-  // ─── Input ──────────────────────────────────────────────────────────────
+  // ─── Input ────────────────────────────────────────────────────
   function onKeyDown(e) {
     if (!_active) return;
     var key = e.key.toLowerCase();
@@ -252,6 +287,7 @@ var MiniGame = (function() {
     } else {
       _misses++;
       _playMissSound();
+      _trackMilestoneMiss();
     }
 
     // Scale multiplier with difficulty in practice mode
@@ -264,6 +300,7 @@ var MiniGame = (function() {
 
   // ─── Render Loop ────────────────────────────────────────────────────────
   function startLoop() {
+    if (!canvas || !ctx) return;
     if (_frameId) cancelAnimationFrame(_frameId);
     _frameId = requestAnimationFrame(loop);
   }
@@ -293,6 +330,14 @@ var MiniGame = (function() {
         stopPractice();
         return;
       }
+
+      // One_Coin_Left: triggered once when remaining time first crosses ≤15s.
+      var remaining = 90 - elapsed;
+      // Fire-once via _oneCoinPlayed flag (the 14.6 lower-bound window was too narrow for throttled tabs).
+      if (!_oneCoinPlayed && remaining <= 15) {
+        _oneCoinPlayed = true;
+        _playTrack('One_Coin_Left', 0.65);
+      }
     }
 
     // Spawn notes
@@ -313,6 +358,7 @@ var MiniGame = (function() {
         if (n.y > _hitLineY + 45) {
           n.missed = true;
           _misses++;
+          _trackMilestoneMiss();
           notifyHud();
         }
       } else {
@@ -613,6 +659,35 @@ var MiniGame = (function() {
     }
   }
 
+  // ── Milestone Track Helpers ────────────────────────────────
+  // Sliding-window miss counter — fires 'Broken_Minute' when 3+ misses hit in 6s.
+  // (No combo counter per spec — this is purely an audio-cue heuristic.)
+  function _trackMilestoneMiss() {
+    if (!_soundTracksEnabled || typeof AudioEngine === 'undefined') return;
+    var now = performance.now();
+    var cutoff = now - 6000;
+    while (_missTimes.length > 0 && _missTimes[0] < cutoff) _missTimes.shift();
+    _missTimes.push(now);
+    if (_missTimes.length === 3) _playTrack('Broken_Minute', 0.6); // fire on 3rd miss in window
+  }
+
+  function _isNewHighScore(score) {
+    if (typeof localStorage === 'undefined') return false;
+    try {
+      var prev = parseInt(localStorage.getItem(HI_SCORE_KEY), 10) || 0;
+      if (score > prev) { localStorage.setItem(HI_SCORE_KEY, String(score)); return true; }
+      return false;
+    } catch (e) { return false; }
+  }
+
+  function _playTrack(name, volume) {
+    if (!_soundTracksEnabled) return;
+    ensureAudio();
+    if (typeof AudioEngine !== 'undefined') {
+      AudioEngine.playTrack(name, { volume: volume });
+    }
+  }
+
   // ─── Helpers ────────────────────────────────────────────────────────────
   function roundRect(ctx, x, y, w, h, r) {
     ctx.beginPath();
@@ -668,6 +743,8 @@ var MiniGame = (function() {
     setHudCallback: setHudCallback,
     setSoundEnabled: setSoundEnabled,
     isSoundEnabled: isSoundEnabled,
+    setSoundTracksEnabled: setSoundTracksEnabled,
+    isSoundTracksEnabled: isSoundTracksEnabled,
     setDisabled: setDisabled,
     isDisabled: isDisabled,
     ensureAudio: ensureAudio,

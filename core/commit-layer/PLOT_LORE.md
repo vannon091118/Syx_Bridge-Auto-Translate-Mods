@@ -1265,3 +1265,8 @@ Alle Implementierungen folgen drei Prinzipien: erstens HTML-Escape before Span-I
 ## v0.25 GUI Polish & Bootscreen + Jest Tests
 
 Sechs GUI-Module und ein Jest-Test-Set gehoeren in diesen Commit. ui-sse.js: syxhl()-XSS-Highlighter fuer db-Samples und Logs, weil pure Text-Outputs vorher unleserlich waren. ui-data.js: Permutation-Invariante in sortTable plus getNextSortDirection-Toggle. ui-core.js: renderProviderStatsSorted ueber success/requests/availability/name — und ein verwaistes function-Syntax-Fragment entfernt, das den GUI-Bootstrap lahmlegte. ui-pipeline.js: Umbenennung Pipeline zu UIPipeline, weil modules/pipeline.js der aktive Renderer ist und beide Dateien NICHT den gleichen globalen Namen teilen duerfen. pipeline.js: drawIdleZonePulse fuer vier Zonen, ctx.save/restore in drawParticles und Bootscreen-Anbindung. minigame.js: _dbPool-Hook fuer Note-Labels plus entfernt ungenutzte Score- und HUD-Callbacks. v025_gui_polish.test.js: 49 Jest-Tests fuer XSS-Sicherheit, Permutation und Scale-Tiers. Grund: Eine neue Aenderung darf diese Contracts nicht mehr unbemerkt brechen koennen.
+
+### [2026-07-03 11:40:21] [p186] [NARRATOR:Basher] [COMPOSITE:c181j94n2a4p7]
+**Erzähler:** Basher | **Stimme:** kurz, maschinell, CLI-fokussiert. Spricht in Befehlen und Ergebnissen. Zitiert Shell-Output. Fakten statt Meinungen.
+**Perspektive:** Monolog — nur Bashers Stimme.
+Sechs Bugs auf einmal. Der Code schrie, aber jetzt schläft er.
