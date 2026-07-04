@@ -1,5 +1,13 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-04 00:21:02] 3 Bugfixes: Metadaten-Leck, Encoding-Mojibake, UI State-Sync
+**Narrator:** Squizzle | **Model:** mimo-v2.5-pro | **Composite:** `c222j6n5a2p17`
+- 11 Datei(en) geändert.
+
+### [2026-07-04 00:20:20] 3 Bugfixes: Metadaten-Leck, Encoding-Mojibake, UI State-Sync
+**Narrator:** Null | **Model:** mimo-v2.5-pro | **Composite:** `c221j77n11a5p13`
+- 7 Datei(en) geändert.
+
 ### [2026-07-03 23:58:59] i18n Phase-3 German Leak bereinigt: 117 Ersetzungen, en.js/de.js Duplicate-Block-Fix, Phase 3 von 104 auf 0 Verletzungen
 **Narrator:** Glitch | **Model:** mimo-v2.5-pro | **Composite:** `c220j98n10a4p4`
 - 20 Datei(en) geändert.

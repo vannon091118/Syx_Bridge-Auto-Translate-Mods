@@ -265,6 +265,13 @@ function updateBackgroundStatus() {
     if (typeof MiniGame !== 'undefined' && MiniGame.onRunStart) {
       MiniGame.onRunStart();
     }
+    // BUG C1 FIX: Mod-Manager beim Run-Start aktualisieren.
+    // refreshMods() wird normalerweise nur bei Tab-Switch aufgerufen —
+    // aber wenn der Sync startet bevor der User den Mods-Tab öffnet,
+    // zeigt er 'Noch keine Mods geladen' obwohl der Scan bereits läuft.
+    if (typeof window.refreshMods === 'function') {
+      setTimeout(window.refreshMods, 2000);
+    }
   }
 
   if (lastRunningState && !isRunning) {

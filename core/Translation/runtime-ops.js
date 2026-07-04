@@ -153,7 +153,9 @@ function createRuntimeOps(options) {
     const infoPath = path.join(modDir, gameAdapter.getMetadataFileName());
     if (!fs.existsSync(infoPath)) return null;
 
-    const infoContent = await fsp.readFile(infoPath, 'utf-8');
+    const infoBuf = await fsp.readFile(infoPath);
+    let infoContent = infoBuf.toString('utf-8');
+    if (infoContent.includes('\uFFFD')) infoContent = infoBuf.toString('latin1');
     const info = gameAdapter.parseMetadata(infoContent);
     const modName = info.NAME || path.basename(modDir);
     console.log(`\n>>> Uebersetze: ${modName}${dryRun ? ' [DRY RUN]' : ''}`);
@@ -361,7 +363,9 @@ function createRuntimeOps(options) {
       const translatedInfoPath = path.join(stagingPath, gameAdapter.getMetadataFileName());
       if (fs.existsSync(translatedInfoPath)) {
         try {
-          let translatedInfoContent = await fsp.readFile(translatedInfoPath, 'utf-8');
+          const translatedBuf = await fsp.readFile(translatedInfoPath);
+          let translatedInfoContent = translatedBuf.toString('utf-8');
+          if (translatedInfoContent.includes('\uFFFD')) translatedInfoContent = translatedBuf.toString('latin1');
           const langTag = config.TARGET_LANG.toUpperCase();
           // AUTHOR: nur ersetzen wenn Original einen AUTHOR hatte
           if (info.AUTHOR) {

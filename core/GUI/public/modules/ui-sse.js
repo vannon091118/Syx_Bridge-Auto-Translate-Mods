@@ -182,11 +182,23 @@ function connectLogs() {
     }
 
     if (data.type === 'payload') {
-      if (data.payloadType === 'REQUEST') {
+      // BUG C2 FIX: Parse pipeline stage from payloadType.
+      // client-factory.js sends staged types like 'REQUEST [translate]',
+      // 'RESPONSE [polish]' etc. Extract stage for request/response correlation.
+      var _stageMatch = String(data.payloadType || '').match(/\[([^\]]+)\]/);
+      var _payloadStage = _stageMatch ? _stageMatch[1].toLowerCase() : null;
+
+      if (String(data.payloadType || '').indexOf('REQUEST') === 0) {
+        // Track active stage (not provider) so we can correlate with the response.
+        // Provider fallback (Groq→OpenRouter) is legitimate and must not be rejected.
+        window._activePayloadStage = _payloadStage;
+        window._activePayloadProvider = data.provider;
+        window._activePayloadTime = Date.now();
+
         // Parse content to object for tree-view; fall back to raw text
         var parsedContent = _jtParseContent(data.content);
         termReq.innerHTML = _renderJsonTree(parsedContent, 2);
-        reqProvider.textContent = data.provider.toUpperCase();
+        reqProvider.textContent = data.provider.toUpperCase() + (_payloadStage ? ' [' + _payloadStage + ']' : '');
         termRes.textContent = (window.t || function(k){return k;})('sse.waitingForResponse');
         resTime.textContent = '-';
         var llmProv = document.getElementById('stream-llm-provider');
@@ -197,6 +209,30 @@ function connectLogs() {
         var parsedRes = _jtParseContent(data.content);
         termRes.innerHTML = _renderJsonTree(parsedRes, 2);
         resTime.textContent = new Date().toLocaleTimeString();
+
+        // Stage-mismatch warning: if the response stage differs from the active
+        // request stage, show a visual indicator instead of dropping the response.
+        // This handles the case where a translate-phase request is displayed
+        // alongside a polish-phase response — both are shown, but the user
+        // sees they don't belong together.
+        var _resStage = _payloadStage;
+        var _reqStage = window._activePayloadStage;
+        if (_reqStage && _resStage && _reqStage !== _resStage) {
+          var _resContainer = document.getElementById('term-res');
+          if (_resContainer) {
+            _resContainer.style.borderLeft = '3px solid var(--warning, #f0ad4e)';
+            _resContainer.title = 'Stage mismatch: request [' + _reqStage + '] ≠ response [' + _resStage + ']';
+          }
+          // Also show stage in the response provider label
+          var resProvider = document.getElementById('res-provider');
+          if (resProvider) resProvider.textContent = data.provider.toUpperCase() + ' [' + _resStage + ']';
+        } else {
+          var _resContainerClear = document.getElementById('term-res');
+          if (_resContainerClear) {
+            _resContainerClear.style.borderLeft = '';
+            _resContainerClear.title = '';
+          }
+        }
         var llmTime = document.getElementById('stream-llm-time');
         var llmRes = document.getElementById('stream-llm-res-content');
         if (llmTime) llmTime.textContent = new Date().toLocaleTimeString();

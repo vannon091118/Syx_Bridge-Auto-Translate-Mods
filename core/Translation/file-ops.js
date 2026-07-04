@@ -36,7 +36,15 @@ function createFileOps(deps) {
   async function readFileJob(job) {
     let content;
     try {
-      content = await fsp.readFile(job.filePath, 'utf-8');
+      // BUG B FIX: Buffer-Read mit Encoding-Fallback.
+      // SoS Mod-Dateien aus dem Steam Workshop sind oft Windows-1252/ISO-8859-1.
+      // Node's UTF-8-Decode produziert bei CP1252-Bytes \uFFFD oder Mojibake.
+      // Erkennung: \uFFFD (Replacement Character) → latin1-Fallback.
+      const buf = await fsp.readFile(job.filePath);
+      content = buf.toString('utf-8');
+      if (content.includes('\uFFFD')) {
+        content = buf.toString('latin1');
+      }
     } catch (e) {
       if (e.code === 'ENOENT') {
         console.warn(`[SKIP] Datei zwischen Scan und Read verschwunden: ${job.relativePath}`);

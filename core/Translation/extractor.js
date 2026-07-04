@@ -146,6 +146,10 @@ function extractStrings(content) {
 
     const rawValue = match[2];
     let unescapedValue = unescapeTextValue(rawValue);
+    // BUG A FIX: Strip trailing language-tag annotations (mod-author metadata).
+    // applyPatchModifications() appends e.g. " DEUTSCH" to NAME; mod authors
+    // leave language lists in quoted strings. These are not player-facing content.
+    unescapedValue = unescapedValue.replace(/\s+(?:DEUTSCH|GERMAN|FRENCH|FRANZÖSISCH|ENGLISH|ENGLISCH|SPANISCH|ITALIENISCH|POLNISCH|RUSSISCH|TSCHECHISCH|TURKISCH|JAPANISCH|KOREANISCH|CHINESISCH|NIEDERLÄNDISCH|SCHWEDISCH|UKRAINISCH|PORTUGIESISCH)(?:\s+(?:DEUTSCH|GERMAN|FRENCH|FRANZÖSISCH|ENGLISH|ENGLISCH|SPANISCH|ITALIENISCH|POLNISCH|RUSSISCH|TSCHECHISCH|TURKISCH|JAPANISCH|KOREANISCH|CHINESISCH|NIEDERLÄNDISCH|SCHWEDISCH|UKRAINISCH|PORTUGIESISCH))*$/i, '');
     // Strip leading structural noise from extracted values.
     // SoS files sometimes have structural chars (comma, whitespace, tabs)
     // leaking into the value portion due to multi-line formatting.

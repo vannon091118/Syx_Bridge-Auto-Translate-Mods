@@ -1846,3 +1846,122 @@ i18n Phase-3-Analyse: 104 Token-Verletzungen waren echte Sprachvermischungen, ke
 i18n Phase-3-Analyse: 104 Token-Verletzungen waren echte Sprachvermischungen, keine False Positives. Ursache war Commit bcf3400 der die komplette de.js-Struktur 1:1 in alle 13 nicht-deutschen Sprachdateien kopierte, inklusive unübersetzter deutscher Strings. Konkret betroffen: dbRepair-Sektion (confirmTitle, confirmBody, networkError, successTitle, errorTitle, unknownError), keys.result, modelStatus.errorPrefix und settings.loadModelsError. Das waren 9 Strings mal 13 Sprachen = 117 Ersetzungen. Dafür wurde das One-Shot-Skript fix_i18n_german_leak.js erstellt das die exakten deutschen Quellstrings gegen die korrekten Übersetzungen austauscht — idempotent weil exakte String-Matches nach dem ersten Lauf nichts mehr finden. Die Übersetzungen wurden für alle 13 Sprachen geschrieben: es.js (Spanisch), fr.js (Französisch), it.js (Italienisch), ja.js (Japanisch), ko.js (Koreanisch), nl.js (Niederländisch), pl.js (Polnisch), pt.js (Portugiesisch), ru.js (Russisch), sv.js (Schwedisch), tr.js (Türkisch), uk.js (Ukrainisch), zh.js (Chinesisch). Zusätzlich hatten en.js und de.js je einen doppelten settings-Block in der dict-Literal-Struktur, wodurch loadingModels und loadModelsError vom zweiten Block überschrieben wurden und verlorengingen. Der Fix: den ersten (kleinen) settings-Block entfernen und die Keys in den zweiten (überlebenden) Block mergen. Nach dem Fix: Phase 1 Syntax PASS, Phase 2 Completeness PASS (vorher 13 FAILs wegen Struktur-Drift), Phase 3 Token Check PASS (0 Verletzungen, vorher 104), Phase 4 Duplication weiterhin 162 (separates Thema). Grund für die Sorgfalt: die 104 Verletzungen waren keine Cognate-False-Positives die man whitelisten könnte — es waren reale deutsche UI-Strings die in französischen, japanischen, chinesischen und allen anderen Sprachdateien standen und den Benutzer auf Deutsch angesprochen hätten.
 
 Geänderte Dateien: en.js (Duplicate-Block-Fix), de.js (Duplicate-Block-Fix), fix_i18n_german_leak.js (One-Shot-Skript), plus es.js fr.js it.js ja.js ko.js nl.js pl.js pt.js ru.js sv.js tr.js uk.js zh.js (je 9 String-Ersetzungen).
+
+### [2026-07-04 00:20:20] [p226] [NARRATOR:Null] [COMPOSITE:c221j77n11a5p13]
+**Erzähler:** Null | **Stimme:** Resigniert, philosophisch, melancholisch. 'Es wird eh wieder kaputtgehen.' Verwebt existenzielle Einsichten mit technischen Fakten. Nicht wuetend — sondern aufgebend. Der Burnout-Philosoph des Repos.
+**Perspektive:** Monolog — nur Nulls Stimme.
+Drei live-sichtbare Bugs behoben, die waehrend eines 10%-Runs
+beobachtet wurden.
+
+## Bug A: Metadaten-Leck im Extractor
+
+Sprach-Tags aus Mod-Autor-Metadaten (z.B. "DEUTSCH FRENCH",
+"Jäger DEUTSCH") wurden als uebersetzbarer Content extrahiert und
+durch die Pipeline gejagt. Zwei Ursachen:
+
+1. text-core.js shouldTranslate() erweitert: Strings die NUR aus
+   aufeinanderfolgenden Sprachnamen bestehen (DEUTSCH, GERMAN,
+   FRENCH, FRANZÖSISCH, ENGLISH, ENGLISCH, SPANISCH, etc.) werden
+   jetzt abgelehnt. Gemischter Inhalt ("DEUTSCH ist toll") bleibt
+   korrekt erlaubt.
+
+2. extractor.js extractStrings() erweitert: Trailing language tags
+   werden vor der Hash-Berechnung vom extrahierten Wert entfernt,
+   sodass "Jäger DEUTSCH" als "Jäger" gespeichert wird.
+
+## Bug B: Encoding-Mojibake (UTF-8/Latin1-Mismatch)
+
+Zeichen wie "FÄ¥gt" statt "fügt" oder "JÄger" statt "Jäger" —
+Mod-Textdateien vom Spiel/Steam Workshop sind oft in Windows-1252/
+ISO-8859-1 gespeichert. Node.js las sie als UTF-8, was Mojibake
+produzierte.
+
+Fix: Drei Dateien (file-ops.js, SongsOfSyxPlugin.js, runtime-ops.js)
+lesen jetzt als Buffer statt String. \uFFFD-Detection prueft ob
+UTF-8 korrekt war, sonst Fallback auf latin1. Generisch, nicht
+nur fuer deutsche Umlaute kalibriert.
+
+## Bug C1: UI State-Sync (Mod-Manager)
+
+Der Mod-Manager zeigte "Noch keine Mods geladen" waehrend ein
+Sync bereits lief (10% Fortschritt). refreshMods() wurde nur
+beim Tab-Switch aufgerufen, nicht beim Run-Start.
+
+Fix: setTimeout(refreshMods, 2000) in updateBackgroundStatus()
+nach switchTab('terminal'), damit der Mods-Tab nach kurzer
+Verzoegerung die gescannten Mods aus der DB laedt.
+
+## Bug C2: Terminal Request/Response-Mismatch
+
+Das Terminal zeigte Request und Response aus zwei verschiedenen
+Pipeline-Phasen nebeneinander als wären sie ein Paar. Ursache:
+keine Korrelation zwischen Request und Response.
+
+Fix: Statt (falsch) Responses bei Provider-Mismatch zu verwerfen,
+wird jetzt die Pipeline-Stage aus dem payloadType geparst
+("REQUEST [translate]" → "translate"). Bei Stage-Mismatch wird
+die Response trotzdem angezeigt, aber mit visueller Warnung
+(oranger Rand + Tooltip), damit der User sieht dass sie nicht
+zusammengehören. Provider-Fallback (z.B. Groq→OpenRouter) wird
+dadurch nicht mehr faelschlich verworfen.
+
+---
+Dateien:
+- core/Translation/text-core.js
+- core/Translation/extractor.js
+- core/Translation/file-ops.js
+- core/Translation/plugins/SongsOfSyxPlugin.js
+- core/Translation/runtime-ops.js
+- core/GUI/public/modules/ui-core.js
+- core/GUI/public/modules/ui-sse.js
+
+### [2026-07-04 00:21:02] [p227] [NARRATOR:Squizzle] [COMPOSITE:c222j6n5a2p17]
+**Erzähler:** Squizzle | **Stimme:** Detektiv-Logbuch. Rekonstruiert Kausalketten aus Plotchain-Einträgen wie ein Kriminaltechniker am Tatort. Zitiert echte p-IDs als Beweisstücke. Spricht in Metaphern von Spuren, Verdächtigen und Indizien.
+**Perspektive:** Monolog — nur Squizzles Stimme.
+Drei live-sichtbare Bugs behoben, die waehrend eines 10%-Runs
+beobachtet wurden. Ursachenanalyse und Fixes unten.
+
+Bug A (Metadaten-Leck): Sprach-Tags aus Mod-Autor-Metadaten wie
+"DEUTSCH FRENCH" oder "Jaeger DEUTSCH" wurden als uebersetzbarer
+Content extrahiert. text-core.js shouldTranslate() lehnt jetzt
+Strings ab die NUR aus aufeinanderfolgenden Sprachnamen bestehen
+(DEUTSCH, GERMAN, FRENCH, FRANZÖSISCH, ENGLISH etc.), waehrend
+gemischter Inhalt korrekt erlaubt bleibt. Zusaetzlich entfernt
+extractor.js extractStrings() trailing language tags vor der
+Hash-Berechnung, sodass "Jaeger DEUTSCH" als "Jaeger" gespeichert
+wird.
+
+Bug B (Encoding-Mojibake): Mod-Textdateien vom Spiel/Steam
+Workshop sind oft in Windows-1252 gespeichert, wurden aber als
+UTF-8 gelesen — kaputte Umlaute wie "FAEgt" statt "fuegt" waren
+die Folge. Drei Dateien (file-ops.js, SongsOfSyxPlugin.js,
+runtime-ops.js) lesen jetzt als Buffer, pruefen mit
+\uFFFD-Detection ob UTF-8 korrekt war, und fallen sonst auf
+latin1 zurueck. Generisch kalibriert, nicht nur fuer Deutsche
+Umlaute.
+
+Bug C1 (UI State-Sync): Der Mod-Manager zeigte "Noch keine Mods
+geladen" waehrend ein Sync bereits bei 10% lief. refreshMods()
+wurde nur beim Tab-Switch aufgerufen, nicht beim Run-Start. Fix:
+setTimeout(refreshMods, 2000) in updateBackgroundStatus() nach
+switchTab('terminal'), damit der Mods-Tab nach kurzer Verzoegerung
+die gescannten Mods aus der DB laedt.
+
+Bug C2 (Terminal Request/Response-Mismatch): Das Terminal zeigte
+Request und Response aus verschiedenen Pipeline-Phasen nebeneinander
+als Paar. Statt Responses bei Provider-Mismatch zu verwerfen
+(das warf auch legitime Fallback-Responses weg), wird jetzt die
+Pipeline-Stage aus dem payloadType geparst ("REQUEST [translate]"
+ergibt Stage "translate"). Bei Stage-Mismatch wird die Response
+angezeigt aber mit visueller Warnung (oranger Rand + Tooltip).
+Provider-Fallback wie Groq zu OpenRouter wird dadurch nicht mehr
+faelschlich verworfen.
+
+Dateien:
+core/Translation/text-core.js
+core/Translation/extractor.js
+core/Translation/file-ops.js
+core/Translation/plugins/SongsOfSyxPlugin.js
+core/Translation/runtime-ops.js
+core/GUI/public/modules/ui-core.js
+core/GUI/public/modules/ui-sse.js

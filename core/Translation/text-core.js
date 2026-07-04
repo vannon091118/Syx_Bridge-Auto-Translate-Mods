@@ -128,6 +128,11 @@ function shouldTranslate(text) {
   // "world.map.landmark.WorldLandmarks: {"). Pattern: 3+ lowercase dot-separated
   // segments followed by an uppercase class name. Safe for SoS translations.
   if (/[a-z]+\.[a-z]+\.[a-z]+\.[A-Z]/.test(value)) return false;
+  // BUG A FIX: Reject standalone language-tag combinations (metadata leak).
+  // Mod-author annotations like "DEUTSCH FRENCH" or appended launcher tags
+  // are not player-facing content. Matches 1+ uppercase language names
+  // separated by spaces. Covers DE/EN/FR/ES/IT/PL/RU/SV/TR/UK/ZH/JA/KO/NL.
+  if (/^(?:DEUTSCH|GERMAN|FRENCH|FRANZÖSISCH|ENGLISH|ENGLISCH|SPANISCH|ITALIENISCH|POLNISCH|RUSSISCH|TSCHECHISCH|TURKISCH|JAPANISCH|KOREANISCH|CHINESISCH|NIEDERLÄNDISCH|SCHWEDISCH|UKRAINISCH|PORTUGIESISCH)(?:\s+(?:DEUTSCH|GERMAN|FRENCH|FRANZÖSISCH|ENGLISH|ENGLISCH|SPANISCH|ITALIENISCH|POLNISCH|RUSSISCH|TSCHECHISCH|TURKISCH|JAPANISCH|KOREANISCH|CHINESISCH|NIEDERLÄNDISCH|SCHWEDISCH|UKRAINISCH|PORTUGIESISCH))*$/i.test(value)) return false;
   return true;
 }
 

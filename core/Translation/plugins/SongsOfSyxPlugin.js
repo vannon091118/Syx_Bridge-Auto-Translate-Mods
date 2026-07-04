@@ -529,7 +529,9 @@ class SongsOfSyxPlugin extends GamePlugin {
     const resolvedPath = settingsPath || this.getLauncherSettingsPath();
     if (!fs.existsSync(resolvedPath)) return [];
     try {
-      const content = await fsp.readFile(resolvedPath, 'utf-8');
+      const buf = await fsp.readFile(resolvedPath);
+      let content = buf.toString('utf-8');
+      if (content.includes('\uFFFD')) content = buf.toString('latin1');
       return this.parseSoSConfig(content).mods;
     } catch (e) {
       console.error(`[!] Fehler beim Lesen von LauncherSettings: ${e.message}`);
