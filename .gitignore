@@ -23,7 +23,6 @@ server_output.txt
 Gemini.md
 TODO.md
 archive/docs/VISION.md
-core/.env.e2e-live-backup
 core/.env.backup
 core/Translation/.env.backup
 
