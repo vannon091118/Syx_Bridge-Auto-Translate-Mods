@@ -1,6 +1,6 @@
 # WORKFLOWS.md — Task Workflows
 
-> **Version:** v0.25.0-alpha | **Stand:** 2026-07-02
+> **Version:** v0.25.0 | **Stand:** 2026-07-02
 
 ---
 
@@ -118,3 +118,4 @@ Das Narrative Commit Layer ist ein vollständig vernetztes Autoren-System. Force
 - HANDSHAKE schreiben
 - CHANGELOG aktuell
 - DB-Archivierung anbieten
+

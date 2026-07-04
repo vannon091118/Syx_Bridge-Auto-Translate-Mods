@@ -1,6 +1,6 @@
 # 📖 INDEX — core/commit-layer/ (16 Dateien)
 
-> **Version:** v0.25.0-alpha | **Stand:** 2026-07-02
+> **Version:** v0.25.0 | **Stand:** 2026-07-02
 > **Zweck:** Referenzbuch für den Narrative Commit Layer (deterministisch via XorShift128)
 > **CL-Refs:** Kanonische Quelle ist `../../CHANGELOG.md`.
 
@@ -47,4 +47,5 @@ node core/commit-layer/author_system.js --impulse="..." --model="..."
 node core/commit-layer/verify_commit_msg.js <commit-msg-file>
 ```
 
-*📖 Commit-Layer INDEX v0.25.0-alpha — 16 Dateien, ~1.723 LOC.*
+*📖 Commit-Layer INDEX v0.25.0 — 16 Dateien, ~1.723 LOC.*
+

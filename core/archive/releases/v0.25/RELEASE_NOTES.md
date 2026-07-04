@@ -1,118 +1,74 @@
-# 🟢 SyxBridge v0.25.0-alpha — RELEASE NOTES
+# SyxBridge v0.25.0
 
-> **Codename:** "Das Command Center"  
+![SyxBridge Banner](https://raw.githubusercontent.com/vannon091118/Syx_Bridge-Auto-Translate-Mods/main/banner-main.png)
+
+> **Codename:** Das Command Center  
 > **Datum:** 2026-07-04  
-> **Narrator:** Buffy | **Model:** deepseek-v4-pro  
-> **Tests:** 140 PASS · 287 Assertions · 134 Syntax-Checks
+> **Status:** Public Release  
+> **Tests:** 140 PASS · 5 Suites · 134 Syntax-Checks · ESLint 0/0
 
----
+SyxBridge `v0.25.0` ist der Punkt, an dem das Repo nicht nur viel kann, sondern es auch endlich ordentlich zeigt. Die Oberfläche ist kein Bastelplatz mehr, die Release-Doku luegt nicht mehr, und die Zahlen passen wieder zu dem, was der Code wirklich liefert.
 
-## 🆕 Neue Features
+## Was Nutzer seit v0.22 merken
 
-### 🖥 Dashboard Command Center
-Das Dashboard wurde von einem Canvas mit 4 schwebenden Overlay-Karten zu einem vollwertigen **Command Center** umgebaut:
+### v0.25.0
+- **Dashboard Command Center:** Das alte Canvas-Dashboard wurde durch ein datendichtes Live-Command-Center ersetzt.
+- **14 UI-Sprachen:** i18n ist quer durch die GUI angekommen, inklusive sprachspezifischer Prompt-Pfade.
+- **Prompt-Konsolidierung 7/7:** Einheitlicher CRITICAL-JSON-Standard statt verstreuter Sonderfaelle.
+- **Multi-Game Mod-Scanner:** Songs of Syx und RimWorld lassen sich ueber dasselbe Plugin-System scannen.
+- **Game-Switch ohne Neustart:** MOD_ROOT aktualisiert sich dynamisch beim Spielwechsel.
+- **DB-Haertung:** FK-Cascades, WAL-Checkpointing, DB-Stats und Vendor-Sync sind im Release-Stand enthalten.
+- **GUI-Polish:** Mod Loader Lite, Game Selector, Minigame-Flow, Custom Prompter und visuelles Polish sind abgeschlossen.
+- **Release-Hygiene:** ESLint ist final auf `0 errors / 0 warnings`, Jest auf `140/140 PASS`, Syntax auf `134/134 PASS`.
 
-- **Hero Metrics Row:** 4 große Live-Karten — Pipeline-Status, DB-Einträge, Avg Score, Runtime Score
-- **System Health Panel:** CPU/RAM-Last, Service-Dots (Argos/Ollama/NVIDIA), Preflight-Status
-- **Provider Uplink:** Alle Provider mit Erfolgsraten und Fortschrittsbalken
-- **Live Translation Stream:** SSE-DB-Samples mit farbcodierten Phasen
-- **Hall of Fame Leaderboard:** Integrierte Bestenliste
-- **Quick Actions:** SYNC-Button und QA-Override direkt im Dashboard
+### v0.24.0
+- **ESLint-Hardening:** Die Codebasis wurde von massivem Warnungsrauschen auf einen fast sauberen Zwischenstand gebracht.
+- **3 Domain-DAOs:** `mod-tracker`, `run-metrics` und `admin` wurden sauber getrennt.
+- **PREF-IGNORE Fixes:** 5 Routing-Bugs wurden beseitigt.
+- **GUI-Modularisierung:** Die spaetere Dashboard- und i18n-Arbeit wurde dadurch erst wartbar.
+- **Provider-Extraktion:** `chat-config`, `argos` und `gemini` wurden aus dem alten Knoten geloest.
 
-### 🤖 Prompt-Konsolidierung (7/7 Tasks ✅)
-Alle LLM-Prompt-Pfade wurden überarbeitet:
+### v0.23.0
+- **Bilinguales README:** Das Repo bekam erstmals eine brauchbare GitHub-Oberflaeche.
+- **RimWorld Foundation:** Plugin-Basis und Adapter-Richtung fuer Multi-Game wurden gelegt.
+- **Narrative Commit-Layer:** Das Autoren-System wurde voll ausgebaut.
+- **Refactoring M-1..M-4:** Mehrere Duplikationsmuster und Infrastruktur-Knoten wurden aufgeloest.
+- **Doku-Divergenz-Audit:** Root-Doku und Projektstruktur wurden sichtbar konsistenter.
 
-| Task | Beschreibung |
-|------|-------------|
-| PROMPT-002 | `buildBatchPrompt`/`buildProofreadPrompt` in Routing integriert |
-| PROMPT-003 | System-Prompts vereinheitlicht (JSON-Retry mit CRITICAL-Standard) |
-| PROMPT-004 | Doppelte System-Message in Chat-Completions beseitigt |
-| PROMPT-005 | `executeStageRequest` System-Prompts sprachabhängig via Grammar-Context |
-| PROMPT-006 | `quality_benchmark.js` von hartcodiertem Token entkoppelt, nutzt `text-prompts.js` |
-| PROMPT-007 | Sprachen-Strategie in `RULES.md` als Regel 14 dokumentiert |
-| PROMPT-008 | Alle JSON-Output-Anweisungen auf CRITICAL-Standard vereinheitlicht |
+### Basis aus v0.22.0
+- **Crash-Fixes zuerst:** `__OVERWRITE`-Desaster, Groq-Garbage und fehlende Fallbacks wurden behoben.
+- **Provider-Ausbau:** OpenAI + Custom API kamen dazu, Ranking und Free-Detection wurden datenbasierter.
+- **Translation-Metadaten:** Language-Tag und Credit wurden fuer exportierte Mods verankert.
 
-**CRITICAL JSON-Standard:** 
-```
-CRITICAL: Respond ONLY with a raw JSON array of strings.
-NO markdown, NO code fences, NO explanation.
-Just: ["result 1", "result 2"]
-```
+## Kurzbilanz in Zahlen
 
-### 🔌 Multi-Game Mod-Scanner
-Der Mod Manager (`/api/get-mods`) scannt jetzt:
+| Bereich | v0.22 | v0.25.0 |
+|:--|:--:|:--:|
+| Provider | 11 | 10 |
+| UI-Sprachen | 1 | 14 |
+| Jest-Tests | 119 | 140 |
+| Syntax-Checks | - | 134 |
+| ESLint | instabil | 0/0 |
+| Dashboard | MVP / frueh | Command Center |
+| Mod-Scan | Ein Spiel / begrenzt | Multi-Game |
 
-- **Workshop-Ordner** (Steam Workshop Content)
-- **Lokale Mod-Ordner** (manuell installierte Mods)
-- **Beide Spiele:** Songs of Syx (`_Info.txt`) + RimWorld (`About/About.xml`)
-- Deduplizierung via `mod_id` (Workshop priorisiert)
+## Wichtige Highlights fuer den Release-Post
+- **Command Center statt Canvas-Ruine**
+- **14 Sprachen statt 1**
+- **Multi-Game statt SoS-only-Denke**
+- **0/0 ESLint statt "wird schon gehen"**
+- **Mod Loader Lite + Game Selector direkt im GUI**
+- **Finale Release-Doku statt Alpha-/RC-Divergenz**
 
-### 🎮 Game-Switch ohne Neustart
-- `MOD_ROOT` wird dynamisch auf den Workshop-Pfad des neuen Spiels aktualisiert
-- Kein Server-Neustart mehr nötig beim Wechsel zwischen Songs of Syx und RimWorld
+## Ehrlicher Rest-Backlog
+- 7 Smoke-/Contract-Skripte laufen weiterhin ausserhalb von Jest und bleiben `v0.26`-Polish.
+- `tests/translation-runtime.test.js` leakt noch einen Worker-Timer, ist aber nicht release-blockierend.
+- Cross-Platform-Verifikation ausserhalb Windows bleibt willkommen.
 
-### 🎵 Audio-Engine Fix
-- **Per-Mode Playlist-Resume:** Track-Index wird pro Mode gespeichert
-- Beim Wechsel TRANSLATE→QA→SAVE wird der letzte Track des Ziel-Modes resumed
-- Kein Track-1-Replay mehr bei jedem Phasenwechsel
+## Links
+- **Repository:** https://github.com/vannon091118/Syx_Bridge-Auto-Translate-Mods
+- **Changelog:** ../../../CHANGELOG.md
+- **Roadmap:** ../../../ROADMAP.md
 
-### 🌍 RimWorld Plugin Boundary Contract
-- `RimWorldPlugin` vollständig aktiviert
-- `getWorkshopContentPath()`, `getDefaultModRoot()`, `parseMetadata()`, `getMetadataFileName()`
-- XML-Metadata-Parsing für `About/About.xml`
+*Selbstironisch professionelle Kurzfassung: Aus "funktioniert irgendwie" wurde in `v0.25.0` endlich "kann man mit geradem Ruecken veroeffentlichen".*
 
-### 🌐 i18n Cross-Language Cleanup
-- 117 deutsche Strings aus 13 nicht-deutschen Sprachdateien entfernt
-- `fix_i18n_duplicates.js` als Ersatz für archiviertes `fix_i18n_german_leak.js`
-- Alle 14 Sprachen sauber
-
----
-
-## 📊 Metriken
-
-| Metrik | v0.23 | v0.25.0-alpha |
-|:---|:---:|:---:|
-| Provider | 11 | **10** (Puter hinzugefügt, FCM+Player2 entfernt) |
-| UI-Sprachen | 1 | **14** |
-| Test-Assertions | 119 | **287** |
-| Syntax-Checks | — | **134** |
-| ESLint Warnings | ~100 | **96** (0 Errors) |
-| DB-DAO-Module | 1 | **3** |
-| Dashboard | Nicht vorhanden | **Command Center** |
-| Prompt-Formate | 7 inkonsistent | **1 CRITICAL-Standard** |
-
----
-
-## 📁 Geänderte Dateien (Highlights)
-
-| Datei | Änderung |
-|-------|----------|
-| `core/GUI/public/index.html` | Dashboard-Tab komplett neu (Command Center) |
-| `core/GUI/public/modules/ui-core.js` | Hero-Card-Mirroring, Dashboard-Provider-Renderer |
-| `core/GUI/public/modules/ui-data.js` | Runtime-Score-Dashboard-Spiegelung |
-| `core/GUI/public/app.js` | Leaderboard auf Dashboard-Container umgestellt |
-| `core/GUI/public/modules/audio-engine.js` | Per-Mode Playlist-Resume |
-| `core/GUI/gui-handlers.js` | Multi-Game Mod-Scanner via Plugin-System |
-| `core/GUI/server-routes.js` | Game-Switch ohne Neustart |
-| `core/Translation/text-prompts.js` | CRITICAL JSON-Standard in Batch/Proofread-Fallbacks |
-| `core/Translation/providers/client-factory.js` | Sprachabhängige System-Prompts, CRITICAL JSON |
-| `core/Translation/plugins/SongsOfSyxPlugin.js` | CRITICAL JSON in Plugin-Rules |
-| `core/scripts/quality_benchmark.js` | Entkoppelt von PUTER_TOKEN, nutzt text-prompts.js |
-| `RULES.md` | Regel 14: Prompt-Sprachen-Strategie |
-| `ROADMAP.md` | v0.25 RELEASED |
-| `CHANGELOG.md` | Release Summary Block |
-| `README.md` | v0.25 Highlights (DE/EN) |
-| `PLAN.md` | Prompt-Konsolidierung 7/7 ✅ |
-
----
-
-## 🔗 Links
-
-- **GitHub Release:** https://github.com/vannon091118/Syx_Bridge-Auto-Translate-Mods/releases/tag/v0.25.0-alpha
-- **Roadmap:** [ROADMAP.md](../../../ROADMAP.md)
-- **Changelog:** [CHANGELOG.md](../../../CHANGELOG.md)
-- **Nächste Phase:** v0.27 RimWorld Adapter-Hooks
-
----
-
-*Erstellt 2026-07-04 — Buffy · deepseek-v4-pro*

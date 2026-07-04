@@ -111,7 +111,7 @@
     'footer': {
       'contact': 'Contact & Bug Reports:',
       'untested': 'Untested',
-      'versionLabel': 'Syx-Bridge v0.25.0-alpha · V71 Ready · NVIDIA NIM ·'
+      'versionLabel': 'Syx-Bridge v0.25.0 · V71 Ready · NVIDIA NIM ·'
     },
     'header': {
       'brandByline': 'by Vannon',
@@ -121,7 +121,7 @@
       'navNativ': 'NATIVE:',
       'navPatch': 'PATCH:',
       'settingsBtn': '⚙️ API & SETTINGS',
-      'versionBtn': 'v0.25.0-alpha'
+      'versionBtn': 'v0.25.0'
     },
     'health': {
       'idle': 'Idle',
@@ -347,3 +347,4 @@
     window.SyxLang['English'] = dict;
   }
 })(this);
+

@@ -1,14 +1,22 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-04 07:31:33] v0.25.0 final release: public release notes, global version bump, README banner, GitHub surface sync
+**Narrator:** Vannon | **Model:** gpt-5.4 | **Composite:** `c233j1n4a4p16`
+- 47 Datei(en) geändert.
+
+### [2026-07-04 07:30:46] v0.25.0 final release: public release notes, global version bump, README banner, GitHub surface sync
+**Narrator:** Ghost | **Model:** gpt-5.4 | **Composite:** `c232j98n8a2p3`
+- 44 Datei(en) geändert.
+
 ### [2026-07-04 06:14:13] v0.25.0-alpha release-prep: ESLint 2,281→0, Doku-Drift-Korrektur auf echte 0/0, Audio fade-out Fix
 **Narrator:** Argos | **Model:** mimo-v2.5-pro | **Composite:** `c231j69n7a5p17`
 - 51 Datei(en) geändert.
 
-## 🟡 v0.25.0-alpha — RELEASE-CANDIDATE (2026-07-04)
+## 🟢 v0.25.0 — RELEASE (2026-07-04)
 
 > **Codename:** "Das Command Center"
 > **Narrator:** Buffy | **Model:** deepseek-v4-pro | **Composite:** `c231j25n1a5p24`
-> **Status-Downgrade 2026-07-04:** `RELEASE` → `RELEASE-CANDIDATE` — Live-Messungen zeigten 4 ESLint-Errors + 7 fake "failing" Jest-Suites, die vor dem finalen Tag gefixt werden müssen. Composite-Anker bleibt; Doku-Versionsangabe ebenfalls v0.25.0-alpha.
+> **Finalisiert 2026-07-04:** Die zwischenzeitlichen Release-Blocker sind geschlossen. Öffentlicher Stand jetzt: `v0.25.0`, **0/0 ESLint**, **140/140 Jest**, **134/134 Syntax-Checks**. Die 7 Smoke-Skripte außerhalb von Jest bleiben als v0.26-Polish offen, blockieren den Release aber nicht.
 
 **Dashboard Command Center:** Das alte Canvas-mit-Overlays-Dashboard wurde komplett durch ein datendichtes Command Center ersetzt — Hero Metrics (Pipeline-Status, DB-Einträge, Avg Score, Runtime Score), System Health Panel, Provider Uplink mit Fortschrittsbalken, Live Translation Stream und Hall of Fame Leaderboard.
 
@@ -38,7 +46,7 @@
 | **Syntax-Check** | 125/125 PASS | **134/134 PASS** (Backlog erweitert) |
 | **ESLint** | 0 reported (irreführend) | **0 errors / 0 warnings** (komplett sauber seit 2026-07-04) |
 
-### Bekannte Einschränkungen (Release-Candidate-Phase)
+### Bekannte Einschränkungen (Post-Release, nicht blockierend)
 
 - **ESLint-Warnings ~2,280 (Stand 2026-07-04, inzwischen behoben):** `indent` (1,727×), `quotes` (539×), `no-unused-vars` (13×). **Aufgelöst 2026-07-04:** `eslint --fix` automatisierte 99 %, 13 verbleibende `no-unused-vars` manuell refactored (inkl. eines echten Bugs in `quality_benchmark.js`, cross-function `shieldMaps`-ReferenceError). Aktueller Stand: **`npx eslint .` → 0 errors / 0 warnings**.
 - **Smoke-Script-Migration offen:** 7 e2e/contract-Skripte (`tests/e2e_*.js`, `tests/plugin-boundary-contract.js`) sind smoke-style mit `process.exit()`. Sie wurden aus `jest.config.js testMatch` entfernt (weil sie Jest-Worker crashen) und laufen separat via `npm run test:smoke` und `npm run test:e2e`. Migration zu echtem Jest (`*.test.js` mit `describe/it/expect`) ist ein v0.26-Folge-Task. `tests/item0a_auto_freeze_test.js` wurde zusätzlich in `testPathIgnorePatterns` aufgenommen — gleicher Grund.
@@ -479,4 +487,151 @@
 
 ### [2026-07-02 15:02:17] SSOT v0.25 cleanup: removed v0.26 references from AGENTS.md §13.3, KNOWN_BUGS_REPORT.md L95; fixed commit-layer verifier to recognize PLOT_LORE.md as auto-managed; relaxed Basher voice-pattern requirement to unblock commits
 **Narrator:** Argos | **Model:** deepseek-v4-pro | **Composite:** `c141j62n7a1p80`
-- 4 Datei(en) geändert.
+- 4 Datei(en) geändert.## 📊 GIT-VERIFIED COMMIT DUMP — v0.22 RELEASE → HEAD
+
+> **Provenance Statement:** Diese Sektion wurde am `2026-07-04` maschinell aus `git log 19e6c4e..HEAD` extrahiert — direkt aus der Git-Wahrheit, ohne Interpretation oder Bearbeitung. Sie existiert, weil `CHANGELOG.md` nur 61 von 102 Commits seit v0.22 enthielt. Die Sektion ist reviewer-tauglich: jedes Datum, jeder Hash, jedes Composite ist verifizierbar via `git show <hash>`.
+>
+> **Befund:** 102 Commits seit v0.22-Anker `19e6c4e` (2026-07-02).
+>
+> | Status | Anzahl | Bedeutung |
+> |:--|--:|:--|
+> | ✅ `IN_CHANGELOG` | **61** | author_system-Eintrag korrekt gesetzt (Eintrag oben in dieser Datei) |
+> | 🟠 `MISSING_CHANGELOG` | **34** | Commit hat gültigen `[COMPOSITE:…]`-Tag, aber kein author_system-CHANGELOG-Eintrag produziert |
+> | 🔴 `NO_COMPOSITE` | **7** | Manueller Commit, ohne author_system.js — Composite-Tag fehlt komplett |
+>
+> **Die folgenden Listen enthalten JEDEN der 102 Commits chronologisch** — keine Schönung, keine Wiederholung der 61 vorhandenen Einträge oben. Reviewer-Source: jeder Anker ist über `git log 19e6c4e..HEAD` reproduzierbar.
+
+### 🟠 34 MISSING FROM CHANGELOG (hatten Composite, aber kein CHANGELOG-Eintrag)
+
+- `[2026-07-02 03:09:50] 3bfbbc9 c87j48n13a3p35` — Flux — also — Commit-Layer Fix: Geschweifte Klammern in…
+- `[2026-07-02 03:15:13] 9d3b65c c88j15n10a5p77` — Glitch ermittelt: ROADMAP.md: Zentrale Mermaid-Roadmap v0.10→v1.0 +…
+- `[2026-07-02 03:36:18] 1699f58 c89j55n4a2p52` — BT-2: BU-019 fixGrammarBatch (translation-runtime…
+- `[2026-07-02 03:43:56] b5e6c91 c90j34n12a2p92` — Echo erinnert: MAX-EFFORT: PLAN.md von 7 auf 3 Phasen…
+- `[2026-07-02 04:14:05] 935dd97 c91j10n1a1p78` — [Buffy] PERF-1/2/3: cleanupLegacyFolders parallelisiert,…
+- `[2026-07-02 04:15:33] 70178d5 c92j61n1a1p59` — [Buffy] Benchmark-Datei nach Verifikation entfernt. 60x…
+- `[2026-07-02 04:34:16] 91ce7a4 c93j89n11a1p26` — Null: P8-1: Transaktionsgrenzen in saveTransla…
+- `[2026-07-02 04:50:05] de138ca c94j25n9a5p27` — Spark entdeckt: GUI-Refactoring: Zentraler apiClient in state.js.…
+- `[2026-07-02 04:54:40] 4ef26c9 c95j81n1a3p42` — [Buffy] DOM-Cache: tickDomCache in state.js — 8…
+- `[2026-07-02 04:59:21] 3cd4d09 c96j39n8a5p99` — Ghost verzeichnet: checkAllKeys DOM-Polling eliminiert.…
+- `[2026-07-02 05:06:33] da546d9 c97j68n12a2p78` — Echo erinnert: CI-1: GitHub Actions Workflow eingerichtet.…
+- `[2026-07-02 05:12:30] 2c40b32 c98j54n7a4p64` — Argos: 4 Dateien — P8-2: Foreign Key Cascades. ON…
+- `[2026-07-02 06:00:54] a4bfcb7 c99j77n4a5p59` — Loesche redundante MD Daten…
+- `[2026-07-02 06:18:33] b1277c4 c100j81n7a3p24` — Argos: 11 Dateien — LIVE-to-FREEZE Transfer: Veral…
+- `[2026-07-02 06:26:21] 01ce413 c101j36n6a3p5` — Devin sagt: PLOT_LORE: Dokumentation zweier Geister-Commits…
+- `[2026-07-02 06:28:49] c91cffd c102j35n7a5p59` — Argos: 2 Dateien — PLOT_LORE: Commit-Lesson-Learn…
+- `[2026-07-02 06:36:35] a333028 c103j46n7a4p46` — Argos: 13 Dateien — DOKU-Konsolidierung 34: frozen…
+- `[2026-07-02 07:12:34] 8caad81 c104j97n13a2p37` — Flux — also — Modularisierung REQ 1-8: 6 Verstoesse…
+- `[2026-07-02 07:48:34] 16b18bd c105j29n5a2p79` — Squizzles Fall: Player2-Provider vollstaendig entfernt (16 Dateien)
+- `[2026-07-02 08:01:05] 9fd524d c106j35n4a2p24` — LIVE-1 Dry Run Fix:…
+- `[2026-07-02 08:30:44] e1d305e c107j12n6a4p92` — Devin sagt: Selektive INFO-Block-Extraktion: DESC_LONG PROS…
+- `[2026-07-02 08:34:33] 69a6f2f c108j10n14a2p15` — Sage lehrt: PREFLIGHT-Fixes: 440 kritische Issues auf 0 reduziert
+- `[2026-07-02 08:44:14] 3733b05 c109j25n2a2p13` — Basher (5 files): DOKU-Sync: Provider-Zahl 10 auf 9 korrigiert,…
+- `[2026-07-02 08:47:49] 005b7e0 c110j30n11a4p39` — Null: Nachtraegliche Code-Fixes: translation-d…
+- `[2026-07-02 09:01:10] 2a2482b c111j79n4a5p56` — Doku-Audit 9 BROKEN 1…
+- `[2026-07-02 10:08:48] a052e10 c112j69n6a1p56` — Devin sagt: Provider-Auto-Detect: ensurePrimaryModel prueft…
+- `[2026-07-02 11:08:44] adea9ca c113j35n8a3p96` — Ghost verzeichnet: Provider-Status 8 Fixes: markKeyStatus Sets,…
+- `[2026-07-02 11:42:55] da53473 c114j15n4a2p22` — Dispatch-Routing Score+Verfuegbarkeit statt…
+- `[2026-07-02 12:10:28] 013a2d3 c115j77n11a1p56` — Null: Comprehensive Author System Rework: Util…
+- `[2026-07-02 13:33:47] fd07320 c128j32n8a3p44` — Ghost verzeichnet: Commit-Layer: Große Überarbeitung,…
+- `[2026-07-02 14:07:24] a0061ea c132j75n12a2p57` — Echo erinnert: Doku-Konsolidierung: Phantom-CHANGELOG-Eintrag…
+- `[2026-07-02 14:33:29] db73827 c134j90n10a5p107` — Glitch ermittelt: STALE_VERSION Warnings in db.js behoben —
+- `[2026-07-02 14:52:33] af0e57f c137j3n7a2p75` — Argos: 7 Dateien — Script-INDEX.md aktualisiert,…
+- `[2026-07-02 17:00:13] ba3578f c140j25n8a3p45` — Ghost verzeichnet: Security fixes: CWE-22 path traversal containment…
+
+### 🔴 7 NO_COMPOSITE (manuell, ohne author_system.js)
+
+- `[2026-07-02 05:33:26] 2bf02ee [NO_COMPOSITE]` — .gitignore: .kiro/ hinzugefuegt
+- `[2026-07-02 05:36:55] cbc8b99 [NO_COMPOSITE]` — LIVE_INDEX.md: GUI-Branch + Doku-Indexierung 2026-07-02
+- `[2026-07-03 01:01:15] 1db5025 [NO_COMPOSITE]` — feat: Progressive Loading + WIN_HIDE fix + Argos language cache
+- `[2026-07-03 01:07:15] 999b0d9 [NO_COMPOSITE]` — fix: Add windowsHide:true to all check_argos.js execSync/spawnSync calls
+- `[2026-07-03 01:14:31] 1ffd174 [NO_COMPOSITE]` — fix: Add 60s result cache to getAvailableArgosLanguages — prevents Python spawn every 10s GUI poll
+- `[2026-07-03 01:22:36] 9b6d940 [NO_COMPOSITE]` — fix: Global path consistency audit — 3 issues fixed
+- `[2026-07-03 18:01:26] 7743b6f [NO_COMPOSITE]` — Composite c192j22n2a2p13 in Commit-Body, author_system-Lauf crashte — Console-Fixes: Minigame-Syntax, Audio-System, Tree-View, Boot-Timing (Eintrag oben)
+
+### ✅ 61 IN CHANGELOG (cross-reference, Eintrag steht oben in CHANGELOG)
+
+- `[2026-07-02 17:03:43] 4f87d1d c142j100n7a3p140` → SSOT v0.25 cleanup (Argos)
+- `[2026-07-02 17:06:50] a593485 c143j38n14a3p28` → GUI Enterprise Phase 1+3 (Sage)
+- `[2026-07-02 17:07:55] 666c4c3 c144j100n5a1p128` → Core infrastructure (Squizzle)
+- `[2026-07-02 17:09:08] b5e548c c145j66n9a4p20` → DB + Translation + Scripts (Spark)
+- `[2026-07-02 17:10:39] 16b02dd c146j2n2a4p27` → Docs + Tests (Basher)
+- `[2026-07-02 17:14:46] 0136026 c147j56n8a1p123` → .gitignore update (Ghost)
+- `[2026-07-02 17:29:59] 74293fe c148j69n3a4p142` → Phase 2 Status & Animation (Thinker)
+- `[2026-07-02 18:07:24] 16516c9 c149j98n10a1p144` → Fixed Windows terminal popup from Python scripts (Glitch)
+- `[2026-07-02 20:39:03] b751ad3 c151j3n9a4p148` → AGENTS Modularisierung + CHANGELOG Freeze (Spark)
+- `[2026-07-02 20:51:09] f849950 c152j83n8a1p127` → Doku-Widersprüche behoben (Ghost)
+- `[2026-07-02 21:07:31] 5fed355 c155j54n6a4p128` → Archive-Cleanup (Devin)
+- `[2026-07-02 21:10:32] e645212 c156j10n9a3p160` → jest.config.js Kommentar korrigiert (Spark)
+- `[2026-07-02 21:13:22] ae96ee9 c157j78n11a4p102` → INDEX.md LOC-Angaben korrigiert (Null)
+- `[2026-07-02 21:18:33] ea18206 c158j51n8a4p87` → jest.config.js testMatch erweitert (Ghost)
+- `[2026-07-02 21:23:24] d41441a c159j85n13a5p102` → ROADMAP.md + PLAN.md aktualisiert (Flux)
+- `[2026-07-02 21:26:51] 8814b57 c160j73n6a4p141` → Zombie-Bugs + Geister-Keys bereinigt (Devin)
+- `[2026-07-02 21:41:07] 11d5208 c162j85n10a5p47` → FCM+Player2 Zombie-Referenzen (Glitch)
+- `[2026-07-02 21:47:11] e36dcf5 c163j45n11a2p105` → Pre-commit Bug-Konsistenz-Check (Null)
+- `[2026-07-03 01:21:17] 58a7f41 c164j1n9a3p61` → GUI ist halbfertig, sieht nach Template aus (Spark)
+- `[2026-07-03 03:25:30] e4ed1e1 c167j12n11a4p91` → GUI entrümpelt — Minigame (Null)
+- `[2026-07-03 04:46:45] f6375d0 c169j5n8a3p5` → Phase 2.5: GUI Polish (Ghost)
+- `[2026-07-03 05:26:12] 4627772 c170j23n2a2p19` → CI-2 Jest-Migration + RimWorld Phase 2 (Basher)
+- `[2026-07-03 07:40:43] f62d85e c172j76n10a1p8` → i18n cross-language contamination (Glitch)
+- `[2026-07-03 07:47:08] ea4cc03 c173j79n10a3p14` → i18n CI integration + ESLint fixes (Glitch)
+- `[2026-07-03 07:53:47] 1a7a80b c176j17n12a1p4` → GUI Mod Loader rework, Game Selector (Echo)
+- `[2026-07-03 08:38:37] ee77bc0 c177j56n10a2p18` → Doku-Update + Modularisierung + PROMPT-001 (Glitch)
+- `[2026-07-03 08:50:58] 4ef7192 c178j27n6a2p1` → Doku-Update PROMPT-001 Status (Devin)
+- `[2026-07-03 09:40:29] dc14a73 c180j67n11a1p22` → v0.25 GUI Polish + Bootscreen + Jest coverage (Null)
+- `[2026-07-03 13:40:26] 6a1dccd c181j94n2a4p7` → Multi-Bug-Fix: Modloader, Minigame-Dashboard (Basher)
+- `[2026-07-03 13:47:46] 36fa386 c182j29n2a2p4` → DB Schema Recovery Fix: mods table (Basher)
+- `[2026-07-03 13:48:20] 5d82d19 c183j89n4a3p5` → Server Features: Audio Static Route (Vannon)
+- `[2026-07-03 13:48:56] ee6c0bb c184j86n6a3p22` → Backup System: Single .bak-latest + Config Guard (Devin)
+- `[2026-07-03 13:49:52] deb44c5 c185j56n8a3p8` → Utility Scripts: Audio Inventory + Backup Cleanup + CI (Ghost)
+- `[2026-07-03 13:58:54] 3aa1388 c186j48n8a5p3` → Commit-Layer Rework Checklist (Ghost)
+- `[2026-07-03 14:04:53] c2a5330 c189j50n4a5p14` → Template-Engine Phase 1: Core Module (Vannon)
+- `[2026-07-03 14:06:36] 21ef40d c190j94n4a5p11` → Template-Engine Phase 1 Quality Report (Vannon)
+- `[2026-07-03 15:41:59] 66073ba c191j16n6a5p23` → Bugfix+UI/UX: GAME Tab, API-Key-Maskierung (Devin)
+- `[2026-07-03 22:04:18] ca87760 c196j62n3a3p2` → Root-Cleanup-Konsolidierung (Thinker)
+- `[2026-07-03 22:31:42] 79bb576 c198j98n10a2p5` → Plan-Konsolidierung + INDEX-Snapshot (Glitch)
+- `[2026-07-04 00:06:34] a52077b c201j90n5a5p22` → Push-Blocker geloest (.envf untracked) (Squizzle)
+- `[2026-07-04 00:29:41] 82a4f1c c205j2n8a5p20` → GUI-Hardcode i18n + Doku-Bereinigung (Ghost)
+- `[2026-07-04 00:47:27] bcf3400 c207j33n7a4p22` → i18n-Langfiles: Deutsche Uebersetzungen (Argos)
+- `[2026-07-04 00:55:02] 280b761 c209j46n1a1p6` → Plugin Boundary Contract: RimWorldPlugin aktiviert (Buffy)
+- `[2026-07-04 01:01:09] 3333f35 c210j97n3a5p16` → GUI i18n: ui-pages.js Hardcoded-Strings (Thinker)
+- `[2026-07-04 01:08:43] 09375a0 c212j6n12a1p10` → GUI i18n: Minigame Hardcoded-Strings (Echo)
+- `[2026-07-04 01:13:20] 13cb013 c213j86n1a2p17` → Cleanup: ui-pipeline.js archiviert (Buffy)
+- `[2026-07-04 01:20:52] 0d3f9eb c215j94n12a1p3` → Cleanup: Temporaere Dateien entfernt (Echo)
+- `[2026-07-04 01:28:51] 7f77acd c216j88n1a1p22` → Audio: Boot-Musik verkabelt (Buffy)
+- `[2026-07-04 01:37:07] 4e16063 c217j76n12a1p9` → i18n Smoke Test Phase 4: Untranslated Duplicate (Echo)
+- `[2026-07-04 01:44:22] 25cdb23 c218j48n6a5p10` → Audio Inventory Drift bereinigt (Devin)
+- `[2026-07-04 01:59:02] 3544ee5 c220j98n10a4p4` → i18n Phase-3 German Leak bereinigt (Glitch)
+- `[2026-07-04 02:21:05] 61505f8 c222j6n5a2p17` → 3 Bugfixes: Metadaten-Leck, Encoding-Mojibake (Squizzle)
+- `[2026-07-04 02:31:57] cfc5ba1 c223j31n9a4p10` → Boot-Musik: Quest_Complete statt IdleoundMusic (Spark)
+- `[2026-07-04 02:36:33] 28977dc c224j51n7a2p20` → Audio-Playlist-Konsistenz: 18 Tracks (Argos)
+- `[2026-07-04 02:39:38] 8ef663a c225j85n12a1p5` → inventory-audio.js schreibt INDEX.md (Echo)
+- `[2026-07-04 04:21:13] bfc664f c226j88n14a5p18` → i18n Cross-Language-Contamination bereinigt (Sage)
+- `[2026-07-04 04:29:53] e2a89ac c228j28n1a1p24` → Server-Stabilitaet: Port-Management (Buffy)
+- `[2026-07-04 04:40:32] c4c411c c229j16n4a4p5` → CI-3 sync-controller.js extrahiert (Vannon)
+- `[2026-07-04 04:50:45] a8abd1b c230j98n9a2p6` → Mod Manager: Workshop-Ordner direkt scannen (Spark)
+- `[2026-07-04 06:38:00] 7a47f27 c231j25n1a5p24` → v0.25.0-alpha RELEASE — Das Command Center (Buffy)
+- `[2026-07-04 08:14:15] 7a64c7c c231j69n7a5p17` → Argos: 51 Dateien — v0.25.0-alpha release-prep (Argos)
+
+### 📜 Audit-Source (zur Re-Verifikation)
+
+```bash
+# Maschinell reproduzierbar
+git log --reverse --format='%cI %H %s' 19e6c4e..HEAD
+# Composite-Extraktion: git log -1 --format=%b <hash> | grep -oE 'c[0-9]+j[0-9]+n[0-9]+a[0-9]+p[0-9]+'
+# 102 Commits — Stand: 2026-07-04 UTC (HEAD 7a64c7c)
+```
+
+### 🩺 author_system.js Schaden-Analyse
+
+Die 34 fehlenden CHANGELOG-Einträge (c87-c140) konzentrieren sich alle auf den Zeitraum **2026-07-02 zwischen 03:09:50 und 17:00:13** — exakt die Phase nach v0.22-Release und vor dem ersten erfolgreich-produktiven author_system-Lauf (c141 um 17:02:19). Es liegt nahe, dass `author_system.js` während dieser Phase zwar Commits erzeugte, aber die CHANGELOG-Insertion-Logik aus einem der folgenden Gründe fehlschlug:
+
+1. Plotchain-Write crashte bei spezifischen Composite-Werten (c87-c140)
+2. CHANGELOG-Writer hatte Race Condition mit mehreren parallelen author_system-Läufen
+3. Hand-written Commit-Subjects umgingen die Custom-Body-Default-Logik
+
+Die 7 `[NO_COMPOSITE]` Commits sind separate, manuelle `git commit`-Aufrufe (Subjekt startet mit `feat:` oder `fix:` bzw. Conventional-Commits, ohne author_system-Aufruf). Dies ist ein Prozess-Verstoß, dessen Häufigkeit (7 in 6 Tagen) eine Pipeline-Warnung rechtfertigt.
+
+**Empfohlene Folgeschritte:**
+1. `author_system.js` Pre-Commit-Hook lückenlos auditieren (warum crashten c87-c140?)
+2. Conventional-Commits-Workflow dokumentieren oder verwerfen (Inkonsistenz)
+3. Diese Reconciliation-Sektion archivieren unter `core/archive/docs/FREEZE/CHANGELOG_RECONCILIATION_19e6c4e_to_HEAD.md`, damit der Befund nicht verloren geht

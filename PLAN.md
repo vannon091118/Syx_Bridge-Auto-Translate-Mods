@@ -1,4 +1,4 @@
-# 📋 SyxBridge — Master-Plan (v0.25.0-alpha)
+# 📋 SyxBridge — Master-Plan (v0.25.0)
 
 > **Stand:** 2026-07-04 | **MAX-EFFORT-Priorisierung**
 > **Roadmap:** [ROADMAP.md](ROADMAP.md) — Zentrale Versionierungs-Übersicht (SSOT)
@@ -553,10 +553,10 @@ RW-17..RW-19 — Plugin-Boundary, E2E-Test, Dokumentation
 - [x] `npx jest` — **5 Suites, 140 Tests PASS, 0 failed** (2026-07-04)
 - [x] `npm run test:smoke` + `npm run test:e2e` — führen die 7 smoke-Style-Scripts separat aus (migration zu .test.js offen, dokumentiert in CHANGELOG)
 - [x] `npx eslint .` — **0 errors, 0 warnings** (2026-07-04, ESLint komplett sauber)
-- [x] CHANGELOG-Eintrag vorhanden (2026-07-04, Status auf RELEASE-CANDIDATE ehrlich downgegradet)
+- [x] CHANGELOG-Eintrag vorhanden (2026-07-04, finaler Public-Release auf `v0.25.0` dokumentiert)
 - [x] Code-Review (>10 Zeilen, U-3) — Bunthe-Layer+Reviewer-Reihenfolge, 2 Runden
 
-## 🟡 Bekannte Einschränkungen (Stand 2026-07-04, Release-Candidate-Phase)
+## 🟡 Bekannte Einschränkungen (Stand 2026-07-04, Post-Release)
 
 | ID | Item | Status | Aktion |
 |----|------|--------|--------|
@@ -573,3 +573,4 @@ RW-17..RW-19 — Plugin-Boundary, E2E-Test, Dokumentation
 * - 3 Task-spezifische Reports verschoben → `core/archive/docs/reports/2026-07-03/` (DB\_AUDIT, TEMPLATE\_ENGINE, COMMIT\_LAYER\_REWORK)
 * - `VISION.md` erweitert: Tool → Platform-Wachstums-Vision, alle offenen Repo-weiten Schritte
 * - **Synergie:** [VISION.md](VISION.md) = Langzeit-Open-Items · [PLAN.md](PLAN.md) = aktive Phasen · [ROADMAP.md](ROADMAP.md) = Versionen/Timeline
+

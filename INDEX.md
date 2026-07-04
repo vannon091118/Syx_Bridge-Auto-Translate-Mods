@@ -1,6 +1,6 @@
 # 📖 INDEX — Master-Index
 
-> **Version:** v0.25.0-alpha | **Stand:** 2026-07-04
+> **Version:** v0.25.0 | **Stand:** 2026-07-04
 > **Zweck:** Schnelle Navigation zu allen Domain-INDEX-Dateien. Jeder Agent findet hier die Referenz für seinen Task.
 > **CL-Refs:** Kanonische Quelle ist `CHANGELOG.md` (Root).
 
@@ -41,5 +41,5 @@
 
 ---
 
-*📖 Master-INDEX v0.25.0-alpha — 10 Domains, 101+ Dateien (Hauptdomains), 109+ inkl. Sub-Domains.*
+*📖 Master-INDEX v0.25.0 — 10 Domains, 101+ Dateien (Hauptdomains), 109+ inkl. Sub-Domains.*
 *Generiert: 2026-07-04*

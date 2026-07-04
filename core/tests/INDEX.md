@@ -1,12 +1,12 @@
 # 📖 INDEX — core/tests/ (14 Dateien, ~3.733 LOC)
 
-> **Generiert:** 2026-06-21 | **Aktualisiert:** 2026-07-02 | **Version:** v0.25.0-alpha
-> **Zweck:** Referenzbuch für Tests — Unified Testline Struktur (v0.25.0-alpha)
+> **Generiert:** 2026-06-21 | **Aktualisiert:** 2026-07-02 | **Version:** v0.25.0
+> **Zweck:** Referenzbuch für Tests — Unified Testline Struktur (v0.25.0)
 > **CL-Refs:** Kanonische Quelle ist `CHANGELOG.md` (Root). Lokale CL-Refs sind Kurzform.
 
 ---
 
-## 🧪 Vereinheitlichte Test-Struktur (v0.25.0-alpha)
+## 🧪 Vereinheitlichte Test-Struktur (v0.25.0)
 
 ### npm Scripts
 
@@ -86,4 +86,5 @@ Die CI läuft `npm run testline` — alle Offline-Tests in einem Schritt:
 
 ---
 
-*📖 Tests-INDEX v0.25.0-alpha — 14 Dateien, ~3.733 LOC, 580+ Checks, vereinheitlichte Testline*
+*📖 Tests-INDEX v0.25.0 — 14 Dateien, ~3.733 LOC, 580+ Checks, vereinheitlichte Testline*
+

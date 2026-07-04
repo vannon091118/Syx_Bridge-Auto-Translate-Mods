@@ -1,6 +1,6 @@
 # 📖 INDEX — core/data/ (4 Dateien)
 
-> **Version:** v0.25.0-alpha | **Stand:** 2026-07-02
+> **Version:** v0.25.0 | **Stand:** 2026-07-02
 > **Zweck:** Referenzbuch für Runtime-Daten
 > **CL-Refs:** Kanonische Quelle ist `../../CHANGELOG.md`.
 
@@ -24,4 +24,5 @@
 - `debug_payloads.txt`: Wird von `gui-handlers.js` + SSE geschrieben.
 - `.native_confirmed`: Wird von `runtime-ops.js` gesetzt.
 
-*📖 Data-INDEX v0.25.0-alpha — 4 Dateien, Runtime-Daten.*
+*📖 Data-INDEX v0.25.0 — 4 Dateien, Runtime-Daten.*
+

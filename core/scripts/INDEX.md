@@ -1,6 +1,6 @@
 # 📖 INDEX — core/scripts/ (17 Dateien, ~3.200 LOC + commit_lore/)
 
-> **Generiert:** 2026-06-21 | **Aktualisiert:** 2026-07-02 | **Version:** v0.25.0-alpha
+> **Generiert:** 2026-06-21 | **Aktualisiert:** 2026-07-02 | **Version:** v0.25.0
 > **Zweck:** Referenzbuch für Utility-Scripts — 100% Abdeckung in logischen Chains
 > **CL-Refs:** Kanonische Quelle ist `CHANGELOG.md` (Root). Lokale CL-Refs sind Kurzform.
 
@@ -151,4 +151,5 @@ Generiert README-Badges automatisch aus `npm test`-Output. `--cached` Mode für 
 
 ---
 
-*📖 Scripts-INDEX v0.25.0-alpha — 17 Dateien, ~3.200 LOC, 4 Chains, 100% Abdeckung*
+*📖 Scripts-INDEX v0.25.0 — 17 Dateien, ~3.200 LOC, 4 Chains, 100% Abdeckung*
+

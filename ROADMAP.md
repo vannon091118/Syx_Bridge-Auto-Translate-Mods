@@ -1,6 +1,6 @@
 # 🗺 SyxBridge — Roadmap
 
-> **Stand:** 2026-07-04 | **Aktuelle Version:** v0.25.0-alpha 🟡 **RELEASE-CANDIDATE** *(siehe CHANGELOG „Bekannte Einschränkungen“)*
+> **Stand:** 2026-07-04 | **Aktuelle Version:** v0.25.0 🟢 **RELEASED** *(offene Nacharbeiten sind v0.26-Follow-ups, keine Release-Blocker)*
 > **SSOT:** Diese Datei ist die Single Source of Truth für die Projekt-Roadmap.
 > README.md, PLAN.md, AGENTS.md referenzieren diese Datei.
 
@@ -47,7 +47,7 @@ timeline
               : PREF-IGNORE 5 Routing-Bugs
               : GUI Modularisierung (5 Module)
               : Provider-Extraktion (chat-config, argos, gemini)
-    section 🖥️ v0.25 · GUI, i18n & SoS-Abschluss (AKTIV)
+    section 🖥️ v0.25 · GUI, i18n & SoS-Abschluss (RELEASED)
         v0.25 : GUI-Rebuild (3-Tab-Layout)
               : i18n-System (14 Sprachen)
               : ML-7 E2E Tests (166/166 PASS)
@@ -107,7 +107,7 @@ timeline
 | **v0.22** | Crunch Time | Crash-Fixes, 11 Provider | 11 | 119 | 🟢 DONE |
 | **v0.23** | Polish Pass | Refactoring, RimWorld-Basis | 11 | 111 | 🟢 DONE |
 | **v0.24** | Hardening | ESLint, DAOs, PREF-IGNORE | 10* | 119 | 🟢 DONE |
-| **v0.25** | **GUI, i18n & SoS** | **Dashboard Command Center, Prompt-Konsolidierung, Multi-Game Mod-Scanner, 14 Sprachen, DB-Härtung, Visual Polish** | **10*** | **140 (Jest) / 5 Suites / 134 syntax** | 🟡 **RELEASE-CANDIDATE** *(alle Style-Warnings seit 2026-07-04 abgearbeitet)* |
+| **v0.25** | **GUI, i18n & SoS** | **Dashboard Command Center, Prompt-Konsolidierung, Multi-Game Mod-Scanner, 14 Sprachen, DB-Härtung, Visual Polish** | **10*** | **140 (Jest) / 5 Suites / 134 syntax** | 🟢 **RELEASED** *(0/0 ESLint, 7 Smoke-Skripte bleiben als v0.26-Polish offen)* |
 | **v0.27** | RW Adapter | 13 Adapter-Hooks | 10* | 287+ | 🟡 GEPLANT |
 | **v0.28** | RW Scanner | XML-Parser, Exporter | 10* | 287+ | 🟡 GEPLANT |
 | **v0.29** | RW Integration | E2E-Test, Workshop | 10* | 300+ | 🟡 GEPLANT |
@@ -116,7 +116,7 @@ timeline
 
 > \* FCM in v0.24 entfernt, Player2 in v0.25 entfernt, Puter in v0.25 hinzugefügt. 11→10 Provider (10 aktiv).
 >
-> **Version-Hinweis:** Release-Tag bleibt `v0.25.0-alpha`. Kein Bump auf v0.26 — DB-Härtung, Vendor-Sync, GUI-Arbeit und i18n gehören zum v0.25-Scope.
+> **Version-Hinweis:** Public Release-Tag ist `v0.25.0`. Kein Bump auf v0.26 — DB-Härtung, Vendor-Sync, GUI-Arbeit und i18n gehören abgeschlossen in den v0.25-Scope.
 
 ---
 
@@ -167,7 +167,7 @@ timeline
 | 🏁 **CP-1** | v0.20 | ✅ | Plugin-Architektur, SQLite-Cache, erster Sync ohne Crash |
 | 🏁 **CP-2** | v0.22 | ✅ | 11 Provider, Vanilla-Texte nicht mehr zerstört |
 | 🏁 **CP-3** | v0.23 | ✅ | Code aufgeräumt, RimWorld Foundation, README professionell |
-| 🏁 **CP-4** | v0.25 | 🟡 | Dashboard Command Center, Prompt-Konsolidierung, Multi-Game Mod-Scanner, i18n, DB-Härtung, Vendor-Sync, Visual Polish. **Eingeschränkt:** 7 Smoke-Style-Scripts außerhalb Jest (Migration zu *.test.js) als v0.26-Folge-Tasks. ESLint ist sauber (0/0). |
+| 🏁 **CP-4** | v0.25 | ✅ | Dashboard Command Center, Prompt-Konsolidierung, Multi-Game Mod-Scanner, i18n, DB-Härtung, Vendor-Sync, Visual Polish. **Post-Release offen:** 7 Smoke-Style-Scripts außerhalb Jest (Migration zu *.test.js) als v0.26-Folge-Tasks. ESLint ist sauber (0/0). |
 | 🔄 **CP-5** | v0.30a | 🟡 | Erster RimWorld EN→DE Sync, Workshop-Upload |
 | 🔮 **CP-6** | v1.0 | 🔮 | Kenshi + Stardew Valley, Community-Glossare |
 
@@ -194,7 +194,7 @@ gantt
         DB-Härtung (P8-1..P8-8)         :done, dbhard, 2026-07-02, 2d
         Vendor-Sync (BU-025)            :done, vendor, 2026-07-02, 1d
         GUI Visual Polish               :done, guiv, 2026-07-02, 2d
-        Release v0.25.0-alpha           :milestone, rel25, 2026-07-04, 0d
+        Release v0.25.0                 :milestone, rel25, 2026-07-04, 0d
     
     section 🎯 v0.27–v0.30a · RimWorld
         Adapter-Hooks (13 Methoden)     :rw1, 2026-07-09, 4d
@@ -222,4 +222,5 @@ gantt
 
 *Erstellt 2026-07-02 — Roadmap als zentrale Single Source of Truth.*
 *Versionen rückwirkend aus CHANGELOG.md abgeleitet.*
-*2026-07-02: v0.26 als Zwischenversion entfernt — alles unter v0.25.0-alpha konsolidiert.*
+*2026-07-02: v0.26 als Zwischenversion entfernt — alles unter v0.25 konsolidiert.*
+

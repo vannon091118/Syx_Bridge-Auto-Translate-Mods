@@ -1,5 +1,5 @@
 # AGENTS.md — SyxBridge Agenten-Regelwerk
-> **Version:** v0.25.0-alpha | **Stand:** 2026-07-04
+> **Version:** v0.25.0 | **Stand:** 2026-07-04
 > **Roadmap:** ROADMAP.md — Zentrale Projekt-Roadmap (SSOT)
 > **Regel:** Keine Dependencies die wir selbst mit Code lösen können.
 > **Root-Archiv:** Root-Dateien sind SSOT (RULES.md §4). `core/archive/docs/` ist historische Referenz.
@@ -70,3 +70,4 @@ Jede Commit-Message MUSS diese Tags am Ende enthalten:
 ### Häufiger Fehler
 `[FILES:SKIP]` funktioniert NUR bei >20 gestagten Dateien. Bei ≤20 Dateien:
 → Alle Dateipfade explizit im Body erwähnen (z.B. in einer Aufzählung am Ende)
+

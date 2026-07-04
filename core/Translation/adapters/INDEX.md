@@ -1,6 +1,6 @@
 # 📖 INDEX — core/Translation/adapters/ (1 Datei, 124 LOC)
 
-> **Generiert:** 2026-06-19 | **Aktualisiert:** 2026-07-02 | **Version:** v0.25.0-alpha
+> **Generiert:** 2026-06-19 | **Aktualisiert:** 2026-07-02 | **Version:** v0.25.0
 > **Zweck:** Referenzbuch für die Adapter-Schicht (abstrakte Interface-Definition)
 > **CL-Refs:** Kanonische Quelle ist `../INDEX.md`. Lokale CL-Refs sind Kurzform. Bei Konflikt gilt `../INDEX.md`.
 
@@ -32,4 +32,5 @@
 
 ---
 
-*📖 Adapter-INDEX v0.25.0-alpha — 1 Datei, 124 LOC, 16 abstrakte Methoden*
+*📖 Adapter-INDEX v0.25.0 — 1 Datei, 124 LOC, 16 abstrakte Methoden*
+

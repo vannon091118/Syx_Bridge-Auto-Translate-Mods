@@ -1,6 +1,6 @@
 # 📖 INDEX — core/DB/ (5 Dateien)
 
-> **Version:** v0.25.0-alpha | **Stand:** 2026-07-02
+> **Version:** v0.25.0 | **Stand:** 2026-07-02
 > **Zweck:** Referenzbuch für die Datenbank-Schicht
 > **CL-Refs:** Kanonische Quelle ist `../../CHANGELOG.md`.
 
@@ -72,4 +72,4 @@
 | 241 | runRepairs(issues) | Delegiert Reparaturen an db_repair.js |
 | 290 | writeReport(report) | Schreibt PREFLIGHT_LATEST.md Report |
 
-*📖 DB-INDEX v0.25.0-alpha*
+*📖 DB-INDEX v0.25.0*

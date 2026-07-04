@@ -1,6 +1,6 @@
 # 📖 INDEX — core/Translation/ (37 Dateien, ~10.300 LOC)
 
-> **Generiert:** 2026-07-02 | **Version:** v0.25.0-alpha
+> **Generiert:** 2026-07-02 | **Version:** v0.25.0
 > **Zuletzt verifiziert:** 2026-07-02 (S-010 index.js Modularisierung: startup-wizard.js, file-ops.js, reset-ops.js)
 > **Zweck:** Referenzbuch — jeder Agent findet hier Funktionen + Zeilennummern OHNE den gesamten Code durchsuchen zu müssen.
 > **Format:** DATEI:ZEILE_START-ZEILE_ENDE: FUNKTION — Kurzbeschreibung
@@ -166,11 +166,11 @@
 | 195 | `fetchGeminiModels()` | Gemini → Thin-Wrapper auf _fetchModels (keyInUrl, preFilter+mapFn) |
 | 206 | `fetchGroqModels()` | Groq → Thin-Wrapper auf _fetchModels (bearer, fallback) |
 | 213 | `fetchOllamaModels()` | Ollama → Thin-Wrapper auf _fetchModels (no auth, responseField: models) |
-| — | *(fetchPlayer2Models entfernt v0.25.0-alpha)* | Player2-Provider vollstaendig entfernt |
+| — | *(fetchPlayer2Models entfernt v0.25.0)* | Player2-Provider vollstaendig entfernt |
 | 225 | `fetchOpenAIModels()` | OpenAI → Thin-Wrapper auf _fetchModels (bearer, filterFn: ft: exclusion) |
 | 233 | `fetchCustomApiModels()` | CustomAPI → Thin-Wrapper auf _fetchModels (bearer-optional) |
 | 240 | `fetchNvidiaModels()` | NVIDIA → Partielle Delegation an _fetchModels + side effect (setNvidiaFreeModels) |
-| — | *(fetchFcmModelRankings entfernt v0.25.0-alpha)* | FCM komplett entfernt (22 Dateien) |
+| — | *(fetchFcmModelRankings entfernt v0.25.0)* | FCM komplett entfernt (22 Dateien) |
 | 290 | `fetchOpenRouterModels(freeOnly)` | OpenRouter Modell-Liste (unverändert, Pricing-Filter) |
 | 315 | `checkCloudKey(provider, key, index)` | Cloud-Key-Validierung |
 | 387 | `checkLocalProvider(provider)` | Lokaler Provider-Check |
@@ -188,7 +188,7 @@
 - [CL:0.19.05b] Key-Cooldown, JSON-Retry
 - [CL:0.19.1-alpha] persistSingleEnvVar, P5 Sprachauswahl
 - [CL:0.19.6-fcm] fetchNvidiaModels, fetchFcmModelRankings, checkCloudKey
-- [CL:0.19.7] NVIDIA_KEYS Init, ensurePrimaryModel (FCM entfernt v0.25.0-alpha)
+- [CL:0.19.7] NVIDIA_KEYS Init, ensurePrimaryModel (FCM entfernt v0.25.0)
 - [CL:0.19.7-nmt] NMT_LOCAL_ENABLED
 - [CL:0.19.7-chain] flaggedForReview
 - [CL:0.20.0-alpha.1] H6 Metadata delegiert
@@ -730,6 +730,7 @@
 
 ---
 
-*📖 INDEX v0.25.0-alpha — 2026-07-02*
+*📖 INDEX v0.25.0 — 2026-07-04*
 *30 Dateien, ~10.500 LOC, 255 Function/Class-Definitionen (verifiziert via wc -l + grep).*
 *Generiert durch Buffy (Codebuff) — Built accidentally. Runs intentionally.*
+

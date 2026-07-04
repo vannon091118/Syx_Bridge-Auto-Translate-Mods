@@ -94,7 +94,7 @@
         </select>
         <button class="version-highlight-btn" onclick="openVersionHighlights()" title="Was ist neu">
             <span class="new-dot"></span>
-            <span id="version-btn-text" data-i18n="header.versionBtn">v0.25.0-alpha</span>
+            <span id="version-btn-text" data-i18n="header.versionBtn">v0.25.0</span>
         </button>
         <button id="settings-toggle-btn" class="hdr-btn accent" onclick="toggleSettings()" title="API &amp; Settings">
             ⚙️ Settings
@@ -688,7 +688,7 @@
             <div id="stage-export" class="pipeline-stage" title="SAVE: Commit exports"></div>
         </div>
         <div class="footer-sep"></div>
-        <div style="font-family:var(--mono); font-size:0.65rem; display:flex; align-items:center; gap:8px;" title="SyxBridge v0.25.0-alpha"><span>v0.25.0-alpha</span><a id="footer-gh-link" href="https://github.com/vannon091118/Syx_bridge-" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+        <div style="font-family:var(--mono); font-size:0.65rem; display:flex; align-items:center; gap:8px;" title="SyxBridge v0.25.0"><span>v0.25.0</span><a id="footer-gh-link" href="https://github.com/vannon091118/Syx_Bridge-Auto-Translate-Mods" target="_blank" rel="noopener noreferrer">GitHub</a></div>
     </div>
 </footer>
 
@@ -853,22 +853,22 @@
     <div class="version-modal glass-gold">
         <div class="vm-header">
             <div class="vm-title">
-                <span class="vm-version" id="vm-version">v0.25.0-alpha</span>
-                <span class="vm-date" id="vm-date">Released 2026-07-03 · GUI Polish &amp; Bootscreen</span>
+                <span class="vm-version" id="vm-version">v0.25.0</span>
+                <span class="vm-date" id="vm-date">Released 2026-07-04 · Public Release</span>
             </div>
             <button class="vm-close-btn" onclick="closeVersionHighlights()">✕</button>
         </div>
         <div class="vm-subtitle" id="vm-subtitle">📌 Vollständiger Changelog seit v0.22.0</div>
         <ul class="vm-highlights">
-            <li style="border-bottom:1px solid rgba(216,151,60,0.15);padding-bottom:10px;margin-bottom:4px;"><span class="vm-icon">🟣</span><span><strong style="color:var(--accent);font-size:0.7rem;">v0.25.0-alpha</strong> — 2026-07-02</span></li>
+            <li style="border-bottom:1px solid rgba(216,151,60,0.15);padding-bottom:10px;margin-bottom:4px;"><span class="vm-icon">🟣</span><span><strong style="color:var(--accent);font-size:0.7rem;">v0.25.0</strong> — 2026-07-04</span></li>
             <li><span class="vm-icon">🎨</span><span><span class="vm-cat cat-feat">Polish</span>Bootscreen — SYX-BRIDGE Splash mit Glanz-Effekt + by Vannon Byline</span></li>
             <li><span class="vm-icon">💎</span><span><span class="vm-cat cat-feat">Polish</span>Glass-Optik — goldene Ränder + backdrop-blur auf allen Panels</span></li>
             <li><span class="vm-icon">✨</span><span><span class="vm-cat cat-feat">Polish</span>Syntax-Highlighting — SoS-Keys, JSON, Log-Tags farbig hervorgehoben</span></li>
             <li><span class="vm-icon">📊</span><span><span class="vm-cat cat-feat">Polish</span>Sortierbare Provider-Stats — nach Erfolgsrate, Requests, Availability</span></li>
             <li><span class="vm-icon">🎬</span><span><span class="vm-cat cat-feat">Polish</span>Pipeline-Canvas — String-Labels in Translate-Zone, Color-Trails</span></li>
             <li><span class="vm-icon">🏗️</span><span><span class="vm-cat cat-feat">Feature</span>GUI Rebuild — Dashboard-first Layout, 2-Column Grid, Sidebar Command Center, ehrliche Live-Daten.</span></li>
-            <li><span class="vm-icon">🌍</span><span><span class="vm-cat cat-feat">Feature</span>i18n System — 15 Sprachen, per-Language-Module (89% weniger Bytes), Onboarding Modal, sprachspezifische LLM-Prompts.</span></li>
-            <li><span class="vm-icon">🔬</span><span><span class="vm-cat cat-feat">Feature</span>E2E Tests — 166/166 PASS Multi-Language-Suite + Plugin-Boundary-Contract (86 Checks).</span></li>
+            <li><span class="vm-icon">🌍</span><span><span class="vm-cat cat-feat">Feature</span>i18n System — 14 UI-Sprachen, per-Language-Module, Onboarding Modal und sprachspezifische LLM-Prompts.</span></li>
+            <li><span class="vm-icon">🔬</span><span><span class="vm-cat cat-feat">Feature</span>Release-Qualitaet — 140/140 Jest PASS, 134/134 Syntax PASS und ESLint 0/0.</span></li>
             <li><span class="vm-icon">📊</span><span><span class="vm-cat cat-feat">Feature</span>Grammar Context — 14 sprachspezifische Grammatik-Kontextdateien mit SYSTEM_MESSAGE/PROMPT_BATCH/PROMPT_PROOFREAD Templates.</span></li>
             <li><span class="vm-icon">⚡</span><span><span class="vm-cat cat-fix">Fix</span>429-Run-Permanent — Rate-Limited Keys/Provider werden für den gesamten Run deaktiviert (statt 30s Retry-Loop).</span></li>
             <li style="border-bottom:1px solid rgba(216,151,60,0.15);padding-bottom:10px;margin-bottom:4px;"><span class="vm-icon">🔵</span><span><strong style="color:var(--accent);font-size:0.7rem;">v0.24.0</strong> — 2026-06-28</span></li>
@@ -884,7 +884,7 @@
             <li><span class="vm-icon">📄</span><span><span class="vm-cat cat-docs">Doku</span>Doku-Divergenz-Audit (7 Diskrepanzen behoben), MASTER_DOC + SYSTEM_ARCHITECTURE aktualisiert.</span></li>
         </ul>
         <div class="vm-footer-text">
-            Vollständiges Changelog: <a href="https://github.com/vannon091118/Syx_bridge-/blob/main/CHANGELOG.md" target="_blank">CHANGELOG.md</a>
+            Vollständiges Changelog: <a href="https://github.com/vannon091118/Syx_Bridge-Auto-Translate-Mods/blob/main/CHANGELOG.md" target="_blank">CHANGELOG.md</a>
             &nbsp;·&nbsp; Built accidentally. Runs intentionally. 🎮
         </div>
     </div>
@@ -976,3 +976,4 @@
 
 </body>
 </html>
+

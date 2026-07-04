@@ -43,7 +43,7 @@ var Leaderboard = (function() {
       // Provider mix (no keys, no strings, no paths)
       providerMix: scoreData.providerMix || {},
       // Version
-      version: 'v0.25.0-alpha'
+      version: 'v0.25.0'
       // NOTE: No source/target strings. No file paths. Explicit opt-in only.
     };
 
@@ -134,3 +134,4 @@ if (typeof window !== 'undefined') {
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = Leaderboard;
 }
+

@@ -1,11 +1,11 @@
 <div align="center">
 
-<img src="screenshots/banner-main.jpg" alt="SyxBridge — Auto-Translate Your Mods with AI" width="100%">
+<img src="banner-main.png" alt="SyxBridge — Auto-Translate Your Mods with AI" width="100%">
 
 <br/>
 
 <!-- BADGES — STATUS BOARD -->
-<a href="https://github.com/vannon091118/Syx_Bridge-Auto-Translate-Mods/releases"><img src="https://img.shields.io/badge/version-v0.25.0--alpha-10B981?style=for-the-badge&logo=git&logoColor=white" alt="Version"/></a>&nbsp;
+<a href="https://github.com/vannon091118/Syx_Bridge-Auto-Translate-Mods/releases"><img src="https://img.shields.io/badge/version-v0.25.0-10B981?style=for-the-badge&logo=git&logoColor=white" alt="Version"/></a>&nbsp;
 <a href="#"><img src="https://img.shields.io/badge/tests-140%20PASS%20%C2%B7%200%20FAIL-10B981?style=for-the-badge&logo=checkmarx&logoColor=white" alt="Tests"/></a>&nbsp;
 <a href="#-quality-metrics--qualit%C3%A4tsmetriken"><img src="https://img.shields.io/badge/runtime%20score-90.1%25-F59E0B?style=for-the-badge" alt="Score"/></a>&nbsp;
 <a href="#"><img src="https://img.shields.io/badge/cache-2%2C575%20strings-8B5CF6?style=for-the-badge" alt="Cache"/></a>&nbsp;
@@ -177,7 +177,7 @@ start.bat
 ## 📊 Quality Metrics | Qualitätsmetriken
 
 > [!CAUTION]
-> **Alpha / Release-Candidate** — v0.25.0-alpha ist feature-komplett. **ESLint ist clean (0 errors / 0 warnings, Stand 2026-07-04)** — die 2,280 Style-Warnings aus v0.24 wurden komplett abgearbeitet. Verbleibende offene Items: 7 Smoke-Test-Scripts außerhalb von Jest (Migration zu `*.test.js` ist v0.26-Backlog). Ich spiele täglich damit, aber es ist noch kein stabiles Release. Teste auf einem Backup bevor du es produktiv einsetzt. Siehe CHANGELOG „Bekannte Einschränkungen" für die vollständige Liste.
+> **Public Release** — `v0.25.0` ist die erste veröffentlichte Fassung, bei der die öffentliche Oberfläche, Doku und Messwerte wieder sauber zusammenpassen: **0/0 ESLint, 140/140 Jest, 134/134 Syntax-Checks**. Die 7 Smoke-Skripte außerhalb von Jest bleiben bewusst als `v0.26`-Aufräumtask markiert. Anders gesagt: released, aber nicht größenwahnsinnig. Teste trotzdem zuerst auf einem Backup.
 
 <div align="center">
 
@@ -204,7 +204,7 @@ start.bat
 
 | Version | Schwerpunkt | Status |
 |:---:|:---|:---:|
-| **v0.25** 🟡 | Dashboard, Prompts, Multi-Game, i18n, DB-Härtung | 🟡 RELEASE-CANDIDATE |
+| **v0.25** � | Dashboard, Prompts, Multi-Game, i18n, DB-Härtung | � RELEASED |
 | **v0.27–v0.30a** 🎯 | RimWorld Implementierung | 🟡 GEPLANT |
 | **v1.0** 🔮 | Kenshi · Stardew Valley | 🔮 VISION |
 
@@ -212,19 +212,19 @@ start.bat
 
 ## 📋 Release Notes — inline changelog
 
-Die vollständige Historie liegt in [CHANGELOG.md](CHANGELOG.md). Hier nur was sich **seit 0.24** spürbar geändert hat.
+Die vollständige Historie liegt in [CHANGELOG.md](CHANGELOG.md). Hier steht die kuratierte Nutzer-Sicht auf alles, was sich **seit `v0.22`** wirklich bemerkbar verändert hat.
 
-**v0.25.0-alpha (2026-07-04) — Dashboard Command Center:**
+**v0.25.0 (2026-07-04) — Dashboard Command Center:**
 - 12 Live-Panels statt Canvas+Overlays
 - CRITICAL-JSON-Standard in allen 7 Provider-Prompts vereinheitlicht
 - Multi-Game Mod-Scanner (SoS `_Info.txt` + RimWorld `About.xml`)
 - Per-Mode adaptive BGM mit 1.5s Crossfade und Resume (TRANSLATE→QA→SAVE→TRANSLATE merkt sich Playlist-Index pro Mode)
 - DB-Schema v8+v10 mit FK-Cascades und WAL-Checkpointing
-- ESLint komplett sauber (2281 → 0 Warnings seit 2026-07-04)
+- ESLint komplett sauber (2281 → 0 Warnungen seit 2026-07-04)
 - 7 Smoke-Style-Scripts wandern in v0.26 zu echten Jest-Suites (offen)
 
 <details>
-<summary><b>🟢 v0.25.0-alpha -- 2026-07-04</b> · "Das Command Center: Dashboard-Rebuild, Prompt-Konsolidierung, Multi-Game Mod-Scanner"</summary>
+<summary><b>🟢 v0.25.0 -- 2026-07-04</b> · "Das Command Center: Dashboard-Rebuild, Prompt-Konsolidierung, Multi-Game Mod-Scanner"</summary>
 <br/>
 
 *Das Dashboard war die nutzloseste Seite der ganzen UI. Jetzt ist es ein datendichtes Command Center mit Hero Metrics, System Health, Provider Uplink, Live Translation Stream und Hall of Fame Leaderboard. Parallel dazu wurden sämtliche LLM-Prompts auf einen strikten CRITICAL JSON-Standard vereinheitlicht und der Mod Manager scannt jetzt Workshop + lokale Ordner für mehrere Spiele.*
@@ -238,12 +238,12 @@ Die vollständige Historie liegt in [CHANGELOG.md](CHANGELOG.md). Hier nur was s
 - **RimWorld Plugin Boundary Contract:** Vollständig aktiviert mit allen Adapter-Hooks.
 - **i18n Cross-Language Cleanup:** 117 deutsche Strings aus 13 nicht-deutschen Sprachdateien entfernt.
 
-| Metrik | v0.23 | v0.25.0-alpha |
+| Metrik | v0.23 | v0.25.0 |
 |:---|:---:|:---:|
 | Provider | 11 | **10** |
 | UI-Sprachen | 1 | **14** |
 | Test-Assertions | 119 | **287** |
-| ESLint Warnings | ~100 | **96** (0 Errors) |
+| ESLint Warnings | ~100 | **0** |
 | DB-DAO-Module | 1 | **3** |
 | Dashboard | Nicht vorhanden | **Command Center** |
 | Prompt-Formate | 7 inkonsistent | **1 CRITICAL-Standard** |
@@ -251,7 +251,30 @@ Die vollständige Historie liegt in [CHANGELOG.md](CHANGELOG.md). Hier nur was s
 </details>
 
 <details>
-<summary><b>🟣 v0.23.0 -- 2026-06-25</b> · "Ich hab die README aufgeraeumt und dabei festgestellt dass ich 30.000 Zeilen Code geschrieben habe"</summary>
+<summary><b>� v0.24.0 -- 2026-07-02</b> · "Das Repo wurde aufgeräumt, bis sogar die Warnungen Angst bekommen haben"</summary>
+<br/>
+
+*Das war die Phase, in der SyxBridge aufhörte, wie ein erfolgreiches Experiment auszusehen, und anfing, wie ein benutzbares Tool zu funktionieren. Weniger Chaos, mehr Signale.*
+
+**Was Nutzer davon direkt merken:**
+- **ESLint-Hardening:** Von tausenden Issues auf einen fast sauberen Stand reduziert, später in `v0.25.0` final auf `0/0` gebracht
+- **3 Domain-DAOs:** `mod-tracker`, `run-metrics`, `admin` sauber getrennt für stabilere Datenwege
+- **PREF-IGNORE Fixes:** 5 Routing-Bugs beseitigt, dadurch weniger falsche Provider-/Preference-Entscheidungen
+- **GUI-Modularisierung:** Oberfläche in besser wartbare Module zerlegt, was die spätere Dashboard- und i18n-Arbeit überhaupt erst sauber möglich machte
+- **Provider-Extraktion:** `chat-config`, `argos`, `gemini` entkoppelt, dadurch weniger verknotete Provider-Logik
+- **Release-Hygiene:** Doku, Indexe und Repo-Struktur deutlich konsistenter
+
+| Metrik | v0.23 | v0.24 |
+|:---|:---:|:---:|
+| Provider | 11 | **10** |
+| ESLint | 4 Errors | **96 Warnings · 0 Errors** |
+| DB-Layer | Monolithisch | **3 DAOs** |
+| GUI-Struktur | Größtenteils gekoppelt | **Modularisiert** |
+
+</details>
+
+<details>
+<summary><b>�🟣 v0.23.0 -- 2026-06-25</b> · "Ich hab die README aufgeraeumt und dabei festgestellt dass ich 30.000 Zeilen Code geschrieben habe"</summary>
 <br/>
 
 *Der Plan war: RimWorld fertig machen. Stattdessen hab ich vier Wochen lang den Commit-Layer zu einem Autoren-System mit 14 fiktiven Charakteren ausgebaut. Priorities.*
@@ -459,7 +482,7 @@ start.bat
 ## 📊 Honest Status
 
 > [!CAUTION]
-> **Alpha / Release-Candidate** — v0.25.0-alpha is technically solid: 0/0 ESLint, 140/140 Jest, 134/134 syntax checks are runnable as proof. „Alpha" here means we haven't migrated 7 smoke-style scripts into Jest yet (tracked for v0.26), and we haven't run end-to-end on every Mac/Linux user machine. The code itself is not „broken" — it's „unproven on systems other than our dev box." Test on a backup mod folder before you trust it with anything precious. See CHANGELOG „Bekannte Einschränkungen" for the full list.
+> **Public Release** — `v0.25.0` is the first public build where the visible product, the docs, and the numbers finally agree again: **0/0 ESLint, 140/140 Jest, 134/134 syntax checks**. The 7 smoke-style scripts still live outside Jest on purpose and remain tracked as a `v0.26` cleanup task. Released, but still honest. Test on a backup first.
 
 <div align="center">
 
@@ -486,7 +509,7 @@ start.bat
 
 | Version | Focus | Status |
 |:---:|:---|:---:|
-| **v0.25** 🟡 | GUI, i18n, DB hardening, visual polish | 🟡 RELEASE-CANDIDATE |
+| **v0.25** � | GUI, i18n, DB hardening, visual polish | � RELEASED |
 | **v0.27–v0.30a** 🎯 | RimWorld Implementation | 🟡 PLANNED |
 | **v1.0** 🔮 | Kenshi · Stardew Valley | 🔮 VISION |
 
@@ -495,7 +518,7 @@ start.bat
 ## 📋 Release Notes
 
 <details>
-<summary><b>🟢 v0.25.0-alpha -- 2026-07-04</b> · "The Command Center: Dashboard Rebuild, Prompt Consolidation, Multi-Game Mod Scanner"</summary>
+<summary><b>🟢 v0.25.0 -- 2026-07-04</b> · "The Command Center: Dashboard Rebuild, Prompt Consolidation, Multi-Game Mod Scanner"</summary>
 <br/>
 
 *The dashboard was the most useless page in the entire UI. Now it's a data-dense command center with Hero Metrics, System Health, Provider Uplink, Live Translation Stream, and Hall of Fame Leaderboard. In parallel, all LLM prompts were unified to a strict CRITICAL JSON standard and the Mod Manager now scans Workshop + local folders across multiple games.*
@@ -509,15 +532,38 @@ start.bat
 - **RimWorld Plugin Boundary Contract:** Fully activated with all adapter hooks.
 - **i18n Cross-Language Cleanup:** 117 German strings removed from 13 non-German language files.
 
-| Metric | v0.23 | v0.25.0-alpha |
+| Metric | v0.23 | v0.25.0 |
 |:---|:---:|:---:|
 | Providers | 11 | **10** |
 | UI Languages | 1 | **14** |
 | Test Assertions | 119 | **287** |
-| ESLint Warnings | ~100 | **96** (0 Errors) |
+| ESLint Warnings | ~100 | **0** |
 | DB DAO Modules | 1 | **3** |
 | Dashboard | None | **Command Center** |
 | Prompt Formats | 7 inconsistent | **1 CRITICAL Standard** |
+
+</details>
+
+<details>
+<summary><b>🔵 v0.24.0 -- 2026-07-02</b> · "The repo cleanup phase where even the warnings started to panic"</summary>
+<br/>
+
+*This is the version where SyxBridge stopped looking like a successful experiment and started behaving more like an actual tool. Less entanglement, more signal.*
+
+**What users actually feel:**
+- **ESLint hardening:** brought down from chaos to a nearly clean baseline, then finished at `0/0` in `v0.25.0`
+- **3 domain DAOs:** `mod-tracker`, `run-metrics`, `admin` split out for cleaner data paths
+- **PREF-IGNORE fixes:** 5 routing bugs removed, meaning fewer bad provider/preference decisions
+- **GUI modularization:** broke the UI into maintainable modules, enabling the later dashboard and i18n work
+- **Provider extraction:** `chat-config`, `argos`, and `gemini` untangled from each other
+- **Release hygiene:** docs, indexes, and repo structure were brought back into alignment
+
+| Metric | v0.23 | v0.24 |
+|:---|:---:|:---:|
+| Providers | 11 | **10** |
+| ESLint | 4 Errors | **96 Warnings · 0 Errors** |
+| DB Layer | Monolithic | **3 DAOs** |
+| GUI Structure | Mostly coupled | **Modularized** |
 
 </details>
 

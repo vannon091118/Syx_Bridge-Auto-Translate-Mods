@@ -2207,3 +2207,75 @@ Zweitens die Docu-Drift-Bereinigung. README in DE und EN, PLAN.md, CHANGELOG.md 
 Drittens die Audio-Engine. Der harte src-stop-Null auf verwaisten BGM-Sources verursachte beim schnellen TRANSLATE→QA→SAVE-Cycle hörbare Klicks. Fix: 0.3s linearRamp vor dem Stop. Kleine Änderung, hebt das letzte Audio-Restgefühl.
 
 Insgesamt: 51 modifizierte Dateien, +2,148/-2,087 Zeilen.
+
+### [2026-07-04 07:30:46] [p237] [NARRATOR:Ghost] [COMPOSITE:c232j98n8a2p3]
+**Erzähler:** Ghost | **Stimme:** Feierlich, historisch, archivarisch. Schreibt wie ein Annalist der das Repo als lebendiges Wesen betrachtet. Zitiert Plotchain-Einträge als historische Quellen. Datierungen, Epochen, Ären.
+**Perspektive:** Monolog — nur Ghosts Stimme.
+Der Impuls 'v0.25.0 final release: public release notes, global version bump, README banner, GitHub surface sync' wurde umgesetzt, weil das Repository fuer die Veroeffentlichung noch oeffentliche Alpha-/Release-Candidate-Reste hatte und README, Release-Notes, GUI-Versionsanzeige, Banner-Auswahl sowie Versionskoepfe global auf den finalen Stand v0.25.0 gezogen werden mussten.
+
+Geaendert wurde der veroeffentlichte GitHub-Auftritt daher in vier Bloecken:
+- Release-Kommunikation und Changelog-Sicht fuer Nutzer seit v0.22 wurden finalisiert.
+- Versionen, Labels, GUI-Pills und Paket-Metadaten wurden global auf v0.25.0 gebumpt.
+- Das neue Banner aus dem Root wurde als offizielles Repo-Bild nach banner-main.png uebernommen und in README sowie Release-Notes verankert.
+- Die GitHub-Oberflaeche wird dadurch konsistenter, professioneller und fuer den Release sofort lesbar.
+
+Dateipfade im Commit:
+- AGENTS.md
+- ARCHITECTURE.md
+- CHANGELOG.md
+- INDEX.md
+- PLAN.md
+- README.md
+- ROADMAP.md
+- SECURITY.md
+- TUTORIAL.txt
+- VISION.md
+- WORKFLOWS.md
+- banner-main.png
+- core/DB/INDEX.md
+- core/GUI/INDEX.md
+- core/GUI/public/app.js
+- core/GUI/public/index.html
+- core/GUI/public/modules/lang/de.js
+- core/GUI/public/modules/lang/en.js
+- core/GUI/public/modules/lang/es.js
+- core/GUI/public/modules/lang/fr.js
+- core/GUI/public/modules/lang/it.js
+- core/GUI/public/modules/lang/ja.js
+- core/GUI/public/modules/lang/ko.js
+- core/GUI/public/modules/lang/nl.js
+- core/GUI/public/modules/lang/pl.js
+- core/GUI/public/modules/lang/pt.js
+- core/GUI/public/modules/lang/ru.js
+- core/GUI/public/modules/lang/sv.js
+- core/GUI/public/modules/lang/tr.js
+- core/GUI/public/modules/lang/uk.js
+- core/GUI/public/modules/lang/zh.js
+- core/GUI/public/modules/leaderboard.js
+- core/Translation/INDEX.md
+- core/Translation/adapters/INDEX.md
+- core/Translation/plugins/INDEX.md
+- core/Translation/providers/INDEX.md
+- core/archive/releases/v0.25/RELEASE_NOTES.md
+- core/commit-layer/INDEX.md
+- core/commit-layer/author_system.js
+- core/data/INDEX.md
+- core/package.json
+- core/scripts/INDEX.md
+- core/scripts/check_syntax.js
+- core/tests/INDEX.md
+
+### [2026-07-04 07:31:33] [p238] [NARRATOR:Vannon] [COMPOSITE:c233j1n4a4p16]
+**Erzähler:** Vannon | **Stimme:** kurz, direktiv, entscheidungsorientiert. Spricht in Imperativen. Kein Bläh-Text. Sagt was gemacht werden soll und warum es richtig ist. Hat immer recht.
+**Perspektive:** Monolog — nur Vannons Stimme.
+Der Impuls 'v0.25.0 final release: public release notes, global version bump, README banner, GitHub surface sync' wurde umgesetzt, weil das Repository fuer die Veroeffentlichung noch oeffentliche Alpha-/Release-Candidate-Reste hatte und README, Release-Notes, GUI-Versionsanzeige, Banner-Auswahl sowie Versionskoepfe global auf den finalen Stand v0.25.0 gezogen werden mussten. Daher wurden Release-Kommunikation, Banner-Nutzung und GitHub-Oberflaeche in einem finalen Durchgang synchronisiert.
+
+Die Root- und Release-Dokumentation wurde deshalb auf den Public-Release-Stand gebracht in: AGENTS.md, ARCHITECTURE.md, CHANGELOG.md, INDEX.md, PLAN.md, README.md, ROADMAP.md, SECURITY.md, TUTORIAL.txt, VISION.md, WORKFLOWS.md.
+
+Die sichtbare Produktoberflaeche und die Versionsmarker wurden somit konsistent gezogen in: banner-main.png, core/DB/INDEX.md, core/GUI/INDEX.md, core/GUI/public/app.js, core/GUI/public/index.html, core/GUI/public/modules/lang/de.js, core/GUI/public/modules/lang/en.js, core/GUI/public/modules/lang/es.js, core/GUI/public/modules/lang/fr.js, core/GUI/public/modules/lang/it.js, core/GUI/public/modules/lang/ja.js.
+
+Die Domain-Indexe, Runtime-Hinweise und Release-Artefakte wurden daher ebenfalls auf denselben Stand gebracht in: core/GUI/public/modules/lang/ko.js, core/GUI/public/modules/lang/nl.js, core/GUI/public/modules/lang/pl.js, core/GUI/public/modules/lang/pt.js, core/GUI/public/modules/lang/ru.js, core/GUI/public/modules/lang/sv.js, core/GUI/public/modules/lang/tr.js, core/GUI/public/modules/lang/uk.js, core/GUI/public/modules/lang/zh.js, core/GUI/public/modules/leaderboard.js, core/Translation/INDEX.md.
+
+Abschliessend wurden die restlichen Release-Dateien und das neue offizielle Banner fuer GitHub verankert in: core/Translation/adapters/INDEX.md, core/Translation/plugins/INDEX.md, core/Translation/providers/INDEX.md, core/archive/releases/v0.25/RELEASE_NOTES.md, core/commit-layer/INDEX.md, core/commit-layer/PLOT_LORE.md, core/commit-layer/author_system.js, core/commit-layer/commit_lore/composite_chain.json, core/commit-layer/commit_lore/plotchain.json, core/data/INDEX.md, core/package.json.
+
+[FILES:SKIP]

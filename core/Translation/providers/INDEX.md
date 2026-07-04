@@ -1,6 +1,6 @@
 # 📖 INDEX — core/Translation/providers/ (4 Dateien, ~690 LOC)
 
-> **Generiert:** 2026-06-19 | **Aktualisiert:** 2026-07-01 | **Version:** v0.25.0-alpha
+> **Generiert:** 2026-06-19 | **Aktualisiert:** 2026-07-01 | **Version:** v0.25.0
 > **Zweck:** Referenzbuch für die Provider-Schicht (zentrale callProvider-Dispatch)
 > **CL-Refs:** Kanonische Quelle ist `../INDEX.md`. Lokale CL-Refs sind Kurzform. Bei Konflikt gilt `../INDEX.md`.
 
@@ -27,8 +27,8 @@
 **CHANGELOG-Ref (7× client-factory):**
 - [CL:0.15.0-alpha] createProviderClients erstellt (Gemini, Groq, OpenRouter, Argos, Google Free)
 - [CL:0.19.05b] BUG-001 Google Free Flagging (scoreTranslationQuality vor inferFlagReason)
-- [CL:0.19.6-fcm] FCM Proxy-Integration (callFcmBatch) — ENTFERNT v0.25.0-alpha
-- [CL:0.19.7] callNvidiaBatch+callFcmBatch erstellt — FCM ENTFERNT v0.25.0-alpha
+- [CL:0.19.6-fcm] FCM Proxy-Integration (callFcmBatch) — ENTFERNT v0.25.0
+- [CL:0.19.7] callNvidiaBatch+callFcmBatch erstellt — FCM ENTFERNT v0.25.0
 - [CL:0.19.7-chain] NVIDIA Batch-Reduktion (8-12→3-6)
 - [CL:0.20.0-wip] Phase 2b shieldResults in executeStageRequest extrahiert und propagiert
 - [CL:0.20.0-bu020] BU-020 AbortController an allen 20+ axios-Aufrufen + callArgosBatch async spawn
@@ -65,4 +65,5 @@
 
 ---
 
-*📖 Provider-INDEX v0.25.0-alpha — 4 Dateien, ~690 LOC, 15 Funktionen*
+*📖 Provider-INDEX v0.25.0 — 4 Dateien, ~690 LOC, 15 Funktionen*
+

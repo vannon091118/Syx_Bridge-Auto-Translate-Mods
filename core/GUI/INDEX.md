@@ -1,12 +1,12 @@
 # 📖 INDEX — core/GUI/ (30 Dateien, ~6.450 LOC)
 
-> **Generiert:** 2026-07-02 | **Version:** v0.25.0-alpha
+> **Generiert:** 2026-07-02 | **Version:** v0.25.0
 > **Zweck:** Referenzbuch für die GUI-Schicht (HTTP-Server + Client-Dashboard)
 > **CL-Refs:** Kanonische Quelle ist `../INDEX.md`. Lokale CL-Refs sind Kurzform. Bei Konflikt gilt `../INDEX.md`.
 
 ---
 
-## Struktur (modularisiert v0.25.0-alpha)
+## Struktur (modularisiert v0.25.0)
 
 ```
 core/GUI/
@@ -290,6 +290,7 @@ core/GUI/
 
 ---
 
-*📖 GUI-INDEX v0.25.0-alpha — 30 Dateien, ~6.450 LOC.*
+*📖 GUI-INDEX v0.25.0 — 30 Dateien, ~6.450 LOC.*
 
 > **Letztes Update:** 2026-07-02 — i18n Modularisierung: lang-strings.js Monolith (178k) → i18n.js + 15 Per-Language-Module. 89% weniger Bytes beim Laden. Sprachspezifische LLM-Prompts via grammar_context_*.txt.
+

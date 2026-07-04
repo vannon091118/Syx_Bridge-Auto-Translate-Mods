@@ -1,6 +1,6 @@
 # ARCHITECTURE.md — Plugin / GUI / DB Architecture
 
-> **Version:** v0.25.0-alpha | **Stand:** 2026-07-02
+> **Version:** v0.25.0 | **Stand:** 2026-07-02
 
 ---
 
@@ -91,7 +91,7 @@ Launcher-Settings-Pfad (Steam-Installation), _Info.txt-Äquivalent (About.xml?).
 - 3-Spalten-Layout: Ops Rail (Status + Aktionen) | Main Canvas (KPIs + Activity Stream + Terminal/DB) | Insight Panel (Diagnostics + Services + Provider Stats + Backups + Danger)
 - Neon-Progress-Border via SVG (animiert bei laufendem Sync)
 - State-abhängige Hintergründe (running=Gelb, success=Grün, error=Rot-Blink)
-- Version-Highlights-Modal (v0.25.0-alpha, 10 Einträge)
+- Version-Highlights-Modal (v0.25.0, 10 Einträge)
 - Responsive: Ops Rail 280px | Center flex | Insight Panel 320px; Insight-Toggle in Header, localStorage-Persist, @media (max-width: 1280px) mit insight-collapsed
 
 ---
@@ -124,3 +124,4 @@ Launcher-Settings-Pfad (Steam-Installation), _Info.txt-Äquivalent (About.xml?).
 
 *Restructuriert 2026-06-23 — User-Vorgaben getrennt von Agent-Regeln.*
 *Synchronisiert 2026-07-02 — TREE.md integriert, INDEX.md-Zahlen abgeglichen.*
+

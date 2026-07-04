@@ -1,4 +1,4 @@
-# 🔭 VISION — SyxBridge v0.25.0-alpha+ → v1.0
+# 🔭 VISION — SyxBridge v0.25.0+ → v1.0
 
 > **Stand:** 2026-07-04 | **Stand-Back:** 2026-W27 (Beginn Q3) | **Ziel-Horizont:** v1.0 stable = Q4 2027
 > **Prinzip:** Tool → Platform. Langfristiges Wachstum ohne Tool-Funktionalität zu blockieren.
@@ -151,3 +151,4 @@ SyxBridge startete als **Tool** (Mod → Sprache). Die Plattform-Vision erweiter
 ---
 
 *Rebuilt 2026-07-03 — Actionable Langzeit-Roadmap. Vorher: vague "~16h"-Schätzungen ohne Datum/Owner. Nachher: 4 konkrete Milestone-Tabellen mit Datum 2026-07-05 → 2027-04-01, Owner, Aufwand und Definition-of-Done pro Phase — direkter Handlungs-Pfad für den nächsten Agent.*
+

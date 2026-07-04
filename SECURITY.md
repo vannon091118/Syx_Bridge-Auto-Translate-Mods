@@ -1,7 +1,7 @@
 # 🔒 Security Policy
 
 > **SyxBridge** — Multi-Game Translation Framework
-> **Version:** v0.25.0-alpha
+> **Version:** v0.25.0
 
 ---
 
@@ -101,3 +101,4 @@ Run `npm audit` in `core/` directory to check current status.
 ---
 
 *Last updated: 2026-07-03*
+

@@ -1,6 +1,6 @@
 # 📖 INDEX — core/Translation/plugins/ (3 Dateien, ~911 LOC)
 
-> **Generiert:** 2026-06-23 | **Aktualisiert:** 2026-07-02 | **Version:** v0.25.0-alpha
+> **Generiert:** 2026-06-23 | **Aktualisiert:** 2026-07-02 | **Version:** v0.25.0
 > **Zweck:** Referenzbuch für die Plugin-Schicht (GameAdapter → GamePlugin → SongsOfSyxPlugin / RimWorldPlugin)
 > **CL-Refs:** Kanonische Quelle ist `../INDEX.md`. Lokale CL-Refs sind Kurzform. Bei Konflikt gilt `../INDEX.md`.
 
@@ -93,4 +93,5 @@
 
 ---
 
-*📖 Plugin-INDEX v0.25.0-alpha — 3 Dateien, ~911 LOC, 35+ Methoden über 3 Ebenen*
+*📖 Plugin-INDEX v0.25.0 — 3 Dateien, ~911 LOC, 35+ Methoden über 3 Ebenen*
+
