@@ -388,10 +388,53 @@ function registerGuiHandlers(ctx) {
   // ── Mod Management ─────────────────────────────────────────────
   global.guiServer.on('get-mods', async (callback) => {
     try {
+      const fs = require('fs');
+      const fsp = require('fs').promises;
       const { createModTrackerDb } = require('../DB/mod-tracker-db');
       const modTrackerDb = createModTrackerDb(dbManager);
-      const mods = await modTrackerDb.getAllMods();
-      callback(mods);
+      const dbMods = await modTrackerDb.getAllMods();
+
+      // Scan Workshop folder directly — DB may be empty before first SYNC
+      const modRoot = config.MOD_ROOT;
+      const workshopMods = [];
+      if (modRoot && fs.existsSync(modRoot)) {
+        const entries = await fsp.readdir(modRoot, { withFileTypes: true });
+        for (const entry of entries) {
+          if (!entry.isDirectory() || entry.name.startsWith('.')) continue;
+          const modDir = path.join(modRoot, entry.name);
+          const infoPath = path.join(modDir, '_Info.txt');
+          try {
+            const buf = await fsp.readFile(infoPath);
+            let content = buf.toString('utf-8');
+            if (content.includes('\uFFFD')) content = buf.toString('latin1');
+            const nameMatch = content.match(/NAME:\s*"([^"]+)"/);
+            const descMatch = content.match(/DESC:\s*"([^"]+)"/);
+            const authorMatch = content.match(/AUTHOR:\s*"([^"]+)"/);
+            workshopMods.push({
+              mod_id: entry.name,
+              name: nameMatch ? nameMatch[1] : entry.name,
+              description: descMatch ? descMatch[1] : '',
+              author: authorMatch ? authorMatch[1] : '',
+              path: modDir,
+              source: 'workshop'
+            });
+          } catch (_) { /* no _Info.txt or unreadable — skip */ }
+        }
+      }
+
+      // Merge: Workshop mods as base, overlay DB data (enabled, load_order)
+      const dbMap = new Map(dbMods.map(m => [m.mod_id, m]));
+      const merged = workshopMods.map(wm => {
+        const db = dbMap.get(wm.mod_id);
+        return {
+          ...wm,
+          enabled: db ? db.enabled : 1,
+          load_order: db ? db.load_order : 0
+        };
+      });
+
+      console.log(`[MODS] Workshop: ${workshopMods.length} Mods gefunden, DB: ${dbMods.length} Eintraege.`);
+      callback(merged);
     } catch (e) {
       console.error(`[MODS] Fehler bei get-mods: ${e.message}`);
       callback([]);

@@ -2168,3 +2168,29 @@ jetzt nur noch in sync-controller.js benoetigt wird.
 Dateien:
 core/Translation/sync-controller.js
 core/index.js
+
+### [2026-07-04 02:50:40] [p235] [NARRATOR:Spark] [COMPOSITE:c230j98n9a2p6]
+**Erzähler:** Spark | **Stimme:** Neugierig, fragend, überrascht. Stellt Fragen die Experten nicht mehr stellen. 'Moment — wieso eigentlich?' Naive Fragen die zum Kern führen. Laut denkend, entdeckend.
+**Perspektive:** Monolog — nur Sparks Stimme.
+Der Mod Manager im GUI hat bisher nur aus der Datenbank gelesen,
+deshalb wurden 0 Mods angezeigt obwohl 51 Workshop-Mods im
+MOD_ROOT-Verzeichnis vorhanden waren. Der Grund war, dass der
+get-mods Handler ausschliesslich modTrackerDb.getAllMods() aufrief
+und die Datenbank vor dem ersten SYNC naturgemaess leer ist.
+
+Deshalb scannt der Handler jetzt das Workshop-Verzeichnis
+(config.MOD_ROOT) direkt mit fsp.readdir, liest fuer jedes
+Mod den _Info.txt-Header aus und extrahiert NAME, DESC und
+AUTHOR per Regex. Die Workshop-Mod-Liste wird mit den
+Datenbank-Eintraegen zusammengefuehrt — dabei gelten die
+DB-Werte fuer enabled und load_order als Overlay, waehrend
+die Workshop-Mods als Basis dienen. Mods die noch nicht in
+der Datenbank registriert sind, werden mit enabled=1 und
+load_order=0 als Default angezeigt.
+
+Zusaetzlich wurde die redundante fsp.access()-Pruefung vor
+dem fsp.readFile() entfernt, weil der catch-Block den
+fehlenden-Fall bereits abfaengt.
+
+Dateien:
+core/GUI/gui-handlers.js

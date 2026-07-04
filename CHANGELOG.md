@@ -1,5 +1,9 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-04 02:50:40] Mod Manager: Workshop-Ordner direkt scannen statt nur DB
+**Narrator:** Spark | **Model:** mimo-v2.5-pro | **Composite:** `c230j98n9a2p6`
+- 1 Datei(en) geändert.
+
 ### [2026-07-04 02:40:24] CI-3 sync-controller.js extrahiert: synchronize und managePatches aus index.js
 **Narrator:** Vannon | **Model:** mimo-v2.5-pro | **Composite:** `c229j16n4a4p5`
 - 2 Datei(en) geändert.

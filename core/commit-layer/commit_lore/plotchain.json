@@ -3272,5 +3272,120 @@
       "28977dc: Argos: 4 Dateien — Audio-Playlist-Konsistenz: 18 …",
       "cfc5ba1: Spark entdeckt: Boot-Musik: Quest_Complete statt IdleoundMusic,…"
     ]
+  },
+  {
+    "p_id": "p235",
+    "id": "plot-2026-07-04T02:50:40",
+    "timestamp": "2026-07-04 02:50:40",
+    "summary": "Mod Manager: Workshop-Ordner direkt scannen statt nur DB",
+    "narrator": "Spark",
+    "model_id": "mimo-v2.5-pro",
+    "composite": "c230j98n9a2p6",
+    "ref_to": "plot-2026-07-04T02:40:24",
+    "prev_narrator": "Vannon",
+    "data_changes": [
+      {
+        "file": "CHANGELOG.md",
+        "insertions": 4,
+        "deletions": 0
+      },
+      {
+        "file": "core/GUI/gui-handlers.js",
+        "insertions": 45,
+        "deletions": 2
+      }
+    ],
+    "recent_commits": [
+      {
+        "hash": "c4c411c",
+        "subject": "CI-3 sync-controller.js extrahiert: synchronize…",
+        "date": "2026-07-04 04:40:32 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/Translation/sync-controller.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/index.js"
+        ]
+      },
+      {
+        "hash": "e2a89ac",
+        "subject": "[Buffy] Server-Stabilitaet: Port-Management,…",
+        "date": "2026-07-04 04:29:53 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/GUI/public/modules/ui-sse.js",
+          "core/GUI/server-routes.js",
+          "core/GUI/server.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "start.js"
+        ]
+      },
+      {
+        "hash": "bfc664f",
+        "subject": "Sage lehrt: i18n Cross-Language-Contamination bereinigt: 14…",
+        "date": "2026-07-04 04:21:13 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/GUI/public/modules/lang/de.js",
+          "core/GUI/public/modules/lang/es.js",
+          "core/GUI/public/modules/lang/fr.js",
+          "core/GUI/public/modules/lang/it.js",
+          "core/GUI/public/modules/lang/ja.js",
+          "core/GUI/public/modules/lang/ko.js",
+          "core/GUI/public/modules/lang/nl.js",
+          "core/GUI/public/modules/lang/pl.js",
+          "core/GUI/public/modules/lang/pt.js",
+          "core/GUI/public/modules/lang/ru.js",
+          "core/GUI/public/modules/lang/sv.js",
+          "core/GUI/public/modules/lang/tr.js",
+          "core/GUI/public/modules/lang/uk.js",
+          "core/GUI/public/modules/lang/zh.js"
+        ]
+      },
+      {
+        "hash": "8ef663a",
+        "subject": "Echo erinnert: inventory-audio.js schreibt INDEX.md direkt auf Disk",
+        "date": "2026-07-04 02:39:38 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/Audio/INDEX.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/tests/inventory-audio.js"
+        ]
+      },
+      {
+        "hash": "28977dc",
+        "subject": "Argos: 4 Dateien — Audio-Playlist-Konsistenz: 18 …",
+        "date": "2026-07-04 02:36:33 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/Audio/Beneath_the_Iron_Crown.mp3",
+          "core/Audio/IdleoundMusic.mp3",
+          "core/GUI/public/modules/audio-engine.js",
+          "core/GUI/public/modules/ui-sse.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      }
+    ],
+    "causal_chain_summary": [
+      "c4c411c: CI-3 sync-controller.js extrahiert: synchronize…",
+      "e2a89ac: [Buffy] Server-Stabilitaet: Port-Management,…",
+      "bfc664f: Sage lehrt: i18n Cross-Language-Contamination bereinigt: 14…",
+      "8ef663a: Echo erinnert: inventory-audio.js schreibt INDEX.md direkt auf Disk",
+      "28977dc: Argos: 4 Dateien — Audio-Playlist-Konsistenz: 18 …"
+    ]
   }
 ]
