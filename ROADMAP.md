@@ -2,6 +2,7 @@
 
 > **Stand:** 2026-07-04 | **Aktuelle Version:** v0.25.0 🟢 **RELEASED** *(offene Nacharbeiten sind v0.26-Follow-ups, keine Release-Blocker)*
 > **Hotfix-Backlog:** `v0.25.1` 🟡 HOTFIX-CANDIDATE — `ReferenceError: rel is not defined` in `core/GUI/server-routes.js:649` (Details in CHANGELOG.md → „Post-V0.25 Findings").
+> **Transitional Post-Release:** Phase-4-Folgearbeiten (Hierarchischer XML-Walker, DefType-Aware Prompts, Plugin-Boundary L2b-Stubs, plugin-boundary-contract auf 181/181) sind seit 2026-07-04 aktiv und im `git log` unter Composite-Tags „v0.26 Phase 4" materialisiert, bleiben aber unter v0.25.0 aggregiert, weil die Policy „v0.26 als Zwischenversion entfernt" weiterhin gilt. Doku-Sync siehe `PLAN.md` §„🟡 POST-V0.25 FOLGEARBEITEN (in Bearbeitung)". Bei einem zukünftigen v0.26-Release: vorher Versions-Bump in dieser Datei + CHANGELOG-Bump-Hook im author_system dokumentieren.
 > **SSOT:** Diese Datei ist die Single Source of Truth für die Projekt-Roadmap.
 > README.md, PLAN.md, AGENTS.md referenzieren diese Datei.
 

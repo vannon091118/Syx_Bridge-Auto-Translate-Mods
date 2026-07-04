@@ -355,6 +355,28 @@ RW-17..RW-19 — Plugin-Boundary, E2E-Test, Dokumentation
 
 ---
 
+---
+
+## 🟡 POST-V0.25 FOLGEARBEITEN (in Bearbeitung)
+
+> **Status:** v0.26-Phase-4-Transition ohne Versions-Bump. Diese Arbeit ist im `git log` sichtbar, aber NICHT im v0.25-Subtotal oben eingerechnet. SSOT für Versions-Pin: [ROADMAP.md](ROADMAP.md) (kein Bump vorgesehen — v0.26 bleibt „entfernt").
+> **Zweck:** Sichtbarkeit der transitiven Arbeit herstellen, ohne die Versions-Policy zu brechen.
+
+| ID | Beschreibung | Commit-Hash | LOC | Status |
+|----|--------------|-------------|-----|--------|
+| RW-DEPTH | Hierarchischer XML-Walker (`parser.js`) mit `parentPath / parentTagChain / defType` je Leaf-Entry | `202cd8e` | ~+73 / -25 | ✅ |
+| RW-DEF-CTX | `getDefTypeContext` + `isTranslatableEntry` Hooks (GamePlugin-Defaults + SoS-L2b-Stubs + Tests) | `202cd8e` | ~+200 | ✅ |
+| RW-PLUG-OVR | RimWorldPlugin Per-DefType-Hints (ThingDef/BackstoryDef/PawnKindDef/IncidentDef/TraitDef/HediffDef/JobDef/ResearchProjectDef) + Struktur-Filter (`defName`, `MarketValue`, `PatchOperation*`, `<li>` in `<supportedVersions>`) + Per-Tag-Balance in `validateFileSyntax` | `202cd8e` | ~+340 | ✅ |
+| RW-PLUG-INDEX | `core/Translation/plugins/INDEX.md` SongsOfSyxPlugin-Section auf 38 reale Methoden vollständig synchronisiert (10 neue Rows + 1 Phantom-Removed + Line-Numbers-Refresh) | `dd5f221` | Doc-only | ✅ |
+| RW-CTX-SPL | `buildContextPacket._plugin` Splice in `context-packets.js` + `index.js`-Setter + 8 Jest-Tests | `d2ce390` | +19 / -5 | ✅ |
+| **TOTAL** | **5 Post-Release-Commits (alle seit v0.25-Release)** | **~+1028 / -38** | **5/5 ✅** |
+
+> **Hinweis zur Versions-Benennung:** Commit-Subjects tragen Prefix `v0.26 Phase 4`, weil das Composite-System (auto-generated) die Materialisierung zum Commit-Time fortschreibt. Die Policy „v0.25 als einziger Release-Tag" bleibt davon unberührt. Falls künftig ein v0.26-Release geplant wird: vorher Versions-Bump in ROADMAP.md und CHANGELOG.md sowie Bump-Hook im author_system dokumentieren.
+
+> **Bekannte Limitation:** `parser.parse(content, {adapter})` ist über `file-ops.js:43` bereits verdrahtet; in End-to-End-Smoke gegen reale RimWorld-Workshop-Mods fehlt eine Verifikations-Runde. Folge-Task: echte V70/V71-RimWorld-Mods scannen + Logging der defName/MarketValue/PatchOperation*-Maskierung bestätigen.
+
+---
+
 ## ✅ DONE-INDEX
 
 > Erledigte Tasks. Keine Maßnahmen nötig.
