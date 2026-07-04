@@ -1,5 +1,9 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-04 09:17:41] Session-Handoff-Marker 2026-07-04: PLAN.md K-6 Baseline-Anker in Bekannte Einschränkungen
+**Narrator:** Flux | **Model:** minimax-m3 | **Composite:** `c245j69n13a4p20`
+- 1 Datei(en) geändert.
+
 ### [2026-07-04 09:14:21] Auto-Managed-Aufnahme: arcs/frozen_plotchain.json explizit in AGENTS.md Regel 5 aufnehmen
 **Narrator:** Null | **Model:** minimax-m3 | **Composite:** `c244j83n11a2p3`
 - 1 Datei(en) geändert.
