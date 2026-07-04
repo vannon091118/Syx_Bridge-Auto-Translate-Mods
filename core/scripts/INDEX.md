@@ -1,4 +1,4 @@
-# 📖 INDEX — core/scripts/ (17 Dateien, ~3.200 LOC + commit_lore/)
+# 📖 INDEX — core/scripts/ (18 Dateien, ~3.280 LOC + commit_lore/)
 
 > **Generiert:** 2026-06-21 | **Aktualisiert:** 2026-07-02 | **Version:** v0.25.0
 > **Zweck:** Referenzbuch für Utility-Scripts — 100% Abdeckung in logischen Chains
@@ -53,6 +53,16 @@ gen-index.js ──► fresh-readme.js
 - **fresh-readme.js** → README-Neugenerierung
 - **log_sorter.js** → Log-Sortierung und -Analyse
 
+### Chain E: Doc Consistency (1 Script)
+```
+check_plan_baseline.js
+```
+- **check_plan_baseline.js** → PLAN.md §K-6 Session-Handoff-Marker vs `git rev-parse HEAD` Drift-Detection
+  - Modi: `--warn` (Default, exit 0 + Warning-Print), `--enforce` (exit 1 bei Drift)
+  - Erkennt Klassen: DRIFT (n Commits hinter HEAD), NON_ANCESTOR (Force-Push/Rebase), NO_K6_ROW (Marker fehlt)
+  - Hot-Path aus Session-Handshahe: Nach Konsolidierungs-Welle muss Marker manuell aktualisiert werden
+  - Aufrufbar als: `node core/scripts/check_plan_baseline.js [--enforce] [--planpath PLAN] [--head HASH]`
+
 ### Unterverzeichnis: commit_lore/
 Eigenständiges Narrative Commit Layer — deterministisch via XorShift128.
 `author_system.js`, `story_generator.js`, `rng.js`, `utils.js`, `verify_commit_msg.js` +
@@ -80,8 +90,9 @@ Eigenständiges Narrative Commit Layer — deterministisch via XorShift128.
 | 14 | gen-index.js | 166 | D | INDEX-Dateien auto-generieren |
 | 15 | fresh-readme.js | 191 | D | README-Neugenerierung |
 | 16 | log_sorter.js | 277 | D | Log-Sortierung und -Analyse |
+| 17 | **check_plan_baseline.js** | 188 | E | PLAN.md §K-6 Baseline-Drift-Check (warn/enforce Modi) |
 | — | **commit_lore/** | — | — | Narrative Commit Layer (14+ Dateien) |
-| **—** | **TOTAL** | **~3.200** | **4 Chains** | **17 Dateien + commit_lore/** |
+| **—** | **TOTAL** | **~3.388** | **5 Chains** | **18 Dateien + commit_lore/** |
 
 ---
 
@@ -151,5 +162,5 @@ Generiert README-Badges automatisch aus `npm test`-Output. `--cached` Mode für 
 
 ---
 
-*📖 Scripts-INDEX v0.25.0 — 17 Dateien, ~3.200 LOC, 4 Chains, 100% Abdeckung*
+*📖 Scripts-INDEX v0.25.0 — 18 Dateien, ~3.388 LOC, 5 Chains, 100% Abdeckung*
 

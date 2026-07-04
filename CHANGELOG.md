@@ -1,5 +1,17 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-04 09:40:59] Routine-Baseline-Checker + v0.25.0-final Tag-Vorbereitung: 3 neue Dateien
+**Narrator:** Glitch | **Model:** minimax-m3 | **Composite:** `c248j67n10a5p16`
+- 7 Datei(en) geändert.
+
+### [2026-07-04 09:34:24] Routine-Baseline-Checker: PLAN.md K-6 Drift-Detection via repo-tracked CLI-Script
+**Narrator:** Vannon | **Model:** minimax-m3 | **Composite:** `c247j17n4a4p11`
+- 7 Datei(en) geändert.
+
+### [2026-07-04 09:33:42] Routine-Baseline-Checker: PLAN.md K-6 Drift-Detection via repo-tracked CLI-Script
+**Narrator:** Spark | **Model:** minimax-m3 | **Composite:** `c246j86n9a1p11`
+- 3 Datei(en) geändert.
+
 ### [2026-07-04 09:17:41] Session-Handoff-Marker 2026-07-04: PLAN.md K-6 Baseline-Anker in Bekannte Einschränkungen
 **Narrator:** Flux | **Model:** minimax-m3 | **Composite:** `c245j69n13a4p20`
 - 1 Datei(en) geändert.

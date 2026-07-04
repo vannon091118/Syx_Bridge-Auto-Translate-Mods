@@ -1,869 +1,5 @@
 [
   {
-    "p_id": "p226",
-    "id": "plot-2026-07-04T00:20:20",
-    "timestamp": "2026-07-04 00:20:20",
-    "summary": "3 Bugfixes: Metadaten-Leck, Encoding-Mojibake, UI State-Sync",
-    "narrator": "Null",
-    "model_id": "mimo-v2.5-pro",
-    "composite": "c221j77n11a5p13",
-    "ref_to": "plot-2026-07-03T23:58:59",
-    "prev_narrator": "Glitch",
-    "data_changes": [
-      {
-        "file": "CHANGELOG.md",
-        "insertions": 4,
-        "deletions": 0
-      },
-      {
-        "file": "core/GUI/public/modules/ui-core.js",
-        "insertions": 7,
-        "deletions": 0
-      },
-      {
-        "file": "core/GUI/public/modules/ui-sse.js",
-        "insertions": 38,
-        "deletions": 2
-      },
-      {
-        "file": "core/Translation/extractor.js",
-        "insertions": 4,
-        "deletions": 0
-      },
-      {
-        "file": "core/Translation/file-ops.js",
-        "insertions": 9,
-        "deletions": 1
-      },
-      {
-        "file": "core/Translation/plugins/SongsOfSyxPlugin.js",
-        "insertions": 3,
-        "deletions": 1
-      },
-      {
-        "file": "core/Translation/runtime-ops.js",
-        "insertions": 6,
-        "deletions": 2
-      },
-      {
-        "file": "core/Translation/text-core.js",
-        "insertions": 5,
-        "deletions": 0
-      }
-    ],
-    "recent_commits": [
-      {
-        "hash": "3544ee5",
-        "subject": "Glitch ermittelt: i18n Phase-3 German Leak bereinigt: 117…",
-        "date": "2026-07-04 01:59:02 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/GUI/public/modules/lang/de.js",
-          "core/GUI/public/modules/lang/en.js",
-          "core/GUI/public/modules/lang/es.js",
-          "core/GUI/public/modules/lang/fr.js",
-          "core/GUI/public/modules/lang/it.js",
-          "core/GUI/public/modules/lang/ja.js",
-          "core/GUI/public/modules/lang/ko.js",
-          "core/GUI/public/modules/lang/nl.js",
-          "core/GUI/public/modules/lang/pl.js",
-          "core/GUI/public/modules/lang/pt.js",
-          "core/GUI/public/modules/lang/ru.js",
-          "core/GUI/public/modules/lang/sv.js",
-          "core/GUI/public/modules/lang/tr.js",
-          "core/GUI/public/modules/lang/uk.js"
-        ]
-      },
-      {
-        "hash": "25cdb23",
-        "subject": "Devin sagt: Audio Inventory Drift bereinigt: INDEX.md…",
-        "date": "2026-07-04 01:44:22 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/Audio/INDEX.md",
-          "core/Audio/LISTENING_WORKSHEET.md",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json",
-          "core/tests/inventory-audio.js"
-        ]
-      },
-      {
-        "hash": "4e16063",
-        "subject": "Echo erinnert: i18n Smoke Test Phase 4: Untranslated Duplicate…",
-        "date": "2026-07-04 01:37:07 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/arcs/a5/frozen_plotchain.json",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json",
-          "core/tests/i18n-unified-smoke.js"
-        ]
-      },
-      {
-        "hash": "7f77acd",
-        "subject": "[Buffy] Audio: Boot-Musik verkabelt + unused MP3s aus…",
-        "date": "2026-07-04 01:28:51 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/Audio/Beneath_the_Iron_Crown.mp3",
-          "core/Audio/Speck_in_der_Hosn.mp3",
-          "core/GUI/public/modules/audio-engine.js",
-          "core/GUI/public/modules/bootscreen.js",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json"
-        ]
-      },
-      {
-        "hash": "0d3f9eb",
-        "subject": "Echo erinnert: Cleanup: Temporaere Dateien entfernt",
-        "date": "2026-07-04 01:20:52 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/.body_text.txt",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json"
-        ]
-      }
-    ],
-    "causal_chain_summary": [
-      "3544ee5: Glitch ermittelt: i18n Phase-3 German Leak bereinigt: 117…",
-      "25cdb23: Devin sagt: Audio Inventory Drift bereinigt: INDEX.md…",
-      "4e16063: Echo erinnert: i18n Smoke Test Phase 4: Untranslated Duplicate…",
-      "7f77acd: [Buffy] Audio: Boot-Musik verkabelt + unused MP3s aus…",
-      "0d3f9eb: Echo erinnert: Cleanup: Temporaere Dateien entfernt"
-    ]
-  },
-  {
-    "p_id": "p227",
-    "id": "plot-2026-07-04T00:21:02",
-    "timestamp": "2026-07-04 00:21:02",
-    "summary": "3 Bugfixes: Metadaten-Leck, Encoding-Mojibake, UI State-Sync",
-    "narrator": "Squizzle",
-    "model_id": "mimo-v2.5-pro",
-    "composite": "c222j6n5a2p17",
-    "ref_to": "plot-2026-07-04T00:20:20",
-    "prev_narrator": "Null",
-    "data_changes": [
-      {
-        "file": "CHANGELOG.md",
-        "insertions": 8,
-        "deletions": 0
-      },
-      {
-        "file": "core/GUI/public/modules/ui-core.js",
-        "insertions": 7,
-        "deletions": 0
-      },
-      {
-        "file": "core/GUI/public/modules/ui-sse.js",
-        "insertions": 38,
-        "deletions": 2
-      },
-      {
-        "file": "core/Translation/extractor.js",
-        "insertions": 4,
-        "deletions": 0
-      },
-      {
-        "file": "core/Translation/file-ops.js",
-        "insertions": 9,
-        "deletions": 1
-      },
-      {
-        "file": "core/Translation/plugins/SongsOfSyxPlugin.js",
-        "insertions": 3,
-        "deletions": 1
-      },
-      {
-        "file": "core/Translation/runtime-ops.js",
-        "insertions": 6,
-        "deletions": 2
-      },
-      {
-        "file": "core/Translation/text-core.js",
-        "insertions": 5,
-        "deletions": 0
-      },
-      {
-        "file": "core/commit-layer/PLOT_LORE.md",
-        "insertions": 68,
-        "deletions": 0
-      },
-      {
-        "file": "core/commit-layer/commit_lore/composite_chain.json",
-        "insertions": 9,
-        "deletions": 0
-      },
-      {
-        "file": "core/commit-layer/commit_lore/plotchain.json",
-        "insertions": 143,
-        "deletions": 0
-      }
-    ],
-    "recent_commits": [
-      {
-        "hash": "3544ee5",
-        "subject": "Glitch ermittelt: i18n Phase-3 German Leak bereinigt: 117…",
-        "date": "2026-07-04 01:59:02 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/GUI/public/modules/lang/de.js",
-          "core/GUI/public/modules/lang/en.js",
-          "core/GUI/public/modules/lang/es.js",
-          "core/GUI/public/modules/lang/fr.js",
-          "core/GUI/public/modules/lang/it.js",
-          "core/GUI/public/modules/lang/ja.js",
-          "core/GUI/public/modules/lang/ko.js",
-          "core/GUI/public/modules/lang/nl.js",
-          "core/GUI/public/modules/lang/pl.js",
-          "core/GUI/public/modules/lang/pt.js",
-          "core/GUI/public/modules/lang/ru.js",
-          "core/GUI/public/modules/lang/sv.js",
-          "core/GUI/public/modules/lang/tr.js",
-          "core/GUI/public/modules/lang/uk.js"
-        ]
-      },
-      {
-        "hash": "25cdb23",
-        "subject": "Devin sagt: Audio Inventory Drift bereinigt: INDEX.md…",
-        "date": "2026-07-04 01:44:22 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/Audio/INDEX.md",
-          "core/Audio/LISTENING_WORKSHEET.md",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json",
-          "core/tests/inventory-audio.js"
-        ]
-      },
-      {
-        "hash": "4e16063",
-        "subject": "Echo erinnert: i18n Smoke Test Phase 4: Untranslated Duplicate…",
-        "date": "2026-07-04 01:37:07 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/arcs/a5/frozen_plotchain.json",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json",
-          "core/tests/i18n-unified-smoke.js"
-        ]
-      },
-      {
-        "hash": "7f77acd",
-        "subject": "[Buffy] Audio: Boot-Musik verkabelt + unused MP3s aus…",
-        "date": "2026-07-04 01:28:51 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/Audio/Beneath_the_Iron_Crown.mp3",
-          "core/Audio/Speck_in_der_Hosn.mp3",
-          "core/GUI/public/modules/audio-engine.js",
-          "core/GUI/public/modules/bootscreen.js",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json"
-        ]
-      },
-      {
-        "hash": "0d3f9eb",
-        "subject": "Echo erinnert: Cleanup: Temporaere Dateien entfernt",
-        "date": "2026-07-04 01:20:52 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/.body_text.txt",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json"
-        ]
-      }
-    ],
-    "causal_chain_summary": [
-      "3544ee5: Glitch ermittelt: i18n Phase-3 German Leak bereinigt: 117…",
-      "25cdb23: Devin sagt: Audio Inventory Drift bereinigt: INDEX.md…",
-      "4e16063: Echo erinnert: i18n Smoke Test Phase 4: Untranslated Duplicate…",
-      "7f77acd: [Buffy] Audio: Boot-Musik verkabelt + unused MP3s aus…",
-      "0d3f9eb: Echo erinnert: Cleanup: Temporaere Dateien entfernt"
-    ]
-  },
-  {
-    "p_id": "p228",
-    "id": "plot-2026-07-04T00:31:55",
-    "timestamp": "2026-07-04 00:31:55",
-    "summary": "Boot-Musik: Quest_Complete statt IdleoundMusic, Mood-Zuweisung korrigiert",
-    "narrator": "Spark",
-    "model_id": "mimo-v2.5-pro",
-    "composite": "c223j31n9a4p10",
-    "ref_to": "plot-2026-07-04T00:21:02",
-    "prev_narrator": "Squizzle",
-    "data_changes": [
-      {
-        "file": "CHANGELOG.md",
-        "insertions": 4,
-        "deletions": 0
-      },
-      {
-        "file": "core/GUI/public/modules/bootscreen.js",
-        "insertions": 5,
-        "deletions": 2
-      },
-      {
-        "file": "core/tests/inventory-audio.js",
-        "insertions": 3,
-        "deletions": 2
-      }
-    ],
-    "recent_commits": [
-      {
-        "hash": "61505f8",
-        "subject": "Squizzles Fall: 3 Bugfixes: Metadaten-Leck, Encoding-Mojibake, UI…",
-        "date": "2026-07-04 02:21:05 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/GUI/public/modules/ui-core.js",
-          "core/GUI/public/modules/ui-sse.js",
-          "core/Translation/extractor.js",
-          "core/Translation/file-ops.js",
-          "core/Translation/plugins/SongsOfSyxPlugin.js",
-          "core/Translation/runtime-ops.js",
-          "core/Translation/text-core.js",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json"
-        ]
-      },
-      {
-        "hash": "3544ee5",
-        "subject": "Glitch ermittelt: i18n Phase-3 German Leak bereinigt: 117…",
-        "date": "2026-07-04 01:59:02 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/GUI/public/modules/lang/de.js",
-          "core/GUI/public/modules/lang/en.js",
-          "core/GUI/public/modules/lang/es.js",
-          "core/GUI/public/modules/lang/fr.js",
-          "core/GUI/public/modules/lang/it.js",
-          "core/GUI/public/modules/lang/ja.js",
-          "core/GUI/public/modules/lang/ko.js",
-          "core/GUI/public/modules/lang/nl.js",
-          "core/GUI/public/modules/lang/pl.js",
-          "core/GUI/public/modules/lang/pt.js",
-          "core/GUI/public/modules/lang/ru.js",
-          "core/GUI/public/modules/lang/sv.js",
-          "core/GUI/public/modules/lang/tr.js",
-          "core/GUI/public/modules/lang/uk.js"
-        ]
-      },
-      {
-        "hash": "25cdb23",
-        "subject": "Devin sagt: Audio Inventory Drift bereinigt: INDEX.md…",
-        "date": "2026-07-04 01:44:22 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/Audio/INDEX.md",
-          "core/Audio/LISTENING_WORKSHEET.md",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json",
-          "core/tests/inventory-audio.js"
-        ]
-      },
-      {
-        "hash": "4e16063",
-        "subject": "Echo erinnert: i18n Smoke Test Phase 4: Untranslated Duplicate…",
-        "date": "2026-07-04 01:37:07 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/arcs/a5/frozen_plotchain.json",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json",
-          "core/tests/i18n-unified-smoke.js"
-        ]
-      },
-      {
-        "hash": "7f77acd",
-        "subject": "[Buffy] Audio: Boot-Musik verkabelt + unused MP3s aus…",
-        "date": "2026-07-04 01:28:51 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/Audio/Beneath_the_Iron_Crown.mp3",
-          "core/Audio/Speck_in_der_Hosn.mp3",
-          "core/GUI/public/modules/audio-engine.js",
-          "core/GUI/public/modules/bootscreen.js",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json"
-        ]
-      }
-    ],
-    "causal_chain_summary": [
-      "61505f8: Squizzles Fall: 3 Bugfixes: Metadaten-Leck, Encoding-Mojibake, UI…",
-      "3544ee5: Glitch ermittelt: i18n Phase-3 German Leak bereinigt: 117…",
-      "25cdb23: Devin sagt: Audio Inventory Drift bereinigt: INDEX.md…",
-      "4e16063: Echo erinnert: i18n Smoke Test Phase 4: Untranslated Duplicate…",
-      "7f77acd: [Buffy] Audio: Boot-Musik verkabelt + unused MP3s aus…"
-    ]
-  },
-  {
-    "p_id": "p229",
-    "id": "plot-2026-07-04T00:36:30",
-    "timestamp": "2026-07-04 00:36:30",
-    "summary": "Audio-Playlist-Konsistenz: 18 Tracks, keine 404s, keine Orphans",
-    "narrator": "Argos",
-    "model_id": "mimo-v2.5-pro",
-    "composite": "c224j51n7a2p20",
-    "ref_to": "plot-2026-07-04T00:31:55",
-    "prev_narrator": "Spark",
-    "data_changes": [
-      {
-        "file": "CHANGELOG.md",
-        "insertions": 4,
-        "deletions": 0
-      },
-      {
-        "file": "core/Audio/Beneath_the_Iron_Crown.mp3",
-        "insertions": 0,
-        "deletions": 0
-      },
-      {
-        "file": "core/Audio/IdleoundMusic.mp3",
-        "insertions": 0,
-        "deletions": 0
-      },
-      {
-        "file": "core/GUI/public/modules/audio-engine.js",
-        "insertions": 2,
-        "deletions": 1
-      },
-      {
-        "file": "core/GUI/public/modules/ui-sse.js",
-        "insertions": 0,
-        "deletions": 2
-      }
-    ],
-    "recent_commits": [
-      {
-        "hash": "cfc5ba1",
-        "subject": "Spark entdeckt: Boot-Musik: Quest_Complete statt IdleoundMusic,…",
-        "date": "2026-07-04 02:31:57 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/GUI/public/modules/bootscreen.js",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json",
-          "core/tests/inventory-audio.js"
-        ]
-      },
-      {
-        "hash": "61505f8",
-        "subject": "Squizzles Fall: 3 Bugfixes: Metadaten-Leck, Encoding-Mojibake, UI…",
-        "date": "2026-07-04 02:21:05 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/GUI/public/modules/ui-core.js",
-          "core/GUI/public/modules/ui-sse.js",
-          "core/Translation/extractor.js",
-          "core/Translation/file-ops.js",
-          "core/Translation/plugins/SongsOfSyxPlugin.js",
-          "core/Translation/runtime-ops.js",
-          "core/Translation/text-core.js",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json"
-        ]
-      },
-      {
-        "hash": "3544ee5",
-        "subject": "Glitch ermittelt: i18n Phase-3 German Leak bereinigt: 117…",
-        "date": "2026-07-04 01:59:02 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/GUI/public/modules/lang/de.js",
-          "core/GUI/public/modules/lang/en.js",
-          "core/GUI/public/modules/lang/es.js",
-          "core/GUI/public/modules/lang/fr.js",
-          "core/GUI/public/modules/lang/it.js",
-          "core/GUI/public/modules/lang/ja.js",
-          "core/GUI/public/modules/lang/ko.js",
-          "core/GUI/public/modules/lang/nl.js",
-          "core/GUI/public/modules/lang/pl.js",
-          "core/GUI/public/modules/lang/pt.js",
-          "core/GUI/public/modules/lang/ru.js",
-          "core/GUI/public/modules/lang/sv.js",
-          "core/GUI/public/modules/lang/tr.js",
-          "core/GUI/public/modules/lang/uk.js"
-        ]
-      },
-      {
-        "hash": "25cdb23",
-        "subject": "Devin sagt: Audio Inventory Drift bereinigt: INDEX.md…",
-        "date": "2026-07-04 01:44:22 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/Audio/INDEX.md",
-          "core/Audio/LISTENING_WORKSHEET.md",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json",
-          "core/tests/inventory-audio.js"
-        ]
-      },
-      {
-        "hash": "4e16063",
-        "subject": "Echo erinnert: i18n Smoke Test Phase 4: Untranslated Duplicate…",
-        "date": "2026-07-04 01:37:07 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/arcs/a5/frozen_plotchain.json",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json",
-          "core/tests/i18n-unified-smoke.js"
-        ]
-      }
-    ],
-    "causal_chain_summary": [
-      "cfc5ba1: Spark entdeckt: Boot-Musik: Quest_Complete statt IdleoundMusic,…",
-      "61505f8: Squizzles Fall: 3 Bugfixes: Metadaten-Leck, Encoding-Mojibake, UI…",
-      "3544ee5: Glitch ermittelt: i18n Phase-3 German Leak bereinigt: 117…",
-      "25cdb23: Devin sagt: Audio Inventory Drift bereinigt: INDEX.md…",
-      "4e16063: Echo erinnert: i18n Smoke Test Phase 4: Untranslated Duplicate…"
-    ]
-  },
-  {
-    "p_id": "p230",
-    "id": "plot-2026-07-04T00:39:34",
-    "timestamp": "2026-07-04 00:39:34",
-    "summary": "inventory-audio.js schreibt INDEX.md direkt auf Disk",
-    "narrator": "Echo",
-    "model_id": "mimo-v2.5-pro",
-    "composite": "c225j85n12a1p5",
-    "ref_to": "plot-2026-07-04T00:36:30",
-    "prev_narrator": "Argos",
-    "data_changes": [
-      {
-        "file": "CHANGELOG.md",
-        "insertions": 4,
-        "deletions": 0
-      },
-      {
-        "file": "core/Audio/INDEX.md",
-        "insertions": 13,
-        "deletions": 16
-      },
-      {
-        "file": "core/tests/inventory-audio.js",
-        "insertions": 4,
-        "deletions": 3
-      }
-    ],
-    "recent_commits": [
-      {
-        "hash": "28977dc",
-        "subject": "Argos: 4 Dateien — Audio-Playlist-Konsistenz: 18 …",
-        "date": "2026-07-04 02:36:33 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/Audio/Beneath_the_Iron_Crown.mp3",
-          "core/Audio/IdleoundMusic.mp3",
-          "core/GUI/public/modules/audio-engine.js",
-          "core/GUI/public/modules/ui-sse.js",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json"
-        ]
-      },
-      {
-        "hash": "cfc5ba1",
-        "subject": "Spark entdeckt: Boot-Musik: Quest_Complete statt IdleoundMusic,…",
-        "date": "2026-07-04 02:31:57 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/GUI/public/modules/bootscreen.js",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json",
-          "core/tests/inventory-audio.js"
-        ]
-      },
-      {
-        "hash": "61505f8",
-        "subject": "Squizzles Fall: 3 Bugfixes: Metadaten-Leck, Encoding-Mojibake, UI…",
-        "date": "2026-07-04 02:21:05 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/GUI/public/modules/ui-core.js",
-          "core/GUI/public/modules/ui-sse.js",
-          "core/Translation/extractor.js",
-          "core/Translation/file-ops.js",
-          "core/Translation/plugins/SongsOfSyxPlugin.js",
-          "core/Translation/runtime-ops.js",
-          "core/Translation/text-core.js",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json"
-        ]
-      },
-      {
-        "hash": "3544ee5",
-        "subject": "Glitch ermittelt: i18n Phase-3 German Leak bereinigt: 117…",
-        "date": "2026-07-04 01:59:02 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/GUI/public/modules/lang/de.js",
-          "core/GUI/public/modules/lang/en.js",
-          "core/GUI/public/modules/lang/es.js",
-          "core/GUI/public/modules/lang/fr.js",
-          "core/GUI/public/modules/lang/it.js",
-          "core/GUI/public/modules/lang/ja.js",
-          "core/GUI/public/modules/lang/ko.js",
-          "core/GUI/public/modules/lang/nl.js",
-          "core/GUI/public/modules/lang/pl.js",
-          "core/GUI/public/modules/lang/pt.js",
-          "core/GUI/public/modules/lang/ru.js",
-          "core/GUI/public/modules/lang/sv.js",
-          "core/GUI/public/modules/lang/tr.js",
-          "core/GUI/public/modules/lang/uk.js"
-        ]
-      },
-      {
-        "hash": "25cdb23",
-        "subject": "Devin sagt: Audio Inventory Drift bereinigt: INDEX.md…",
-        "date": "2026-07-04 01:44:22 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/Audio/INDEX.md",
-          "core/Audio/LISTENING_WORKSHEET.md",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json",
-          "core/tests/inventory-audio.js"
-        ]
-      }
-    ],
-    "causal_chain_summary": [
-      "28977dc: Argos: 4 Dateien — Audio-Playlist-Konsistenz: 18 …",
-      "cfc5ba1: Spark entdeckt: Boot-Musik: Quest_Complete statt IdleoundMusic,…",
-      "61505f8: Squizzles Fall: 3 Bugfixes: Metadaten-Leck, Encoding-Mojibake, UI…",
-      "3544ee5: Glitch ermittelt: i18n Phase-3 German Leak bereinigt: 117…",
-      "25cdb23: Devin sagt: Audio Inventory Drift bereinigt: INDEX.md…"
-    ]
-  },
-  {
-    "p_id": "p231",
-    "id": "plot-2026-07-04T02:21:08",
-    "timestamp": "2026-07-04 02:21:08",
-    "summary": "i18n Cross-Language-Contamination bereinigt: 14 Sprachdateien",
-    "narrator": "Sage",
-    "model_id": "mimo-v2.5-pro",
-    "composite": "c226j88n14a5p18",
-    "ref_to": "plot-2026-07-04T00:39:34",
-    "prev_narrator": "Echo",
-    "data_changes": [
-      {
-        "file": "CHANGELOG.md",
-        "insertions": 4,
-        "deletions": 0
-      },
-      {
-        "file": "core/GUI/public/modules/lang/de.js",
-        "insertions": 21,
-        "deletions": 21
-      },
-      {
-        "file": "core/GUI/public/modules/lang/es.js",
-        "insertions": 28,
-        "deletions": 28
-      },
-      {
-        "file": "core/GUI/public/modules/lang/fr.js",
-        "insertions": 32,
-        "deletions": 32
-      },
-      {
-        "file": "core/GUI/public/modules/lang/it.js",
-        "insertions": 26,
-        "deletions": 26
-      },
-      {
-        "file": "core/GUI/public/modules/lang/ja.js",
-        "insertions": 27,
-        "deletions": 27
-      },
-      {
-        "file": "core/GUI/public/modules/lang/ko.js",
-        "insertions": 27,
-        "deletions": 27
-      },
-      {
-        "file": "core/GUI/public/modules/lang/nl.js",
-        "insertions": 30,
-        "deletions": 30
-      },
-      {
-        "file": "core/GUI/public/modules/lang/pl.js",
-        "insertions": 27,
-        "deletions": 27
-      },
-      {
-        "file": "core/GUI/public/modules/lang/pt.js",
-        "insertions": 28,
-        "deletions": 28
-      },
-      {
-        "file": "core/GUI/public/modules/lang/ru.js",
-        "insertions": 27,
-        "deletions": 27
-      },
-      {
-        "file": "core/GUI/public/modules/lang/sv.js",
-        "insertions": 31,
-        "deletions": 31
-      },
-      {
-        "file": "core/GUI/public/modules/lang/tr.js",
-        "insertions": 26,
-        "deletions": 26
-      },
-      {
-        "file": "core/GUI/public/modules/lang/uk.js",
-        "insertions": 27,
-        "deletions": 27
-      },
-      {
-        "file": "core/GUI/public/modules/lang/zh.js",
-        "insertions": 26,
-        "deletions": 26
-      }
-    ],
-    "recent_commits": [
-      {
-        "hash": "8ef663a",
-        "subject": "Echo erinnert: inventory-audio.js schreibt INDEX.md direkt auf Disk",
-        "date": "2026-07-04 02:39:38 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/Audio/INDEX.md",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json",
-          "core/tests/inventory-audio.js"
-        ]
-      },
-      {
-        "hash": "28977dc",
-        "subject": "Argos: 4 Dateien — Audio-Playlist-Konsistenz: 18 …",
-        "date": "2026-07-04 02:36:33 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/Audio/Beneath_the_Iron_Crown.mp3",
-          "core/Audio/IdleoundMusic.mp3",
-          "core/GUI/public/modules/audio-engine.js",
-          "core/GUI/public/modules/ui-sse.js",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json"
-        ]
-      },
-      {
-        "hash": "cfc5ba1",
-        "subject": "Spark entdeckt: Boot-Musik: Quest_Complete statt IdleoundMusic,…",
-        "date": "2026-07-04 02:31:57 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/GUI/public/modules/bootscreen.js",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json",
-          "core/tests/inventory-audio.js"
-        ]
-      },
-      {
-        "hash": "61505f8",
-        "subject": "Squizzles Fall: 3 Bugfixes: Metadaten-Leck, Encoding-Mojibake, UI…",
-        "date": "2026-07-04 02:21:05 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/GUI/public/modules/ui-core.js",
-          "core/GUI/public/modules/ui-sse.js",
-          "core/Translation/extractor.js",
-          "core/Translation/file-ops.js",
-          "core/Translation/plugins/SongsOfSyxPlugin.js",
-          "core/Translation/runtime-ops.js",
-          "core/Translation/text-core.js",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json"
-        ]
-      },
-      {
-        "hash": "3544ee5",
-        "subject": "Glitch ermittelt: i18n Phase-3 German Leak bereinigt: 117…",
-        "date": "2026-07-04 01:59:02 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/GUI/public/modules/lang/de.js",
-          "core/GUI/public/modules/lang/en.js",
-          "core/GUI/public/modules/lang/es.js",
-          "core/GUI/public/modules/lang/fr.js",
-          "core/GUI/public/modules/lang/it.js",
-          "core/GUI/public/modules/lang/ja.js",
-          "core/GUI/public/modules/lang/ko.js",
-          "core/GUI/public/modules/lang/nl.js",
-          "core/GUI/public/modules/lang/pl.js",
-          "core/GUI/public/modules/lang/pt.js",
-          "core/GUI/public/modules/lang/ru.js",
-          "core/GUI/public/modules/lang/sv.js",
-          "core/GUI/public/modules/lang/tr.js",
-          "core/GUI/public/modules/lang/uk.js"
-        ]
-      }
-    ],
-    "causal_chain_summary": [
-      "8ef663a: Echo erinnert: inventory-audio.js schreibt INDEX.md direkt auf Disk",
-      "28977dc: Argos: 4 Dateien — Audio-Playlist-Konsistenz: 18 …",
-      "cfc5ba1: Spark entdeckt: Boot-Musik: Quest_Complete statt IdleoundMusic,…",
-      "61505f8: Squizzles Fall: 3 Bugfixes: Metadaten-Leck, Encoding-Mojibake, UI…",
-      "3544ee5: Glitch ermittelt: i18n Phase-3 German Leak bereinigt: 117…"
-    ]
-  },
-  {
     "p_id": "p232",
     "id": "plot-2026-07-04T02:28:40",
     "timestamp": "2026-07-04 02:28:40",
@@ -3918,6 +3054,360 @@
       "df84ae7: Ghost verzeichnet: Gitignore-Redundancy-Cleanup: e2e-live-backup-Zeil…",
       "7385d0e: Devin sagt: Init-Junk-Cleanup-Pass: .gitignore-Haertung +…",
       "247cc61: Sage lehrt: Repo-Konsolidierungs-Pass: PLAN+ROADMAP Doku-Sync…"
+    ]
+  },
+  {
+    "p_id": "p251",
+    "id": "plot-2026-07-04T09:33:42",
+    "timestamp": "2026-07-04 09:33:42",
+    "summary": "Routine-Baseline-Checker: PLAN.md K-6 Drift-Detection via repo-tracked CLI-Script",
+    "narrator": "Spark",
+    "model_id": "minimax-m3",
+    "composite": "c246j86n9a1p11",
+    "ref_to": "plot-2026-07-04T09:17:41",
+    "prev_narrator": "Flux",
+    "data_changes": [
+      {
+        "file": "CHANGELOG.md",
+        "insertions": 4,
+        "deletions": 0
+      },
+      {
+        "file": "core/scripts/INDEX.md",
+        "insertions": 14,
+        "deletions": 3
+      },
+      {
+        "file": "core/scripts/check_plan_baseline.js",
+        "insertions": 228,
+        "deletions": 0
+      },
+      {
+        "file": "core/tests/check_plan_baseline_smoke.js",
+        "insertions": 169,
+        "deletions": 0
+      }
+    ],
+    "recent_commits": [
+      {
+        "hash": "b802c89",
+        "subject": "Flux — also — Session-Handoff-Marker 2026-07-04: PLAN.md K-6…",
+        "date": "2026-07-04 11:17:43 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "PLAN.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "4626984",
+        "subject": "Null: Auto-Managed-Aufnahme: arcs/frozen_plotc…",
+        "date": "2026-07-04 11:14:22 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "AGENTS.md",
+          "CHANGELOG.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "810f6f9",
+        "subject": "Basher (1 files): Plotchain-Schema-Doku: frozen-vs-live-Form-Differe…",
+        "date": "2026-07-04 11:09:50 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/commit-layer/INDEX.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "df84ae7",
+        "subject": "Ghost verzeichnet: Gitignore-Redundancy-Cleanup: e2e-live-backup-Zeil…",
+        "date": "2026-07-04 11:06:19 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          ".gitignore",
+          "CHANGELOG.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "7385d0e",
+        "subject": "Devin sagt: Init-Junk-Cleanup-Pass: .gitignore-Haertung +…",
+        "date": "2026-07-04 11:01:37 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          ".gitignore",
+          "CHANGELOG.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/arcs/a5/frozen_plotchain.json",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      }
+    ],
+    "causal_chain_summary": [
+      "b802c89: Flux — also — Session-Handoff-Marker 2026-07-04: PLAN.md K-6…",
+      "4626984: Null: Auto-Managed-Aufnahme: arcs/frozen_plotc…",
+      "810f6f9: Basher (1 files): Plotchain-Schema-Doku: frozen-vs-live-Form-Differe…",
+      "df84ae7: Ghost verzeichnet: Gitignore-Redundancy-Cleanup: e2e-live-backup-Zeil…",
+      "7385d0e: Devin sagt: Init-Junk-Cleanup-Pass: .gitignore-Haertung +…"
+    ]
+  },
+  {
+    "p_id": "p252",
+    "id": "plot-2026-07-04T09:34:24",
+    "timestamp": "2026-07-04 09:34:24",
+    "summary": "Routine-Baseline-Checker: PLAN.md K-6 Drift-Detection via repo-tracked CLI-Script",
+    "narrator": "Vannon",
+    "model_id": "minimax-m3",
+    "composite": "c247j17n4a4p11",
+    "ref_to": "plot-2026-07-04T09:33:42",
+    "prev_narrator": "Spark",
+    "data_changes": [
+      {
+        "file": "CHANGELOG.md",
+        "insertions": 8,
+        "deletions": 0
+      },
+      {
+        "file": "core/commit-layer/PLOT_LORE.md",
+        "insertions": 7,
+        "deletions": 0
+      },
+      {
+        "file": "core/commit-layer/commit_lore/composite_chain.json",
+        "insertions": 9,
+        "deletions": 0
+      },
+      {
+        "file": "core/commit-layer/commit_lore/plotchain.json",
+        "insertions": 108,
+        "deletions": 864
+      },
+      {
+        "file": "core/scripts/INDEX.md",
+        "insertions": 14,
+        "deletions": 3
+      },
+      {
+        "file": "core/scripts/check_plan_baseline.js",
+        "insertions": 229,
+        "deletions": 0
+      },
+      {
+        "file": "core/tests/check_plan_baseline_smoke.js",
+        "insertions": 169,
+        "deletions": 0
+      }
+    ],
+    "recent_commits": [
+      {
+        "hash": "b802c89",
+        "subject": "Flux — also — Session-Handoff-Marker 2026-07-04: PLAN.md K-6…",
+        "date": "2026-07-04 11:17:43 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "PLAN.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "4626984",
+        "subject": "Null: Auto-Managed-Aufnahme: arcs/frozen_plotc…",
+        "date": "2026-07-04 11:14:22 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "AGENTS.md",
+          "CHANGELOG.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "810f6f9",
+        "subject": "Basher (1 files): Plotchain-Schema-Doku: frozen-vs-live-Form-Differe…",
+        "date": "2026-07-04 11:09:50 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/commit-layer/INDEX.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "df84ae7",
+        "subject": "Ghost verzeichnet: Gitignore-Redundancy-Cleanup: e2e-live-backup-Zeil…",
+        "date": "2026-07-04 11:06:19 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          ".gitignore",
+          "CHANGELOG.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "7385d0e",
+        "subject": "Devin sagt: Init-Junk-Cleanup-Pass: .gitignore-Haertung +…",
+        "date": "2026-07-04 11:01:37 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          ".gitignore",
+          "CHANGELOG.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/arcs/a5/frozen_plotchain.json",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      }
+    ],
+    "causal_chain_summary": [
+      "b802c89: Flux — also — Session-Handoff-Marker 2026-07-04: PLAN.md K-6…",
+      "4626984: Null: Auto-Managed-Aufnahme: arcs/frozen_plotc…",
+      "810f6f9: Basher (1 files): Plotchain-Schema-Doku: frozen-vs-live-Form-Differe…",
+      "df84ae7: Ghost verzeichnet: Gitignore-Redundancy-Cleanup: e2e-live-backup-Zeil…",
+      "7385d0e: Devin sagt: Init-Junk-Cleanup-Pass: .gitignore-Haertung +…"
+    ]
+  },
+  {
+    "p_id": "p253",
+    "id": "plot-2026-07-04T09:40:59",
+    "timestamp": "2026-07-04 09:40:59",
+    "summary": "Routine-Baseline-Checker + v0.25.0-final Tag-Vorbereitung: 3 neue Dateien",
+    "narrator": "Glitch",
+    "model_id": "minimax-m3",
+    "composite": "c248j67n10a5p16",
+    "ref_to": "plot-2026-07-04T09:34:24",
+    "prev_narrator": "Vannon",
+    "data_changes": [
+      {
+        "file": "CHANGELOG.md",
+        "insertions": 12,
+        "deletions": 0
+      },
+      {
+        "file": "core/commit-layer/PLOT_LORE.md",
+        "insertions": 14,
+        "deletions": 0
+      },
+      {
+        "file": "core/commit-layer/commit_lore/composite_chain.json",
+        "insertions": 18,
+        "deletions": 0
+      },
+      {
+        "file": "core/commit-layer/commit_lore/plotchain.json",
+        "insertions": 231,
+        "deletions": 864
+      },
+      {
+        "file": "core/scripts/INDEX.md",
+        "insertions": 14,
+        "deletions": 3
+      },
+      {
+        "file": "core/scripts/check_plan_baseline.js",
+        "insertions": 229,
+        "deletions": 0
+      },
+      {
+        "file": "core/tests/check_plan_baseline_smoke.js",
+        "insertions": 169,
+        "deletions": 0
+      }
+    ],
+    "recent_commits": [
+      {
+        "hash": "b802c89",
+        "subject": "Flux — also — Session-Handoff-Marker 2026-07-04: PLAN.md K-6…",
+        "date": "2026-07-04 11:17:43 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "PLAN.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "4626984",
+        "subject": "Null: Auto-Managed-Aufnahme: arcs/frozen_plotc…",
+        "date": "2026-07-04 11:14:22 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "AGENTS.md",
+          "CHANGELOG.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "810f6f9",
+        "subject": "Basher (1 files): Plotchain-Schema-Doku: frozen-vs-live-Form-Differe…",
+        "date": "2026-07-04 11:09:50 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/commit-layer/INDEX.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "df84ae7",
+        "subject": "Ghost verzeichnet: Gitignore-Redundancy-Cleanup: e2e-live-backup-Zeil…",
+        "date": "2026-07-04 11:06:19 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          ".gitignore",
+          "CHANGELOG.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "7385d0e",
+        "subject": "Devin sagt: Init-Junk-Cleanup-Pass: .gitignore-Haertung +…",
+        "date": "2026-07-04 11:01:37 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          ".gitignore",
+          "CHANGELOG.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/arcs/a5/frozen_plotchain.json",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      }
+    ],
+    "causal_chain_summary": [
+      "b802c89: Flux — also — Session-Handoff-Marker 2026-07-04: PLAN.md K-6…",
+      "4626984: Null: Auto-Managed-Aufnahme: arcs/frozen_plotc…",
+      "810f6f9: Basher (1 files): Plotchain-Schema-Doku: frozen-vs-live-Form-Differe…",
+      "df84ae7: Ghost verzeichnet: Gitignore-Redundancy-Cleanup: e2e-live-backup-Zeil…",
+      "7385d0e: Devin sagt: Init-Junk-Cleanup-Pass: .gitignore-Haertung +…"
     ]
   }
 ]
