@@ -504,5 +504,71 @@
     "composite": "c214j90n1a1p10",
     "ref_to": "plot-2026-07-03T23:13:16",
     "prev_narrator": "Echo"
+  },
+  {
+    "p_id": "p220",
+    "id": "plot-2026-07-03T23:20:48",
+    "timestamp": "2026-07-03 23:20:48",
+    "summary": "Cleanup: Temporaere Dateien entfernt",
+    "narrator": "Echo",
+    "model_id": "minimax-m3",
+    "composite": "c215j94n12a1p3",
+    "ref_to": "plot-2026-07-03T23:20:09",
+    "prev_narrator": "Buffy"
+  },
+  {
+    "p_id": "p221",
+    "id": "plot-2026-07-03T23:28:46",
+    "timestamp": "2026-07-03 23:28:46",
+    "summary": "Audio: Boot-Musik verkabelt + unused MP3s aus Tracking entfernt",
+    "narrator": "Buffy",
+    "model_id": "minimax-m3",
+    "composite": "c216j88n1a1p22",
+    "ref_to": "plot-2026-07-03T23:20:48",
+    "prev_narrator": "Echo"
+  },
+  {
+    "p_id": "p222",
+    "id": "plot-2026-07-03T23:37:03",
+    "timestamp": "2026-07-03 23:37:03",
+    "summary": "i18n Smoke Test Phase 4: Untranslated Duplicate Detection für en.js",
+    "narrator": "Echo",
+    "model_id": "mimo-v2.5-pro",
+    "composite": "c217j76n12a1p9",
+    "ref_to": "plot-2026-07-03T23:28:46",
+    "prev_narrator": "Buffy"
+  },
+  {
+    "p_id": "p223",
+    "id": "plot-2026-07-03T23:44:18",
+    "timestamp": "2026-07-03 23:44:18",
+    "summary": "Audio Inventory Drift bereinigt: INDEX.md resynced (21→20 Tracks), IdleoundMusic.mp3 Heuristik, LISTENING_WORKSHEET aktualisiert",
+    "narrator": "Devin",
+    "model_id": "mimo-v2.5-pro",
+    "composite": "c218j48n6a5p10",
+    "ref_to": "plot-2026-07-03T23:37:03",
+    "prev_narrator": "Echo"
+  },
+  {
+    "p_id": "p224",
+    "id": "plot-2026-07-03T23:57:43",
+    "timestamp": "2026-07-03 23:57:43",
+    "summary": "i18n Phase-3 German Leak bereinigt: 117 Ersetzungen, en.js/de.js Duplicate-Block-Fix, Phase 3 von 104 auf 0 Verletzungen",
+    "narrator": "Spark",
+    "model_id": "mimo-v2.5-pro",
+    "composite": "c219j78n9a2p7",
+    "ref_to": "plot-2026-07-03T23:44:18",
+    "prev_narrator": "Devin"
+  },
+  {
+    "p_id": "p225",
+    "id": "plot-2026-07-03T23:58:59",
+    "timestamp": "2026-07-03 23:58:59",
+    "summary": "i18n Phase-3 German Leak bereinigt: 117 Ersetzungen, en.js/de.js Duplicate-Block-Fix, Phase 3 von 104 auf 0 Verletzungen",
+    "narrator": "Glitch",
+    "model_id": "mimo-v2.5-pro",
+    "composite": "c220j98n10a4p4",
+    "ref_to": "plot-2026-07-03T23:57:43",
+    "prev_narrator": "Spark"
   }
 ]

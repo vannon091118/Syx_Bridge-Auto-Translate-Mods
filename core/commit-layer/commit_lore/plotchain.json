@@ -3408,5 +3408,116 @@
       "202cd8e: Echo erinnert: v0.26 Phase 4: RimWorld Hierarchical XML Walker +…",
       "517aca2: Argos: 4 Dateien — v0.25 Post-Release Drift-Berei…"
     ]
+  },
+  {
+    "p_id": "p246",
+    "id": "plot-2026-07-04T09:01:35",
+    "timestamp": "2026-07-04 09:01:35",
+    "summary": "Init-Junk-Cleanup-Pass: .gitignore-Haertung + frozen_plotchain-Progression uebernehmen",
+    "narrator": "Devin",
+    "model_id": "minimax-m3",
+    "composite": "c241j54n6a1p11",
+    "ref_to": "plot-2026-07-04T08:58:02",
+    "prev_narrator": "Sage",
+    "data_changes": [
+      {
+        "file": ".gitignore",
+        "insertions": 5,
+        "deletions": 0
+      },
+      {
+        "file": "CHANGELOG.md",
+        "insertions": 4,
+        "deletions": 0
+      },
+      {
+        "file": "core/commit-layer/commit_lore/arcs/a5/frozen_plotchain.json",
+        "insertions": 66,
+        "deletions": 0
+      }
+    ],
+    "recent_commits": [
+      {
+        "hash": "247cc61",
+        "subject": "Sage lehrt: Repo-Konsolidierungs-Pass: PLAN+ROADMAP Doku-Sync…",
+        "date": "2026-07-04 10:58:03 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "PLAN.md",
+          "ROADMAP.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "dd5f221",
+        "subject": "Argos: 1 Dateien — v0.26 Phase 4: SongsOfSyxPlugi…",
+        "date": "2026-07-04 10:52:17 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/Translation/plugins/INDEX.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "d2ce390",
+        "subject": "Argos: 3 Dateien — v0.26 Phase 4: RimWorld DefTyp…",
+        "date": "2026-07-04 10:48:54 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/Translation/context-packets.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/index.js",
+          "core/tests/context-packets.test.js"
+        ]
+      },
+      {
+        "hash": "e075ea9",
+        "subject": "Sage lehrt: v0.26 Phase 4 L2b-Stub-Doku-Sync:…",
+        "date": "2026-07-04 10:38:18 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/Translation/plugins/INDEX.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "202cd8e",
+        "subject": "Echo erinnert: v0.26 Phase 4: RimWorld Hierarchical XML Walker +…",
+        "date": "2026-07-04 10:30:47 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/Translation/parser.js",
+          "core/Translation/plugins/GamePlugin.js",
+          "core/Translation/plugins/INDEX.md",
+          "core/Translation/plugins/RimWorldPlugin.js",
+          "core/Translation/plugins/SongsOfSyxPlugin.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/tests/parser-xml.test.js",
+          "core/tests/rimworld-plugin.test.js"
+        ]
+      }
+    ],
+    "causal_chain_summary": [
+      "247cc61: Sage lehrt: Repo-Konsolidierungs-Pass: PLAN+ROADMAP Doku-Sync…",
+      "dd5f221: Argos: 1 Dateien — v0.26 Phase 4: SongsOfSyxPlugi…",
+      "d2ce390: Argos: 3 Dateien — v0.26 Phase 4: RimWorld DefTyp…",
+      "e075ea9: Sage lehrt: v0.26 Phase 4 L2b-Stub-Doku-Sync:…",
+      "202cd8e: Echo erinnert: v0.26 Phase 4: RimWorld Hierarchical XML Walker +…"
+    ]
   }
 ]

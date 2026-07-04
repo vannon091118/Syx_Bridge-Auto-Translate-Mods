@@ -27,6 +27,11 @@ core/.env.e2e-live-backup
 core/.env.backup
 core/Translation/.env.backup
 
+# Diff-Review temp output (analyst tooling, Geschwister von .commit_msg/.body_text)
+.diff-review.txt
+# e2e-Phase-Backups (faengt .env.e2e-live-backup, .env.e2e-p5-backup, weitere Phasen-Backups)
+core/.env.*-backup
+
 # Dev-Tools (internal only, removed from GitHub)
 core/scripts/
 core/tests/

@@ -1,5 +1,9 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-04 09:01:35] Init-Junk-Cleanup-Pass: .gitignore-Haertung + frozen_plotchain-Progression uebernehmen
+**Narrator:** Devin | **Model:** minimax-m3 | **Composite:** `c241j54n6a1p11`
+- 2 Datei(en) geändert.
+
 ### [2026-07-04 08:58:02] Repo-Konsolidierungs-Pass: PLAN+ROADMAP Doku-Sync auf aktive Follow-up-Arbeit
 **Narrator:** Sage | **Model:** minimax-m3 | **Composite:** `c240j25n14a5p15`
 - 2 Datei(en) geändert.
