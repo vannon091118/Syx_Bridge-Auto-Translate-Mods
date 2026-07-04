@@ -1,5 +1,9 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-04 09:41:56] K-6 Marker-Bump vor v0.25.0-final Tag-Lock: HEAD bei 496f31f, Tag als kanonischer Anker
+**Narrator:** Flux | **Model:** minimax-m3 | **Composite:** `c249j41n13a1p4`
+- 1 Datei(en) geändert.
+
 ### [2026-07-04 09:40:59] Routine-Baseline-Checker + v0.25.0-final Tag-Vorbereitung: 3 neue Dateien
 **Narrator:** Glitch | **Model:** minimax-m3 | **Composite:** `c248j67n10a5p16`
 - 7 Datei(en) geändert.
