@@ -17,9 +17,25 @@
 const fs = require('fs');
 const path = require('path');
 const axios = require('axios');
+const { buildBatchPrompt } = require('../Translation/text-prompts');
+const { restorePlaceholders } = require('../Translation/extractor');
 
 const CORE_DIR = path.join(__dirname, '..');
 const ENV_PATH = path.join(CORE_DIR, '.env');
+
+// Minimal plugin for prompt context — makes benchmark prompts match production.
+// Songs of Syx plugin is used as default since the test cases are SoS-themed.
+buildBatchPrompt._plugin = {
+  getPromptContext: () => ({
+    gameName: 'Songs of Syx',
+    styleGuide: 'Use a medieval, professional, and slightly gritty tone. Avoid modern corporate language.',
+    rules: [
+      'PRESERVE TAGS: Keep all tokens like [[0]], [[1]], etc. EXACTLY unchanged and in their correct grammatical position.',
+      'PRESERVE PLACEHOLDERS: Keep {0}, $VAR, %s EXACTLY unchanged.',
+      'CRITICAL: Respond ONLY with a raw JSON array of strings. NO markdown, NO code fences, NO explanation. Just: ["result 1", "result 2"]'
+    ]
+  })
+};
 
 // ── CLI Args ────────────────────────────────────────────────────────────────
 const args = process.argv.slice(2);
@@ -172,7 +188,6 @@ const TEST_CASES = [
 ];
 
 // ── Provider Definitions ────────────────────────────────────────────────────
-const PUTER_TOKEN = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6InYyIn0.eyJ0IjoidCIsInYiOiIyIiwidG9rZW5fdWlkIjoiM2E3MmIzYjktYzAyYy00YjQ5LWExYjYtY2NhYTg5YjAxNTYyIiwidXUiOiJ2N0xHOC85NlJxS2QwUjNOUFJ4V0Z3PT0iLCJzdSI6IkVmanUzYkZ3VFhHVlZHdzBjbVJySVE9PSIsImFpIjoidjdMRzgvOTZScUtkMFIzTlBSeFdGdz09IiwiZnVsbF9hY2Nlc3MiOnRydWUsImlhdCI6MTc4MzAyODM5OX0.IHJtAs4FQ2_syGsQ7RAzoGfP45wwJfsQt66YQxfPHfw';
 const PUTER_BASE = 'https://api.puter.com/puterai/openai/v1/chat/completions';
 
 // ── Translation Call ────────────────────────────────────────────────────────
@@ -180,19 +195,24 @@ async function callProvider(providerConfig, texts) {
   const { id, model, url, apiKey, timeout } = providerConfig;
   const startedAt = Date.now();
 
-  const prompt = `Translate the following game texts from English to German. Keep placeholders like [[0]], [[1]] unchanged. Keep \\n as line breaks. Output ONLY a JSON array of translated strings, nothing else.
-
-TEXTS:
-${JSON.stringify(texts)}`;
+  // Use production prompt-builder (text-prompts.js) for representative results.
+  // Items are plain strings — buildBatchPrompt handles shielding + numbering.
+  const { prompt, shieldMaps } = buildBatchPrompt(
+    texts.map(t => ({ source: t })),
+    'German',      // targetLang
+    '',            // grammarContext (empty = English fallback)
+    [],            // strictTerms
+    ''             // customPrompt
+  );
 
   const payload = {
     model,
     messages: [
-      { role: 'system', content: 'You are a professional game translator. Translate from English to German. Keep placeholders like [[0]] unchanged. Keep line breaks (\\n). Output ONLY a JSON array of translated strings.' },
+      { role: 'system', content: 'You are a professional game translator. Translate from English to German. CRITICAL: Respond ONLY with a raw JSON array of strings. NO markdown, NO code fences, NO explanation. Just: ["result 1", "result 2"]' },
       { role: 'user', content: prompt }
     ],
     temperature: 0.1,
-    max_tokens: 2000
+    max_tokens: 4000
   };
 
   const headers = { 'Content-Type': 'application/json' };
@@ -352,12 +372,17 @@ async function main() {
   const providers = [];
 
   if (!noPuter) {
-    providers.push(
-      { id: 'puter-claude', model: 'claude-sonnet-5', url: PUTER_BASE, apiKey: PUTER_TOKEN, timeout: 90000 },
-      { id: 'puter-gpt4o-mini', model: 'gpt-4o-mini', url: PUTER_BASE, apiKey: PUTER_TOKEN, timeout: 60000 },
-      { id: 'puter-gemini-flash', model: 'gemini-2.5-flash', url: PUTER_BASE, apiKey: PUTER_TOKEN, timeout: 60000 },
-      { id: 'puter-deepseek', model: 'deepseek-chat', url: PUTER_BASE, apiKey: PUTER_TOKEN, timeout: 90000 }
-    );
+    const puterToken = parseKeys(env.PUTER_KEY || env.PUTER_KEYS || env.PUTER_TOKEN)[0];
+    if (puterToken) {
+      providers.push(
+        { id: 'puter-claude', model: 'claude-sonnet-5', url: PUTER_BASE, apiKey: puterToken, timeout: 90000 },
+        { id: 'puter-gpt4o-mini', model: 'gpt-4o-mini', url: PUTER_BASE, apiKey: puterToken, timeout: 60000 },
+        { id: 'puter-gemini-flash', model: 'gemini-2.5-flash', url: PUTER_BASE, apiKey: puterToken, timeout: 60000 },
+        { id: 'puter-deepseek', model: 'deepseek-chat', url: PUTER_BASE, apiKey: puterToken, timeout: 90000 }
+      );
+    } else {
+      console.warn('⚠️  Kein PUTER_KEY/PUTER_TOKEN in .env gefunden. Puter-Provider werden übersprungen.');
+    }
   }
 
   if (!puterOnly) {
@@ -404,11 +429,19 @@ async function main() {
     const result = await callProvider(provider, sourceTexts);
 
     if (result.ok) {
+      // Restore shielded placeholders (__SHLD_0__ → [[0]]) before scoring.
+      // buildBatchPrompt shields placeholders internally; scoring expects the
+      // original [[0]] format, so we must restore before scoreTranslation().
+      const restoredTranslations = result.translations.map((t, i) => {
+        const restored = restorePlaceholders(t || '', shieldMaps[i] || {});
+        return restored.restored;
+      });
+
       // Score each translation
       const scored = [];
       for (let i = 0; i < TEST_CASES.length; i++) {
         const tc = TEST_CASES[i];
-        const translation = result.translations[i] || '';
+        const translation = restoredTranslations[i] || '';
         const { scores, issues } = scoreTranslation(tc.source, translation, tc.expected);
         scored.push({
           id: tc.id,

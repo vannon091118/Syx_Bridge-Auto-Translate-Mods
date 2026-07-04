@@ -14,6 +14,7 @@
  */
 
 const GamePlugin = require('./GamePlugin');
+const fs = require('fs');
 const fsp = require('fs').promises;
 const path = require('path');
 const os = require('os');
@@ -399,24 +400,49 @@ class RimWorldPlugin extends GamePlugin {
   // ═══ Defaults ════════════════════════════════════════════════════════
 
   getDefaultModRoot() {
-    const home = os.homedir();
+    // 1. Env override (MOD_PATH/MOD_ROOT) — wie bei SongsOfSyxPlugin
+    if (process.env.MOD_PATH || process.env.MOD_ROOT) {
+      return process.env.MOD_PATH || process.env.MOD_ROOT;
+    }
+    // 2. GOG Galaxy (C:\GOG Games\RimWorld\Mods)
     if (process.platform === 'win32') {
+      const gogPaths = [
+        path.join('C:', 'GOG Games', 'RimWorld', 'Mods'),
+        path.join(process.env['ProgramFiles(x86)'] || 'C:\\Program Files (x86)', 'GOG Galaxy', 'Games', 'RimWorld', 'Mods'),
+        path.join(process.env['ProgramFiles(x86)'] || 'C:\\Program Files (x86)', 'GOG.com', 'RimWorld', 'Mods'),
+      ];
+      for (const p of gogPaths) {
+        if (fs.existsSync(p)) return p;
+      }
+      // 3. Steam (letzter Fallback)
       const progFiles = process.env['ProgramFiles(x86)'] || 'C:\\Program Files (x86)';
       return path.join(progFiles, 'Steam', 'steamapps', 'common', 'RimWorld', 'Mods');
     }
     if (process.platform === 'darwin') {
-      return path.join(home, 'Library', 'Application Support', 'Steam', 'steamapps', 'common', 'RimWorld', 'Mods');
+      return path.join(os.homedir(), 'Library', 'Application Support', 'Steam', 'steamapps', 'common', 'RimWorld', 'Mods');
     }
-    return path.join(home, '.local', 'share', 'Steam', 'steamapps', 'common', 'RimWorld', 'Mods');
+    return path.join(os.homedir(), '.local', 'share', 'Steam', 'steamapps', 'common', 'RimWorld', 'Mods');
   }
 
   getWorkshopContentPath() {
-    const home = os.homedir();
+    // 1. Env override (MOD_PATH/MOD_ROOT) — priorisiert
+    if (process.env.MOD_PATH || process.env.MOD_ROOT) {
+      return process.env.MOD_PATH || process.env.MOD_ROOT;
+    }
+    // 2. GOG (hat Steam-ähnliche Workshop-Struktur)
     if (process.platform === 'win32') {
+      const gogWsPaths = [
+        path.join('C:', 'GOG Games', 'RimWorld', 'steam', 'steamapps', 'workshop', 'content', '294100'),
+        path.join(process.env['ProgramFiles(x86)'] || 'C:\\Program Files (x86)', 'GOG Galaxy', 'Games', 'RimWorld', 'steam', 'steamapps', 'workshop', 'content', '294100'),
+      ];
+      for (const p of gogWsPaths) {
+        if (fs.existsSync(p)) return p;
+      }
+      // 3. Steam
       const progFiles = process.env['ProgramFiles(x86)'] || 'C:\\Program Files (x86)';
       return path.join(progFiles, 'Steam', 'steamapps', 'workshop', 'content', '294100');
     }
-    return path.join(home, '.local', 'share', 'Steam', 'steamapps', 'workshop', 'content', '294100');
+    return path.join(os.homedir(), '.local', 'share', 'Steam', 'steamapps', 'workshop', 'content', '294100');
   }
 }
 

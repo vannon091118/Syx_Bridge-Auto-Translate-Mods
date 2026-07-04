@@ -27,6 +27,13 @@
 | 12 | **GUI-003: Mod Loader Lite** | GUI-POLISH | 4h | 🟢 Funktionalität | P1 | 🟡 |
 | 13 | **GUI-004: Custom Prompter** | GUI-POLISH | 3h | 🟡 UX | P1 | 🟡 |
 | 14 | **PROMPT-001: LLM Prompt Optimierung** | PROMPT-ENGINEERING | 3h | 🟢 Qualität | P1 | ✅ |
+| 14a | **PROMPT-002: PROMPT_BATCH/PROOFREAD einbinden** | PROMPT-KONSOLIDIERUNG | 1.5h | 🔴 Toter Code | P0 | ✅ |
+| 14b | **PROMPT-003: System-Prompts vereinheitlichen** | PROMPT-KONSOLIDIERUNG | 1.5h | 🔴 Inkonsistenz | P1 | ✅ |
+| 14c | **PROMPT-004: Doppelte System-Message beseitigen** | PROMPT-KONSOLIDIERUNG | 0.5h | 🔴 Redundanz | P1 | ✅ |
+| 14d | **PROMPT-005: executeStageRequest Mehrsprachigkeit** | PROMPT-KONSOLIDIERUNG | 1.5h | 🟡 Qualität | P1 | ✅ |
+| 14e | **PROMPT-006: quality_benchmark entkoppeln** | PROMPT-KONSOLIDIERUNG | 2h | 🟡 Sicherheit | P1 | ✅ |
+| 14f | PROMPT-007: Sprachen-Strategie | PROMPT-KONSOLIDIERUNG | 1h | 🟢 Konvention | P2 | ✅ |
+| 14g | PROMPT-008: JSON-Anweisungen vereinheitlichen | PROMPT-KONSOLIDIERUNG | 1h | 🟢 Kosmetik | P2 | ✅ |
 | 15 | OPT-3: 429-Cascade-Detection | PERFORMANCE | 1h | 🟡 Stabilität | P2 | ✅ |
 | 16 | OPT-4: Runtime-Log-Level | PERFORMANCE | 1h | 🟢 Debugging | P2 | ✅ |
 | 17 | OPT-5: GateCounter-Trends | PERFORMANCE | 2h | 🟢 Qualität | P2 | ✅ |
@@ -188,6 +195,145 @@ Standalone Batch-Test (`core/scripts/quality_benchmark.js`): 12 Testfälle × 6 
 
 ---
 
+## 🟡 PHASE 2.6 — PROMPT-KONSOLIDIERUNG (v0.25 Prio 1) ⏱️ ~6h
+
+> **Ziel:** Alle Prompt-Pfade konsolidieren, toten Code aktivieren, Sprachkonsistenz herstellen.
+> **Quelle:** Vollständiger Prompt-Audit vom 2026-07-04 — 26 Dateien, 15 Grammar-Contexts, 7 Provider.
+> **Audit-Ergebnis:** 1 P0 (kritisch), 5 P1 (wichtig), 2 P2 (moderat).
+
+### 📊 Audit-Statistik
+
+| Metrik | Wert |
+|--------|------|
+| Prompt-Dateien gesamt | 26 |
+| Sprachspezifische Grammar-Contexts | 15 (de, fr, es, it, ja, ko, nl, pl, pt, ru, sv, tr, uk, zh + en) |
+| Game-Plugins mit Prompt-Context | 2 (SoS + RimWorld) |
+| Provider mit System-Prompts | 7 (groq, openrouter, nvidia, openai, puter, gemini, ollama) |
+| Tote Prompt-Sektionen VOR Fix | 30 (15× PROMPT_BATCH + 15× PROMPT_PROOFREAD) |
+| Hartcodierte API-Tokens | 1 (quality_benchmark.js) |
+
+---
+
+### P0 — Release-Blocker
+
+#### [x] PROMPT-002: PROMPT_BATCH/PROMPT_PROOFREAD aus Grammar-Contexts einbinden ⏱️ 1.5h 🔴 ✅ 2026-07-04
+- **Problem:** `parseGrammarContext()` parst die Sektionen `PROMPT_BATCH` und `PROMPT_PROOFREAD` aus allen 15 Grammar-Context-Dateien korrekt in `result.promptTemplates`. Aber `buildBatchPrompt()` und `buildProofreadPrompt()` nutzten NUR `templates.system_message` — die Sektionen `prompt_batch` und `prompt_proofread` waren **toter Code**. Alle sprachspezifischen Übersetzungsanweisungen (Deutsch, Französisch, Japanisch, Chinesisch, Russisch, etc.) wurden komplett ignoriert.
+- **Fix:**
+  - `buildBatchPrompt()`: Prüft jetzt auf `templates.prompt_batch`. Wenn vorhanden, ersetzt die sprachspezifische Anweisung den englischen Hardcode. Plugin-Regeln (`ctx.rules`) und Style-Guide werden weiterhin angehängt.
+  - `buildProofreadPrompt()`: Selbes Pattern mit `templates.prompt_proofread`.
+  - Fallback: Wenn keine Template-Sektion existiert → englischer Hardcode (bestehendes Verhalten).
+- **Betroffen:** `core/Translation/text-prompts.js`
+- **Validierung:** ✅ Syntax-Check, ✅ Code-Review (keine Blocking-Issues)
+
+---
+
+### P1 — Kritisch
+
+#### [x] PROMPT-003: System-Prompts Translate/Polish vereinheitlichen ⏱️ 1.5h 🔴 ✅ 2026-07-04
+- **Problem:** `callChatCompletions()` (Translate) nutzte nur `"Translate to ${TARGET_LANG}. Keep placeholders unchanged. Output only JSON."` als System-Prompt. `executeStageRequest()` (Polish) nutzte bereits `getGrammarContext()` — den vollen Grammar-Context mit SYSTEM_MESSAGE, Grammatikregeln, Stilanweisungen in der Zielsprache. Translate-Calls hatten also WENIGER Kontext als Polish-Calls.
+- **Fix:**
+  - `callChatCompletions()`: System-Prompt → `getGrammarContext() || <alter Fallback>`
+  - `callOllamaBatch()`: Gleiche Änderung
+  - `callChatCompletions()` JSON-Retry: `getGrammarContext()` wird vor die strikte JSON-Anweisung gesetzt
+  - `callGeminiBatch()`: `getGrammarContext()` wird dem User-Prompt vorangestellt (Gemini hat keine system-role)
+- **Betroffen:** `core/Translation/providers/client-factory.js`
+- **Validierung:** ✅ Syntax-Check, ✅ Code-Review (1 Minor-Fix: fehlender `\n` im JSON-Retry)
+
+#### [x] PROMPT-004: Doppelte System-Message beseitigen ⏱️ 0.5h 🔴 ✅ 2026-07-04
+- **Problem:** `buildBatchPrompt()` und `buildProofreadPrompt()` begannen ihren Output mit einer System-Message (Rollen-Definition, z.B. `"Du bist ein professioneller Lokalisierungsexperte..."`). Gleichzeitig sendeten `callChatCompletions()` und `callOllamaBatch()` einen separaten System-Prompt. Die Rollen-Definition war also doppelt im Request — einmal im system-role, einmal im user-Prompt.
+- **Fix:**
+  - `buildBatchPrompt()`: `systemMsg`-Berechnung entfernt. User-Prompt startet jetzt direkt mit `customPrompt` oder Template/RULES — ohne Rollen-Definition.
+  - `buildProofreadPrompt()`: `proofSystemMsg`-Berechnung entfernt. Gleiches Pattern.
+  - Die Rollen-Definition steht jetzt NUR im system-role Prompt des API-Calls (via `getGrammarContext()`).
+- **Betroffen:** `core/Translation/text-prompts.js`
+- **Validierung:** ✅ Syntax-Check, ✅ Code-Review
+- **Abhängigkeit:** Wurde zusammen mit PROMPT-003 implementiert.
+
+#### [x] PROMPT-005: executeStageRequest Mehrsprachigkeit ⏱️ 1.5h 🟡 ✅ 2026-07-04
+- **Problem:** `executeStageRequest()` hat hartcodierte deutsche System-Prompts für den flags-Mode:
+  ```js
+  const systemPrompt = mode === 'flags'
+    ? 'Du bist ein Qualitaetspruefer fuer Spieltexte. Antworte nur in JSON.'
+    : 'Du bist ein Lektor fuer Spieltexte. Antworte nur in JSON.';
+  ```
+  Diese sind immer Deutsch, unabhängig von der Zielsprache. Für Französisch, Japanisch, Chinesisch etc. bekommt das LLM deutsche Rollenanweisungen — was die Qualität der Flags/Polish-Ergebnisse beeinträchtigen kann.
+- **Fix:**
+  - `systemPrompt` aus `getGrammarContext()` ableiten: Die `SYSTEM_MESSAGE`-Sektion der Grammar-Context-Datei ist bereits in der Zielsprache.
+  - Für flags-Mode: `templates.system_message` extrahieren und ggf. um "Antworte nur in JSON." ergänzen (sprachabhängig).
+  - Fallback: Bestehende deutsche Strings wenn kein Grammar-Context verfügbar.
+  - Alternativ: `systemPrompt` sprachabhängig machen via Lang-Map (de→Deutsch, fr→Français, etc.).
+- **Fix:** `systemPrompt` wird aus `getGrammarContext()` abgeleitet: `parseGrammarContext().promptTemplates?.system_message` extrahiert die sprachspezifische SYSTEM_MESSAGE (z.B. Französisch: "Tu es un expert en localisation..."). Nur für flags-Mode relevant (text-Mode nutzt `getGrammarContext()` direkt). Fallback: deutsche Strings wenn kein Grammar-Context.
+- **Betroffen:** `core/Translation/providers/client-factory.js`
+- **Aufwand:** 1.5h ✅
+- **Validierung:** ✅ Syntax-Check, ✅ Code-Review (3 Issues → auf simplen Ansatz reduziert)
+
+#### [x] PROMPT-006: quality_benchmark.js entkoppeln ⏱️ 2h 🟡 ✅ 2026-07-04
+- **Problem:**
+  1. `PUTER_TOKEN` ist hartcodiert in `quality_benchmark.js:183` — Sicherheitsrisiko.
+  2. Der Benchmark nutzt eigene Prompt-Templates statt `text-prompts.js`. Ergebnisse sind nicht repräsentativ für die echte Übersetzungs-Pipeline.
+  3. Eigene Scoring-Logik statt `translation-quality.js` — Wartungsaufwand, Divergenz.
+- **Fix:**
+  - `PUTER_TOKEN`-Konstante entfernt → liest `PUTER_KEY`/`PUTER_KEYS`/`PUTER_TOKEN` aus `core/.env` via `parseKeys()`. Fehlt der Key → Warnung + Puter-Provider übersprungen.
+  - Prompt-Building: `buildBatchPrompt()` aus `text-prompts.js` mit SoS-Plugin (repräsentative Ergebnisse).
+  - Placeholder-Scoring: `restorePlaceholders()` aus `extractor.js` stellt Shields vor Scoring wieder her (Bugfix: `__SHLD_0__` → `[[0]]`).
+  - `max_tokens`: 2000 → 4000 (längere Prompts durch buildBatchPrompt).
+- **Betroffen:** `core/scripts/quality_benchmark.js`
+- **Aufwand:** 2h ✅
+- **Validierung:** ✅ Syntax-Check, ✅ Code-Review (2 Issues: unused shieldMaps + Import-Pfad)
+
+---
+
+### P2 — Wichtig
+
+#### [x] PROMPT-007: Sprachen-Strategie für Prompts definieren ⏱️ 1h 🟢 ✅ 2026-07-04
+- **Problem:** Keine konsistente Regel, wann Prompts auf Deutsch vs. Englisch vs. Zielsprache sind:
+
+| Datei | Prompt-Sprache |
+|-------|---------------|
+| `text-prompts.js` RULES (Fallback) | Englisch |
+| `grammar_context_*.txt` SYSTEM_MESSAGE | Zielsprache ✅ |
+| `story_generator.js` | Deutsch |
+| `client-factory.js` executeStageRequest flags | Deutsch |
+| `quality_benchmark.js` | Englisch |
+
+- **Fix:** Regelwerk in `RULES.md §14` dokumentiert: Drei-Ebenen-Modell (System-Prompt=Zielsprache, Format-Anweisungen=Englisch, Plugin-Regeln=Englisch). JSON-Output-Standard mit CRITICAL-Syntax. Fallback-Kette dokumentiert. Konsistenz-Prüfliste für zukünftige Prompt-Änderungen.
+- **Betroffen:** `RULES.md` (Dokumentation)
+- **Aufwand:** 1h ✅
+
+#### [x] PROMPT-008: JSON-Output-Anweisungen vereinheitlichen ⏱️ 1h 🟢 ✅ 2026-07-04
+- **Problem:** Drei verschiedene Formulierungen für dieselbe Anweisung:
+
+| Quelle | Formulierung |
+|--------|-------------|
+| `text-prompts.js` Fallback RULES | `"RETURN ONLY a JSON array of exactly ${count} strings. No other text."` |
+| `client-factory.js` JSON-Retry | `"CRITICAL: Respond ONLY with a raw JSON array. NO markdown, NO code fences, NO explanation. Just: [\"result 1\", \"result 2\"]"` |
+| `quality_benchmark.js` | `"Output ONLY a JSON array of translated strings, nothing else."` |
+
+  Die Retry-Variante ist die beste (explizites Verbot von Markdown/Code-Fences mit Beispiel).
+- **Fix:**
+  - Retry-Variante als Standard übernommen: `CRITICAL: Respond ONLY with a raw JSON array of strings. NO markdown, NO code fences, NO explanation. Just: ["result 1", "result 2"]`
+  - 7 Stellen in 4 Dateien vereinheitlicht: `text-prompts.js` (2× Fallback-RULES), `client-factory.js` (2× System-Prompt), `quality_benchmark.js` (2× Plugin-Rules + System-Prompt), `SongsOfSyxPlugin.js` (1× getPromptContext-Regeln).
+- **Betroffen:** `core/Translation/text-prompts.js`, `core/Translation/providers/client-factory.js`, `core/scripts/quality_benchmark.js`, `core/Translation/plugins/SongsOfSyxPlugin.js`
+- **Aufwand:** 1h ✅
+- **Validierung:** ✅ Syntax-Check (4/4), ✅ Code-Review (keine Issues)
+
+---
+
+### 📊 PROMPT-KONSOLIDIERUNG Fortschritt
+
+| ID | Task | Prio | Status |
+|----|------|------|--------|
+| PROMPT-002 | PROMPT_BATCH/PROOFREAD einbinden | P0 | ✅ |
+| PROMPT-003 | System-Prompts vereinheitlichen | P1 | ✅ |
+| PROMPT-004 | Doppelte System-Message beseitigen | P1 | ✅ |
+| PROMPT-005 | executeStageRequest Mehrsprachigkeit | P1 | ✅ |
+| PROMPT-006 | quality_benchmark entkoppeln | P1 | ✅ |
+| PROMPT-007 | Sprachen-Strategie definieren | P2 | ✅ |
+| PROMPT-008 | JSON-Anweisungen vereinheitlichen | P2 | ⬜ |
+| **TOTAL** | **7 Tasks** | — | **7/7 ✅** |
+
+---
+
 ## 🟢 PHASE 3 — RIMWORLD (v0.27–v0.30a) ⏱️ ~16h
 
 > **Detailplan:** `core/docs/plans/PLAN_RIMWORLD.md`
@@ -290,7 +436,8 @@ RW-17..RW-19 — Plugin-Boundary, E2E-Test, Dokumentation
 | PERFORMANCE (OPT-1–5) | 5 | 4 | 1 | 🔵 OPT-1 analysiert, Implementation Q3/Q4 → [VISION.md](VISION.md) |
 | RIMWORLD | 19 | 16 | 3 | 🟢 Phase 1+2 fertig, Phase 3 offen |
 | GUI-POLISH | 5 | 5 | 0 | 🟢 v0.25 |
-| **v0.25-Kern-Subtotal** | **41** | **37** | **4** | **~90%** |
+| PROMPT-KONSOLIDIERUNG | 7 | 7 | 0 | 🟢 7/7 (~100%) |
+| **v0.25-Kern-Subtotal** | **48** | **44** | **4** | **~92%** |
 
 ---
 
@@ -396,7 +543,7 @@ RW-17..RW-19 — Plugin-Boundary, E2E-Test, Dokumentation
 | PERFORMANCE (OPT-1–5) | 5 | 4 | 1 | 🔵 OPT-1 analysiert, Implementation Q3/Q4 |
 | CODE-QUALITÄT (CI-1–CI-7) | 7 | 5 | 2 | 🟢 CI-3/CI-4 offen |
 | PROMPT-ENGINEERING | 1 | 1 | 0 | 🟢 v0.25 |
-| **TOTAL** | **49** | **43** | **6** | **~88%** |
+| **TOTAL** | **49** | **45** | **4** | **~92%** |
 
 ---
 

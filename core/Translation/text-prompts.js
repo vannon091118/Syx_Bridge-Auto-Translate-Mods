@@ -174,27 +174,43 @@ function buildBatchPrompt(items, targetLang, grammarContext = '', strictTerms = 
     }
   }
 
-  // ── Language-specific prompt templates ────────────────────────────────────
-  // If grammar_context file contains SYSTEM_MESSAGE / PROMPT_BATCH sections,
-  // use them (with {gameName} and {count} placeholders). Otherwise fall back
-  // to the English default templates.
-  const systemMsg = (templates.system_message || '')
-    .replace(/\{gameName\}/g, ctx.gameName)
-    .replace(/\{targetLang\}/g, targetLang)
-    .replace(/\{count\}/g, String(items.length))
-    || `You are a localization expert for "${ctx.gameName}".`;
+  // ── Language-specific prompt_batch template ────────────────────────
+  // Wenn die grammar_context-Datei eine PROMPT_BATCH-Sektion enthält,
+  // wird diese als sprachspezifische Anweisung genutzt statt des
+  // englischen Hardcodes. Fällt zurück auf Englisch wenn nicht vorhanden.
+  // Die System-Message (Rollen-Definition) wird jetzt NUR im system-role
+  // Prompt des API-Calls gesetzt (getGrammarContext()), nicht mehr
+  // doppelt im User-Prompt.
+  const batchTemplate = templates.prompt_batch;
 
-  const lines = [
-    systemMsg,
-    '',
-    customPrompt ? customPrompt : '',
-    'RULES:',
-    `1. EXACTLY 1 translation per string. NO recommendations. NO multiple choices. NO explanations.`,
-    '2. DO NOT modify placeholders (__SHLD_0__, __SHLD_1__, etc.) — leave them exactly as is.',
-    ...ctx.rules.map((r, i) => `${i + 3}. ${r}`),
-    ctx.styleGuide ? `${ctx.rules.length + 3}. ${ctx.styleGuide}` : '',
-    `${(ctx.styleGuide ? ctx.rules.length + 3 : ctx.rules.length + 2) + 1}. RETURN ONLY a JSON array of exactly ${items.length} ${targetLang} strings. No other text.`,
-  ].filter(Boolean);
+  const lines = customPrompt ? [customPrompt] : [];
+
+  if (batchTemplate) {
+    const filled = batchTemplate
+      .replace(/\{gameName\}/g, ctx.gameName)
+      .replace(/\{targetLang\}/g, targetLang)
+      .replace(/\{count\}/g, String(items.length));
+    lines.push(filled);
+
+    // Plugin-Regeln + Style-Guide anhängen (game-spezifisch, Englisch)
+    if (ctx.rules.length > 0 || ctx.styleGuide) {
+      lines.push('');
+      const extras = [];
+      ctx.rules.forEach((r, i) => extras.push(`${i + 1}. ${r}`));
+      if (ctx.styleGuide) extras.push(`${ctx.rules.length + 1}. ${ctx.styleGuide}`);
+      lines.push(...extras);
+    }
+  } else {
+    // Fallback: englischer Hardcode (bestehendes Verhalten)
+    lines.push(
+      'RULES:',
+      `1. EXACTLY 1 translation per string. NO recommendations. NO multiple choices. NO explanations.`,
+      '2. DO NOT modify placeholders (__SHLD_0__, __SHLD_1__, etc.) — leave them exactly as is.',
+      ...ctx.rules.map((r, i) => `${i + 3}. ${r}`),
+      ctx.styleGuide ? `${ctx.rules.length + 3}. ${ctx.styleGuide}` : '',
+      `${(ctx.styleGuide ? ctx.rules.length + 3 : ctx.rules.length + 2) + 1}. CRITICAL: Respond ONLY with a raw JSON array of exactly ${items.length} ${targetLang} strings. NO markdown, NO code fences, NO explanation. Just: ["result 1", "result 2"]`,
+    );
+  }
 
   if (strictTerms.length > 0) {
     lines.push('', 'TERMINOLOGY (MANDATORY):');
@@ -250,24 +266,37 @@ function buildProofreadPrompt(items, targetLang, grammarContext = '', strictTerm
   const proofCtx = (buildProofreadPrompt._plugin?.getPromptContext?.())
     ?? { gameName: 'Game', styleGuide: '', rules: [] };
 
-  // ── Language-specific proofread templates ───────────────────────────────
-  const proofSystemMsg = (templates.system_message || '')
-    .replace(/\{gameName\}/g, proofCtx.gameName)
-    .replace(/\{targetLang\}/g, targetLang)
-    .replace(/\{count\}/g, String(items.length))
-    || `You are an editor for "${proofCtx.gameName}".`;
+  // ── Language-specific prompt_proofread template ────────────────────
+  // Wenn die grammar_context-Datei eine PROMPT_PROOFREAD-Sektion enthält,
+  // wird diese als sprachspezifische Anweisung genutzt statt des
+  // englischen Hardcodes. Fällt zurück auf Englisch wenn nicht vorhanden.
+  // Die System-Message (Rollen-Definition) wird jetzt NUR im system-role
+  // Prompt des API-Calls gesetzt, nicht mehr doppelt im User-Prompt.
+  const proofreadTemplate = templates.prompt_proofread;
 
-  const lines = [
-    proofSystemMsg,
-    '',
-    customPrompt ? customPrompt : '',
-    'RULES:',
-    `1. Fix grammar/spelling. EXACTLY 1 polished version per string. NO options. NO explanations.`,
-    '2. DO NOT modify placeholders (__SHLD_0__, __SHLD_1__, etc.) — leave them exactly as is.',
-    proofCtx.styleGuide ? `3. ${proofCtx.styleGuide}` : '3. Keep consistent terminology and tone.',
-    '4. Do NOT add new placeholders, tags, or markup.',
-    `5. RETURN ONLY a JSON array of exactly ${items.length} strings. No other text.`,
-  ];
+  const lines = customPrompt ? [customPrompt] : [];
+
+  if (proofreadTemplate) {
+    const filled = proofreadTemplate
+      .replace(/\{gameName\}/g, proofCtx.gameName)
+      .replace(/\{targetLang\}/g, targetLang)
+      .replace(/\{count\}/g, String(items.length));
+    lines.push(filled);
+
+    if (proofCtx.styleGuide) {
+      lines.push('', proofCtx.styleGuide);
+    }
+  } else {
+    // Fallback: englischer Hardcode (bestehendes Verhalten)
+    lines.push(
+      'RULES:',
+      `1. Fix grammar/spelling. EXACTLY 1 polished version per string. NO options. NO explanations.`,
+      '2. DO NOT modify placeholders (__SHLD_0__, __SHLD_1__, etc.) — leave them exactly as is.',
+      proofCtx.styleGuide ? `3. ${proofCtx.styleGuide}` : '3. Keep consistent terminology and tone.',
+      '4. Do NOT add new placeholders, tags, or markup.',
+      `5. CRITICAL: Respond ONLY with a raw JSON array of exactly ${items.length} strings. NO markdown, NO code fences, NO explanation. Just: ["result 1", "result 2"]`,
+    );
+  }
 
   if (strictTerms.length > 0) {
     lines.push('', 'TERMINOLOGY (MANDATORY):');

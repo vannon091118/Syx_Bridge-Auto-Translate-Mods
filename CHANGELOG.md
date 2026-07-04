@@ -1,5 +1,36 @@
 # 📋 SyxBridge — Changelog
 
+## 🟢 v0.25.0-alpha — RELEASE (2026-07-04)
+
+> **Codename:** "Das Command Center"  
+> **Narrator:** Buffy | **Model:** deepseek-v4-pro | **Composite:** `c231j25n1a5p24`
+
+**Dashboard Command Center:** Das alte Canvas-mit-Overlays-Dashboard wurde komplett durch ein datendichtes Command Center ersetzt — Hero Metrics (Pipeline-Status, DB-Einträge, Avg Score, Runtime Score), System Health Panel, Provider Uplink mit Fortschrittsbalken, Live Translation Stream und Hall of Fame Leaderboard.
+
+**Prompt-Konsolidierung (7/7 Tasks ✅):** Alle JSON-Output-Anweisungen auf den strikten CRITICAL-Standard vereinheitlicht (explizites Verbot von Markdown/Code-Fences). System-Prompts in `executeStageRequest()` jetzt sprachabhängig via Grammar-Context SYSTEM_MESSAGE. `quality_benchmark.js` von hartcodiertem PUTER_TOKEN entkoppelt und nutzt `buildBatchPrompt()` aus der Produktions-Pipeline. Sprachen-Strategie als RULES.md Regel 14 dokumentiert.
+
+**Multi-Game Mod-Scanner:** Der Mod Manager scannt jetzt sowohl Workshop- als auch lokale Mod-Ordner über das Plugin-System. Unterstützt `_Info.txt` (Songs of Syx) und `About/About.xml` (RimWorld) Metadata-Formate.
+
+**Game-Switch ohne Neustart:** MOD_ROOT wird dynamisch auf den Workshop-Pfad des neuen Spiels aktualisiert — kein Server-Neustart mehr nötig.
+
+**Audio-Engine Fix:** Per-Mode Playlist-Resume — beim Wechsel zwischen TRANSLATE/QA/SAVE Phasen wird jetzt der Track-Index pro Mode gespeichert und wiederhergestellt, statt immer Track 1 abzuspielen.
+
+**RimWorld Plugin Boundary Contract:** `RimWorldPlugin` vollständig aktiviert mit `getWorkshopContentPath()`, `getDefaultModRoot()`, `parseMetadata()`, `getMetadataFileName()`.
+
+**i18n Cross-Language Cleanup:** 117 deutsche Strings aus 13 nicht-deutschen Sprachdateien entfernt. `fix_i18n_duplicates.js` als Ersatz für das archivierte `fix_i18n_german_leak.js`.
+
+**Doku:** `MODULARIZATION.md` nach `core/archive/docs/` verschoben. `PLAN.md` Prompt-Konsolidierung finalisiert.
+
+| Metric | Before | After |
+|:---|:---:|:---:|
+| Dashboard | Canvas + 4 Overlay-Karten | Command Center mit 12 Live-Panels |
+| JSON-Prompt-Konsistenz | 7 verschiedene Formate | 1 CRITICAL-Standard |
+| Mod-Scan-Quellen | Nur Workshop | Workshop + Lokal (Multi-Game) |
+| Game-Switch | Neustart nötig | Sofort (MOD_ROOT dynamisch) |
+| Audio-Playlist | Track 1 bei jedem Wechsel | Resume pro Mode |
+
+---
+
 ### [2026-07-04 02:50:40] Mod Manager: Workshop-Ordner direkt scannen statt nur DB
 **Narrator:** Spark | **Model:** mimo-v2.5-pro | **Composite:** `c230j98n9a2p6`
 - 1 Datei(en) geändert.

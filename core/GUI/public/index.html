@@ -273,73 +273,132 @@
     <main id="main">
 
         <!-- ════════════════════════════════════════
-             DASHBOARD TAB
+             DASHBOARD TAB — Command Center
         ════════════════════════════════════════ -->
         <div id="dashboard-view-container" class="tab-pane" style="flex-direction:column;overflow:hidden;position:relative;">
 
-            <!-- Pipeline Stage Canvas (full area) -->
-            <div id="pipeline-stage-container" style="flex:1;position:relative;overflow:hidden;">
+            <!-- Background Canvas (dimmed, non-interactive) -->
+            <div id="pipeline-stage-container" style="position:absolute;inset:0;z-index:0;opacity:0.08;pointer-events:none;">
                 <canvas id="pipeline-canvas" style="display:block;width:100%;height:100%;"></canvas>
-                <!-- Dashboard minigame canvas -->
-                <canvas id="minigame-dashboard-canvas" style="display:none;position:absolute;top:0;left:0;width:100%;height:100%;z-index:4;"></canvas>
-
-                <!-- CSS breathing dot (idle state — no rAF loop) -->
-                <div id="pipeline-idle-dot" style="position:absolute;top:50%;left:50%;width:8px;height:8px;margin:-4px 0 0 -4px;background:var(--accent);border-radius:50%;animation:pulse-dot 2s ease-in-out infinite;box-shadow:0 0 12px var(--accent-glow);z-index:5;"></div>
-
-                <!-- Stats overlay (top-left) -->
-                <div id="pipeline-stats-overlay" class="pipeline-overlay glass-gold" style="top:12px;left:12px;width:220px;">
-                    <div class="pipeline-overlay-header"><span>📊 Stats</span></div>
-                    <div class="pipeline-overlay-body" style="padding:10px 12px;display:flex;flex-direction:column;gap:4px;">
-                        <div class="status-row"><span class="status-key">Phase</span><span id="ui-phase" class="status-val accent">Idle</span></div>
-                        <div class="status-row"><span class="status-key">Mod</span><span id="ui-mod-name" class="status-val success txt-xs">-</span></div>
-                        <div class="status-row"><span class="status-key">Scanned</span><span id="stat-scanned" class="status-val accent">-</span></div>
-                        <div class="status-row"><span class="status-key">Translated</span><span id="stat-translated" class="status-val success">-</span></div>
-                        <div class="status-row"><span class="status-key">Failed</span><span id="stat-failed" class="status-val danger">-</span></div>
-                        <div class="status-row"><span class="status-key">Cache</span><span id="stat-cached" class="status-val">-</span></div>
-                    </div>
-                </div>
-
-                <!-- Leaderboard overlay (top-right) -->
-                <div id="pipeline-leaderboard-overlay" class="pipeline-overlay glass-gold" style="top:12px;right:12px;width:240px;max-height:320px;">
-                    <div class="pipeline-overlay-header"><span>🏆 Hall of Fame</span></div>
-                    <div class="pipeline-overlay-body" style="padding:8px 12px;overflow-y:auto;max-height:240px;">
-                        <div class="txt-muted txt-xs" style="text-align:center;padding:16px 0;">Noch keine Einträge.</div>
-                    </div>
-                </div>
-
-                <!-- Activity overlay (bottom-left) -->
-                <div id="pipeline-activity-overlay" class="pipeline-overlay glass-gold" style="bottom:12px;left:12px;width:300px;max-height:180px;">
-                    <div class="pipeline-overlay-header">
-                        <span>📡 Activity</span>
-                        <button id="stream-toggle-btn" class="micro-btn" onclick="toggleStreamView()">DB →</button>
-                    </div>
-                    <div class="pipeline-overlay-body" style="padding:8px 12px;overflow-y:auto;max-height:130px;">
-                        <div id="db-samples" class="sample-list">
-                            <div class="txt-muted txt-xs" style="text-align:center;padding:12px 0;">Noch keine neuen Übersetzungen.</div>
-                        </div>
-                        <div id="stream-llm-view" style="display:none;flex-direction:column;gap:6px;font-family:var(--mono);font-size:0.68rem;">
-                            <div id="stream-llm-request" style="padding:6px;border-radius:4px;border:1px solid var(--border);background:rgba(255,255,255,0.01);">
-                                <div class="stream-lbl">LLM REQUEST <span id="stream-llm-provider" class="txt-accent">-</span></div>
-                                <div id="stream-llm-req-content" style="color:var(--text);white-space:pre-wrap;word-break:break-word;max-height:60px;overflow-y:auto;">Warte...</div>
-                            </div>
-                            <div id="stream-llm-response" style="padding:6px;border-radius:4px;border:1px solid rgba(61,214,140,0.12);background:rgba(61,214,140,0.02);">
-                                <div class="stream-lbl">LLM RESPONSE <span id="stream-llm-time" class="txt-muted">-</span></div>
-                                <div id="stream-llm-res-content" style="color:var(--success);white-space:pre-wrap;word-break:break-word;max-height:60px;overflow-y:auto;">Warte...</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Score overlay removed — Minigame scores live in Game tab only -->
-
-                <!-- QA Override button (shown when items fail) -->
-                <button id="qa-override-btn" style="display:none;position:absolute;top:50%;left:60%;transform:translate(-50%,-50%);z-index:20;" class="btn-secondary accent" onclick="triggerAction('check-db')">
-                    ⚡ QA Override — Retry Failed
-                </button>
+                <div id="pipeline-idle-dot" style="position:absolute;top:50%;left:50%;width:8px;height:8px;margin:-4px 0 0 -4px;background:var(--accent);border-radius:50%;animation:pulse-dot 2s ease-in-out infinite;box-shadow:0 0 12px var(--accent-glow);"></div>
             </div>
 
-            <!-- Pipeline canvas + overlays. Dashboard uses full-bleed pipeline view.
-                 Terminal and Database tabs retain their own containers. -->
+            <!-- FOREGROUND: Dashboard Grid -->
+            <div id="dash-foreground" style="position:relative;z-index:10;display:flex;flex-direction:column;flex:1;min-height:0;overflow-y:auto;padding:0;">
+
+                <!-- ─── HERO METRICS ROW (4 cards) ─── -->
+                <div class="metrics-hero">
+                    <div class="metric-hero-card card-accent">
+                        <div class="metric-hero-label">Pipeline Status</div>
+                        <div class="metric-hero-val accent" id="dash-pipeline-phase">IDLE</div>
+                        <div class="metric-hero-sub">Mod: <span id="dash-pipeline-mod">-</span> &middot; Scan: <span id="dash-pipeline-scanned">0</span> &middot; OK: <span id="dash-pipeline-passed">0</span> &middot; Fail: <span id="dash-pipeline-failed">0</span></div>
+                    </div>
+                    <div class="metric-hero-card card-success">
+                        <div class="metric-hero-label">Datenbank</div>
+                        <div class="metric-hero-val success" id="dash-db-total">0</div>
+                        <div class="metric-hero-sub"><span id="dash-db-flagged">0</span> flagged &middot; <span id="dash-db-files">0</span> Files processed</div>
+                    </div>
+                    <div class="metric-hero-card card-blue">
+                        <div class="metric-hero-label">Avg Translation Score</div>
+                        <div class="metric-hero-val" style="color:var(--accent2);text-shadow:0 0 12px rgba(155,89,255,0.4);" id="dash-db-avg">0.0</div>
+                        <div class="metric-hero-sub">Quality &mdash; higher is better</div>
+                    </div>
+                    <div class="metric-hero-card" style="border-right:none;">
+                        <div class="metric-hero-label">Runtime Score</div>
+                        <div class="metric-hero-val" style="color:var(--blue);text-shadow:0 0 12px rgba(77,171,255,0.4);" id="dash-runtime-score">—</div>
+                        <div class="metric-hero-sub">Global Coverage Metric</div>
+                    </div>
+                </div>
+
+                <!-- ─── TWO-COLUMN CONTENT GRID ─── -->
+                <div class="dash-grid" style="flex:1;min-height:0;">
+
+                    <!-- LEFT COLUMN: Operations & Health -->
+                    <div style="display:flex;flex-direction:column;">
+
+                        <!-- System Health -->
+                        <div class="dash-panel" style="flex:0 0 auto;border-bottom:1px solid var(--border);">
+                            <div class="dash-panel-header">
+                                <span class="dash-panel-title">🛰 System Health</span>
+                            </div>
+                            <div class="dash-panel-body" style="display:flex;flex-direction:column;gap:6px;">
+                                <div class="status-row"><span class="status-key">CPU / RAM</span><span id="dash-sys-load" class="status-val txt-mono txt-xs">-</span></div>
+                                <div class="status-row"><span class="status-key">PREFLIGHT</span><span id="dash-preflight" class="status-val txt-mono txt-xs">OK</span></div>
+                                <div class="status-row"><span class="status-key">Argos</span><span id="dash-dot-argos" class="status-dot"></span></div>
+                                <div class="status-row"><span class="status-key">Ollama</span><span id="dash-dot-ollama" class="status-dot"></span></div>
+                                <div class="status-row"><span class="status-key">NVIDIA</span><span id="dash-dot-nvidia" class="status-dot"></span></div>
+                            </div>
+                        </div>
+
+                        <!-- Provider Uplink -->
+                        <div class="dash-panel" style="flex:1;min-height:0;border-bottom:1px solid var(--border);">
+                            <div class="dash-panel-header">
+                                <span class="dash-panel-title">📡 Provider Uplink</span>
+                            </div>
+                            <div class="dash-panel-body" id="dash-provider-container" style="overflow-y:auto;">
+                                <div class="txt-muted txt-xs" style="text-align:center;padding:16px 0;">Provider-Daten werden geladen...</div>
+                            </div>
+                        </div>
+
+                        <!-- Quick Actions -->
+                        <div class="dash-panel" style="flex:0 0 auto;">
+                            <div class="dash-panel-header">
+                                <span class="dash-panel-title">⚡ Quick Actions</span>
+                            </div>
+                            <div class="dash-panel-body btn-grid-2">
+                                <button class="btn-primary" onclick="triggerAction('sync')" style="font-size:0.72rem;">▶ SYNC</button>
+                                <button class="btn-secondary accent" onclick="triggerAction('check-db')" style="font-size:0.7rem;">✦ POLISH</button>
+                                <button class="btn-secondary" onclick="triggerAction('dry-run')" style="font-size:0.68rem;grid-column:span 2;">◎ DRY RUN</button>
+                                <button id="qa-override-btn" style="display:none;grid-column:span 2;" class="btn-secondary danger" onclick="triggerAction('check-db')">⚡ QA OVERRIDE</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT COLUMN: Activity & Leaderboard -->
+                    <div style="display:flex;flex-direction:column;">
+
+                        <!-- Live Translation Stream -->
+                        <div class="dash-panel" style="flex:2;min-height:0;border-bottom:1px solid var(--border);">
+                            <div class="dash-panel-header">
+                                <span class="dash-panel-title">📡 Live Stream</span>
+                                <button id="stream-toggle-btn" class="micro-btn" onclick="toggleStreamView()">DB →</button>
+                            </div>
+                            <div class="dash-panel-body" style="overflow-y:auto;">
+                                <div id="db-samples" class="sample-list">
+                                    <div class="txt-muted txt-xs" style="text-align:center;padding:12px 0;">Bereit für Übersetzungen — starte einen SYNC.</div>
+                                </div>
+                                <div id="stream-llm-view" style="display:none;flex-direction:column;gap:6px;font-family:var(--mono);font-size:0.68rem;">
+                                    <div id="stream-llm-request" style="padding:6px;border-radius:4px;border:1px solid var(--border);background:rgba(255,255,255,0.01);">
+                                        <div class="stream-lbl">LLM REQUEST <span id="stream-llm-provider" class="txt-accent">-</span></div>
+                                        <div id="stream-llm-req-content" style="color:var(--text);white-space:pre-wrap;word-break:break-word;max-height:60px;overflow-y:auto;">Warte...</div>
+                                    </div>
+                                    <div id="stream-llm-response" style="padding:6px;border-radius:4px;border:1px solid rgba(61,214,140,0.12);background:rgba(61,214,140,0.02);">
+                                        <div class="stream-lbl">LLM RESPONSE <span id="stream-llm-time" class="txt-muted">-</span></div>
+                                        <div id="stream-llm-res-content" style="color:var(--success);white-space:pre-wrap;word-break:break-word;max-height:60px;overflow-y:auto;">Warte...</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Leaderboard (header rendered by leaderboard.js) -->
+                        <div class="dash-panel" style="flex:1;min-height:0;">
+                            <div class="dash-panel-body" id="dash-leaderboard-body" style="overflow-y:auto;">
+                                <div class="txt-muted txt-xs" style="text-align:center;padding:16px 0;">Noch keine Einträge.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ├── DOM Contract: hidden elements for legacy IDs still referenced by tick()/state.js ── -->
+            <div style="display:none;" aria-hidden="true">
+                <span id="ui-phase"></span>
+                <span id="ui-mod-name"></span>
+                <span id="stat-scanned"></span>
+                <span id="stat-translated"></span>
+                <span id="stat-failed"></span>
+                <span id="stat-cached"></span>
+            </div>
         </div>
 
         <!-- ════════════════════════════════════════

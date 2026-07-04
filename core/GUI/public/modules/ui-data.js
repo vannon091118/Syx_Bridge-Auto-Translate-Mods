@@ -483,13 +483,20 @@ function fetchRuntimeScore() {
   apiClient('/api/runtime-score')
     .then(function(data) {
       var el = document.getElementById('insight-runtime-score');
-      if (!el) return;
-      if (!data || data.error) { el.textContent = '—'; el.className = 'status-val txt-mono'; return; }
-      var score = data.globalScore || 0;
-      var color = score >= 85 ? 'success' : (score >= 70 ? 'accent' : 'danger');
-      el.textContent = score.toFixed(1) + '%';
-      el.className = 'status-val txt-mono ' + color;
-      el.title = 'Coverage: ' + (data.coverage || '?') + ' | ' + (data.formula || 'weighted') + ' | ' + (data.computedAt ? new Date(data.computedAt).toLocaleString() : '—');
+      var dashEl = document.getElementById('dash-runtime-score');
+      if (!el && !dashEl) return;
+      var score = (data && !data.error) ? (data.globalScore || 0) : null;
+      var color = score != null ? (score >= 85 ? 'success' : (score >= 70 ? 'accent' : 'danger')) : '';
+      if (score != null) {
+        if (el) { el.textContent = score.toFixed(1) + '%'; el.className = 'status-val txt-mono ' + color; }
+        if (dashEl) { dashEl.textContent = score.toFixed(1) + '%'; dashEl.className = color; }
+      } else {
+        if (el) { el.textContent = '—'; el.className = 'status-val txt-mono'; }
+        if (dashEl) { dashEl.textContent = '—'; dashEl.className = ''; }
+      }
+      var titleText = 'Coverage: ' + (data ? data.coverage || '?' : '?') + ' | ' + ((data && data.formula) || 'weighted');
+      if (el) el.title = titleText;
+      if (dashEl) dashEl.title = titleText;
     });
 }
 

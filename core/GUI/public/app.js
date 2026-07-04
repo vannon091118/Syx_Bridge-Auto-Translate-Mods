@@ -79,8 +79,8 @@ setInterval(fetchRuntimeScore, 120000);
   // Load leaderboard
   if (typeof Leaderboard !== 'undefined') {
     Leaderboard.load(function(entries) {
-      var container = document.getElementById('pipeline-leaderboard-overlay');
-      if (container) Leaderboard.renderOverlay(container);
+      var body = document.getElementById('dash-leaderboard-body');
+      if (body) Leaderboard.renderOverlay(body);
     });
   }
 })();
@@ -177,7 +177,7 @@ window.submitGameScore = function() {
     if (btn) { btn.textContent = '✓ Submitted'; btn.disabled = true; }
     // Refresh leaderboard in dashboard
     Leaderboard.load(function(entries) {
-      var container = document.getElementById('pipeline-leaderboard-overlay');
+      var container = document.getElementById('dash-leaderboard-body');
       if (container) Leaderboard.renderOverlay(container);
     });
   });
@@ -212,7 +212,7 @@ window.submitLeaderboardScore = function() {
     closeLeaderboardSubmit();
     // Refresh leaderboard display
     Leaderboard.load(function(entries) {
-      var container = document.getElementById('pipeline-leaderboard-overlay');
+      var container = document.getElementById('dash-leaderboard-body');
       if (container) Leaderboard.renderOverlay(container);
     });
   });

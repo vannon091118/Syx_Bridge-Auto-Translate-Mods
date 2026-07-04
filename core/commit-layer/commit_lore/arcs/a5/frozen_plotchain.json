@@ -306,5 +306,137 @@
     "composite": "c196j62n3a3p2",
     "ref_to": "plot-2026-07-03T20:02:51",
     "prev_narrator": "Glitch"
+  },
+  {
+    "p_id": "p202",
+    "id": "plot-2026-07-03T20:29:14",
+    "timestamp": "2026-07-03 20:29:14",
+    "summary": "Plan-Konsolidierung + INDEX-Snapshot",
+    "narrator": "Devin",
+    "model_id": "minimax-m3",
+    "composite": "c197j80n6a1p6",
+    "ref_to": "plot-2026-07-03T20:04:16",
+    "prev_narrator": "Thinker"
+  },
+  {
+    "p_id": "p203",
+    "id": "plot-2026-07-03T20:31:41",
+    "timestamp": "2026-07-03 20:31:41",
+    "summary": "Plan-Konsolidierung + INDEX-Snapshot",
+    "narrator": "Glitch",
+    "model_id": "minimax-m3",
+    "composite": "c198j98n10a2p5",
+    "ref_to": "plot-2026-07-03T20:29:14",
+    "prev_narrator": "Devin"
+  },
+  {
+    "p_id": "p204",
+    "id": "plot-2026-07-03T21:51:43",
+    "timestamp": "2026-07-03 21:51:43",
+    "summary": "Multi-Issue UX-Konsolidierung: Favicon-Inline-SVG, Audio-Pfad-Fallback, Backup-Button-End-to-End, i18n-Keys 15 Sprachen",
+    "narrator": "Basher",
+    "model_id": "minimax-m3",
+    "composite": "c199j17n2a5p14",
+    "ref_to": "plot-2026-07-03T20:31:41",
+    "prev_narrator": "Glitch"
+  },
+  {
+    "p_id": "p205",
+    "id": "plot-2026-07-03T21:56:54",
+    "timestamp": "2026-07-03 21:56:54",
+    "summary": "Multi-Issue UX-Konsolidierung: Favicon-Inline-SVG, Audio-Pfad-Fallback, Backup-Button-End-to-End, i18n-Keys 15 Sprachen",
+    "narrator": "Thinker",
+    "model_id": "minimax-m3",
+    "composite": "c200j49n3a5p20",
+    "ref_to": "plot-2026-07-03T21:51:43",
+    "prev_narrator": "Basher"
+  },
+  {
+    "p_id": "p206",
+    "id": "plot-2026-07-03T22:04:27",
+    "timestamp": "2026-07-03 22:04:27",
+    "summary": "Push-Blocker geloest: core/.envf aus Tracking entfernt, alle *_KEY/Cloud-URL nach core/.env (gitignored), .gitignore abgesichert; vorausgegangene UX-Konsolidierung inhaltlich erhalten",
+    "narrator": "Squizzle",
+    "model_id": "minimax-m3",
+    "composite": "c201j90n5a5p22",
+    "ref_to": "plot-2026-07-03T21:56:54",
+    "prev_narrator": "Thinker"
+  },
+  {
+    "p_id": "p207",
+    "id": "plot-2026-07-03T22:26:11",
+    "timestamp": "2026-07-03 22:26:11",
+    "summary": "GUI-Hardcode i18n + Doku-Bereinigung",
+    "narrator": "Basher",
+    "model_id": "minimax-m3",
+    "composite": "c202j70n10a5p1",
+    "ref_to": "plot-2026-07-03T22:04:27",
+    "prev_narrator": "Squizzle"
+  },
+  {
+    "p_id": "p208",
+    "id": "plot-2026-07-03T22:26:49",
+    "timestamp": "2026-07-03 22:26:49",
+    "summary": "GUI-Hardcode i18n + Doku-Bereinigung",
+    "narrator": "Basher",
+    "model_id": "minimax-m3",
+    "composite": "c203j2n5a1p8",
+    "ref_to": "plot-2026-07-03T22:26:11",
+    "prev_narrator": "Squizzle"
+  },
+  {
+    "p_id": "p209",
+    "id": "plot-2026-07-03T22:28:24",
+    "timestamp": "2026-07-03 22:28:24",
+    "summary": "GUI-Hardcode i18n + Doku-Bereinigung",
+    "narrator": "Devin",
+    "model_id": "minimax-m3",
+    "composite": "c204j64n6a4p10",
+    "ref_to": "plot-2026-07-03T22:26:49",
+    "prev_narrator": "Basher"
+  },
+  {
+    "p_id": "p210",
+    "id": "plot-2026-07-03T22:29:33",
+    "timestamp": "2026-07-03 22:29:33",
+    "summary": "GUI-Hardcode i18n + Doku-Bereinigung",
+    "narrator": "Ghost",
+    "model_id": "minimax-m3",
+    "composite": "c205j2n8a5p20",
+    "ref_to": "plot-2026-07-03T22:28:24",
+    "prev_narrator": "Devin"
+  },
+  {
+    "p_id": "p211",
+    "id": "plot-2026-07-03T22:46:24",
+    "timestamp": "2026-07-03 22:46:24",
+    "summary": "i18n-Langfiles: Deutsche Uebersetzungen in 13 Non-EN Files",
+    "narrator": "Flux",
+    "model_id": "minimax-m3",
+    "composite": "c206j91n13a1p14",
+    "ref_to": "plot-2026-07-03T22:29:33",
+    "prev_narrator": "Ghost"
+  },
+  {
+    "p_id": "p212",
+    "id": "plot-2026-07-03T22:47:23",
+    "timestamp": "2026-07-03 22:47:23",
+    "summary": "i18n-Langfiles: Deutsche Uebersetzungen in 13 Non-EN Files",
+    "narrator": "Argos",
+    "model_id": "minimax-m3",
+    "composite": "c207j33n7a4p22",
+    "ref_to": "plot-2026-07-03T22:46:24",
+    "prev_narrator": "Flux"
+  },
+  {
+    "p_id": "p213",
+    "id": "plot-2026-07-03T22:53:57",
+    "timestamp": "2026-07-03 22:53:57",
+    "summary": "Plugin Boundary Contract: RimWorldPlugin aktiviert",
+    "narrator": "Buffy",
+    "model_id": "minimax-m3",
+    "composite": "c208j90n1a3p14",
+    "ref_to": "plot-2026-07-03T22:47:23",
+    "prev_narrator": "Argos"
   }
 ]

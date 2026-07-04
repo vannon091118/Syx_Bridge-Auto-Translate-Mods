@@ -15,6 +15,7 @@ const { spawn, execSync, spawnSync } = require('child_process');
 const fs = require('fs');
 const path = require('path');
 const os = require('os');
+const readline = require('readline');
 
 // Windows: suppress terminal popups for all child processes
 const WIN_HIDE = os.platform() === 'win32' ? { windowsHide: true, creationFlags: 0x08000000 } : {};
@@ -120,19 +121,23 @@ async function killPortProcess() {
 
 /**
  * Parse command-line flags from process.argv.
- * Returns { killOld, isGui, passthroughArgs }
+ * Returns { killOld, isGui, passthroughArgs, game }
  */
 function parseArgs() {
   const args = process.argv.slice(2);
   let killOld = false;
   let isGui = true; // default = GUI mode
+  let game = '';    // '' = not set → prompt interactively
   const passthroughArgs = [];
 
-  for (const arg of args) {
+  for (let i = 0; i < args.length; i++) {
+    const arg = args[i];
     if (arg === '--kill') {
       killOld = true;
     } else if (arg === '--cli') {
       isGui = false;
+    } else if (arg === '--game' && i + 1 < args.length) {
+      game = args[++i];
     } else {
       passthroughArgs.push(arg);
     }
@@ -142,7 +147,34 @@ function parseArgs() {
   if (args.includes('--gui')) isGui = true;
   if (args.includes('--cli')) isGui = false;
 
-  return { killOld, isGui, passthroughArgs };
+  return { killOld, isGui, passthroughArgs, game };
+}
+
+/**
+ * Interactive game selection prompt (via readline).
+ * Called when no --game flag is provided. Blocks until user selects.
+ * @returns {Promise<string>} 'songs_of_syx' or 'rimworld'
+ */
+function promptGameSelection() {
+  return new Promise((resolve) => {
+    const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
+    console.log('');
+    console.log('  Welches Spiel möchtest du verwenden?');
+    console.log('  [1] Songs of Syx');
+    console.log('  [2] RimWorld');
+    console.log('');
+    rl.question('  Auswahl (1/2, Enter = Songs of Syx): ', (answer) => {
+      rl.close();
+      const choice = (answer || '').trim();
+      if (choice === '2' || choice.toLowerCase() === 'rimworld') {
+        console.log('  ✅ RimWorld ausgewählt.\n');
+        resolve('rimworld');
+      } else {
+        console.log('  ✅ Songs of Syx ausgewählt.\n');
+        resolve('songs_of_syx');
+      }
+    });
+  });
 }
 
 /**
@@ -208,12 +240,24 @@ function ensureEnvFile() {
 
 async function main() {
   console.log('========================================');
-  console.log('  Songs of Syx - AI Translation Bridge');
+  console.log('  SyxBridge — AI Translation');
   console.log('========================================\n');
 
-  const { killOld, isGui, passthroughArgs } = parseArgs();
+  const { killOld, isGui, passthroughArgs, game: cliGame } = parseArgs();
 
-  // 0. Lock file — prevent concurrent launcher runs
+  // 0. Game selection — at the very beginning, before any backend modules load.
+  //    --game flag > GAME env var > interactive prompt (TTY only) > default (songs_of_syx).
+  let selectedGame = cliGame || process.env.GAME || '';
+  if (!selectedGame && process.stdin.isTTY) {
+    selectedGame = await promptGameSelection();
+  }
+  // Normalize: friendly names → internal IDs
+  const GAME_MAP = { songs_of_syx: 'songs_of_syx', sos: 'songs_of_syx', rimworld: 'rimworld', rw: 'rimworld' };
+  const gameId = GAME_MAP[selectedGame.toLowerCase()] || 'songs_of_syx';
+  process.env.GAME = gameId;
+  log('INFO', `Spiel: ${gameId === 'rimworld' ? 'RimWorld' : 'Songs of Syx'}`);
+
+  // 0b. Lock file — prevent concurrent launcher runs
   try {
     if (fs.existsSync(LOCK_FILE)) {
       const lockPid = parseInt(fs.readFileSync(LOCK_FILE, 'utf-8').trim(), 10);

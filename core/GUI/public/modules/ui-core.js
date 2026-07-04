@@ -68,6 +68,23 @@ function tick(now) {
     tickDomCache.sysLoad.textContent = 'CPU: ' + liveStats.sysLoad.cpu + '% | RAM: ' + liveStats.sysLoad.ram + '%';
   }
 
+  // ── Dashboard Hero Card Mirror (pipeline metrics) ─────────────────
+  var dashPhase = document.getElementById('dash-pipeline-phase');
+  if (dashPhase) dashPhase.textContent = liveStats.isRunning ? (liveStats.activePhase || 'RUNNING').toUpperCase() : 'IDLE';
+  var dashMod = document.getElementById('dash-pipeline-mod');
+  if (dashMod) dashMod.textContent = liveStats.currentMod || '-';
+  var dashScanned = document.getElementById('dash-pipeline-scanned');
+  if (dashScanned) dashScanned.textContent = liveStats.filesScanned || 0;
+  var dashPassed = document.getElementById('dash-pipeline-passed');
+  if (dashPassed) dashPassed.textContent = liveStats.newTranslations || 0;
+  var dashFailed = document.getElementById('dash-pipeline-failed');
+  if (dashFailed) dashFailed.textContent = liveStats.qaFailures || 0;
+  // System load dashboard mirror
+  if (liveStats.sysLoad) {
+    var dashSysLoad = document.getElementById('dash-sys-load');
+    if (dashSysLoad) dashSysLoad.textContent = 'CPU ' + liveStats.sysLoad.cpu + '% / RAM ' + liveStats.sysLoad.ram + '%';
+  }
+
   // Status Badge — #bridge-status-badge owned by setBackgroundState during persist; tick only updates idle/running
   var badge = tickDomCache.badge;
   if (badge && !_badgePersistState) {
@@ -319,7 +336,9 @@ function _hashProviderStats() {
     googleFree: !!currentConfig.GOOGLE_FREE_ENABLED
   });
 }function renderProviderStats() {
-  return renderProviderStatsSorted('success', 'desc');
+  var result = renderProviderStatsSorted('success', 'desc');
+  renderDashboardProviders();
+  return result;
 }
 window.renderProviderStatsSorted = function(sortKey, sortDir) {
   var container = tickDomCache.providerContainer;
@@ -413,6 +432,54 @@ function fetchProviderStatus() {
     .then(function(data) { if (data) apiProviderStatus = data; });
 }
 
+// ── Dashboard Provider Render ───────────────────────────────────────
+// Renders provider stats into #dash-provider-container with compact cards.
+function renderDashboardProviders() {
+  var container = document.getElementById('dash-provider-container');
+  if (!container) return;
+  var html = '';
+  var providers = new Set();
+  Object.keys(providerStats).forEach(function(p) { providers.add(p); });
+  Object.keys(apiProviderStatus).forEach(function(p) { providers.add(p); });
+
+  var items = [];
+  providers.forEach(function(p) { items.push({ id: p, reqs: providerStats[p] || { pass: 0, fail: 0 } }); });
+  // Sort by total requests descending
+  items.sort(function(a, b) {
+    var aTotal = a.reqs.pass + a.reqs.fail;
+    var bTotal = b.reqs.pass + b.reqs.fail;
+    return bTotal - aTotal;
+  });
+
+  items.forEach(function(item) {
+    var p = item.id;
+    if (p === 'google_free') return;
+    var reqs = item.reqs;
+    var total = reqs.pass + reqs.fail;
+    var rate = total > 0 ? Math.round((reqs.pass / total) * 100) : 100;
+    var api = apiProviderStatus[p] || {};
+    var barColor = rate > 90 ? 'var(--success)' : (rate > 60 ? 'var(--accent)' : 'var(--danger)');
+    var availStr = '';
+    if (api.availability_pct != null && api.availability_pct < 100) {
+      availStr = ' <span style="color:var(--muted);font-size:0.55rem;">\u2191' + api.availability_pct + '%</span>';
+    }
+    html += '<div style="margin-bottom:8px;">' +
+      '<div style="display:flex;justify-content:space-between;font-size:0.62rem;margin-bottom:3px;">' +
+        '<span style="font-weight:700;color:var(--text);">' + p.toUpperCase() + availStr + '</span>' +
+        '<span style="color:' + barColor + ';font-family:var(--mono);">' + rate + '%</span>' +
+      '</div>' +
+      '<div class="progress-bar" style="height:3px;">' +
+        '<div class="progress-fill" style="width:' + rate + '%;background:' + barColor + ';"></div>' +
+      '</div>' +
+      '<div style="font-size:0.56rem;color:var(--muted);margin-top:2px;display:flex;justify-content:space-between;">' +
+        '<span>' + reqs.pass + ' OK / ' + reqs.fail + ' ERR</span>' +
+        (api.rateLimited ? '<span style="color:var(--danger);">[429]</span>' : '') +
+      '</div>' +
+    '</div>';
+  });
+  container.innerHTML = html || '<div class="txt-muted txt-xs" style="text-align:center;padding:8px 0;">Keine Provider-Daten.</div>';
+}
+
 // ── Actions ───────────────────────────────────────────────────────────
 var _actionFeedbackTimers = {};
 function triggerAction(action) {
@@ -461,6 +528,14 @@ function fetchHealth() {
 
       var dbTotalEl = document.getElementById('stat-db-total');
       if (dbTotalEl) dbTotalEl.textContent = health.dbTotal || 0;
+
+      // ── Dashboard Health Mirror ────────────────────────────────────
+      var dashDotArgos = document.getElementById('dash-dot-argos');
+      if (dashDotArgos) dashDotArgos.className = health.argos ? 'status-dot online' : 'status-dot';
+      var dashDotOllama = document.getElementById('dash-dot-ollama');
+      if (dashDotOllama) dashDotOllama.className = health.ollama ? 'status-dot online' : 'status-dot';
+      var dashDotNv = document.getElementById('dash-dot-nvidia');
+      if (dashDotNv) dashDotNv.className = (currentConfig.NVIDIA_KEYS && currentConfig.NVIDIA_KEYS.length > 0) ? 'status-dot online' : 'status-dot';
     });
 
   apiClient('/api/db/stats?mode=live')
@@ -474,6 +549,30 @@ function fetchHealth() {
       if (flaggedEl) flaggedEl.textContent = stats.meta.flagged != null ? stats.meta.flagged : '-';
       if (avgEl) avgEl.textContent = stats.meta.avg_score != null ? stats.meta.avg_score : '-';
       if (processedEl) processedEl.textContent = stats.processed_files != null ? stats.processed_files : '-';
+
+      // ── Dashboard DB Hero Mirror ───────────────────────────────────
+      var dashTotal = document.getElementById('dash-db-total');
+      if (dashTotal && stats.meta.total != null) dashTotal.textContent = stats.meta.total;
+      var dashFlagged = document.getElementById('dash-db-flagged');
+      if (dashFlagged) dashFlagged.textContent = stats.meta.flagged != null ? stats.meta.flagged : '0';
+      var dashAvg = document.getElementById('dash-db-avg');
+      if (dashAvg) dashAvg.textContent = stats.meta.avg_score != null ? Number(stats.meta.avg_score).toFixed(1) : '0.0';
+      var dashFiles = document.getElementById('dash-db-files');
+      if (dashFiles) dashFiles.textContent = stats.processed_files != null ? stats.processed_files : '0';
+    });
+
+  // ── Preflight Dashboard Mirror ─────────────────────────────────────
+  apiClient('/api/preflight-status')
+    .then(function(warning) {
+      var dashPreflight = document.getElementById('dash-preflight');
+      if (!dashPreflight) return;
+      if (!warning || !warning.blinkTier) {
+        dashPreflight.textContent = 'OK';
+        dashPreflight.className = 'status-val txt-mono txt-xs success';
+      } else {
+        dashPreflight.textContent = warning.criticalIssues + ' issues';
+        dashPreflight.className = 'status-val txt-mono txt-xs danger';
+      }
     });
 }
 

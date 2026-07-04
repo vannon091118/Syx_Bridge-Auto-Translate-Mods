@@ -424,7 +424,7 @@ class SongsOfSyxPlugin extends GamePlugin {
       rules: [
         'PRESERVE TAGS: Keep all tokens like [[0]], [[1]], etc. EXACTLY unchanged and in their correct grammatical position.',
         'PRESERVE PLACEHOLDERS: Keep {0}, $VAR, %s EXACTLY unchanged.',
-        'FORMAT: Respond ONLY with a raw JSON array of strings. No intro, no explanation.'
+        'CRITICAL: Respond ONLY with a raw JSON array of strings. NO markdown, NO code fences, NO explanation. Just: ["result 1", "result 2"]'
       ]
     };
   }

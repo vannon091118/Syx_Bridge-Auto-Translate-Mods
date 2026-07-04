@@ -5,7 +5,7 @@
 <br/>
 
 <!-- BADGES — STATUS BOARD -->
-<a href="https://github.com/vannon091118/Syx_Bridge-Auto-Translate-Mods/releases"><img src="https://img.shields.io/badge/version-v0.25.0--alpha-7C3AED?style=for-the-badge&logo=git&logoColor=white" alt="Version"/></a>&nbsp;
+<a href="https://github.com/vannon091118/Syx_Bridge-Auto-Translate-Mods/releases"><img src="https://img.shields.io/badge/version-v0.25.0--alpha-10B981?style=for-the-badge&logo=git&logoColor=white" alt="Version"/></a>&nbsp;
 <a href="#"><img src="https://img.shields.io/badge/tests-140%20PASS%20%C2%B7%200%20FAIL-10B981?style=for-the-badge&logo=checkmarx&logoColor=white" alt="Tests"/></a>&nbsp;
 <a href="#-quality-metrics--qualit%C3%A4tsmetriken"><img src="https://img.shields.io/badge/runtime%20score-90.1%25-F59E0B?style=for-the-badge" alt="Score"/></a>&nbsp;
 <a href="#"><img src="https://img.shields.io/badge/cache-2%2C575%20strings-8B5CF6?style=for-the-badge" alt="Cache"/></a>&nbsp;
@@ -200,7 +200,7 @@ start.bat
 
 | Version | Schwerpunkt | Status |
 |:---:|:---|:---:|
-| **v0.25** 🟣 | GUI, i18n, DB-Härtung, Visual Polish | 🟣 AKTIV |
+| **v0.25** 🟢 | Dashboard, Prompts, Multi-Game, i18n, DB-Härtung | 🟢 RELEASED |
 | **v0.27–v0.30a** 🎯 | RimWorld Implementierung | 🟡 GEPLANT |
 | **v1.0** 🔮 | Kenshi · Stardew Valley | 🔮 VISION |
 
@@ -209,19 +209,19 @@ start.bat
 ## 📋 Release Notes
 
 <details>
-<summary><b>🟣 v0.25.0-alpha -- 2026-07-02</b> · "Das Enterprise-Rebuild: Ein brandneues Dashboard, 14 Sprachen und 391 grüne Tests"</summary>
+<summary><b>🟢 v0.25.0-alpha -- 2026-07-04</b> · "Das Command Center: Dashboard-Rebuild, Prompt-Konsolidierung, Multi-Game Mod-Scanner"</summary>
 <br/>
 
-*Eigentlich sollte es nur ein kleines Update werden. Am Ende haben wir das komplette GUI-Layout auf ein 3-Tab-System umgestellt, ein i18n-System für 14 Sprachen gebaut, die Datenbank-Persistenz in DAOs zerlegt und 166 neue E2E-Tests geschrieben.*
+*Das Dashboard war die nutzloseste Seite der ganzen UI. Jetzt ist es ein datendichtes Command Center mit Hero Metrics, System Health, Provider Uplink, Live Translation Stream und Hall of Fame Leaderboard. Parallel dazu wurden sämtliche LLM-Prompts auf einen strikten CRITICAL JSON-Standard vereinheitlicht und der Mod Manager scannt jetzt Workshop + lokale Ordner für mehrere Spiele.*
 
 **Die wichtigsten Neuerungen:**
-- **GUI-Rebuild (3-Tab-Layout):** Modernes 3-Band-Layout (Dashboard, Terminal, Database-Browser) mit Slide-in Settings von rechts und interaktivem Onboarding-Modal.
-- **i18n-Sprachsystem:** Vollständig lokalisierbare Oberfläche für 14 Sprachen über `data-i18n` DOM-Scanning.
-- **ML-7 Multi-Language E2E-Tests:** 166 neue Test-Assertions (7 Suiten × 5 Sprachen) zur Absicherung der Übersetzungsstrukturen.
-- **API-Kosten-Optimierung:** Neue Übersetzungen überspringen den QA-Audit, wenn sie fehlerfrei sind; Deep-Polish läuft nur noch bei expliziter Anforderung.
-- **DB-Persistenz-Verteilung:** Ausgliederung von 3 separaten Domain-DAOs (`mod-tracker-db`, `run-metrics-db`, `admin-db`) via Dependency Injection.
-- **PROPER-NOUN Pluginisierung:** Verschiebung der 200+ Einträge umfassenden Eigennamen-Ausschlussliste direkt in das spielspezifische SongsOfSyx-Plugin.
-- **Hardening & Bugfixes:** Behebung von 5 Provider-Routing-Bugs, ZWSP-Injektions-Crashes (libGDX Glyph-Atlas), `__OVERWRITE: true` Crash-Loop und 98.7% ESLint-Bereinigung.
+- **Dashboard Command Center:** Canvas→Hintergrund, Hero-Grid (4 Karten: Pipeline, DB, Avg Score, Runtime Score), 2-Spalten-Layout (System Health + Provider Uplink | Live Stream + Leaderboard), Quick Actions. Alle SSE-Daten live gespiegelt.
+- **Prompt-Konsolidierung 7/7 ✅:** Alle JSON-Output-Anweisungen auf einen CRITICAL-Standard vereinheitlicht. System-Prompts jetzt sprachabhängig via Grammar-Context. `quality_benchmark.js` nutzt die Produktions-Pipeline. Sprachen-Strategie in RULES.md dokumentiert.
+- **Multi-Game Mod-Scanner:** Scannt Workshop + lokale Ordner über das Plugin-System. Unterstützt `_Info.txt` (Songs of Syx) und `About/About.xml` (RimWorld).
+- **Game-Switch ohne Neustart:** MOD_ROOT wird dynamisch aktualisiert — kein Server-Neustart mehr nötig beim Spielwechsel.
+- **Audio-Engine Fix:** Per-Mode Playlist-Resume — kein Track-1-Replay mehr beim Phasenwechsel.
+- **RimWorld Plugin Boundary Contract:** Vollständig aktiviert mit allen Adapter-Hooks.
+- **i18n Cross-Language Cleanup:** 117 deutsche Strings aus 13 nicht-deutschen Sprachdateien entfernt.
 
 | Metrik | v0.23 | v0.25.0-alpha |
 |:---|:---:|:---:|
@@ -230,6 +230,8 @@ start.bat
 | Test-Assertions | 119 | **287** |
 | ESLint Warnings | ~100 | **96** (0 Errors) |
 | DB-DAO-Module | 1 | **3** |
+| Dashboard | Nicht vorhanden | **Command Center** |
+| Prompt-Formate | 7 inkonsistent | **1 CRITICAL-Standard** |
 
 </details>
 
@@ -476,19 +478,19 @@ start.bat
 ## 📋 Release Notes
 
 <details>
-<summary><b>🟣 v0.25.0-alpha -- 2026-07-02</b> · "The Enterprise Rebuild: Brand New Dashboard, 14 Languages, and 287 Passing Tests"</summary>
+<summary><b>🟢 v0.25.0-alpha -- 2026-07-04</b> · "The Command Center: Dashboard Rebuild, Prompt Consolidation, Multi-Game Mod Scanner"</summary>
 <br/>
 
-*We started out with small tweaks. We ended up rebuilding the entire GUI into a clean 3-tab app, implementing dynamic i18n support for 14 languages, decoupling DB persistence into dedicated domain DAOs, and adding 166 multi-language E2E test assertions.*
+*The dashboard was the most useless page in the entire UI. Now it's a data-dense command center with Hero Metrics, System Health, Provider Uplink, Live Translation Stream, and Hall of Fame Leaderboard. In parallel, all LLM prompts were unified to a strict CRITICAL JSON standard and the Mod Manager now scans Workshop + local folders across multiple games.*
 
 **Highlights:**
-- **GUI Rebuild (3-Tab Layout):** Clean 3-band interface (Dashboard, Terminal & Logs, Database Browser) with an animated slide-in settings panel and an interactive onboarding flow.
-- **i18n Localization Engine:** Dynamic translation support for 14 UI languages using structured JSON locales and automatic DOM localization.
-- **ML-7 Multi-Language E2E Suite:** 166 new E2E test assertions validating translation workflows across 5 target languages (FR, ES, PL, RU, ZH).
-- **API Cost Optimization:** Clean translations skip the QA audit pass to save token budgets; Deep-Polish database repairs are now strictly on-demand.
-- **Decoupled DB Persistence:** Replaced monolithic queries with 3 domain DAOs (`mod-tracker-db`, `run-metrics-db`, `admin-db`) utilizing Dependency Injection.
-- **PROPER-NOUN Pluginization:** Relocated the 200+ entry common English noun denylist into game-specific plugins.
-- **Hardening & Stability:** Fixed 5 routing bugs (PREF-IGNORE), ZWSP injection issues (libGDX crash risk), the `__OVERWRITE` crash loop, and accomplished a 98.7% ESLint warning cleanup.
+- **Dashboard Command Center:** Canvas→background, Hero Grid (4 cards: Pipeline, DB, Avg Score, Runtime Score), 2-column layout (System Health + Provider Uplink | Live Stream + Leaderboard), Quick Actions. All SSE data mirrored live.
+- **Prompt Consolidation 7/7 ✅:** All JSON output instructions unified to one CRITICAL standard. System prompts now language-dependent via Grammar Context. `quality_benchmark.js` uses the production pipeline. Language strategy documented in RULES.md.
+- **Multi-Game Mod Scanner:** Scans Workshop + local folders via plugin system. Supports `_Info.txt` (Songs of Syx) and `About/About.xml` (RimWorld).
+- **Game Switch Without Restart:** MOD_ROOT updates dynamically — no server restart needed when switching games.
+- **Audio Engine Fix:** Per-mode playlist resume — no more track 1 replay on phase transitions.
+- **RimWorld Plugin Boundary Contract:** Fully activated with all adapter hooks.
+- **i18n Cross-Language Cleanup:** 117 German strings removed from 13 non-German language files.
 
 | Metric | v0.23 | v0.25.0-alpha |
 |:---|:---:|:---:|
@@ -497,6 +499,8 @@ start.bat
 | Test Assertions | 119 | **287** |
 | ESLint Warnings | ~100 | **96** (0 Errors) |
 | DB DAO Modules | 1 | **3** |
+| Dashboard | None | **Command Center** |
+| Prompt Formats | 7 inconsistent | **1 CRITICAL Standard** |
 
 </details>
 

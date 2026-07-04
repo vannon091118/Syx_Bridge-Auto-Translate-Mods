@@ -1,6 +1,6 @@
 # 🗺 SyxBridge — Roadmap
 
-> **Stand:** 2026-07-03 | **Aktuelle Version:** v0.25.0-alpha
+> **Stand:** 2026-07-04 | **Aktuelle Version:** v0.25.0-alpha 🟢 **RELEASED**
 > **SSOT:** Diese Datei ist die Single Source of Truth für die Projekt-Roadmap.
 > README.md, PLAN.md, AGENTS.md referenzieren diese Datei.
 
@@ -63,9 +63,14 @@ timeline
               : P8-7 DB-Stats GUI-Sidebar
               : WAL-Checkpointing · FK-Cascades
         v0.25 DONE : GUI Visual Polish (erledigt)
-              : Performante visuelle Highlights
-              : Persistente Status-Darstellung
-              : Mehr Kontrast · Kontrollfeld-Highlights
+              : Dashboard Command Center (Hero Metrics, System Health, Provider Uplink, Live Stream, Leaderboard)
+              : Prompt-Konsolidierung 7/7 (CRITICAL JSON-Standard, sprachabhängige System-Prompts, quality_benchmark entkoppelt)
+              : Multi-Game Mod-Scanner (Workshop + lokale Ordner via Plugin-System)
+              : Game-Switch ohne Neustart (MOD_ROOT dynamisch)
+              : Audio-Engine per-mode Playlist-Resume
+              : RimWorld Plugin Boundary Contract aktiviert
+              : i18n German Leak bereinigt (13 Non-DE Dateien)
+              : Sprachen-Strategie RULES.md Regel 14
     section 🎯 RimWorld · Implementierung
         v0.27 : RimWorld Adapter-Hooks (13 Methoden)
               : scanMod · parseMetadata · getLauncherSettings
@@ -102,7 +107,7 @@ timeline
 | **v0.22** | Crunch Time | Crash-Fixes, 11 Provider | 11 | 119 | 🟢 DONE |
 | **v0.23** | Polish Pass | Refactoring, RimWorld-Basis | 11 | 111 | 🟢 DONE |
 | **v0.24** | Hardening | ESLint, DAOs, PREF-IGNORE | 10* | 119 | 🟢 DONE |
-| **v0.25** | **GUI, i18n & SoS** | **3-Tab-GUI, 14 Sprachen, DB-Härtung, Vendor-Sync, Visual Polish** | **10*** | **287** | 🟣 **AKTIV** |
+| **v0.25** | **GUI, i18n & SoS** | **Dashboard Command Center, Prompt-Konsolidierung, Multi-Game Mod-Scanner, 14 Sprachen, DB-Härtung, Visual Polish** | **10*** | **287** | 🟢 **RELEASED** |
 | **v0.27** | RW Adapter | 13 Adapter-Hooks | 10* | 287+ | 🟡 GEPLANT |
 | **v0.28** | RW Scanner | XML-Parser, Exporter | 10* | 287+ | 🟡 GEPLANT |
 | **v0.29** | RW Integration | E2E-Test, Workshop | 10* | 300+ | 🟡 GEPLANT |
@@ -162,7 +167,7 @@ timeline
 | 🏁 **CP-1** | v0.20 | ✅ | Plugin-Architektur, SQLite-Cache, erster Sync ohne Crash |
 | 🏁 **CP-2** | v0.22 | ✅ | 11 Provider, Vanilla-Texte nicht mehr zerstört |
 | 🏁 **CP-3** | v0.23 | ✅ | Code aufgeräumt, RimWorld Foundation, README professionell |
-| 🏁 **CP-4** | v0.25 | ✅ | GUI-Rebuild, i18n, DB-Härtung, Vendor-Sync, Visual Polish, ESLint-Cleanup |
+| 🏁 **CP-4** | v0.25 | ✅ | Dashboard Command Center, Prompt-Konsolidierung, Multi-Game Mod-Scanner, i18n, DB-Härtung, Vendor-Sync, Visual Polish, ESLint-Cleanup |
 | 🔄 **CP-5** | v0.30a | 🟡 | Erster RimWorld EN→DE Sync, Workshop-Upload |
 | 🔮 **CP-6** | v1.0 | 🔮 | Kenshi + Stardew Valley, Community-Glossare |
 
@@ -176,21 +181,20 @@ gantt
     dateFormat  YYYY-MM-DD
     axisFormat  %b %d
     
-    section 🟣 v0.25 · GUI, i18n & SoS (AKTIV)
+    section 🟢 v0.25 · GUI, i18n & SoS (RELEASED)
         GUI-Rebuild 3-Tab-Layout       :done, gui1, 2026-06-29, 2d
         i18n-System 14 Sprachen         :done, i18n, 2026-06-30, 2d
         ML-7 E2E Tests                  :done, e2e, 2026-07-01, 1d
-        FCM-Entfernung                  :done, fcm, 2026-07-02, 1d
-        Commit-Layer-Fix                :done, clfix, 2026-07-02, 1d
-        Dispatch-Routing + Uptime       :done, disp, 2026-07-02, 1d
-        start.js Launcher               :done, startjs25, 2026-07-02, 1d
-        DB-Transaktionsgrenzen (P8-1)   :done, p8a, 2026-07-02, 1d
-        FK-Cascades (P8-2)              :done, p8b, 2026-07-02, 1d
-        Vendor-Sync-Drift (BU-025)      :done, bu025, 2026-07-02, 1d
-        WAL-Checkpointing (P8-6)        :done, p8c, 2026-07-02, 1d
-        DB-Stats GUI (P8-7)             :done, p8d, 2026-07-02, 1d
-        FK processed_files (P8-8)       :done, p8e, 2026-07-02, 1d
-        GUI Visual Polish               :done, guiv, 2026-07-02, 3d
+        Dashboard Command Center        :done, dash, 2026-07-04, 2d
+        Prompt-Konsolidierung 7/7       :done, prompt, 2026-07-04, 2d
+        Multi-Game Mod-Scanner          :done, modscan, 2026-07-04, 1d
+        Audio per-mode Playlist-Resume  :done, audiofix, 2026-07-04, 1d
+        Game-Switch ohne Neustart       :done, gamesw, 2026-07-04, 1d
+        RimWorld Plugin Boundary        :done, rwbound, 2026-07-04, 1d
+        DB-Härtung (P8-1..P8-8)         :done, dbhard, 2026-07-02, 2d
+        Vendor-Sync (BU-025)            :done, vendor, 2026-07-02, 1d
+        GUI Visual Polish               :done, guiv, 2026-07-02, 2d
+        Release v0.25.0-alpha           :milestone, rel25, 2026-07-04, 0d
     
     section 🎯 v0.27–v0.30a · RimWorld
         Adapter-Hooks (13 Methoden)     :rw1, 2026-07-09, 4d

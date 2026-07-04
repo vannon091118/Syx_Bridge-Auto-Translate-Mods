@@ -861,6 +861,7 @@ var AudioEngine = (function() {
   var _dyingBgmSources = [];         // force-stopped on each new transition (avoids orphan pile-up)
   var _currentMode = null;           // 'IDLE'/'TRANSLATE'/'QA'/'SAVE' or null when silent
   var _playlistIndex = 0;
+  var _playlistIndexMap = {};          // per-mode resume index: { 'TRANSLATE': 3, 'QA': 1, ... }
   var _crossfadeSecs = 1.5;
   var _brokenMinuteCooldownMs = 30000;
   var _lastBrokenMinuteMs = 0;
@@ -892,9 +893,18 @@ var AudioEngine = (function() {
       return;
     }
     _initBgmGain();
+    // FIX: Save current mode's playlist index before switching, then resume
+    // the target mode from where it left off. This prevents the first track
+    // from replaying on every phase transition (TRANSLATE→QA→SAVE→TRANSLATE).
+    if (_currentMode) {
+      _playlistIndexMap[_currentMode] = _playlistIndex;
+    }
     _currentMode = mode;
-    _playlistIndex = 0;
-    _playBgmTrack(MODE_PLAYLISTS[mode][0], { fadeSec: _crossfadeSecs });
+    _playlistIndex = _playlistIndexMap[mode] || 0;
+    // Clamp: ensure index is within bounds (playlist might have changed)
+    var pl = MODE_PLAYLISTS[mode];
+    if (_playlistIndex >= pl.length) _playlistIndex = 0;
+    _playBgmTrack(pl[_playlistIndex], { fadeSec: _crossfadeSecs });
   }
 
   // PUBLIC: setCrossfade(secs) — adjust crossfade overlap duration.
@@ -998,6 +1008,8 @@ var AudioEngine = (function() {
     if (!_currentMode || !MODE_PLAYLISTS[_currentMode]) return;
     var pl = MODE_PLAYLISTS[_currentMode];
     _playlistIndex = (_playlistIndex + 1) % pl.length;
+    // Keep mode-index map in sync so switching away and back resumes correctly
+    _playlistIndexMap[_currentMode] = _playlistIndex;
     _playBgmTrack(pl[_playlistIndex], { fadeSec: 0.4 });
   }
 
@@ -1033,6 +1045,7 @@ var AudioEngine = (function() {
     }
     _currentMode = null;
     _playlistIndex = 0;
+    _playlistIndexMap = {};
   }
 
   // ─── Public API ─────────────────────────────────────────────────────────

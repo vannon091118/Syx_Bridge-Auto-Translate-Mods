@@ -564,10 +564,16 @@ function registerRoutes(server) {
           return;
         }
         server.config.GAME = newGame;
-        server.emit('update-config', { GAME: newGame });
-        console.log('[GUI] Game geaendert auf: ' + newGame + ' (Neustart erforderlich)');
+        // Update MOD_ROOT to the new game's workshop path (no restart needed)
+        try {
+          const { createPlugin } = require('../Translation/plugin-registry');
+          const newPlugin = createPlugin(newGame);
+          server.config.MOD_ROOT = newPlugin.getWorkshopContentPath();
+        } catch (_) { /* keep existing MOD_ROOT if plugin resolution fails */ }
+        server.emit('update-config', { GAME: newGame, MOD_ROOT: server.config.MOD_ROOT });
+        console.log('[GUI] Game geaendert auf: ' + newGame);
         res.writeHead(200, { 'Content-Type': 'application/json' });
-        res.end(JSON.stringify({ ok: true, game: newGame, restartRequired: true }));
+        res.end(JSON.stringify({ ok: true, game: newGame, restartRequired: false }));
       });
       return;
     }

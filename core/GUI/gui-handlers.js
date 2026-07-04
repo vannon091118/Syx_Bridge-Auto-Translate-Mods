@@ -391,34 +391,54 @@ function registerGuiHandlers(ctx) {
       const fs = require('fs');
       const fsp = require('fs').promises;
       const { createModTrackerDb } = require('../DB/mod-tracker-db');
+      const { createPlugin } = require('../Translation/plugin-registry');
       const modTrackerDb = createModTrackerDb(dbManager);
       const dbMods = await modTrackerDb.getAllMods();
 
-      // Scan Workshop folder directly — DB may be empty before first SYNC
-      const modRoot = config.MOD_ROOT;
+      // Resolve active plugin for current game (respects runtime game switch)
+      const activePlugin = createPlugin(config.GAME);
+      const metadataFileName = activePlugin.getMetadataFileName(); // '_Info.txt' for SoS, 'About.xml' for RimWorld
+
+      // Scan BOTH workshop + local mod folders for the active game
+      const scanRoots = [];
+      const workshopRoot = activePlugin.getWorkshopContentPath();
+      const localRoot = activePlugin.getDefaultModRoot();
+      if (workshopRoot && fs.existsSync(workshopRoot)) scanRoots.push({ path: workshopRoot, source: 'workshop' });
+      if (localRoot && localRoot !== workshopRoot && fs.existsSync(localRoot)) scanRoots.push({ path: localRoot, source: 'local' });
+
       const workshopMods = [];
-      if (modRoot && fs.existsSync(modRoot)) {
-        const entries = await fsp.readdir(modRoot, { withFileTypes: true });
+      const seenIds = new Set();
+
+      for (const root of scanRoots) {
+        const entries = await fsp.readdir(root.path, { withFileTypes: true });
         for (const entry of entries) {
           if (!entry.isDirectory() || entry.name.startsWith('.')) continue;
-          const modDir = path.join(modRoot, entry.name);
-          const infoPath = path.join(modDir, '_Info.txt');
+          if (seenIds.has(entry.name)) continue;
+          const modDir = path.join(root.path, entry.name);
+          // Try flat path first (SoS: <modDir>/_Info.txt), then subdirectory (RimWorld: <modDir>/About/About.xml)
+          let metaPath = path.join(modDir, metadataFileName);
+          try { await fsp.access(metaPath); } catch (_) {
+            metaPath = path.join(modDir, 'About', metadataFileName);
+          }
           try {
-            const buf = await fsp.readFile(infoPath);
+            const buf = await fsp.readFile(metaPath);
             let content = buf.toString('utf-8');
             if (content.includes('\uFFFD')) content = buf.toString('latin1');
-            const nameMatch = content.match(/NAME:\s*"([^"]+)"/);
-            const descMatch = content.match(/DESC:\s*"([^"]+)"/);
-            const authorMatch = content.match(/AUTHOR:\s*"([^"]+)"/);
+            // Try plugin's parseMetadata first (handles game-specific formats)
+            const meta = activePlugin.parseMetadata(content);
+            const name = meta.name || meta.NAME || entry.name;
+            const desc = meta.description || meta.DESC || '';
+            const author = meta.author || meta.AUTHOR || '';
             workshopMods.push({
-              mod_id: entry.name,
-              name: nameMatch ? nameMatch[1] : entry.name,
-              description: descMatch ? descMatch[1] : '',
-              author: authorMatch ? authorMatch[1] : '',
+              mod_id: meta.packageId || entry.name,
+              name: name,
+              description: desc,
+              author: author,
               path: modDir,
-              source: 'workshop'
+              source: root.source
             });
-          } catch (_) { /* no _Info.txt or unreadable — skip */ }
+            seenIds.add(entry.name);
+          } catch (_) { /* no metadata file or unreadable — skip */ }
         }
       }
 
@@ -433,7 +453,7 @@ function registerGuiHandlers(ctx) {
         };
       });
 
-      console.log(`[MODS] Workshop: ${workshopMods.length} Mods gefunden, DB: ${dbMods.length} Eintraege.`);
+      console.log(`[MODS] Game: ${config.GAME} | Scan roots: ${scanRoots.length} | Mods: ${workshopMods.length} | DB: ${dbMods.length}`);
       callback(merged);
     } catch (e) {
       console.error(`[MODS] Fehler bei get-mods: ${e.message}`);

@@ -14,6 +14,7 @@ const { stripWatermarks } = require('../extractor');
 const { getProviderChatConfig } = require('./provider-chat-config');
 const { createArgosClient } = require('./argos-client');
 const { buildGeminiRequest } = require('./gemini-utils');
+const { parseGrammarContext } = require('../text-prompts');
 
 // 429-RUN-PERMANENT: When a key hits 429, disable it temporarily.
 // 5min cooldown allows rate limit to reset without killing the provider for the entire run.
@@ -254,7 +255,7 @@ function createProviderClients(ctx) {
     const payload = {
       model,
       messages: [
-        { role: 'system', content: `Translate to ${config.TARGET_LANG}. Keep placeholders unchanged. Output only JSON.` },
+        { role: 'system', content: getGrammarContext() || 'CRITICAL: Respond ONLY with a raw JSON array of strings. NO markdown, NO code fences, NO explanation. Just: ["result 1", "result 2"]' },
         { role: 'user', content: prompt }
       ],
       temperature: 0.1
@@ -276,7 +277,7 @@ function createProviderClients(ctx) {
       const strictPayload = {
         model,
         messages: [
-          { role: 'system', content: `Translate to ${config.TARGET_LANG}. Keep placeholders unchanged. CRITICAL: Respond ONLY with a raw JSON array of strings. NO markdown, NO code fences, NO explanation. Just: ["result 1", "result 2"]` },
+          { role: 'system', content: (getGrammarContext() || `Translate to ${config.TARGET_LANG}.`) + `\nCRITICAL: Respond ONLY with a raw JSON array of strings. NO markdown, NO code fences, NO explanation. Just: ["result 1", "result 2"]` },
           { role: 'user', content: strictPrompt.prompt }
         ],
         temperature: 0.1
@@ -315,10 +316,14 @@ function createProviderClients(ctx) {
     const model = getGeminiModelName(getModelForProvider('gemini', modelOverride));
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${key}`;
     const { prompt, shieldMaps } = await buildBatchPromptForCurrentConfig(items);
-    logPayload('gemini', 'REQUEST', prompt);
+    // Gemini hat keine system-role — grammar context wird dem User-Prompt
+    // vorangestellt, damit die Rollen-Definition nicht verloren geht.
+    const grammarCtx = getGrammarContext();
+    const fullPrompt = grammarCtx ? grammarCtx + '\n\n' + prompt : prompt;
+    logPayload('gemini', 'REQUEST', fullPrompt);
 
     try {
-      const response = await withRetry('Gemini Batch', () => axios.post(url, buildGeminiRequest(prompt, 'text', items.length), { timeout: 60000, signal: getAbortSignal() }));
+      const response = await withRetry('Gemini Batch', () => axios.post(url, buildGeminiRequest(fullPrompt, 'text', items.length), { timeout: 60000, signal: getAbortSignal() }));
       handleRateLimits('gemini', response.headers);
       if (configRuntime) configRuntime.markKeyStatus('gemini', true, (config.KEY_INDICES && config.KEY_INDICES.gemini) || 0);
       const raw = (response.data.candidates?.[0]?.content?.parts || []).map(part => part.text || '').join('');
@@ -388,7 +393,7 @@ function createProviderClients(ctx) {
     const payload = {
       model,
       messages: [
-        { role: 'system', content: `Translate to ${config.TARGET_LANG}. Keep placeholders unchanged. Output only JSON.` },
+        { role: 'system', content: getGrammarContext() || 'CRITICAL: Respond ONLY with a raw JSON array of strings. NO markdown, NO code fences, NO explanation. Just: ["result 1", "result 2"]' },
         { role: 'user', content: prompt }
       ],
       stream: false,
@@ -432,9 +437,14 @@ function createProviderClients(ctx) {
     const model = route.model;
     const keys = config[`${provider.toUpperCase()}_KEYS`] || [];
     const key = getApiKey(provider);
-    const systemPrompt = mode === 'flags'
-      ? 'Du bist ein Qualitaetspruefer fuer Spieltexte. Antworte nur in JSON.'
-      : 'Du bist ein Lektor fuer Spieltexte. Antworte nur in JSON.';
+    // Language-aware system prompt for flags mode (audit/review).
+    // Extracts SYSTEM_MESSAGE from grammar context (already in target language),
+    // appends JSON instruction. Text mode uses getGrammarContext() directly.
+    const _grammarCtx = getGrammarContext();
+    const _sysMsg = parseGrammarContext(_grammarCtx || '').promptTemplates?.system_message || '';
+    const systemPrompt = _sysMsg
+      ? _sysMsg + '\nAnswer ONLY in JSON.'
+      : 'Du bist ein Qualitaetspruefer fuer Spieltexte. Antworte nur in JSON.';
 
     const parseRaw = (raw) => {
       if (mode === 'flags') {
