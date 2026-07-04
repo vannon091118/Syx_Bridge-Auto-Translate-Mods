@@ -7,8 +7,7 @@
  * tags are absent.
  *
  * Usage:
- *   node scripts/inventory-audio.js                  # writes ./Audio/INDEX.md
- *   node scripts/inventory-audio.js > /tmp/idx.md    # stream to arbitrary file
+ *   node core/tests/inventory-audio.js   # writes core/Audio/INDEX.md directly
  *
  * Output columns: # | File | Size | Title | Artist | Genre | Duration | BPM | Mood | Recommendation
  *
@@ -229,4 +228,6 @@ m += `- [ ] Listening verification: re-tag Mood/Recommendation columns after a m
 m += `- [ ] Genre tag filling: ID3 \`TCON\` is currently empty for most tracks — encode genre at upload time.\n`;
 m += `- [ ] Re-run \`node scripts/inventory-audio.js\` whenever \`Audio/\` gains new files.\n`;
 
-process.stdout.write(m);
+const indexPath = path.join(audioDir, 'INDEX.md');
+fs.writeFileSync(indexPath, m, 'utf-8');
+console.log(`[inventory-audio] Wrote ${indexPath} (${rows.length} tracks, ${Math.round(m.length / 1024)}KB)`);

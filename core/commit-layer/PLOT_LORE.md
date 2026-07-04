@@ -2020,3 +2020,24 @@ core/GUI/public/modules/ui-sse.js
 core/GUI/public/modules/audio-engine.js
 core/Audio/Beneath_the_Iron_Crown.mp3
 core/Audio/IdleoundMusic.mp3
+
+### [2026-07-04 00:39:34] [p230] [NARRATOR:Echo] [COMPOSITE:c225j85n12a1p5]
+**Erzähler:** Echo | **Stimme:** Erinnert sich an ALLES. 'Das erinnert mich an p15...' Zitiert alte Plotchain-Eintraege als haette er sie gestern gelesen. Baut Bruecken zwischen alten und neuen Commits. Jeder Commit ist ein Echo eines frueheren.
+**Perspektive:** Monolog — nur Echos Stimme.
+inventory-audio.js schreibt INDEX.md jetzt direkt auf Disk statt
+nur stdout. Das verhindert kuenftigen Drift zwischen dem
+generierten Index und dem tatsaechlichen Audio-Bestand.
+
+Die letzte Zeile wurde von process.stdout.write(m) auf
+fs.writeFileSync(indexPath, m, 'utf-8') geaendert. Der Pfad
+wird via path.join(audioDir, 'INDEX.md') aufgeloest, wobei
+audioDir ueber __dirname relativ zum Script selbst aufloest
+(core/Audio). Funktioniert unabhnaengig vom Working Directory.
+
+Die stdout-Piping-Option im JSDoc-Kommentar wurde entfernt da
+sie nicht mehr funktioniert. Stattdessen gibt das Script eine
+Konsolenmeldung aus mit Anzahl Tracks und Dateigroesse.
+
+Dateien:
+core/tests/inventory-audio.js
+core/Audio/INDEX.md
