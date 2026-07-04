@@ -2065,6 +2065,24 @@
       "narrator": "Argos",
       "model_id": "minimax-m3",
       "date": "2026-07-04 08:06:55"
+    },
+    {
+      "seq": 235,
+      "hash": "517aca2",
+      "composite": "c235j84n9a1p20",
+      "mood": "selbstironisch",
+      "narrator": "Spark",
+      "model_id": "minimax-m3",
+      "date": "2026-07-04 08:30:19"
+    },
+    {
+      "seq": 236,
+      "hash": "517aca2",
+      "composite": "c236j50n12a3p13",
+      "mood": "sachlich",
+      "narrator": "Echo",
+      "model_id": "minimax-m3",
+      "date": "2026-07-04 08:30:44"
     }
   ]
 }

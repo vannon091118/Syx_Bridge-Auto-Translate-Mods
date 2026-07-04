@@ -214,6 +214,33 @@ class GamePlugin extends GameAdapter {
   getProperNounDenylist() {
     return new Set();
   }
+
+  // === v0.26 Phase 4 — Hierarchical file-format hooks (RimWorld depth) ===
+
+  /**
+   * Per-entry DefType context for hierarchical file formats (RimWorld XML).
+   * Called once per parsed entry. Plugins with Def-type semantics return a
+   * hint string that context-packets.js splices into the per-entry prompt.
+   * Default returns null = no enrichment.
+   * @param {string} parentPath  Dot-joined ancestor tag chain of the entry
+   * @returns {string|null}
+   */
+  getDefTypeContext(_parentPath) {
+    return null;
+  }
+
+  /**
+   * Per-entry translatability filter for hierarchical file formats.
+   * Called by parser.js (XML walker) after a leaf entry is constructed.
+   * Return false to drop internal IDs, numeric stat fields, structural
+   * XML operation tags in Patches/, version <li> items, etc.
+   * Default returns true.
+   * @param {object} entry  Parsed entry with .key, .value, .parentTagChain
+   * @returns {boolean}
+   */
+  isTranslatableEntry(_entry) {
+    return true;
+  }
 }
 
 module.exports = GamePlugin;

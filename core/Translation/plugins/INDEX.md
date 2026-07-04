@@ -66,10 +66,9 @@
 - `core/tests/plugin-boundary-smoke.js` — 100/100 PASS
 - `core/tests/plugin-boundary-contract.js` — 86/86 PASS
 
----
+---## RimWorldPlugin.js (~340 LOC, 34 Methoden)
 
-## RimWorldPlugin.js (~260 LOC, 32 Methoden)
-*Klasse: `RimWorldPlugin extends GamePlugin` — RimWorld vollständig (Adapter-Hooks RW-1..RW-13 + Format-Hooks + RW-14/15 Parser/Scanner)*
+*Klasse: `RimWorldPlugin extends GamePlugin` — RimWorld vollständig (Adapter-Hooks RW-1..RW-13 + Format-Hooks + RW-14/15 Parser/Scanner + v0.26 Phase-4 Hierarchical Hooks)*
 
 | Zeile | Funktion | Beschreibung |
 |-------|----------|--------------|
@@ -87,9 +86,12 @@
 | ~155 | `isTranslatableFile(relativePath, fileType)` | XML_FILE → true |
 | ~160 | `getTranslationCredit()` | SyxBridge Credit |
 | 170+ | RW-1..RW-13 Adapter-Hooks | `scanMod`, `parseMetadata`, `formatMetadata`, `applyPatchModifications`, etc. |
+| ~290 | `getDefTypeContext(parentPath)` | **[v0.26 Phase 4]** Mappt parentPath auf DefType-spezifische LLM-Hints (ThingDef, BackstoryDef, PawnKindDef, IncidentDef, TraitDef, HediffDef, JobDef, ResearchProjectDef). null bei unbekanntem Pfad. |
+| ~325 | `isTranslatableEntry(entry)` | **[v0.26 Phase 4]** Filtert strukturierte Leaf-Einträge (defName, MarketValue, Mass, PatchOperation*, <li> in supportedVersions, reine Zahlen) aus dem Translate-Stream. Plugin-Verantwortung — siehe Plugin vs. Parser-Trennung. |
 
-**Status:** ✅ KOMPLETT — Format-Hooks (11/11) + Adapter-Hooks (13/13) + RW-14/15 Parser/Scanner.
-**Detailplan:** `core/docs/plans/PLAN_RIMWORLD.md` — Phase 1+2 erledigt, Phase 3 (Tests) offen.
+**Status:** ✅ KOMPLETT — Format-Hooks (11/11) + Adapter-Hooks (13/13) + RW-14/15 Parser/Scanner + v0.26 Phase-4 Hierarchical Hooks (Eltern-Kontext + DefType-Prompt + Struktur-Filter). Per-Tag-Balance-Check im `validateFileSyntax` ersetzt globale Tag-Count-Heuristik.
+**Tests:** `core/tests/parser-xml.test.js` (Walker, parentPath, defType-Inferenz, Plugin-Filter, Self-Close, CDATA) + `core/tests/rimworld-plugin.test.js` (DefType-Mapping, isTranslatableEntry, per-tag Balance, Denylist-Coverage).
+**Detailplan:** `core/docs/plans/PLAN_RIMWORLD.md` — Phase 1+2+4 erledigt.
 
 ---
 

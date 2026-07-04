@@ -3469,5 +3469,342 @@
       "a8abd1b: Spark entdeckt: Mod Manager: Workshop-Ordner direkt scannen statt…",
       "c4c411c: CI-3 sync-controller.js extrahiert: synchronize…"
     ]
+  },
+  {
+    "p_id": "p240",
+    "id": "plot-2026-07-04T08:30:19",
+    "timestamp": "2026-07-04 08:30:19",
+    "summary": "v0.26 Phase 4: RimWorld Hierarchical XML Walker + DefType-Aware Prompts",
+    "narrator": "Spark",
+    "model_id": "minimax-m3",
+    "composite": "c235j84n9a1p20",
+    "ref_to": "plot-2026-07-04T08:06:55",
+    "prev_narrator": "Argos",
+    "data_changes": [
+      {
+        "file": "CHANGELOG.md",
+        "insertions": 4,
+        "deletions": 0
+      },
+      {
+        "file": "core/Translation/parser.js",
+        "insertions": 130,
+        "deletions": 29
+      },
+      {
+        "file": "core/Translation/plugins/GamePlugin.js",
+        "insertions": 27,
+        "deletions": 0
+      },
+      {
+        "file": "core/Translation/plugins/INDEX.md",
+        "insertions": 7,
+        "deletions": 5
+      },
+      {
+        "file": "core/Translation/plugins/RimWorldPlugin.js",
+        "insertions": 112,
+        "deletions": 4
+      },
+      {
+        "file": "core/Translation/plugins/SongsOfSyxPlugin.js",
+        "insertions": 23,
+        "deletions": 0
+      },
+      {
+        "file": "core/tests/parser-xml.test.js",
+        "insertions": 172,
+        "deletions": 0
+      },
+      {
+        "file": "core/tests/rimworld-plugin.test.js",
+        "insertions": 165,
+        "deletions": 0
+      }
+    ],
+    "recent_commits": [
+      {
+        "hash": "517aca2",
+        "subject": "Argos: 4 Dateien — v0.25 Post-Release Drift-Berei…",
+        "date": "2026-07-04 10:06:57 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          ".gitignore",
+          "CHANGELOG.md",
+          "README.md",
+          "ROADMAP.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/arcs/a5/frozen_plotchain.json",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "logs/server_log.txt"
+        ]
+      },
+      {
+        "hash": "b169345",
+        "subject": "v0.25.0 final release: public…",
+        "date": "2026-07-04 09:31:36 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "AGENTS.md",
+          "ARCHITECTURE.md",
+          "CHANGELOG.md",
+          "INDEX.md",
+          "PLAN.md",
+          "README.md",
+          "ROADMAP.md",
+          "SECURITY.md",
+          "TUTORIAL.txt",
+          "VISION.md",
+          "WORKFLOWS.md",
+          "banner-main.png",
+          "core/DB/INDEX.md",
+          "core/GUI/INDEX.md",
+          "core/GUI/public/app.js"
+        ]
+      },
+      {
+        "hash": "7a64c7c",
+        "subject": "Argos: 51 Dateien — v0.25.0-alpha release-prep: ES…",
+        "date": "2026-07-04 08:14:15 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "AGENTS.md",
+          "CHANGELOG.md",
+          "INDEX.md",
+          "PLAN.md",
+          "README.md",
+          "ROADMAP.md",
+          "VISION.md",
+          "core/GUI/gui-handlers.js",
+          "core/GUI/public/modules/audio-engine.js",
+          "core/GUI/public/modules/lang/de.js",
+          "core/GUI/public/modules/lang/en.js",
+          "core/GUI/public/modules/lang/es.js",
+          "core/GUI/public/modules/lang/fr.js",
+          "core/GUI/public/modules/lang/it.js",
+          "core/GUI/public/modules/lang/ja.js"
+        ]
+      },
+      {
+        "hash": "7a47f27",
+        "subject": "v0.25.0-alpha RELEASE — Das Command Center: Dashboard-Rebuild, Prompt-Konsolidierung, Multi-Game Mod-Scanner",
+        "date": "2026-07-04 06:38:00 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "PLAN.md",
+          "README.md",
+          "ROADMAP.md",
+          "RULES.md",
+          "core/GUI/gui-handlers.js",
+          "core/GUI/public/app.js",
+          "core/GUI/public/index.html",
+          "core/GUI/public/modules/audio-engine.js",
+          "core/GUI/public/modules/ui-core.js",
+          "core/GUI/public/modules/ui-data.js",
+          "core/GUI/server-routes.js",
+          "core/Translation/plugins/RimWorldPlugin.js",
+          "core/Translation/plugins/SongsOfSyxPlugin.js",
+          "core/Translation/providers/client-factory.js"
+        ]
+      },
+      {
+        "hash": "a8abd1b",
+        "subject": "Spark entdeckt: Mod Manager: Workshop-Ordner direkt scannen statt…",
+        "date": "2026-07-04 04:50:45 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/GUI/gui-handlers.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      }
+    ],
+    "causal_chain_summary": [
+      "517aca2: Argos: 4 Dateien — v0.25 Post-Release Drift-Berei…",
+      "b169345: v0.25.0 final release: public…",
+      "7a64c7c: Argos: 51 Dateien — v0.25.0-alpha release-prep: ES…",
+      "7a47f27: v0.25.0-alpha RELEASE — Das Command Center: Dashboard-Rebuild, Prompt-Konsolidierung, Multi-Game Mod-Scanner",
+      "a8abd1b: Spark entdeckt: Mod Manager: Workshop-Ordner direkt scannen statt…"
+    ]
+  },
+  {
+    "p_id": "p241",
+    "id": "plot-2026-07-04T08:30:44",
+    "timestamp": "2026-07-04 08:30:44",
+    "summary": "v0.26 Phase 4: RimWorld Hierarchical XML Walker + DefType-Aware Prompts",
+    "narrator": "Echo",
+    "model_id": "minimax-m3",
+    "composite": "c236j50n12a3p13",
+    "ref_to": "plot-2026-07-04T08:30:19",
+    "prev_narrator": "Spark",
+    "data_changes": [
+      {
+        "file": "CHANGELOG.md",
+        "insertions": 8,
+        "deletions": 0
+      },
+      {
+        "file": "core/Translation/parser.js",
+        "insertions": 130,
+        "deletions": 29
+      },
+      {
+        "file": "core/Translation/plugins/GamePlugin.js",
+        "insertions": 27,
+        "deletions": 0
+      },
+      {
+        "file": "core/Translation/plugins/INDEX.md",
+        "insertions": 7,
+        "deletions": 5
+      },
+      {
+        "file": "core/Translation/plugins/RimWorldPlugin.js",
+        "insertions": 112,
+        "deletions": 4
+      },
+      {
+        "file": "core/Translation/plugins/SongsOfSyxPlugin.js",
+        "insertions": 23,
+        "deletions": 0
+      },
+      {
+        "file": "core/commit-layer/PLOT_LORE.md",
+        "insertions": 18,
+        "deletions": 0
+      },
+      {
+        "file": "core/commit-layer/commit_lore/composite_chain.json",
+        "insertions": 9,
+        "deletions": 0
+      },
+      {
+        "file": "core/commit-layer/commit_lore/plotchain.json",
+        "insertions": 161,
+        "deletions": 0
+      },
+      {
+        "file": "core/tests/parser-xml.test.js",
+        "insertions": 172,
+        "deletions": 0
+      },
+      {
+        "file": "core/tests/rimworld-plugin.test.js",
+        "insertions": 165,
+        "deletions": 0
+      }
+    ],
+    "recent_commits": [
+      {
+        "hash": "517aca2",
+        "subject": "Argos: 4 Dateien — v0.25 Post-Release Drift-Berei…",
+        "date": "2026-07-04 10:06:57 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          ".gitignore",
+          "CHANGELOG.md",
+          "README.md",
+          "ROADMAP.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/arcs/a5/frozen_plotchain.json",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "logs/server_log.txt"
+        ]
+      },
+      {
+        "hash": "b169345",
+        "subject": "v0.25.0 final release: public…",
+        "date": "2026-07-04 09:31:36 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "AGENTS.md",
+          "ARCHITECTURE.md",
+          "CHANGELOG.md",
+          "INDEX.md",
+          "PLAN.md",
+          "README.md",
+          "ROADMAP.md",
+          "SECURITY.md",
+          "TUTORIAL.txt",
+          "VISION.md",
+          "WORKFLOWS.md",
+          "banner-main.png",
+          "core/DB/INDEX.md",
+          "core/GUI/INDEX.md",
+          "core/GUI/public/app.js"
+        ]
+      },
+      {
+        "hash": "7a64c7c",
+        "subject": "Argos: 51 Dateien — v0.25.0-alpha release-prep: ES…",
+        "date": "2026-07-04 08:14:15 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "AGENTS.md",
+          "CHANGELOG.md",
+          "INDEX.md",
+          "PLAN.md",
+          "README.md",
+          "ROADMAP.md",
+          "VISION.md",
+          "core/GUI/gui-handlers.js",
+          "core/GUI/public/modules/audio-engine.js",
+          "core/GUI/public/modules/lang/de.js",
+          "core/GUI/public/modules/lang/en.js",
+          "core/GUI/public/modules/lang/es.js",
+          "core/GUI/public/modules/lang/fr.js",
+          "core/GUI/public/modules/lang/it.js",
+          "core/GUI/public/modules/lang/ja.js"
+        ]
+      },
+      {
+        "hash": "7a47f27",
+        "subject": "v0.25.0-alpha RELEASE — Das Command Center: Dashboard-Rebuild, Prompt-Konsolidierung, Multi-Game Mod-Scanner",
+        "date": "2026-07-04 06:38:00 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "PLAN.md",
+          "README.md",
+          "ROADMAP.md",
+          "RULES.md",
+          "core/GUI/gui-handlers.js",
+          "core/GUI/public/app.js",
+          "core/GUI/public/index.html",
+          "core/GUI/public/modules/audio-engine.js",
+          "core/GUI/public/modules/ui-core.js",
+          "core/GUI/public/modules/ui-data.js",
+          "core/GUI/server-routes.js",
+          "core/Translation/plugins/RimWorldPlugin.js",
+          "core/Translation/plugins/SongsOfSyxPlugin.js",
+          "core/Translation/providers/client-factory.js"
+        ]
+      },
+      {
+        "hash": "a8abd1b",
+        "subject": "Spark entdeckt: Mod Manager: Workshop-Ordner direkt scannen statt…",
+        "date": "2026-07-04 04:50:45 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/GUI/gui-handlers.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      }
+    ],
+    "causal_chain_summary": [
+      "517aca2: Argos: 4 Dateien — v0.25 Post-Release Drift-Berei…",
+      "b169345: v0.25.0 final release: public…",
+      "7a64c7c: Argos: 51 Dateien — v0.25.0-alpha release-prep: ES…",
+      "7a47f27: v0.25.0-alpha RELEASE — Das Command Center: Dashboard-Rebuild, Prompt-Konsolidierung, Multi-Game Mod-Scanner",
+      "a8abd1b: Spark entdeckt: Mod Manager: Workshop-Ordner direkt scannen statt…"
+    ]
   }
 ]

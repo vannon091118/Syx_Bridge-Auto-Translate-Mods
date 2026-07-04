@@ -57,26 +57,53 @@ class RimWorldPlugin extends GamePlugin {
 
   /**
    * RimWorld-specific file syntax validation.
-   * Checks tag balance, attribute count, line count.
+   * v0.26 Phase 4: per-tag balance check + existing global tags + line count.
+   * Per-tag balance catches structural breakage that global counts miss
+   * (e.g. a missing </ThingDef> while another <ThingDef> opens).
    */
   validateFileSyntax(sourceContent, targetContent) {
     const issues = [];
 
-    // Count opening XML tags
+    // ── Per-tag balance ─────────────────────────────────────────────────
+    // For each unique tag name, source and target must have equal counts of
+    // <Tag> openers and </Tag> closers. Self-closing tags are ignored.
+    const tagBalance = (text) => {
+      const map = {};
+      const re = /<(\/?)([A-Za-z0-9_.-]+)(?:\s[^>]*?)?(\/?)>/g;
+      let m;
+      while ((m = re.exec(text)) !== null) {
+        const isClose = m[1] === '/';
+        const tagName = m[2];
+        if (m[3] === '/') continue; // skip self-closing
+        const key = (isClose ? '/' : '') + tagName;
+        map[key] = (map[key] || 0) + 1;
+      }
+      return map;
+    };
+    const srcBal = tagBalance(sourceContent);
+    const tgtBal = tagBalance(targetContent);
+    const allKeys = new Set([...Object.keys(srcBal), ...Object.keys(tgtBal)]);
+    for (const k of allKeys) {
+      if ((srcBal[k] || 0) !== (tgtBal[k] || 0)) {
+        issues.push(`TAG_BALANCE_MISMATCH: ${k} source=${srcBal[k] || 0} target=${tgtBal[k] || 0}`);
+      }
+    }
+
+    // ── Global tag count (legacy fallback) ──────────────────────────────
     const sourceTags = (sourceContent.match(/<[A-Za-z]/g) || []).length;
     const targetTags = (targetContent.match(/<[A-Za-z]/g) || []).length;
     if (sourceTags !== targetTags) {
       issues.push(`TAG_COUNT_MISMATCH: source=${sourceTags} target=${targetTags}`);
     }
 
-    // Count closing tags
+    // ── Closing-tag count ───────────────────────────────────────────────
     const sourceClosing = (sourceContent.match(/<\//g) || []).length;
     const targetClosing = (targetContent.match(/<\//g) || []).length;
     if (sourceClosing !== targetClosing) {
       issues.push(`CLOSING_TAG_MISMATCH: source=${sourceClosing} target=${targetClosing}`);
     }
 
-    // Line count sanity check
+    // ── Line count sanity ───────────────────────────────────────────────
     const sourceLines = sourceContent.split('\n').length;
     const targetLines = targetContent.split('\n').length;
     const lineDiff = Math.abs(sourceLines - targetLines);
@@ -344,6 +371,87 @@ class RimWorldPlugin extends GamePlugin {
 
   getTranslationMetadataPattern() {
     return null;
+  }
+
+  // === v0.26 Phase 4 — Hierarchical hooks (Hierarchical XML Walker) ===
+
+  /**
+   * Per-entry DefType context — RimWorld-specific override.
+   * Maps a parent tag chain to a DefType-specific translation hint.
+   * @param {string} parentPath  Dot-joined ancestor tag chain (e.g. 'Defs.ThingDef')
+   * @returns {string|null}
+   */
+  getDefTypeContext(parentPath) {
+    if (!parentPath) return null;
+    // Most-specific match wins (Backstory is checked before PawnKindDef so
+    // nested backstory definitions stay classified correctly).
+    if (parentPath.includes('BackstoryDef')) {
+      return 'BackstoryDef (character backstory): narrative, gritty past-tense; first-person vignettes where appropriate.';
+    }
+    if (parentPath.includes('IncidentDef')) {
+      return 'IncidentDef (game event): clinical, urgent tone conveying threat level.';
+    }
+    if (parentPath.includes('TraitDef')) {
+      return 'TraitDef (personality trait): compact, evocative adjective.';
+    }
+    if (parentPath.includes('HediffDef')) {
+      return 'HediffDef (health condition): clinical, medical tone.';
+    }
+    if (parentPath.includes('PawnKindDef')) {
+      return 'PawnKindDef (character class/role): functional descriptive title; faction-tone appropriate.';
+    }
+    if (parentPath.includes('JobDef')) {
+      return 'JobDef (work task): precise verb-led phrasing.';
+    }
+    if (parentPath.includes('ResearchProjectDef')) {
+      return 'ResearchProjectDef (research tech): academic, precise tone.';
+    }
+    if (parentPath.includes('ThingDef')) {
+      return 'ThingDef (item/object definition): clinical, descriptive nouns; avoid fluff.';
+    }
+    return null;
+  }
+
+  /**
+   * Per-entry translatability filter — masks structural nodes that must NOT
+   * be sent through the LLM even though the walker emits them as text leaves.
+   * @param {object} entry
+   * @returns {boolean}
+   */
+  isTranslatableEntry(entry) {
+    if (!entry) return true;
+    const key = String(entry.key || '').toLowerCase();
+    const chain = Array.isArray(entry.parentTagChain) ? entry.parentTagChain.map(t => String(t).toLowerCase()) : [];
+    const value = String(entry.value || '');
+
+    // Internal IDs / hardcoded texture paths / colors / numeric stat fields
+    // are NEVER user-facing content. They appear in mod XML as leaf text nodes
+    // but translating them breaks refs and overwrites gameplay data.
+    const INTERNAL_KEYS = new Set([
+      'defname', 'texpath', 'color', 'marketvalue', 'mass', 'hitpoints',
+      'techlevel', 'compatibilitytags', 'graphicdata', 'comps',
+      'flammable', 'deteriorationrate', 'maxhitpoints', 'beauty',
+      'worktobuild', 'worktomake', 'basetoxicity', 'basemelee',
+      'armor', 'armorblunt', 'armorheat', 'armorsharp', 'armorelectric',
+      'powerradius', 'powerusage', 'researchcost'
+    ]);
+    if (INTERNAL_KEYS.has(key)) return false;
+
+    // <li> inside <supportedVersions> = version tag, not user-facing.
+    if (key === 'li' && chain.includes('supportedversions')) return false;
+
+    // Patches/: <Operation> tags are structural PatchOperation* XML,
+    // not user-facing. Same for any child tags under xpath or match.
+    if (key === 'operation' ||
+        chain.some(t => /^patchoperation/i.test(t) || t === 'xpath' || t === 'match')) {
+      return false;
+    }
+
+    // Pure-numeric leaf content (e.g. <MarketValue>15.0</MarketValue>, captured
+    // before this point but not caught by INTERNAL_KEYS).
+    if (/^[\d\.\-+eE]+$/.test(value.trim())) return false;
+
+    return true;
   }
 
   // ═══ RW-14/15: Parser Format + File Classification ═══════════════════

@@ -1,5 +1,13 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-04 08:30:44] v0.26 Phase 4: RimWorld Hierarchical XML Walker + DefType-Aware Prompts
+**Narrator:** Echo | **Model:** minimax-m3 | **Composite:** `c236j50n12a3p13`
+- 11 Datei(en) geändert.
+
+### [2026-07-04 08:30:19] v0.26 Phase 4: RimWorld Hierarchical XML Walker + DefType-Aware Prompts
+**Narrator:** Spark | **Model:** minimax-m3 | **Composite:** `c235j84n9a1p20`
+- 7 Datei(en) geändert.
+
 ### [2026-07-04 08:06:55] v0.25 Post-Release Drift-Bereinigung + v0.25.1-Hotfix-Backlog
 **Narrator:** Argos | **Model:** minimax-m3 | **Composite:** `c234j80n7a3p17`
 - 4 Datei(en) geändert.

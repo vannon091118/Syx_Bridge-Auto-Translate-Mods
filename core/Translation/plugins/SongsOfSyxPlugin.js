@@ -500,6 +500,29 @@ class SongsOfSyxPlugin extends GamePlugin {
     return PROPER_NOUN_DENYLIST;
   }
 
+  // === v0.26 Phase 4 — Hierarchical file-format hooks (RimWorld depth) ===
+
+  /**
+   * Per-entry DefType context — Songs of Syx does not use hierarchical XML
+   * Defs, so this stub returns null and signals "no DefType enrichment".
+   * Override exists for plugin-boundary-contract (L2b concrete-override
+   * check uses hasOwnProperty on the subclass prototype, not the chain).
+   * @returns {null}
+   */
+  getDefTypeContext(_parentPath) {
+    return null;
+  }
+
+  /**
+   * Per-entry translatability filter — stub required for the same contract
+   * reason. The SoS parser does not invoke this hook (it's wired into
+   * parser.js's XML walker path only), so the default forwards everything.
+   * @returns {true}
+   */
+  isTranslatableEntry(_entry) {
+    return true;
+  }
+
   // ═══ P4 SOS-RUNTIME: SoS-Konfiguration ins Plugin verschoben ═════════
 
   /**
