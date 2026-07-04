@@ -8,6 +8,10 @@ core/.env
 log.txt
 *.jsonl
 logs/log_*.txt
+# Live Server stdout/stderr (GUI-Server-Run) — verhindert dass Crash-Backtraces ins Staging wandern
+logs/live_*.txt
+# Alte legacy Startup-Log (war in Commit a52077b getrackt "Squizzles Fall: Push-Blocker geloest" 2026-07-04) — jetzt aus dem Index entfernt + Ignore-Regel, damit zukünftige Server-Runs nicht wieder tracked werden
+logs/server_log.txt
 core/backups/
 core/patches/
 core/DB/translations.db*

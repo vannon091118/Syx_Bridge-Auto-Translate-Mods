@@ -1,6 +1,7 @@
 # 🗺 SyxBridge — Roadmap
 
 > **Stand:** 2026-07-04 | **Aktuelle Version:** v0.25.0 🟢 **RELEASED** *(offene Nacharbeiten sind v0.26-Follow-ups, keine Release-Blocker)*
+> **Hotfix-Backlog:** `v0.25.1` 🟡 HOTFIX-CANDIDATE — `ReferenceError: rel is not defined` in `core/GUI/server-routes.js:649` (Details in CHANGELOG.md → „Post-V0.25 Findings").
 > **SSOT:** Diese Datei ist die Single Source of Truth für die Projekt-Roadmap.
 > README.md, PLAN.md, AGENTS.md referenzieren diese Datei.
 
@@ -108,6 +109,7 @@ timeline
 | **v0.23** | Polish Pass | Refactoring, RimWorld-Basis | 11 | 111 | 🟢 DONE |
 | **v0.24** | Hardening | ESLint, DAOs, PREF-IGNORE | 10* | 119 | 🟢 DONE |
 | **v0.25** | **GUI, i18n & SoS** | **Dashboard Command Center, Prompt-Konsolidierung, Multi-Game Mod-Scanner, 14 Sprachen, DB-Härtung, Visual Polish** | **10*** | **140 (Jest) / 5 Suites / 134 syntax** | 🟢 **RELEASED** *(0/0 ESLint, 7 Smoke-Skripte bleiben als v0.26-Polish offen)* |
+| **v0.25.1** | **Server-Stability Hotfix (Backlog)** | **`ReferenceError: rel is not defined` in `core/GUI/server-routes.js:649` — Audio-Route Hardening + Reproduzierbarkeits-Test** | **10*** | **140 (Ziel: keine Regression)** | 🟡 **HOTFIX-CANDIDATE** *(nicht reproduziert; vor `v0.25.1`-Cut manueller Audio-Endpoint-Re-Test nötig)* |
 | **v0.27** | RW Adapter | 13 Adapter-Hooks | 10* | 287+ | 🟡 GEPLANT |
 | **v0.28** | RW Scanner | XML-Parser, Exporter | 10* | 287+ | 🟡 GEPLANT |
 | **v0.29** | RW Integration | E2E-Test, Workshop | 10* | 300+ | 🟡 GEPLANT |
@@ -167,7 +169,7 @@ timeline
 | 🏁 **CP-1** | v0.20 | ✅ | Plugin-Architektur, SQLite-Cache, erster Sync ohne Crash |
 | 🏁 **CP-2** | v0.22 | ✅ | 11 Provider, Vanilla-Texte nicht mehr zerstört |
 | 🏁 **CP-3** | v0.23 | ✅ | Code aufgeräumt, RimWorld Foundation, README professionell |
-| 🏁 **CP-4** | v0.25 | ✅ | Dashboard Command Center, Prompt-Konsolidierung, Multi-Game Mod-Scanner, i18n, DB-Härtung, Vendor-Sync, Visual Polish. **Post-Release offen:** 7 Smoke-Style-Scripts außerhalb Jest (Migration zu *.test.js) als v0.26-Folge-Tasks. ESLint ist sauber (0/0). |
+| 🏁 **CP-4** | v0.25 | ✅ | Dashboard Command Center, Prompt-Konsolidierung, Multi-Game Mod-Scanner, i18n, DB-Härtung, Vendor-Sync, Visual Polish. **Post-Release offen:** 7 Smoke-Style-Scripts außerhalb Jest (Migration zu *.test.js) als v0.26-Folge-Tasks. ESLint ist sauber (0/0). **Hotfix-Backlog v0.25.1:** CRASH-001 (`server-routes.js:649` `rel is not defined`) — noch nicht reproduziert, vor Cut: manueller Audio-Endpoint-Re-Test. |
 | 🔄 **CP-5** | v0.30a | 🟡 | Erster RimWorld EN→DE Sync, Workshop-Upload |
 | 🔮 **CP-6** | v1.0 | 🔮 | Kenshi + Stardew Valley, Community-Glossare |
 

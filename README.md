@@ -383,7 +383,7 @@ Die vollständige Historie liegt in [CHANGELOG.md](CHANGELOG.md). Hier steht die
 **Email:** [vannon858@gmail.com](mailto:vannon858@gmail.com)
 
 > [!WARNING]
-> Beim Bug-Report immer `core/log.txt` anhängen. API-Keys in der `.env` vorher unkenntlich machen.
+> **Bug-Reports:** aktuellen Snapshot aus `logs/` anhängen (z. B. `logs/server_log.txt`). `core/log.txt` ist seit v0.25 nur noch lokaler Fallback und liegt außerhalb des tracked Bereichs — bitte nur anhängen, wenn kein `logs/`-Snapshot verfügbar ist. API-Keys in `.env` vorher unkenntlich machen.
 
 ---
 
@@ -681,7 +681,7 @@ start.bat
 **Email:** [vannon858@gmail.com](mailto:vannon858@gmail.com)
 
 > [!WARNING]
-> Always attach `core/log.txt` with your bug report. Redact any API keys from your `.env` first.
+> **Bug reports:** attach the current snapshot from `logs/` (e.g. `logs/server_log.txt`). `core/log.txt` is just a local fallback since v0.25 and lives outside the tracked area — attach only when no `logs/` snapshot is available. Redact any API keys from your `.env` first.
 
 ---
 

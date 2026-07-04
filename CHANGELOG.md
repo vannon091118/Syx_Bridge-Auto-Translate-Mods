@@ -1,5 +1,9 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-04 08:06:55] v0.25 Post-Release Drift-Bereinigung + v0.25.1-Hotfix-Backlog
+**Narrator:** Argos | **Model:** minimax-m3 | **Composite:** `c234j80n7a3p17`
+- 4 Datei(en) geändert.
+
 ### [2026-07-04 07:31:33] v0.25.0 final release: public release notes, global version bump, README banner, GitHub surface sync
 **Narrator:** Vannon | **Model:** gpt-5.4 | **Composite:** `c233j1n4a4p16`
 - 47 Datei(en) geändert.
@@ -635,3 +639,35 @@ Die 7 `[NO_COMPOSITE]` Commits sind separate, manuelle `git commit`-Aufrufe (Sub
 1. `author_system.js` Pre-Commit-Hook lückenlos auditieren (warum crashten c87-c140?)
 2. Conventional-Commits-Workflow dokumentieren oder verwerfen (Inkonsistenz)
 3. Diese Reconciliation-Sektion archivieren unter `core/archive/docs/FREEZE/CHANGELOG_RECONCILIATION_19e6c4e_to_HEAD.md`, damit der Befund nicht verloren geht
+
+
+---
+
+## 🩹 Post-V0.25 Findings — v0.25.1 Hotfix-Candidate
+
+> **Stand:** 2026-07-04 | **Status:** Offene Findings nach Public Release `v0.25.0` (`v0.25.0` bleibt „Latest" auf GitHub — dies ist Vorab-Doku für den nächsten Hotfix-Cycle)
+> **Quelle:** Backtrace aus `logs/live_stderr.txt` (Audit-Datei wurde aus dem Working Tree entfernt, da Staging-Drift — der Befund ist hier kanonisch dokumentiert)
+> **Referenz-Datei:** `core/GUI/server-routes.js:649`
+
+### 🐞 Server-Routes Uncaught Exception — CRASH-001
+
+- **Datei / Funktion:** `core/GUI/server-routes.js` → `handleRequest(req, res)`
+- **Zeile / Spalte:** `649:7` (laut Stack-Trace)
+- **Symptom:** `[UNCAUGHT EXCEPTION] ReferenceError: rel is not defined`
+- **Trigger-Kontext:** Direkt nachgewiesen nach `[WARN] Port 3000 belegt. Versuche Port 3001...` — der Server lief real auf Port 3001, eingehender HTTP-Traffic warf die Exception ungefangen.
+- **Stack:** `Server.handleRequest → Server.emit → parserOnIncoming → HTTPParser.parserOnHeadersComplete`
+- **Severity:** ⚠️ **HIGH** — Uncaught Exception im Node-Request-Pfad kann Antworten hängen lassen oder den Worker ohne sauberen Shutdown beenden.
+- **Reproduzierbarkeit:** Nicht bestätigt — Single-Run-Log; vor Hotfix Re-Test mit Audio-Endpoint-Aufruf nötig.
+- **Status:** 🟡 **HOTFIX-CANDIDATE für `v0.25.1`** (nicht reproduziert, kein Code-Fix im Scope dieser Erfassung)
+
+### 🛠 Vorgeschlagene Fix-Richtung (nicht implementiert)
+
+1. **Variable-Scope im Audio-Route-Block prüfen** — `rel` ist im `/audio/<File>`-Block innerhalb eines `for (const candidate of audioRoots)`-Loops deklariert. Möglicher Tippfehler (`rel` ↔ `res`) oder Schreibweisen-Verwechslung an einer Verwendungsstelle außerhalb des Loop-Scopes.
+2. **Outer `try/catch`:** Die Funktion `handleRequest` hat am Ende ein Top-Level `try/catch`. Prüfen, ob es diesen Pfad tatsächlich abdeckt oder ob das Modul-Setup selbst wirft.
+3. **Vor Hotfix-Cut (`v0.25.1`):**
+   - `node scripts/check_syntax.js` muss grün laufen
+   - Manuelles Reproduzieren mit `curl http://localhost:3001/audio/<korrekter-filename>.mp3`
+   - Test-Suite muss weiterhin `140 PASS · 134/134 syntax` halten
+4. **Hotfix-Commit-Pfad:** Diff-Commit via `author_system.js` (Composite + CHANGELOG-Anker), danach `git tag v0.25.1` + `gh release create v0.25.1` mit „Hotfix"-Body — nur wenn alle Tests grün.
+
+> Diese Sektion dient ausschließlich der Vorab-Dokumentation. Der tatsächliche Hotfix-Cut (`v0.25.1` Tag + Release) ist eine separate User-Entscheidung, sobald der Code-Fix existiert, reproduziert und getestet ist.
