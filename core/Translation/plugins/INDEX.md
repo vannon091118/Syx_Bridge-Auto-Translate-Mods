@@ -28,7 +28,7 @@
 
 ---
 
-## SongsOfSyxPlugin.js (471 LOC, 35 Methoden)
+## SongsOfSyxPlugin.js (598 LOC, 37 Methoden)
 *Klasse: `SongsOfSyxPlugin extends GamePlugin` — Vollständige SoS-Implementierung*
 
 | Zeile | Funktion | Beschreibung |
@@ -61,6 +61,8 @@
 | 300 | `getTranslationCredit()` | `'Translation by Vannon with SyxBridge'` |
 | 310 | `getProperNounDenylist()` | 200+ englische Common-Nouns |
 | 340 | `getProperNounAllowlist()` | Game-spezifische Eigennamen |
+| 512 | `getDefTypeContext(parentPath)` | **[v0.26 Phase 4 — L2b-Stub]** returnt `null`, semantischer No-Op. Der Hook ist nur am XML-Walker von `parser.js` verdrahtet (den SoS nicht benutzt); die Stub-Methode existiert für die `plugin-boundary-contract.js`-L2b-`hasOwnProperty`-Erwartung. |
+| 522 | `isTranslatableEntry(entry)` | **[v0.26 Phase 4 — L2b-Stub]** returnt `true`, semantischer No-Op (selbe Begründung wie `getDefTypeContext`). |
 
 **Boundary-Tests:**
 - `core/tests/plugin-boundary-smoke.js` — 100/100 PASS
