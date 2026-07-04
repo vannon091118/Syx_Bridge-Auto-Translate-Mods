@@ -3152,5 +3152,125 @@
       "cfc5ba1: Spark entdeckt: Boot-Musik: Quest_Complete statt IdleoundMusic,…",
       "61505f8: Squizzles Fall: 3 Bugfixes: Metadaten-Leck, Encoding-Mojibake, UI…"
     ]
+  },
+  {
+    "p_id": "p234",
+    "id": "plot-2026-07-04T02:40:24",
+    "timestamp": "2026-07-04 02:40:24",
+    "summary": "CI-3 sync-controller.js extrahiert: synchronize und managePatches aus index.js",
+    "narrator": "Vannon",
+    "model_id": "mimo-v2.5-pro",
+    "composite": "c229j16n4a4p5",
+    "ref_to": "plot-2026-07-04T02:29:50",
+    "prev_narrator": "Buffy",
+    "data_changes": [
+      {
+        "file": "CHANGELOG.md",
+        "insertions": 4,
+        "deletions": 0
+      },
+      {
+        "file": "core/Translation/sync-controller.js",
+        "insertions": 158,
+        "deletions": 0
+      },
+      {
+        "file": "core/index.js",
+        "insertions": 10,
+        "deletions": 115
+      }
+    ],
+    "recent_commits": [
+      {
+        "hash": "e2a89ac",
+        "subject": "[Buffy] Server-Stabilitaet: Port-Management,…",
+        "date": "2026-07-04 04:29:53 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/GUI/public/modules/ui-sse.js",
+          "core/GUI/server-routes.js",
+          "core/GUI/server.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "start.js"
+        ]
+      },
+      {
+        "hash": "bfc664f",
+        "subject": "Sage lehrt: i18n Cross-Language-Contamination bereinigt: 14…",
+        "date": "2026-07-04 04:21:13 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/GUI/public/modules/lang/de.js",
+          "core/GUI/public/modules/lang/es.js",
+          "core/GUI/public/modules/lang/fr.js",
+          "core/GUI/public/modules/lang/it.js",
+          "core/GUI/public/modules/lang/ja.js",
+          "core/GUI/public/modules/lang/ko.js",
+          "core/GUI/public/modules/lang/nl.js",
+          "core/GUI/public/modules/lang/pl.js",
+          "core/GUI/public/modules/lang/pt.js",
+          "core/GUI/public/modules/lang/ru.js",
+          "core/GUI/public/modules/lang/sv.js",
+          "core/GUI/public/modules/lang/tr.js",
+          "core/GUI/public/modules/lang/uk.js",
+          "core/GUI/public/modules/lang/zh.js"
+        ]
+      },
+      {
+        "hash": "8ef663a",
+        "subject": "Echo erinnert: inventory-audio.js schreibt INDEX.md direkt auf Disk",
+        "date": "2026-07-04 02:39:38 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/Audio/INDEX.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/tests/inventory-audio.js"
+        ]
+      },
+      {
+        "hash": "28977dc",
+        "subject": "Argos: 4 Dateien — Audio-Playlist-Konsistenz: 18 …",
+        "date": "2026-07-04 02:36:33 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/Audio/Beneath_the_Iron_Crown.mp3",
+          "core/Audio/IdleoundMusic.mp3",
+          "core/GUI/public/modules/audio-engine.js",
+          "core/GUI/public/modules/ui-sse.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "cfc5ba1",
+        "subject": "Spark entdeckt: Boot-Musik: Quest_Complete statt IdleoundMusic,…",
+        "date": "2026-07-04 02:31:57 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/GUI/public/modules/bootscreen.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/tests/inventory-audio.js"
+        ]
+      }
+    ],
+    "causal_chain_summary": [
+      "e2a89ac: [Buffy] Server-Stabilitaet: Port-Management,…",
+      "bfc664f: Sage lehrt: i18n Cross-Language-Contamination bereinigt: 14…",
+      "8ef663a: Echo erinnert: inventory-audio.js schreibt INDEX.md direkt auf Disk",
+      "28977dc: Argos: 4 Dateien — Audio-Playlist-Konsistenz: 18 …",
+      "cfc5ba1: Spark entdeckt: Boot-Musik: Quest_Complete statt IdleoundMusic,…"
+    ]
   }
 ]

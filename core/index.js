@@ -72,7 +72,7 @@ const {
 
 const GuiServer = require('./GUI/server');
 const { registerGuiHandlers } = require('./GUI/gui-handlers');
-const { createPreflight } = require('./DB/preflight');
+// createPreflight usage moved → Translation/sync-controller.js (CI-3)
 
 const { isArgosInstalled, ensureArgos } = require('./scripts/check_argos');
 const cleanupZombies = require('./scripts/cleanup_zombies');
@@ -81,6 +81,7 @@ const { createModelRegistry } = require('./Translation/model-registry');
 const { runStartupWizard } = require('./Translation/startup-wizard');
 const { createFileOps } = require('./Translation/file-ops');
 const { createResetOps } = require('./Translation/reset-ops');
+const { createSyncController } = require('./Translation/sync-controller');
 
 // Global State
 let isAborting = false;
@@ -108,12 +109,6 @@ configRuntime.setMetricsSnapshotProvider(() => dbManager.getMetricsSnapshot());
 
 // Initialization
 setupLogging();
-
-// Helpers
-function printHeader(text) {
-  const line = '='.repeat(50);
-  console.log(`\n${line}\n  ${text.toUpperCase()}\n${line}`);
-}
 
 // runStartupWizard extracted → Translation/startup-wizard.js (S-010)
 
@@ -202,114 +197,7 @@ function ensureTranslations(texts, options = {}) {
 
 const createRuntimePlanner = () => new Planner(CONFIG, { translateMod: async (mod, options = {}) => runtimeOps.translateMod(mod.path, options) }, gameAdapter);
 
-async function synchronize(planner, options = {}) {
-  printHeader(options.dryRun ? 'Simulation (Dry Run)' : 'Automatische Synchronisation');
-
-  // ── RECOVERY: Stale processed_files when patches/ is missing ──────
-  // Scenario: fullReset() or manual deletion removed patches/
-  // but processed_files still has 401+ entries claiming "already written".
-  // Fix: auto-detect and clear the table so files are rewritten this sync.
-  if (!options.dryRun && !fs.existsSync(CONFIG.PATCH_ROOT)) {
-    const pfCount = await dbGet('SELECT COUNT(*) as cnt FROM processed_files');
-    if (pfCount && pfCount.cnt > 0) {
-      console.warn(`[RECOVERY] patches/ existiert nicht, aber ${pfCount.cnt} processed_files-Eintraege gefunden.`);
-      console.warn('[RECOVERY] Loesche processed_files — Dateien werden in diesem Sync neu geschrieben.');
-      await dbRun('DELETE FROM processed_files');
-      console.log(`[RECOVERY] ${pfCount.cnt} Eintraege geloescht.`);
-    }
-  }
-
-  // ── PREFLIGHT ANALYSIS ────────────────────────────────────────────
-  // Runs before every non-dry-run sync to check DB health.
-  // Repairs common issues automatically (<5% threshold).
-  // At >5%: warns but does NOT block — GUI shows repair button.
-  if (!options.dryRun) {
-    const preflight = createPreflight(dbManager);
-    const pfResult = await preflight.runPreflight({ gui: process.argv.includes('--gui') });
-    // Store warning for GUI access (e.g., blinking repair button)
-    if (pfResult.report && pfResult.report.dbWarning) {
-      global._preflightWarning = pfResult.report.dbWarning;
-      console.warn('[!] PREFLIGHT DB-Warnung — GUI-Repair-Button verfuegbar.');
-    } else {
-      global._preflightWarning = null;
-    }
-    // Only block on true critical (integrity check failure, not the >5% threshold)
-    if (!pfResult.ok) {
-      console.error('[!] Sync blockiert — PREFLIGHT hat kritische DB-Probleme gefunden.');
-      return;
-    }
-  }
-  const activeMods = await getActiveMods();
-  const modsToPatch = activeMods.filter(m => !m.endsWith(`_${CONFIG.TARGET_LANG}`) && m !== 'BridgeCore');
-  if (modsToPatch.length === 0) {
-    console.log('[INFO] Keine aktiven Mods zum Patchen gefunden.');
-    return;
-  }
-  console.log(`[INFO] Erstelle Patches für ${modsToPatch.length} Mods...`);
-  const createdPatches = [];
-  const plannerMods = [];
-  for (const m of modsToPatch) {
-    const workshopDir = path.join(CONFIG.MOD_ROOT, m);
-    const localDir = path.join(CONFIG.GAME_MOD_ROOT, m);
-    const modDir = fs.existsSync(workshopDir) ? workshopDir : (fs.existsSync(localDir) ? localDir : null);
-        
-    if (modDir) {
-      plannerMods.push({ id: m, path: modDir, source: 'active' });
-      const info = await fsp.readFile(path.join(modDir, '_Info.txt'), 'utf-8');
-      const nameMatch = info.match(/NAME:\s*"([^"]+)"/);
-      createdPatches.push(`${(nameMatch ? nameMatch[1] : m).replace(/[^a-z0-9]/gi, '_')}_${CONFIG.TARGET_LANG}`);
-    }
-  }
-  if (plannerMods.length > 0) await planner.run('sync', plannerMods, options);
-    
-  if (!options.dryRun) {
-    if (CONFIG.NATIVE_MODE) {
-      await syncLauncherSettings({ activePatchesCount: 0, targetLang: CONFIG.TARGET_LANG, nativeMode: CONFIG.NATIVE_MODE });
-    } else {
-      await runtimeOps.mergePatchesToCore(createdPatches);
-      await syncLauncherSettings({ activePatchesCount: createdPatches.length, targetLang: CONFIG.TARGET_LANG, nativeMode: CONFIG.NATIVE_MODE });
-    }
-  }
-  // P8-6: Truncate WAL after sync completes — keeps translations.db-wal small
-  if (!options.dryRun && typeof dbManager.checkpointWal === 'function') {
-    try {
-      await dbManager.checkpointWal('TRUNCATE');
-    } catch (e) {
-      console.warn(`[DB] WAL checkpoint nach Sync fehlgeschlagen: ${e.message}`);
-    }
-  }
-
-  printHeader(options.dryRun ? 'Simulation abgeschlossen' : 'Synchronisation abgeschlossen');
-}
-
-async function managePatches() {
-  printHeader('Patch Management');
-  const patches = (await fsp.readdir(CONFIG.PATCH_ROOT, { withFileTypes: true }))
-    .filter(d => d.isDirectory() && d.name.endsWith(`_${CONFIG.TARGET_LANG}`) && d.name !== 'BridgeCore')
-    .map(d => d.name);
-        
-  if (patches.length === 0) {
-    console.log('[INFO] Keine Patches gefunden.');
-    return;
-  }
-
-  let selected;
-  if (process.argv.includes('--gui')) {
-    selected = patches;
-    console.log('[GUI] Aktiviere alle verfügbaren Patches in BridgeCore...');
-  } else {
-    const result = await prompts({
-      type: 'multiselect',
-      name: 'selected',
-      message: 'Wähle Patches für BridgeCore:',
-      choices: patches.map(p => ({ title: p, value: p, selected: true }))
-    });
-    selected = result.selected;
-  }
-    
-  await runtimeOps.mergePatchesToCore(selected);
-  await syncLauncherSettings({ activePatchesCount: selected.length, targetLang: CONFIG.TARGET_LANG, nativeMode: CONFIG.NATIVE_MODE });
-}
+// synchronize + managePatches extracted → Translation/sync-controller.js (CI-3)
 
 
 
@@ -417,6 +305,13 @@ async function main() {
   });
 
   const planner = createRuntimePlanner();
+
+  // CI-3: Create sync controller (synchronize + managePatches extracted from index.js)
+  const { synchronize, managePatches } = createSyncController({
+    config: CONFIG, dbGet, dbRun, dbManager,
+    getActiveMods, syncLauncherSettings,
+    getRuntimeOps: () => runtimeOps
+  });
 
   // ── DB-Persistenz-Verteilung (v0.24): Domain-DAOs instanziieren ─────
   const modTrackerDb = createModTrackerDb(dbManager);

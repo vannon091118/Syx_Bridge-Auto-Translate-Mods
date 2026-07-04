@@ -1,5 +1,9 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-04 02:40:24] CI-3 sync-controller.js extrahiert: synchronize und managePatches aus index.js
+**Narrator:** Vannon | **Model:** mimo-v2.5-pro | **Composite:** `c229j16n4a4p5`
+- 2 Datei(en) geändert.
+
 ### [2026-07-04 02:29:50] Server-Stabilitaet: Port-Management, Error-Handling, Null-Safety
 **Narrator:** Buffy | **Model:** mimo-v2.5-pro | **Composite:** `c228j28n1a1p24`
 - 8 Datei(en) geändert.

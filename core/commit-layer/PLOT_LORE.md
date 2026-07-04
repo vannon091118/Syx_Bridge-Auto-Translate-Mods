@@ -2137,3 +2137,34 @@ In ui-sse.js wurden Null-Safety-Prüfungen für die DOM-Elemente
 termReq, reqProvider, termRes und resTime hinzugefügt, weil die
 SSE-Handler sonst mit Cannot read properties of null crashten, wenn
 die UI-Elemente noch nicht gerendert waren.
+
+### [2026-07-04 02:40:24] [p234] [NARRATOR:Vannon] [COMPOSITE:c229j16n4a4p5]
+**Erzähler:** Vannon | **Stimme:** kurz, direktiv, entscheidungsorientiert. Spricht in Imperativen. Kein Bläh-Text. Sagt was gemacht werden soll und warum es richtig ist. Hat immer recht.
+**Perspektive:** Monolog — nur Vannons Stimme.
+Die synchronize- und managePatches-Funktionen wurden aus index.js in
+ein neues Modul sync-controller.js extrahiert, weil index.js dadurch
+um rund 120 Zeilen schrumpft und die Verantwortlichkeiten jetzt
+sauber getrennt sind. Der Grund für die Extraktion war, dass index.js
+CONFIG-Construction, Sync-Logik, CLI-Menu und GUI-Setup vermischt hat.
+Mit config-builder.js (bereits extrahiert) und sync-controller.js
+(neu) reduziert sich index.js auf Imports, Global State, DB-Wiring
+und main() als Orchestrator.
+
+Das neue Modul folgt demselben Factory-Pattern wie file-ops.js und
+reset-ops.js: createSyncController(deps) gibt ein Objekt mit
+synchronize und managePatches zurueck. Alle Abhaengigkeiten werden
+per Dependency Injection uebergeben — config, dbGet, dbRun, dbManager,
+getActiveMods, syncLauncherSettings und getRuntimeOps als Getter,
+weil runtimeOps erst spaeter in main() erzeugt wird. Die RECOVERY-
+Logik (stale processed_files), der PREFLIGHT-Check und das WAL-
+Checkpointing wanderten komplett mit.
+
+In index.js wird der Sync-Controller nach planner und runtimeOps
+erzeugt, damit die destrukturierten synchronize und managePatches
+an registerGuiHandlers und den CLI-Loop weitergegeben werden koennen.
+Der createPreflight-Import wurde aus index.js entfernt, weil er
+jetzt nur noch in sync-controller.js benoetigt wird.
+
+Dateien:
+core/Translation/sync-controller.js
+core/index.js
