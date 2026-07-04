@@ -4080,5 +4080,124 @@
       "b169345: v0.25.0 final release: public…",
       "7a64c7c: Argos: 51 Dateien — v0.25.0-alpha release-prep: ES…"
     ]
+  },
+  {
+    "p_id": "p244",
+    "id": "plot-2026-07-04T08:52:16",
+    "timestamp": "2026-07-04 08:52:16",
+    "summary": "v0.26 Phase 4: SongsOfSyxPlugin INDEX.md Tabelle vollstaendiger Sync auf 38 reale Methoden",
+    "narrator": "Argos",
+    "model_id": "minimax-m3",
+    "composite": "c239j27n7a4p1",
+    "ref_to": "plot-2026-07-04T08:48:50",
+    "prev_narrator": "Sage",
+    "data_changes": [
+      {
+        "file": "CHANGELOG.md",
+        "insertions": 4,
+        "deletions": 0
+      },
+      {
+        "file": "core/Translation/plugins/INDEX.md",
+        "insertions": 38,
+        "deletions": 29
+      }
+    ],
+    "recent_commits": [
+      {
+        "hash": "d2ce390",
+        "subject": "Argos: 3 Dateien — v0.26 Phase 4: RimWorld DefTyp…",
+        "date": "2026-07-04 10:48:54 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/Translation/context-packets.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/index.js",
+          "core/tests/context-packets.test.js"
+        ]
+      },
+      {
+        "hash": "e075ea9",
+        "subject": "Sage lehrt: v0.26 Phase 4 L2b-Stub-Doku-Sync:…",
+        "date": "2026-07-04 10:38:18 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/Translation/plugins/INDEX.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "202cd8e",
+        "subject": "Echo erinnert: v0.26 Phase 4: RimWorld Hierarchical XML Walker +…",
+        "date": "2026-07-04 10:30:47 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/Translation/parser.js",
+          "core/Translation/plugins/GamePlugin.js",
+          "core/Translation/plugins/INDEX.md",
+          "core/Translation/plugins/RimWorldPlugin.js",
+          "core/Translation/plugins/SongsOfSyxPlugin.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/tests/parser-xml.test.js",
+          "core/tests/rimworld-plugin.test.js"
+        ]
+      },
+      {
+        "hash": "517aca2",
+        "subject": "Argos: 4 Dateien — v0.25 Post-Release Drift-Berei…",
+        "date": "2026-07-04 10:06:57 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          ".gitignore",
+          "CHANGELOG.md",
+          "README.md",
+          "ROADMAP.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/arcs/a5/frozen_plotchain.json",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "logs/server_log.txt"
+        ]
+      },
+      {
+        "hash": "b169345",
+        "subject": "v0.25.0 final release: public…",
+        "date": "2026-07-04 09:31:36 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "AGENTS.md",
+          "ARCHITECTURE.md",
+          "CHANGELOG.md",
+          "INDEX.md",
+          "PLAN.md",
+          "README.md",
+          "ROADMAP.md",
+          "SECURITY.md",
+          "TUTORIAL.txt",
+          "VISION.md",
+          "WORKFLOWS.md",
+          "banner-main.png",
+          "core/DB/INDEX.md",
+          "core/GUI/INDEX.md",
+          "core/GUI/public/app.js"
+        ]
+      }
+    ],
+    "causal_chain_summary": [
+      "d2ce390: Argos: 3 Dateien — v0.26 Phase 4: RimWorld DefTyp…",
+      "e075ea9: Sage lehrt: v0.26 Phase 4 L2b-Stub-Doku-Sync:…",
+      "202cd8e: Echo erinnert: v0.26 Phase 4: RimWorld Hierarchical XML Walker +…",
+      "517aca2: Argos: 4 Dateien — v0.25 Post-Release Drift-Berei…",
+      "b169345: v0.25.0 final release: public…"
+    ]
   }
 ]

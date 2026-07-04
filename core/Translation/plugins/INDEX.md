@@ -28,41 +28,50 @@
 
 ---
 
-## SongsOfSyxPlugin.js (598 LOC, 37 Methoden)
+## SongsOfSyxPlugin.js (598 LOC, 38 Methoden)
 *Klasse: `SongsOfSyxPlugin extends GamePlugin` — Vollständige SoS-Implementierung*
 
 | Zeile | Funktion | Beschreibung |
 |-------|----------|--------------|
-| 15 | `class SongsOfSyxPlugin extends GamePlugin` | SoS-Plugin |
-| 19 | `getMetadataFileName()` | → `'_Info.txt'` |
-| 23 | `parseMetadata(content)` | KEY:"value" Parsing |
-| 39 | `formatMetadata(infoObj)` | _Info.txt generieren |
-| 59 | `getCoreModFolderName()` | → `'BridgeCore'` |
-| 63 | `getCoreModMetadata(sosMajorVersion)` | BridgeCore-Metadata |
-| 80 | `applyPatchModifications(infoObj, targetLanguage)` | Patch-Name+DESC+Language-Tag |
-| 91 | `getBackupDirectoryName(originalName)` | → `.backup_NAME_ORIGINAL` |
-| 95 | `isBackupDirectory(dirName)` | `.backup_` Check |
-| 99 | `isVersionDirectory(dirName)` | `/^V\d+$/i` Check |
-| 103 | `getOverrideHeader(versionDir)` | V71 → `''` (kein __OVERWRITE!) |
-| 111 | `formatPatchNotice(targetLanguage)` | Patch-Notice Text |
-| 115 | `getParserFormat(filePath)` | → `'sos'`/`'json'`/`'raw'` |
-| 123 | `classifyFile(relativePath)` | INFO_FILE/TEXT_FILE/ASSET/... |
-| 152 | `isTranslatableFile(relativePath, fileType)` | Translatable-Set |
-| 160 | `async scanMod(modDir)` | _Info.txt-basierte Mod-Detection |
-| 187 | `serializeTranslation(translated, entry)` | SoS: `"escaped_value"` |
-| 194 | `extractTextValue(rawValue)` | SoS: unescape |
-| 200 | `validateFileSyntax(sourceContent, targetContent)` | **[R-VAL]** SoS: KEY:-Count + Quote-Balance + Line-Count |
-| 233 | `getPlaceholderRegex()` | **[R-SHIELD]** SoS: `<tag>`, `__VAR_N__`, `{N}`, `$VAR`, `%s` |
-| 240 | `validateTranslation(source, target)` | SoS: Quote-Balancing |
-| 250 | `getPromptContext()` | Medieval, gritty Tone + Rules |
-| 266 | `getLoreTerms()` | 12 Begriffe (kingdom, empire, ...) |
-| 278 | `getGameTerms()` | 9 Begriffe (battle, room, ...) |
-| 289 | `getPathRules()` | bio/specific→proper_noun, room/→ui_string, ... |
-| 300 | `getTranslationCredit()` | `'Translation by Vannon with SyxBridge'` |
-| 310 | `getProperNounDenylist()` | 200+ englische Common-Nouns |
-| 340 | `getProperNounAllowlist()` | Game-spezifische Eigennamen |
+| 109 | `class SongsOfSyxPlugin extends GamePlugin` | SoS-Plugin |
+| 111 | `getLauncherSettingsPath()` | `%APPDATA%/songsofsyx (Win)` bzw. `~/.local/share/songsofsyx (Linux)` |
+| 117 | `getMetadataFileName()` | → `'_Info.txt'` |
+| 121 | `parseMetadata(content)` | KEY:"value" Parsing |
+| 137 | `formatMetadata(infoObj)` | _Info.txt generieren |
+| 158 | `getCoreModFolderName()` | → `'BridgeCore'` |
+| 162 | `getCoreModMetadata(sosMajorVersion)` | BridgeCore-Metadata |
+| 175 | `applyPatchModifications(infoObj, targetLanguage)` | Patch-Name+DESC+Language-Tag |
+| 194 | `getBackupDirectoryName(originalName)` | → `.backup_NAME_ORIGINAL` |
+| 198 | `isBackupDirectory(dirName)` | `.backup_` Check |
+| 202 | `isVersionDirectory(dirName)` | `/^V\d+$/i` Check |
+| 206 | `getOverrideHeader(versionDir)` | V71 → `''` (kein __OVERWRITE!) |
+| 214 | `formatPatchNotice(targetLanguage)` | Patch-Notice Text |
+| 221 | `getBridgeVersion()` | Liest `package.json` → `releaseVersion \|\| version` |
+| 235 | `getTranslationCredit()` | SoS-Override: `'Translation by Vannon with SyxBridge'` |
+| 239 | `getParserFormat(filePath)` | → `'sos'`/`'json'`/`'raw'` |
+| 247 | `classifyFile(relativePath)` | INFO_FILE/TEXT_FILE/WIKI/TECH/ASSET/... |
+| 287 | `isTranslatableFile(relativePath, fileType)` | Translatable-Set (TEXT/WIKI/TECH/INIT/ROOM/NAMES) |
+| 302 | `getDefaultModRoot()` | SoS-Mods-Pfad (Defaults für index.js/export_stage2.js/live1_dryrun.js) |
+| 312 | `getWorkshopContentPath()` | Steam Workshop `content/1162750` (AppID SoS) |
+| 319 | `async scanMod(modDir)` | _Info.txt-basierte Mod-Detection |
+| 346 | `serializeTranslation(translated, entry)` | SoS: `"escaped_value"` |
+| 353 | `extractTextValue(rawValue)` | SoS: unescape |
+| 362 | `validateFileSyntax(sourceContent, targetContent)` | **[R-VAL]** SoS: KEY:-Count + Quote-Balance + Line-Count |
+| 400 | `getPlaceholderRegex()` | **[R-SHIELD]** SoS: `<tag>`, `__VAR_N__`, `{N}`, `$VAR`, `%s` |
+| 408 | `validateTranslation(source, target)` | SoS: Quote-Balancing |
+| 420 | `getPromptContext()` | Medieval, gritty Tone + Rules |
+| 436 | `getLoreTerms()` | 12 Begriffe (kingdom, empire, ...) |
+| 448 | `getGameTerms()` | 9 Begriffe (battle, room, ...) |
+| 459 | `getPathRules()` | bio/specific→proper_noun, room/→ui_string, ... |
+| 476 | `getTranslationMetadataPattern()` | Groq-Metadata-Stripping: `^\[[^\]]*\] \| Quelle: "([^"]*)` |
+| 483 | `getFileHeader(filePath, version)` | V71 → `''` (kein __OVERWRITE!) |
+| 499 | `getProperNounDenylist()` | 200+ englische Common-Nouns (Temple/Calm/Construct/...) |
 | 512 | `getDefTypeContext(parentPath)` | **[v0.26 Phase 4 — L2b-Stub]** returnt `null`, semantischer No-Op. Der Hook ist nur am XML-Walker von `parser.js` verdrahtet (den SoS nicht benutzt); die Stub-Methode existiert für die `plugin-boundary-contract.js`-L2b-`hasOwnProperty`-Erwartung. |
 | 522 | `isTranslatableEntry(entry)` | **[v0.26 Phase 4 — L2b-Stub]** returnt `true`, semantischer No-Op (selbe Begründung wie `getDefTypeContext`). |
+| 531 | `parseSoSConfig(content)` | **[P4 SOS-RUNTIME]** LauncherSettings.txt `MODS: [...]` Parser |
+| 543 | `stringifySoSConfig(originalContent, mods)` | **[P4 SOS-RUNTIME]** LauncherSettings.txt MODS-Array-Writer |
+| 551 | `async getActiveMods(settingsPath)` | **[P4 SOS-RUNTIME]** Liest LauncherSettings.txt → Mod-Liste |
+| 568 | `async syncLauncherSettings(options)` | **[P4 SOS-RUNTIME]** BridgeCore-Aktivierung in LauncherSettings.txt togglen |
 
 **Boundary-Tests:**
 - `core/tests/plugin-boundary-smoke.js` — 100/100 PASS

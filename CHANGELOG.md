@@ -1,5 +1,9 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-04 08:52:16] v0.26 Phase 4: SongsOfSyxPlugin INDEX.md Tabelle vollstaendiger Sync auf 38 reale Methoden
+**Narrator:** Argos | **Model:** minimax-m3 | **Composite:** `c239j27n7a4p1`
+- 1 Datei(en) geändert.
+
 ### [2026-07-04 08:48:50] v0.26 Phase 4: RimWorld DefType-Aware Prompts — Production-Wiring
 **Narrator:** Argos | **Model:** minimax-m3 | **Composite:** `c238j30n7a2p14`
 - 3 Datei(en) geändert.
