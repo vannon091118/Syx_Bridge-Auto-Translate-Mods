@@ -1,5 +1,9 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-04 09:09:48] Plotchain-Schema-Doku: frozen-vs-live-Form-Differenz in commit-layer INDEX.md dokumentieren
+**Narrator:** Basher | **Model:** minimax-m3 | **Composite:** `c243j54n2a1p14`
+- 1 Datei(en) geändert.
+
 ### [2026-07-04 09:06:17] Gitignore-Redundancy-Cleanup: e2e-live-backup-Zeile entfernen
 **Narrator:** Ghost | **Model:** minimax-m3 | **Composite:** `c242j32n8a3p5`
 - 1 Datei(en) geändert.
