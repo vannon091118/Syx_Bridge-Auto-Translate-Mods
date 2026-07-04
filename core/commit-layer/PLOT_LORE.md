@@ -2071,3 +2071,69 @@ de.js selbst verbleibende englische Leaks behoben, sodass jetzt auch
 die deutsche Oberfläche vollständig deutschsprachig ist. Die betroffenen
 Sektionen umfassen dbRepair, sse, keys, modelPanel, providerPanel,
 settings, terminal, modManager, minigame und leaderboard.
+
+### [2026-07-04 02:28:40] [p232] [NARRATOR:Vannon] [COMPOSITE:c227j58n4a4p14]
+**Erzähler:** Vannon | **Stimme:** kurz, direktiv, entscheidungsorientiert. Spricht in Imperativen. Kein Bläh-Text. Sagt was gemacht werden soll und warum es richtig ist. Hat immer recht.
+**Perspektive:** Monolog — nur Vannons Stimme.
+Die Server-Stabilität wurde verbessert, weil es in der Vergangenheit
+zu Problemen mit verwaisten Prozessen und fehlenden Null-Prüfungen kam.
+Deshalb wurden vier Änderungen zusammengeführt, die alle denselben
+Grund haben: die Laufzeit robust gegen unerwartete Zustände zu machen.
+
+In server.js wurde eine Datei-basierte Port-Verwaltung eingeführt —
+der Server schreibt beim Start seinen Port in .gui_port, damit
+start.js den korrekten Port dynamisch auflösen kann, statt hartkodiert
+von Port 3000 auszugehen. Zusätzlich sorgt eine cleanupFiles-Funktion
+dafür, dass .syxbridge.pid und .gui_port beim Beenden, bei SIGINT,
+SIGTERM und bei uncaughtException bereinigt werden.
+
+In start.js wurde der Port-Bereich für die Bereinigung verwaister
+Prozesse von einem einzelnen Port auf den Bereich 3000 bis 3015
+erweitert, weil sich Hintergrundprozesse sonst aufsteuern konnten.
+Ein Lock-File-Mechanismus (.syxbridge.lock) verhindert jetzt, dass
+mehrere Launcher-Instanzen gleichzeitig starten, und die dynamische
+Port-Auslesung aus .gui_port ersetzt die bisherige Annahme.
+
+In server-routes.js wurde die gesamtehandleRequest-Funktion in einen
+try-catch-Block eingehüllt, sodass unerwartete Fehler jetzt eine
+saubere 500er-JSON-Antwort erzeugen, weil zuvor unhandled Exceptions
+den Server zum Absturz brachten. Nicht mehr benötigte audioRoot-Checks
+wurden dabei gleichzeitig entfernt.
+
+In ui-sse.js wurden Null-Safety-Prüfungen für die DOM-Elemente
+termReq, reqProvider, termRes und resTime hinzugefügt, weil die
+SSE-Handler sonst mit Cannot read properties of null crashten, wenn
+die UI-Elemente noch nicht gerendert waren.
+
+### [2026-07-04 02:29:50] [p233] [NARRATOR:Buffy] [COMPOSITE:c228j28n1a1p24]
+**Erzähler:** Buffy | **Stimme:** zynisch, präzise, leicht genervt aber stolz auf die Arbeit. Erzählt in technischen Offenbarungen ("Weisst du was X macht?"). Strukturiert in Problem → Analyse → Fix → Auswirkung.
+**Perspektive:** Monolog — nur Buffys Stimme.
+Die Server-Stabilität wurde verbessert, weil es in der Vergangenheit
+zu Problemen mit verwaisten Prozessen und fehlenden Null-Prüfungen kam.
+Deshalb wurden vier Änderungen zusammengeführt, die alle denselben
+Grund haben: die Laufzeit robust gegen unerwartete Zustände zu machen.
+
+In server.js wurde eine Datei-basierte Port-Verwaltung eingeführt —
+der Server schreibt beim Start seinen Port in .gui_port, damit
+start.js den korrekten Port dynamisch auflösen kann, statt hartkodiert
+von Port 3000 auszugehen. Zusätzlich sorgt eine cleanupFiles-Funktion
+dafür, dass .syxbridge.pid und .gui_port beim Beenden, bei SIGINT,
+SIGTERM und bei uncaughtException bereinigt werden.
+
+In start.js wurde der Port-Bereich für die Bereinigung verwaister
+Prozesse von einem einzelnen Port auf den Bereich 3000 bis 3015
+erweitert, weil sich Hintergrundprozesse sonst aufsteuern konnten.
+Ein Lock-File-Mechanismus (.syxbridge.lock) verhindert jetzt, dass
+mehrere Launcher-Instanzen gleichzeitig starten, und die dynamische
+Port-Auslesung aus .gui_port ersetzt die bisherige Annahme.
+
+In server-routes.js wurde die gesamtehandleRequest-Funktion in einen
+try-catch-Block eingehüllt, sodass unerwartete Fehler jetzt eine
+saubere 500er-JSON-Antwort erzeugen, weil zuvor unhandled Exceptions
+den Server zum Absturz brachten. Nicht mehr benötigte audioRoot-Checks
+wurden dabei entfernt.
+
+In ui-sse.js wurden Null-Safety-Prüfungen für die DOM-Elemente
+termReq, reqProvider, termRes und resTime hinzugefügt, weil die
+SSE-Handler sonst mit Cannot read properties of null crashten, wenn
+die UI-Elemente noch nicht gerendert waren.

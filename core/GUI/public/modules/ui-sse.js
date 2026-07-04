@@ -195,18 +195,18 @@ function connectLogs() {
 
         // Parse content to object for tree-view; fall back to raw text
         var parsedContent = _jtParseContent(data.content);
-        termReq.innerHTML = _renderJsonTree(parsedContent, 2);
-        reqProvider.textContent = data.provider.toUpperCase() + (_payloadStage ? ' [' + _payloadStage + ']' : '');
-        termRes.textContent = (window.t || function(k){return k;})('sse.waitingForResponse');
-        resTime.textContent = '-';
+        if (termReq) termReq.innerHTML = _renderJsonTree(parsedContent, 2);
+        if (reqProvider) reqProvider.textContent = data.provider.toUpperCase() + (_payloadStage ? ' [' + _payloadStage + ']' : '');
+        if (termRes) termRes.textContent = (window.t || function(k){return k;})('sse.waitingForResponse');
+        if (resTime) resTime.textContent = '-';
         var llmProv = document.getElementById('stream-llm-provider');
         var llmReq = document.getElementById('stream-llm-req-content');
         if (llmProv) llmProv.textContent = data.provider.toUpperCase();
         if (llmReq) llmReq.innerHTML = _renderJsonTree(parsedContent, 2);
       } else {
         var parsedRes = _jtParseContent(data.content);
-        termRes.innerHTML = _renderJsonTree(parsedRes, 2);
-        resTime.textContent = new Date().toLocaleTimeString();
+        if (termRes) termRes.innerHTML = _renderJsonTree(parsedRes, 2);
+        if (resTime) resTime.textContent = new Date().toLocaleTimeString();
 
         // Stage-mismatch warning: if the response stage differs from the active
         // request stage, show a visual indicator instead of dropping the response.

@@ -46,7 +46,33 @@ class GuiServer extends EventEmitter {
 
     this.server.listen(this.port, () => {
       console.log(`\n[GUI] Server gestartet: http://localhost:${this.port}`);
+      // Write actual port so launcher (start.js) can open browser at correct URL
+      try {
+        fs.writeFileSync(path.join(__dirname, '..', '.gui_port'), String(this.port), 'utf-8');
+      } catch (e) {}
       this.setupLogWatcher();
+
+      // Cleanup helpers on process exit — prevents stale PID/port files on crash
+      const cleanupFiles = () => {
+        try {
+          const pf = path.join(__dirname, '..', '.syxbridge.pid');
+          if (fs.existsSync(pf)) fs.unlinkSync(pf);
+        } catch (e) {}
+        try {
+          const gf = path.join(__dirname, '..', '.gui_port');
+          if (fs.existsSync(gf)) fs.unlinkSync(gf);
+        } catch (e) {}
+      };
+      process.on('exit', cleanupFiles);
+      process.on('SIGINT', () => { cleanupFiles(); process.exit(0); });
+      process.on('SIGTERM', () => { cleanupFiles(); process.exit(0); });
+      process.on('uncaughtException', (err) => {
+        console.error('[UNCAUGHT] Exception caught — server stays alive:', err.message);
+        cleanupFiles();
+        // Intentionally NOT calling process.exit(1).
+        // A single bad request handler (e.g. audio route) must not kill the entire server.
+        // Fatal errors will still crash the event loop naturally.
+      });
     });
   }
 
@@ -69,6 +95,10 @@ class GuiServer extends EventEmitter {
     this._logReadPos = 0;
     this._logLineBuf = '';
     this._logReading = false;
+    try {
+      const portFile = path.join(__dirname, '..', '.gui_port');
+      if (fs.existsSync(portFile)) fs.unlinkSync(portFile);
+    } catch (e) {}
     return new Promise((resolve) => {
       if (!this.server) return resolve();
       for (const client of this.clients) {

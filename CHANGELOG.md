@@ -1,5 +1,13 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-04 02:29:50] Server-Stabilitaet: Port-Management, Error-Handling, Null-Safety
+**Narrator:** Buffy | **Model:** mimo-v2.5-pro | **Composite:** `c228j28n1a1p24`
+- 8 Datei(en) geändert.
+
+### [2026-07-04 02:28:40] Server-Stabilitaet: Port-Management, Error-Handling, Null-Safety
+**Narrator:** Vannon | **Model:** mimo-v2.5-pro | **Composite:** `c227j58n4a4p14`
+- 4 Datei(en) geändert.
+
 ### [2026-07-04 02:21:08] i18n Cross-Language-Contamination bereinigt: 14 Sprachdateien
 **Narrator:** Sage | **Model:** mimo-v2.5-pro | **Composite:** `c226j88n14a5p18`
 - 14 Datei(en) geändert.

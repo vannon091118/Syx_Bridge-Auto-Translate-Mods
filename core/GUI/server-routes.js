@@ -29,7 +29,8 @@ function registerRoutes(server) {
   // Called from server.start() — wraps http.createServer callback.
   // Returns a request handler function (req, res) => void.
   return function handleRequest(req, res) {
-    const url = new URL(req.url, `http://localhost:${server.port}`);
+    try {
+      const url = new URL(req.url, `http://localhost:${server.port}`);
 
     // ── 0. Init Status (Progressive Loading) ────────────────────────
     if (url.pathname === '/api/init-status' && req.method === 'GET') {
@@ -630,13 +631,11 @@ function registerRoutes(server) {
         path.join(__dirname, '..', '..', 'Audio'),  // core/GUI/Audio
         path.join(__dirname, '..', 'Audio')        // core/Audio
       ];
-      let audioRoot = null;
       let fullPath = null;
       for (const candidate of audioRoots) {
         const tryPath = path.join(candidate, filename);
         const rel = path.relative(candidate, tryPath);
         if (!rel.startsWith('..') && !path.isAbsolute(rel) && fs.existsSync(tryPath)) {
-          audioRoot = candidate;
           fullPath = tryPath;
           break;
         }
@@ -644,11 +643,6 @@ function registerRoutes(server) {
       if (!fullPath) {
         res.writeHead(404, { 'Content-Type': 'text/plain' });
         res.end('Audio not found: ' + filename);
-        return;
-      }
-      if (rel.startsWith('..') || path.isAbsolute(rel)) {
-        res.writeHead(403, { 'Content-Type': 'text/plain' });
-        res.end('Forbidden');
         return;
       }
       if (!fs.existsSync(fullPath)) {
@@ -672,8 +666,15 @@ function registerRoutes(server) {
       return;
     }
 
-    res.writeHead(404);
-    res.end('Not Found');
+      res.writeHead(404);
+      res.end('Not Found');
+    } catch (err) {
+      console.error('[ROUTE ERROR]', req.url, err);
+      if (!res.headersSent) {
+        res.writeHead(500, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ error: 'Internal server error' }));
+      }
+    }
   };
 }
 

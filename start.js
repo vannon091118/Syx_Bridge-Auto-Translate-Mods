@@ -23,8 +23,10 @@ const WIN_HIDE = os.platform() === 'win32' ? { windowsHide: true, creationFlags:
 const ROOT = __dirname;
 const CORE = path.join(ROOT, 'core');
 const GUI_PORT = 3000;
+const GUI_PORT_MAX = 3015; // Scan range for orphaned SyxBridge instances
 const BROWSER_WAIT_MS = 500; // GUI server starts instantly — no need to wait for full init
 const PID_FILE = path.join(CORE, '.syxbridge.pid');
+const LOCK_FILE = path.join(CORE, '.syxbridge.lock');
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
@@ -65,45 +67,43 @@ function killOldByPidFile() {
 }
 
 /**
- * Kill any process listening on GUI_PORT.
- * Cross-platform: uses netstat on Windows, lsof/fuser on Unix.
+ * Kill any process listening on GUI_PORT through GUI_PORT_MAX.
+ * Cross-platform: scans all ports in the SyxBridge range and kills EVERY
+ * orphaned listener. This prevents the "stacked background tasks" bug.
  */
 async function killPortProcess() {
   const platform = os.platform();
-  let pids = [];
+  const allPids = new Set();
 
   try {
     if (platform === 'win32') {
-      // netstat -ano | findstr ":3000" | findstr "LISTENING"
       const out = execSync('netstat -ano', { encoding: 'utf-8', timeout: 5000, ...WIN_HIDE });
       const lines = out.split(/\r?\n/);
       for (const line of lines) {
-        if (line.includes(`:${GUI_PORT}`) && line.includes('LISTENING')) {
+        if (!line.includes('LISTENING')) continue;
+        // Match any port in range 3000-3015
+        const m = line.match(/:(300\d|301[0-5])\b/);
+        if (m) {
           const parts = line.trim().split(/\s+/);
           const pid = parts[parts.length - 1];
-          if (/^\d+$/.test(pid)) pids.push(pid);
+          if (/^\d+$/.test(pid)) allPids.add(pid);
         }
       }
     } else {
-      // Unix: lsof -ti :PORT or fuser PORT/tcp
-      try {
-        const out = execSync(`lsof -ti :${GUI_PORT}`, { encoding: 'utf-8', timeout: 5000 });
-        pids = out.trim().split(/\n/).filter(Boolean);
-      } catch {
+      for (let p = GUI_PORT; p <= GUI_PORT_MAX; p++) {
         try {
-          const out = execSync(`fuser ${GUI_PORT}/tcp 2>/dev/null`, { encoding: 'utf-8', timeout: 5000 });
-          pids = out.trim().split(/\s+/).filter(Boolean);
-        } catch { /* no listeners */ }
+          const out = execSync(`lsof -ti :${p}`, { encoding: 'utf-8', timeout: 2000 });
+          out.trim().split(/\n/).filter(Boolean).forEach(pid => allPids.add(pid));
+        } catch { /* no listener on this port */ }
       }
     }
 
-    if (pids.length > 0) {
-      log('INFO', `Alte Instanz auf Port ${GUI_PORT} gefunden (PID: ${pids.join(', ')}). Beende...`);
-      for (const pid of pids) {
+    if (allPids.size > 0) {
+      log('INFO', `${allPids.size} alte SyxBridge-Instanz(en) gefunden (PID: ${Array.from(allPids).join(', ')}). Beende...`);
+      for (const pid of allPids) {
         try {
           process.kill(Number(pid), 'SIGTERM');
         } catch {
-          // On Windows, use taskkill for forceful termination
           if (platform === 'win32') {
             try { execSync(`taskkill /F /T /PID ${pid}`, { timeout: 3000, ...WIN_HIDE }); } catch { /* already dead */ }
           } else {
@@ -111,11 +111,9 @@ async function killPortProcess() {
           }
         }
       }
-      // Wait for sockets to release
-      await new Promise(r => setTimeout(r, 1500));
+      await new Promise(r => setTimeout(r, 2000)); // Wait for socket release
     }
   } catch (e) {
-    // Non-fatal — proceed even if cleanup fails
     warn('WARN', `Port-Cleanup fehlgeschlagen: ${e.message}`);
   }
 }
@@ -215,11 +213,34 @@ async function main() {
 
   const { killOld, isGui, passthroughArgs } = parseArgs();
 
+  // 0. Lock file — prevent concurrent launcher runs
+  try {
+    if (fs.existsSync(LOCK_FILE)) {
+      const lockPid = parseInt(fs.readFileSync(LOCK_FILE, 'utf-8').trim(), 10);
+      if (lockPid && !isNaN(lockPid)) {
+        try {
+          process.kill(lockPid, 0);
+          fail('FEHLER', `SyxBridge läuft bereits (PID ${lockPid}).`);
+          fail('FEHLER', 'Beende die alte Instanz vor dem Neustart.');
+          process.exit(1);
+        } catch {
+          // Stale lock file — process is dead
+          fs.unlinkSync(LOCK_FILE);
+        }
+      } else {
+        fs.unlinkSync(LOCK_FILE);
+      }
+    }
+    fs.writeFileSync(LOCK_FILE, String(process.pid), 'utf-8');
+  } catch (e) {
+    warn('WARN', `Lock-File konnte nicht erstellt werden: ${e.message}`);
+  }
+
   // 1. Kill old process if requested (default: always clean up in GUI mode)
   if (killOld || isGui) {
     killOldByPidFile();   // Kill by PID file first (catches port-changed instances)
     await new Promise(r => setTimeout(r, 1000)); // Wait for socket release after taskkill
-    await killPortProcess(); // Then kill by port (catches orphans without PID file)
+    await killPortProcess(); // Then kill ALL ports in range (catches orphans without PID file)
   }
 
   // 2. Ensure dependencies
@@ -267,12 +288,26 @@ async function main() {
 
     child.unref();
 
-    // Wait for backend to initialize, then open browser
-    await new Promise(r => setTimeout(r, BROWSER_WAIT_MS));
+    // Cleanup lock file after child starts (launcher exits soon)
+    try { fs.unlinkSync(LOCK_FILE); } catch {}
 
-    log('INFO', `Dashboard wird geöffnet: http://localhost:${GUI_PORT}`);
+    // Wait for backend to initialize, then read actual port from file
+    await new Promise(r => setTimeout(r, BROWSER_WAIT_MS));
+    let actualPort = GUI_PORT;
+    const portFile = path.join(CORE, '.gui_port');
+    for (let i = 0; i < 20; i++) {
+      try {
+        if (fs.existsSync(portFile)) {
+          actualPort = parseInt(fs.readFileSync(portFile, 'utf-8').trim(), 10) || GUI_PORT;
+          break;
+        }
+      } catch (e) {}
+      await new Promise(r => setTimeout(r, 250));
+    }
+
+    log('INFO', `Dashboard wird geöffnet: http://localhost:${actualPort}`);
     const platform = os.platform();
-    const url = `http://localhost:${GUI_PORT}`;
+    const url = `http://localhost:${actualPort}`;
     try {
       if (platform === 'win32') {
         execSync(`start "" "${url}"`, { timeout: 3000, ...WIN_HIDE });
