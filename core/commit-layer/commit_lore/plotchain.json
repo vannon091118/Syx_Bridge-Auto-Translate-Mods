@@ -3721,5 +3721,104 @@
       "dd5f221: Argos: 1 Dateien — v0.26 Phase 4: SongsOfSyxPlugi…",
       "d2ce390: Argos: 3 Dateien — v0.26 Phase 4: RimWorld DefTyp…"
     ]
+  },
+  {
+    "p_id": "p249",
+    "id": "plot-2026-07-04T09:14:21",
+    "timestamp": "2026-07-04 09:14:21",
+    "summary": "Auto-Managed-Aufnahme: arcs/frozen_plotchain.json explizit in AGENTS.md Regel 5 aufnehmen",
+    "narrator": "Null",
+    "model_id": "minimax-m3",
+    "composite": "c244j83n11a2p3",
+    "ref_to": "plot-2026-07-04T09:09:48",
+    "prev_narrator": "Basher",
+    "data_changes": [
+      {
+        "file": "AGENTS.md",
+        "insertions": 1,
+        "deletions": 1
+      },
+      {
+        "file": "CHANGELOG.md",
+        "insertions": 4,
+        "deletions": 0
+      }
+    ],
+    "recent_commits": [
+      {
+        "hash": "810f6f9",
+        "subject": "Basher (1 files): Plotchain-Schema-Doku: frozen-vs-live-Form-Differe…",
+        "date": "2026-07-04 11:09:50 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/commit-layer/INDEX.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "df84ae7",
+        "subject": "Ghost verzeichnet: Gitignore-Redundancy-Cleanup: e2e-live-backup-Zeil…",
+        "date": "2026-07-04 11:06:19 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          ".gitignore",
+          "CHANGELOG.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "7385d0e",
+        "subject": "Devin sagt: Init-Junk-Cleanup-Pass: .gitignore-Haertung +…",
+        "date": "2026-07-04 11:01:37 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          ".gitignore",
+          "CHANGELOG.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/arcs/a5/frozen_plotchain.json",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "247cc61",
+        "subject": "Sage lehrt: Repo-Konsolidierungs-Pass: PLAN+ROADMAP Doku-Sync…",
+        "date": "2026-07-04 10:58:03 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "PLAN.md",
+          "ROADMAP.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "dd5f221",
+        "subject": "Argos: 1 Dateien — v0.26 Phase 4: SongsOfSyxPlugi…",
+        "date": "2026-07-04 10:52:17 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/Translation/plugins/INDEX.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      }
+    ],
+    "causal_chain_summary": [
+      "810f6f9: Basher (1 files): Plotchain-Schema-Doku: frozen-vs-live-Form-Differe…",
+      "df84ae7: Ghost verzeichnet: Gitignore-Redundancy-Cleanup: e2e-live-backup-Zeil…",
+      "7385d0e: Devin sagt: Init-Junk-Cleanup-Pass: .gitignore-Haertung +…",
+      "247cc61: Sage lehrt: Repo-Konsolidierungs-Pass: PLAN+ROADMAP Doku-Sync…",
+      "dd5f221: Argos: 1 Dateien — v0.26 Phase 4: SongsOfSyxPlugi…"
+    ]
   }
 ]

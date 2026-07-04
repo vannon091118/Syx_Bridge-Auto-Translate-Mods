@@ -1,5 +1,9 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-04 09:14:21] Auto-Managed-Aufnahme: arcs/frozen_plotchain.json explizit in AGENTS.md Regel 5 aufnehmen
+**Narrator:** Null | **Model:** minimax-m3 | **Composite:** `c244j83n11a2p3`
+- 1 Datei(en) geändert.
+
 ### [2026-07-04 09:09:48] Plotchain-Schema-Doku: frozen-vs-live-Form-Differenz in commit-layer INDEX.md dokumentieren
 **Narrator:** Basher | **Model:** minimax-m3 | **Composite:** `c243j54n2a1p14`
 - 1 Datei(en) geändert.

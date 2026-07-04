@@ -65,7 +65,7 @@ Jede Commit-Message MUSS diese Tags am Ende enthalten:
 2. **Kausalität:** Mindestens ein deutsches Kausalwort: `weil`, `deshalb`, `daher`, `somit`, `folglich`, `denn`, `darum`, `Grund`, `Ursache`
 3. **Impulse-Integration:** Der `[IMPULSE]`-Text muss im Body vorkommen
 4. **CHANGELOG-Anker:** `[COMPOSITE]`-Wert muss in `CHANGELOG.md` als `**Composite:** cXjXnXaXpX` stehen
-5. **Auto-Managed Files:** `CHANGELOG.md`, `plotchain.json`, `plotlore.md` werden vom System gestaged
+5. **Auto-Managed Files:** `CHANGELOG.md`, `core/commit-layer/commit_lore/plotchain.json`, `core/commit-layer/PLOT_LORE.md` und `core/commit-layer/commit_lore/arcs/<arcId>/frozen_plotchain.json` werden vom System gestaged — die Frozen-Snapshots entstehen beim Arc-Freeze automatisch via `migrate_to_arcs.js` (siehe `core/commit-layer/INDEX.md` §„Plotchain Schema — live vs frozen")
 
 ### Häufiger Fehler
 `[FILES:SKIP]` funktioniert NUR bei >20 gestagten Dateien. Bei ≤20 Dateien:
