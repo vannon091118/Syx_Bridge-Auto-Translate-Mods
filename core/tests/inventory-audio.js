@@ -137,7 +137,7 @@ const MOOD = [
   { rx: /One_Coin_Left/, mood: 'TENSION LAST-LIFE' },
   { rx: /Broken_Minute/, mood: 'BROKEN/RUPTURE' },
   { rx: /Schrei_nach_reiner/, mood: 'ANGUISH' },
-  { rx: /Zwischen_Null_und_Eins|Ewigkeit_brennt|Der_Gipfel_ruft|When_the_Logic_Ends|Beneath_the_Iron_Crown|Idle.*Music/, mood: 'REFLECTIVE' }
+  { rx: /Zwischen_Null_und_Eins|Ewigkeit_brennt|Der_Gipfel_ruft|When_the_Logic_Ends|Beneath_the_Iron_Crown/, mood: 'REFLECTIVE' }
 ];
 
 const RECS = {
@@ -152,7 +152,8 @@ const RECS = {
 
 function moodOf(f) { for (const m of MOOD) if (m.rx.test(f)) return m.mood; return '?'; }
 function recOf(f, mood) {
-  if (/Quest_Complete|High_Score_Secured/.test(f)) return 'MiniGame Run/Practice End + SAVE';
+  if (/Quest_Complete/.test(f)) return 'Boot-Screen / Intro + MiniGame Run/Practice End + SAVE';
+  if (/High_Score_Secured/.test(f)) return 'MiniGame Run/Practice End + SAVE';
   if (/One_Coin_Left/.test(f)) return 'MiniGame One-Coin-Left + SAVE';
   if (/Broken_Minute/.test(f)) return 'MiniGame 3-miss/6s + Pipeline errorRate>5%';
   return RECS[mood] || '?';

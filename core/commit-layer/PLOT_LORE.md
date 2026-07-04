@@ -1965,3 +1965,31 @@ core/Translation/plugins/SongsOfSyxPlugin.js
 core/Translation/runtime-ops.js
 core/GUI/public/modules/ui-core.js
 core/GUI/public/modules/ui-sse.js
+
+### [2026-07-04 00:31:55] [p228] [NARRATOR:Spark] [COMPOSITE:c223j31n9a4p10]
+**Erzähler:** Spark | **Stimme:** Neugierig, fragend, überrascht. Stellt Fragen die Experten nicht mehr stellen. 'Moment — wieso eigentlich?' Naive Fragen die zum Kern führen. Laut denkend, entdeckend.
+**Perspektive:** Monolog — nur Sparks Stimme.
+Boot-Musik von IdleoundMusic.mp3 auf Quest_Complete.mp3
+umgestellt, weil Quest_Complete als Triumph-Jingle besser zum
+Boot-Screen passt. Die alte Zuweisung REFLECTIVE/IDLE war falsch
+— IdleoundMusic wurde nie in der IDLE-Playlist verwendet, sondern
+nur beim App-Start.
+
+bootscreen.js: Audio-Source von IdleoundMusic.mp3 auf
+Quest_Complete.mp3 geaendert. Intro-Audio wird jetzt sauber bei
+Boot-Dismiss gestoppt (pause + currentTime=0), damit der
+23s-Triumph-Jingle nicht mit dem IDLE-BGM-Playlist-Start
+ueberlappt. Die vorhandene introAudio-Variable aus dem
+IIFE-Closure wird direkt wiederverwendet statt ein redundantes
+getElementById zu machen.
+
+inventory-audio.js: Idle.*Music aus der REFLECTIVE-Mood-Regex
+entfernt, da der Track nicht mehr als IDLE/REFLECTIVE klassifiziert
+wird. Quest_Complete Recommendation auf "Boot-Screen / Intro +
+MiniGame Run/Practice End + SAVE" aktualisiert. recOf() trennt
+jetzt Quest_Complete von High_Score_Secured, weil nur Quest_Complete
+eine Doppelrolle als Boot-Musik und Achievement-SFX hat.
+
+Dateien:
+core/GUI/public/modules/bootscreen.js
+core/tests/inventory-audio.js

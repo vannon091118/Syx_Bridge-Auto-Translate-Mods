@@ -1,5 +1,9 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-04 00:31:55] Boot-Musik: Quest_Complete statt IdleoundMusic, Mood-Zuweisung korrigiert
+**Narrator:** Spark | **Model:** mimo-v2.5-pro | **Composite:** `c223j31n9a4p10`
+- 2 Datei(en) geändert.
+
 ### [2026-07-04 00:21:02] 3 Bugfixes: Metadaten-Leck, Encoding-Mojibake, UI State-Sync
 **Narrator:** Squizzle | **Model:** mimo-v2.5-pro | **Composite:** `c222j6n5a2p17`
 - 11 Datei(en) geändert.

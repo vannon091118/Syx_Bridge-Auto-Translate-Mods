@@ -3,12 +3,12 @@
   var tStart = (window.performance && performance.now) ? performance.now() : Date.now();
   var dismissed = false;
   var backendReady = false;
-  // ── Intro Audio: IdleoundMusic.mp3 for boot, dynamically created if absent ──
+  // ── Intro Audio: Quest_Complete.mp3 for boot, dynamically created if absent ──
   var introAudio = document.getElementById('intro-audio');
   if (!introAudio) {
     introAudio = document.createElement('audio');
     introAudio.id = 'intro-audio';
-    introAudio.src = '/audio/IdleoundMusic.mp3';
+    introAudio.src = '/audio/Quest_Complete.mp3';
     introAudio.preload = 'auto';
     document.body.appendChild(introAudio);
   }
@@ -25,6 +25,9 @@
       return;
     }
     dismissed = true;
+    // Stop boot audio cleanly before transitioning to mode-playlist BGM.
+    // Without this, Quest_Complete (~23s) would overlap with the IDLE playlist.
+    if (introAudio) { try { introAudio.pause(); introAudio.currentTime = 0; } catch(e) {} }
     var overlay = document.getElementById('init-overlay');
     if (overlay) {
       overlay.style.opacity = '0';
