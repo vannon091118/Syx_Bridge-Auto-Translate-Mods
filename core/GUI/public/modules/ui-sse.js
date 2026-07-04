@@ -12,37 +12,37 @@
 // =============================================================================
 
 function syxhl(text, mode) {
-    if (text == null) return '';
-    var safe = String(text)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;');
-    if (safe === '') return '';
-    if (mode === 'sos') {
-        return safe.replace(
-            /^([A-Z_][A-Z0-9_]*)\s*:\s*(".*?"|[^\s].*)$/gm,
-            '<span class="hl-key">$1</span>: <span class="hl-str">$2</span>'
-        );
-    }
-    if (mode === 'key-value') {
-        return safe.replace(
-            /^([^=\s]+)=(.*)$/gm,
-            '<span class="hl-key">$1</span>=<span class="hl-val">$2</span>'
-        );
-    }
-    if (mode === 'json') {
-        safe = safe.replace(/"([^"]+)"(\s*:)/g, '<span class="hl-key">"$1"</span>$2');
-        safe = safe.replace(/:\s*("([^"]*)")/g, ': <span class="hl-str">$1</span>');
-        safe = safe.replace(/:\s*(\d+\.?\d*)/g, ': <span class="hl-num">$1</span>');
-        return safe;
-    }
-    if (mode === 'plain') {
-        safe = safe.replace(/\[ERROR[^\]]*\]/g, '<span class="hl-err">$&</span>');
-        safe = safe.replace(/\[([A-Z_]+)\]/g, '<span class="hl-tag">[$1]</span>');
-        safe = safe.replace(/\b(\d+)\b/g, '<span class="hl-num">$1</span>');
-        return safe;
-    }
+  if (text == null) return '';
+  var safe = String(text)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+  if (safe === '') return '';
+  if (mode === 'sos') {
+    return safe.replace(
+      /^([A-Z_][A-Z0-9_]*)\s*:\s*(".*?"|[^\s].*)$/gm,
+      '<span class="hl-key">$1</span>: <span class="hl-str">$2</span>'
+    );
+  }
+  if (mode === 'key-value') {
+    return safe.replace(
+      /^([^=\s]+)=(.*)$/gm,
+      '<span class="hl-key">$1</span>=<span class="hl-val">$2</span>'
+    );
+  }
+  if (mode === 'json') {
+    safe = safe.replace(/"([^"]+)"(\s*:)/g, '<span class="hl-key">"$1"</span>$2');
+    safe = safe.replace(/:\s*("([^"]*)")/g, ': <span class="hl-str">$1</span>');
+    safe = safe.replace(/:\s*(\d+\.?\d*)/g, ': <span class="hl-num">$1</span>');
     return safe;
+  }
+  if (mode === 'plain') {
+    safe = safe.replace(/\[ERROR[^\]]*\]/g, '<span class="hl-err">$&</span>');
+    safe = safe.replace(/\[([A-Z_]+)\]/g, '<span class="hl-tag">[$1]</span>');
+    safe = safe.replace(/\b(\d+)\b/g, '<span class="hl-num">$1</span>');
+    return safe;
+  }
+  return safe;
 }
 
 // =============================================================================
@@ -268,27 +268,27 @@ function connectLogs() {
 
 // ── JSON Syntax Highlighting ─────────────────────────────────────────
 function _syntaxHighlightJson(obj) {
-    if (!obj && obj !== 0 && obj !== false) return '';
-    var json = typeof obj === 'string' ? obj : JSON.stringify(obj, null, 2);
-    if (typeof json !== 'string') return String(json);
-    json = json.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-    return json.replace(/("(\u[a-zA-Z0-9]{4}|\[^u]|[^\\"])*"(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d*)?(?:[eE][+\-]?\d+)?)/g, function (match) {
-        var cls = 'hl-val';
-        if (/^"/.test(match)) {
-            if (/:$/.test(match)) { cls = 'hl-key'; }
-            else { cls = 'hl-str'; }
-        } else if (/true|false|null/.test(match)) { cls = 'hl-key'; }
-        return '<span class="' + cls + '">' + match + '</span>';
-    });
+  if (!obj && obj !== 0 && obj !== false) return '';
+  var json = typeof obj === 'string' ? obj : JSON.stringify(obj, null, 2);
+  if (typeof json !== 'string') return String(json);
+  json = json.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  return        json.replace(/("(\u[a-zA-Z0-9]{4}|\[^u]|[^\\"])*"(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d*)?(?:[eE][+-]?\d+)?)/g, function (match) {
+    var cls = 'hl-val';
+    if (/^"/.test(match)) {
+      if (/:$/.test(match)) { cls = 'hl-key'; }
+      else { cls = 'hl-str'; }
+    } else if (/true|false|null/.test(match)) { cls = 'hl-key'; }
+    return '<span class="' + cls + '">' + match + '</span>';
+  });
 }
 window._syntaxHighlightJson = _syntaxHighlightJson;
 
 // ── Parse content for JSON tree ─────────────────────────────────────
 function _jtParseContent(content) {
-    if (typeof content === 'string') {
-        try { return JSON.parse(content); } catch(e) { return content; }
-    }
-    return content;
+  if (typeof content === 'string') {
+    try { return JSON.parse(content); } catch(e) { return content; }
+  }
+  return content;
 }
 
 // ── JSON Tree View — collapsible like DevTools Network tab ──────────
@@ -296,157 +296,157 @@ function _jtParseContent(content) {
 // and copy-to-clipboard buttons on every leaf value.
 // collapsedDepth: auto-collapse nodes at this depth and beyond (default 2)
 function _renderJsonTree(obj, collapsedDepth) {
-    if (collapsedDepth === undefined) collapsedDepth = 2;
-    var uid = '_jt_' + (++_jtUid);
-    var nodeCounter = 0; // safe counter-based IDs (avoids querySelector issues with special chars)
+  if (collapsedDepth === undefined) collapsedDepth = 2;
+  var uid = '_jt_' + (++_jtUid);
+  var nodeCounter = 0; // safe counter-based IDs (avoids querySelector issues with special chars)
 
-    function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 
-    function renderVal(val, key, depth) {
-        if (val === null) {
-            return '<span class="jt-key">' + esc(key) + '</span>: <span class="jt-null">null</span>';
-        }
-        var t = typeof val;
-        if (t === 'boolean') {
-            return '<span class="jt-key">' + esc(key) + '</span>: <span class="jt-bool">' + val + '</span>';
-        }
-        if (t === 'number') {
-            return '<span class="jt-key">' + esc(key) + '</span>: <span class="jt-num">' + val + '</span>';
-        }
-        if (t === 'string') {
-            var raw = String(val);
-            var display = esc(val);
-            var tooLong = display.length > 80;
-            var short = tooLong ? display.substring(0, 77) + '…' : display;
-            var titleAttr = tooLong ? ' title="' + esc(val) + '"' : '';
-            return '<span class="jt-key">' + esc(key) + '</span>: <span class="jt-str"' + titleAttr + '>"' + short + '"</span>' +
-                '<span class="jt-copy" data-copy-raw="' + esc(raw) + '" title="Kopieren">📋</span>';
-        }
-        if (Array.isArray(val)) {
-            return renderContainer(val, key, depth, '[', ']');
-        }
-        if (t === 'object') {
-            return renderContainer(val, key, depth, '{', '}');
-        }
-        return '<span class="jt-key">' + esc(key) + '</span>: <span class="jt-str">"' + esc(String(val)) + '"</span>';
+  function renderVal(val, key, depth) {
+    if (val === null) {
+      return '<span class="jt-key">' + esc(key) + '</span>: <span class="jt-null">null</span>';
     }
+    var t = typeof val;
+    if (t === 'boolean') {
+      return '<span class="jt-key">' + esc(key) + '</span>: <span class="jt-bool">' + val + '</span>';
+    }
+    if (t === 'number') {
+      return '<span class="jt-key">' + esc(key) + '</span>: <span class="jt-num">' + val + '</span>';
+    }
+    if (t === 'string') {
+      var raw = String(val);
+      var display = esc(val);
+      var tooLong = display.length > 80;
+      var short = tooLong ? display.substring(0, 77) + '…' : display;
+      var titleAttr = tooLong ? ' title="' + esc(val) + '"' : '';
+      return '<span class="jt-key">' + esc(key) + '</span>: <span class="jt-str"' + titleAttr + '>"' + short + '"</span>' +
+                '<span class="jt-copy" data-copy-raw="' + esc(raw) + '" title="Kopieren">📋</span>';
+    }
+    if (Array.isArray(val)) {
+      return renderContainer(val, key, depth, '[', ']');
+    }
+    if (t === 'object') {
+      return renderContainer(val, key, depth, '{', '}');
+    }
+    return '<span class="jt-key">' + esc(key) + '</span>: <span class="jt-str">"' + esc(String(val)) + '"</span>';
+  }
 
-    function renderContainer(obj, key, depth, openBracket, closeBracket) {
-        var nodeId = uid + '_n' + (++nodeCounter);
-        var keys = Object.keys(obj);
-        var isRoot = (key === undefined || key === null);
-        var entryCount = keys.length;
-        var childDepth = depth + 1; // always increment depth (FIX: was isRoot ? depth : depth + 1)
-        var shouldCollapse = (collapsedDepth > 0 && childDepth > collapsedDepth) || entryCount > 20;
-        var toggleClass = 'jt-toggle ' + (shouldCollapse ? 'collapsed' : 'expanded');
-        var childrenClass = 'jt-children' + (shouldCollapse ? ' collapsed' : '');
+  function renderContainer(obj, key, depth, openBracket, closeBracket) {
+    var nodeId = uid + '_n' + (++nodeCounter);
+    var keys = Object.keys(obj);
+    var isRoot = (key === undefined || key === null);
+    var entryCount = keys.length;
+    var childDepth = depth + 1; // always increment depth (FIX: was isRoot ? depth : depth + 1)
+    var shouldCollapse = (collapsedDepth > 0 && childDepth > collapsedDepth) || entryCount > 20;
+    var toggleClass = 'jt-toggle ' + (shouldCollapse ? 'collapsed' : 'expanded');
+    var childrenClass = 'jt-children' + (shouldCollapse ? ' collapsed' : '');
 
-        var header = '';
-        if (!isRoot) {
-            header = '<span class="jt-toggle ' + toggleClass + '" data-node="' + nodeId + '"></span>' +
+    var header = '';
+    if (!isRoot) {
+      header = '<span class="jt-toggle ' + toggleClass + '" data-node="' + nodeId + '"></span>' +
                 '<span class="jt-key">' + esc(key) + '</span>: <span class="jt-bracket">' + openBracket + '</span>' +
                 (shouldCollapse ? ' <span class="jt-count">' + entryCount + ' items</span>' : '');
-        }
+    }
 
-        var lines = '';
-        if (!shouldCollapse) {
-            lines = keys.map(function(k, i) {
-                var comma = (i < keys.length - 1) ? '<span class="jt-comma">,</span>' : '';
-                return '<div class="jt-line" style="padding-left:' + (isRoot ? 0 : 16) + 'px">' +
+    var lines = '';
+    if (!shouldCollapse) {
+      lines = keys.map(function(k, i) {
+        var comma = (i < keys.length - 1) ? '<span class="jt-comma">,</span>' : '';
+        return '<div class="jt-line" style="padding-left:' + (isRoot ? 0 : 16) + 'px">' +
                     renderVal(obj[k], k, childDepth) + comma + '</div>';
-            }).join('');
-        }
+      }).join('');
+    }
 
-        var footer = '<span class="jt-bracket">' + closeBracket + '</span>';
-        var cls = isRoot ? 'jt-node jt-node-root' : 'jt-node';
+    var footer = '<span class="jt-bracket">' + closeBracket + '</span>';
+    var cls = isRoot ? 'jt-node jt-node-root' : 'jt-node';
 
-        if (isRoot) {
-            // Root: toggle + bracket ABOVE children
-            return '<div class="' + cls + '">' +
+    if (isRoot) {
+      // Root: toggle + bracket ABOVE children
+      return '<div class="' + cls + '">' +
                 '<div class="jt-line"><span class="jt-toggle ' + toggleClass + '" data-node="' + nodeId + '"></span>' +
                 '<span class="jt-bracket">' + openBracket + '</span>' +
                 (shouldCollapse ? ' <span class="jt-count">' + entryCount + ' items</span>' : '') + '</div>' +
                 '<div class="' + childrenClass + '" data-children="' + nodeId + '">' + lines + '</div>' +
                 '<div class="jt-line"><span class="jt-bracket">' + closeBracket + '</span></div>' +
                 '</div>';
-        }
-        // Non-root: header line above children, bracket closes after
-        return '<div class="' + cls + '">' +
+    }
+    // Non-root: header line above children, bracket closes after
+    return '<div class="' + cls + '">' +
             '<div class="jt-line">' + header + '</div>' +
             '<div class="' + childrenClass + '" data-children="' + nodeId + '">' + lines + '</div>' +
             '<div class="jt-line">' + footer + '</div>' +
             '</div>';
-    }
+  }
 
-    // ── Handle top-level ──────────────────────────────────────────
-    if (obj === null) return '<div class="jt-container"><span class="jt-null">null</span></div>';
-    if (obj === undefined) return '<div class="jt-container"><span class="jt-null">undefined</span></div>';
-    var t = typeof obj;
-    if (t === 'string') {
-        var sRaw = String(obj);
-        var sDisplay = esc(obj);
-        var sTooLong = sDisplay.length > 80;
-        var sShort = sTooLong ? sDisplay.substring(0, 77) + '…' : sDisplay;
-        var sTitle = sTooLong ? ' title="' + esc(obj) + '"' : '';
-        return '<div class="jt-container"><span class="jt-str"' + sTitle + '>"' + sShort + '"</span>' +
+  // ── Handle top-level ──────────────────────────────────────────
+  if (obj === null) return '<div class="jt-container"><span class="jt-null">null</span></div>';
+  if (obj === undefined) return '<div class="jt-container"><span class="jt-null">undefined</span></div>';
+  var t = typeof obj;
+  if (t === 'string') {
+    var sRaw = String(obj);
+    var sDisplay = esc(obj);
+    var sTooLong = sDisplay.length > 80;
+    var sShort = sTooLong ? sDisplay.substring(0, 77) + '…' : sDisplay;
+    var sTitle = sTooLong ? ' title="' + esc(obj) + '"' : '';
+    return '<div class="jt-container"><span class="jt-str"' + sTitle + '>"' + sShort + '"</span>' +
             '<span class="jt-copy" data-copy-raw="' + esc(sRaw) + '" title="Kopieren">📋</span></div>';
-    }
-    if (t === 'number') return '<div class="jt-container"><span class="jt-num">' + obj + '</span></div>';
-    if (t === 'boolean') return '<div class="jt-container"><span class="jt-bool">' + obj + '</span></div>';
+  }
+  if (t === 'number') return '<div class="jt-container"><span class="jt-num">' + obj + '</span></div>';
+  if (t === 'boolean') return '<div class="jt-container"><span class="jt-bool">' + obj + '</span></div>';
 
-    try {
-        return '<div class="jt-container" onclick="_jtHandleTreeClick(event)">' +
+  try {
+    return '<div class="jt-container" onclick="_jtHandleTreeClick(event)">' +
             renderContainer(obj, null, 0, Array.isArray(obj) ? '[' : '{', Array.isArray(obj) ? ']' : '}') +
             '</div>';
-    } catch(e) {
-        return '<div class="jt-container"><span class="jt-str">' + esc(String(obj)) + '</span></div>';
-    }
+  } catch(e) {
+    return '<div class="jt-container"><span class="jt-str">' + esc(String(obj)) + '</span></div>';
+  }
 }
 var _jtUid = 0;
 
 // ── Tree click handler (delegated) ──────────────────────────────────
 function _jtHandleTreeClick(e) {
-    var target = e.target;
-    // Collapse / expand toggle
-    if (target.classList.contains('jt-toggle')) {
-        var nodeId = target.getAttribute('data-node');
-        var children = document.querySelector('[data-children="' + nodeId + '"]');
-        if (!children) return;
-        var isCollapsed = children.classList.toggle('collapsed');
-        target.classList.toggle('expanded', !isCollapsed);
-        target.classList.toggle('collapsed', isCollapsed);
-        // Update count display visibility in parent line
-        var parentLine = target.closest('.jt-line');
-        var countEl = parentLine ? parentLine.querySelector('.jt-count') : null;
-        if (countEl) countEl.style.display = isCollapsed ? 'inline' : 'none';
-        return;
-    }
-    // Copy button — uses data-copy-raw for unescaped clipboard text
-    if (target.classList.contains('jt-copy')) {
-        var copyVal = target.getAttribute('data-copy-raw');
-        if (!copyVal) return;
-        // Decode HTML entities for clipboard
-        var txt = document.createElement('textarea');
-        txt.innerHTML = copyVal;
-        var decoded = txt.value;
-        navigator.clipboard.writeText(decoded).then(function() {
-            target.classList.add('copied');
-            setTimeout(function() { target.classList.remove('copied'); }, 1200);
-        }).catch(function() {
-            // Fallback for older browsers
-            var ta = document.createElement('textarea');
-            ta.value = decoded;
-            ta.style.position = 'fixed';
-            ta.style.opacity = '0';
-            document.body.appendChild(ta);
-            ta.select();
-            document.execCommand('copy');
-            document.body.removeChild(ta);
-            target.classList.add('copied');
-            setTimeout(function() { target.classList.remove('copied'); }, 1200);
-        });
-        return;
-    }
+  var target = e.target;
+  // Collapse / expand toggle
+  if (target.classList.contains('jt-toggle')) {
+    var nodeId = target.getAttribute('data-node');
+    var children = document.querySelector('[data-children="' + nodeId + '"]');
+    if (!children) return;
+    var isCollapsed = children.classList.toggle('collapsed');
+    target.classList.toggle('expanded', !isCollapsed);
+    target.classList.toggle('collapsed', isCollapsed);
+    // Update count display visibility in parent line
+    var parentLine = target.closest('.jt-line');
+    var countEl = parentLine ? parentLine.querySelector('.jt-count') : null;
+    if (countEl) countEl.style.display = isCollapsed ? 'inline' : 'none';
+    return;
+  }
+  // Copy button — uses data-copy-raw for unescaped clipboard text
+  if (target.classList.contains('jt-copy')) {
+    var copyVal = target.getAttribute('data-copy-raw');
+    if (!copyVal) return;
+    // Decode HTML entities for clipboard
+    var txt = document.createElement('textarea');
+    txt.innerHTML = copyVal;
+    var decoded = txt.value;
+    navigator.clipboard.writeText(decoded).then(function() {
+      target.classList.add('copied');
+      setTimeout(function() { target.classList.remove('copied'); }, 1200);
+    }).catch(function() {
+      // Fallback for older browsers
+      var ta = document.createElement('textarea');
+      ta.value = decoded;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      target.classList.add('copied');
+      setTimeout(function() { target.classList.remove('copied'); }, 1200);
+    });
+    return;
+  }
 }
 window._jtHandleTreeClick = _jtHandleTreeClick;
 window._renderJsonTree = _renderJsonTree;

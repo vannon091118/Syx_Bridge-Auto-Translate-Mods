@@ -1,6 +1,6 @@
 # 📋 SyxBridge — Master-Plan (v0.25.0-alpha)
 
-> **Stand:** 2026-07-03 | **MAX-EFFORT-Priorisierung**
+> **Stand:** 2026-07-04 | **MAX-EFFORT-Priorisierung**
 > **Roadmap:** [ROADMAP.md](ROADMAP.md) — Zentrale Versionierungs-Übersicht (SSOT)
 > **Smoke-Test-Suite:** `node core/scripts/check_syntax.js` + `npm run test`
 
@@ -45,7 +45,7 @@
 
 ## 🎯 STRATEGISCHE PRIORISIERUNG (48h Roadmap)
 
-> **Stand:** 2026-07-03 | **Total:** ~48h
+> **Stand:** 2026-07-04 | **Total:** ~48h
 > **Prinzip:** Höchster Impact bei kontrollierbarem Risiko. Quick-Wins zuerst, Risiko-Items nach Stabilisierung.
 
 | Kategorie | Aufwand | Impact | Risiko | Empfehlung |
@@ -488,15 +488,15 @@ RW-17..RW-19 — Plugin-Boundary, E2E-Test, Dokumentation
 
 ### P2 — Hoher ROI
 
-#### [ ] CI-3: Modulares Refactoring — index.js ⏱️ ~1 Tag 🔵
+#### [x] CI-3: Modulares Refactoring — index.js ⏱️ ~1 Tag 🔵 ✅ 2026-07-04
 - **Problem:** `core/index.js` ist 657 Zeilen und vermischt CONFIG-Construction, Sync-Logik, CLI-Menu und GUI-Setup.
 - **Analyse (2026-07-03):** Section-Mapping durchgeführt. S-010 hat bereits 3 Module extrahiert (startup-wizard, file-ops, reset-ops). Rest: CONFIG (~180 LOC), synchronize+managePatches (~120 LOC), main() (~180 LOC).
 - **Fix — 2 Extraktionen:**
   - `config-builder.js` (~180 LOC): buildConfig(), applyEnvToConfig(), persistConfig(), getGrammarContext(), getModelForProvider(), getGeminiModelName(), extractErrorMessage(), Provider-Inheritance, Ollama-Cloud-Resolution
   - `sync-controller.js` (~120 LOC): createSyncController(deps) → { synchronize, managePatches }. RECOVERY-Logik, PREFLIGHT-Check, WAL-Checkpoint.
 - **Ergebnis:** index.js → ~200 LOC (Imports, Global State, DB-Wiring, main() als Orchestrator). **-70% Reduktion.**
-- **Betroffen:** `core/index.js`, neue Dateien `core/Translation/config-builder.js`, `core/Translation/sync-controller.js`
-- **Status:** Partial ✅ — `config-builder.js` (207 LOC) extrahiert. `sync-controller.js` (~120 LOC) noch offen.
+- **Betroffen:** `core/index.js`, `core/Translation/config-builder.js`, `core/Translation/sync-controller.js`
+- **Status:** ✅ **Vollständig done.** Commit c229j16n4a4p5 (2026-07-04 02:40:24 „CI-3 sync-controller.js extrahiert“) bestätigt die Extraktion beider Module.
 
 #### [ ] CI-4: Security Hardening ⏱️ ~1 Tag 🔵
 - **Problem:** Kein `SECURITY.md`, keine CSP-Header, GUI-Server ohne Auth.
@@ -549,10 +549,20 @@ RW-17..RW-19 — Plugin-Boundary, E2E-Test, Dokumentation
 
 ## 🔍 Verifikation
 
-- [x] `node core/scripts/check_syntax.js` — 125/125 PASS (2026-07-03)
-- [x] `npm run test` — Jest 81/81 + static + smoke PASS (2026-07-03)
-- [x] CHANGELOG-Eintrag vorhanden (2026-07-03)
-- [x] Code-Review (>10 Zeilen, U-3) — 3 Runden, 8+6+3 Issues gefixt (2026-07-03)
+- [x] `node core/scripts/check_syntax.js` — **134/134 PASS** (2026-07-04)
+- [x] `npx jest` — **5 Suites, 140 Tests PASS, 0 failed** (2026-07-04)
+- [x] `npm run test:smoke` + `npm run test:e2e` — führen die 7 smoke-Style-Scripts separat aus (migration zu .test.js offen, dokumentiert in CHANGELOG)
+- [x] `npx eslint .` — **0 errors, 0 warnings** (2026-07-04, ESLint komplett sauber)
+- [x] CHANGELOG-Eintrag vorhanden (2026-07-04, Status auf RELEASE-CANDIDATE ehrlich downgegradet)
+- [x] Code-Review (>10 Zeilen, U-3) — Bunthe-Layer+Reviewer-Reihenfolge, 2 Runden
+
+## 🟡 Bekannte Einschränkungen (Stand 2026-07-04, Release-Candidate-Phase)
+
+| ID | Item | Status | Aktion |
+|----|------|--------|--------|
+| K-2 | 7 e2e/contract smoke-Scripts laufen NICHT in Jest (process.exit crasht Worker) | 🟡 Architektur-Gap | v0.26: Migration zu `*.test.js` mit `describe/it/expect` |
+| K-3 | `tests/translation-runtime.test.js` leakt Worker-Timer (`force-exit` Warning) | 🟢 Tests pass | v0.26 Polishing |
+| K-5 | README-Badges "Tests 140 PASS · 0 FAIL" waren vor dem 2026-07-04 Docs-Update suggestiv falsch | 🟡 Dokumentationslücke | Erledigt: README, PLAN, ROADMAP, CHANGELOG mit echten Zahlen synchronisiert |
 
 ---
 

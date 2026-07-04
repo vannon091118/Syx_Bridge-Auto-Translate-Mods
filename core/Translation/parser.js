@@ -143,7 +143,7 @@ registerFormat('xml', function parseXml(content, options) {
       .replace(/&lt;/g, '<')
       .replace(/&gt;/g, '>')
       .replace(/&quot;/g, '"')
-      .replace(/&apos;/g, "'")
+      .replace(/&apos;/g, '\'')
       .trim();
     if (!unescapedValue) continue;
     entries.push({

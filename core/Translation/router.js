@@ -1,7 +1,6 @@
 // ─── Provider Registry — extracted to providers/provider-registry.js ────────
 const {
   PROVIDER_REGISTRY, PROVIDER_CAPABILITIES, PROVIDER_DEFAULTS,
-  NVIDIA_FREE_MODELS, GEMINI_FREE_MODELS,
   setOpenRouterFreeModels, setNvidiaFreeModels, setGeminiFreeModels,
   getDynamicScore, isFreeModel, estimateCostClass, isEnabledFlag,
   translateHttpError,

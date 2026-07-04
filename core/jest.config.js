@@ -1,16 +1,18 @@
 /**
  * jest.config.js — SyxBridge Test Framework (BU-026)
  *
- * Status: Migration im Gange. testMatch erfasst e2e-, contract- und
- * test-Dateien. Alte *smoke*.js-Dateien ausgeschlossen — sie nutzen
- * process.exit() was Jest-Worker crasht. Migrierte Tests laufen als
- * *.test.js (parser, validator, translation-runtime, runtime_score).
+ * Status (2026-07-04): testMatch beschränkt auf echte Jest-Tests
+ * (*.test.js / *_test.js / *.spec.js). Alte e2e/contract-Smoke-Dateien
+ * sind AUS dem testMatch entfernt — sie nutzen process.exit() und
+ * check()/assert() statt describe/it/test, was Jest-Worker crasht
+ * ("Test suite must contain at least one test" / "Cannot log after
+ * tests are done"). Diese smoke-Suites laufen weiterhin separat via
+ * npm run test:smoke und npm run test:e2e.
  *
  * Konfiguration:
  *   - CommonJS (kein Transform noetig)
  *   - Node-Umgebung
- *   - Test-Muster: tests dir, .test.js, .spec.js, *e2e*, *contract*
- *   - *smoke*.js AUSGESCHLOSSEN (alt, process.exit statt expect)
+ *   - Test-Muster: tests dir, .test.js, .spec.js, *_test.js
  *   - 30s Timeout (LLM-Tests koennen laenger dauern)
  *   - Verbose fuer detaillierte Test-Namen
  */
@@ -20,13 +22,12 @@ module.exports = {
   testMatch: [
     '**/tests/**/*.test.js',
     '**/tests/**/*_test.js',
-    '**/tests/**/*.spec.js',
-    '**/tests/**/*e2e*.js',
-    '**/tests/**/*contract*.js'
+    '**/tests/**/*.spec.js'
   ],
   testPathIgnorePatterns: [
     '/node_modules/',
-    '/archive/'
+    '/archive/',
+    'tests/item0a_auto_freeze_test.js'
   ],
   transform: {},
   verbose: true,

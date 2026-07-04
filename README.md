@@ -26,8 +26,10 @@
 <div align="center">
 
 > *„Ich wollte nur meine Mods auf Deutsch spielen.*
-> *Jetzt hab ich eine KI-Pipeline mit Web-Dashboard, Key-Rotation, Capability-Matrix und Stresstest-System.*
-> *Irgendwas ist schiefgelaufen."*
+> *Jetzt hab ich eine KI-Pipeline mit Web-Dashboard, lokalem SQLite-Cache und einer Audio-Engine, die Fehlerraten in Pentatonik summt.*
+> *Irgendwas ist eskaliert."*
+
+> **Was wir ehrlich können:** Zweiter Run kostet 0 € (SQLite-Cache + Glossar). Kein API-Key zwingend (Argos/Ollama lokal, Google Free built-in). Volle Inline-Revisions-Historie. Code ist belegbar sauber: 0/0 ESLint, 140/140 Tests, 134/134 Syntax-Checks. **Was nicht versprochen wird:** massive Mod-Bibliotheken ohne manuelles Curating, Perfektion out-of-the-box ohne Test-Run auf deiner Plattform.
 
 **DE** · [EN ↓](#english-version)
 
@@ -175,7 +177,7 @@ start.bat
 ## 📊 Quality Metrics | Qualitätsmetriken
 
 > [!CAUTION]
-> **Alpha.** Ich spiele täglich damit, aber es ist noch kein stabiles Release. Teste auf einem Backup bevor du es produktiv einsetzt.
+> **Alpha / Release-Candidate** — v0.25.0-alpha ist feature-komplett. **ESLint ist clean (0 errors / 0 warnings, Stand 2026-07-04)** — die 2,280 Style-Warnings aus v0.24 wurden komplett abgearbeitet. Verbleibende offene Items: 7 Smoke-Test-Scripts außerhalb von Jest (Migration zu `*.test.js` ist v0.26-Backlog). Ich spiele täglich damit, aber es ist noch kein stabiles Release. Teste auf einem Backup bevor du es produktiv einsetzt. Siehe CHANGELOG „Bekannte Einschränkungen" für die vollständige Liste.
 
 <div align="center">
 
@@ -184,7 +186,9 @@ start.bat
 | Übersetzte Strings im Cache | **2.575** | 🟢 |
 | Watermarks / LLM-Artefakte | **0** | 🟢 |
 | Runtime Score | **90.1%** | 🟢 |
-| Test-Suite | **140 PASS · 0 FAIL** | 🟢 |
+| Test-Suite (Jest) | **140 PASS · 0 FAIL · 5 Suites** | 🟢 |
+| Syntax-Check | **134/134 PASS** | 🟢 |
+| ESLint | **0 errors · 0 warnings** | 🟢 |
 | Plattform | **Windows** *(Linux experimentell)* | 🟡 |
 
 </div>
@@ -200,13 +204,24 @@ start.bat
 
 | Version | Schwerpunkt | Status |
 |:---:|:---|:---:|
-| **v0.25** 🟢 | Dashboard, Prompts, Multi-Game, i18n, DB-Härtung | 🟢 RELEASED |
+| **v0.25** 🟡 | Dashboard, Prompts, Multi-Game, i18n, DB-Härtung | 🟡 RELEASE-CANDIDATE |
 | **v0.27–v0.30a** 🎯 | RimWorld Implementierung | 🟡 GEPLANT |
 | **v1.0** 🔮 | Kenshi · Stardew Valley | 🔮 VISION |
 
 ---
 
-## 📋 Release Notes
+## 📋 Release Notes — inline changelog
+
+Die vollständige Historie liegt in [CHANGELOG.md](CHANGELOG.md). Hier nur was sich **seit 0.24** spürbar geändert hat.
+
+**v0.25.0-alpha (2026-07-04) — Dashboard Command Center:**
+- 12 Live-Panels statt Canvas+Overlays
+- CRITICAL-JSON-Standard in allen 7 Provider-Prompts vereinheitlicht
+- Multi-Game Mod-Scanner (SoS `_Info.txt` + RimWorld `About.xml`)
+- Per-Mode adaptive BGM mit 1.5s Crossfade und Resume (TRANSLATE→QA→SAVE→TRANSLATE merkt sich Playlist-Index pro Mode)
+- DB-Schema v8+v10 mit FK-Cascades und WAL-Checkpointing
+- ESLint komplett sauber (2281 → 0 Warnings seit 2026-07-04)
+- 7 Smoke-Style-Scripts wandern in v0.26 zu echten Jest-Suites (offen)
 
 <details>
 <summary><b>🟢 v0.25.0-alpha -- 2026-07-04</b> · "Das Command Center: Dashboard-Rebuild, Prompt-Konsolidierung, Multi-Game Mod-Scanner"</summary>
@@ -444,7 +459,7 @@ start.bat
 ## 📊 Honest Status
 
 > [!CAUTION]
-> **Alpha.** I play with this daily, but it's not a stable release yet. If you're using it, test on a backup first.
+> **Alpha / Release-Candidate** — v0.25.0-alpha is technically solid: 0/0 ESLint, 140/140 Jest, 134/134 syntax checks are runnable as proof. „Alpha" here means we haven't migrated 7 smoke-style scripts into Jest yet (tracked for v0.26), and we haven't run end-to-end on every Mac/Linux user machine. The code itself is not „broken" — it's „unproven on systems other than our dev box." Test on a backup mod folder before you trust it with anything precious. See CHANGELOG „Bekannte Einschränkungen" for the full list.
 
 <div align="center">
 
@@ -453,7 +468,9 @@ start.bat
 | Cached strings | **2,575** | 🟢 |
 | Watermarks / LLM artifacts | **0** | 🟢 |
 | Runtime Score | **90.1%** | 🟢 |
-| Test suite | **140 PASS · 0 FAIL** | 🟢 |
+| Test suite (Jest) | **140 PASS · 0 FAIL** | 🟢 |
+| Syntax-Check | **134/134 PASS** | 🟢 |
+| ESLint | **0 errors · 0 warnings** | 🟢 |
 | Platform | **Windows** *(Linux experimental)* | 🟡 |
 
 </div>
@@ -469,7 +486,7 @@ start.bat
 
 | Version | Focus | Status |
 |:---:|:---|:---:|
-| **v0.25** 🟣 | GUI, i18n, DB hardening, visual polish | 🟣 ACTIVE |
+| **v0.25** 🟡 | GUI, i18n, DB hardening, visual polish | 🟡 RELEASE-CANDIDATE |
 | **v0.27–v0.30a** 🎯 | RimWorld Implementation | 🟡 PLANNED |
 | **v1.0** 🔮 | Kenshi · Stardew Valley | 🔮 VISION |
 

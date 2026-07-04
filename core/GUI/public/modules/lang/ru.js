@@ -36,65 +36,65 @@
       'networkError': 'Ошибка сети при создании резервной копии.'
     },
     'dbRepair': {
-        'confirmTitle': '🔧 РЕМОНТ БАЗЫ ДАННЫХ',
-        'confirmBody': '{criticalIssues} записей будут помечены для повторного перевода.\nПереводы не будут потеряны!\n\n• {unflaggedStale} непомеченных устаревших\n• {lowScore} низкий балл\n• {nativeStale} нативных устаревших\n\nПродолжить?',
-        'busyLabel': '⏳ РЕМОНТ...',
-        'networkError': '❌ Ремонт не удался: ошибка сети',
-        'btnLabel': '🔧 РЕМОНТ БД',
-        'successTitle': '✅ Ремонт выполнен успешно!',
-        'successBody': '{totalFixed} Einträge markiert:\n• {nativeStale} Native Stale\n• {unflaggedStale} Ungeflaggte Stale\n• {lowScore} Low-Score\n\nBeim nächsten Sync werden diese Einträge neu übersetzt.',
-        'errorTitle': '❌ Ремонт не удался: {error}',
-        'unknownError': 'Неизвестная ошибка'
+      'confirmTitle': '🔧 РЕМОНТ БАЗЫ ДАННЫХ',
+      'confirmBody': '{criticalIssues} записей будут помечены для повторного перевода.\nПереводы не будут потеряны!\n\n• {unflaggedStale} непомеченных устаревших\n• {lowScore} низкий балл\n• {nativeStale} нативных устаревших\n\nПродолжить?',
+      'busyLabel': '⏳ РЕМОНТ...',
+      'networkError': '❌ Ремонт не удался: ошибка сети',
+      'btnLabel': '🔧 РЕМОНТ БД',
+      'successTitle': '✅ Ремонт выполнен успешно!',
+      'successBody': '{totalFixed} Einträge markiert:\n• {nativeStale} Native Stale\n• {unflaggedStale} Ungeflaggte Stale\n• {lowScore} Low-Score\n\nBeim nächsten Sync werden diese Einträge neu übersetzt.',
+      'errorTitle': '❌ Ремонт не удался: {error}',
+      'unknownError': 'Неизвестная ошибка'
     },
     'sse': {
-        'waitingForResponse': 'Ожидание ответа...'
+      'waitingForResponse': 'Ожидание ответа...'
     },
     'keys': {
-        'noKeys': 'Ключи не добавлены.',
-        'checking': 'Идет проверка ключей...',
-        'result': 'Результат: {passed}/{total} ключей действительны',
-        'testBtn': 'TEST',
-        'testAllBtn': 'ПРОТЕСТИРОВАТЬ ВСЕ',
-        'addKeyBtn': '+ Key',
-        'keyPlaceholder': 'Key {n}',
-        'namePlaceholder': 'Название',
-        'apiKeyPlaceholder': 'Ключ API — напр. sk-or-v1-...'
+      'noKeys': 'Ключи не добавлены.',
+      'checking': 'Идет проверка ключей...',
+      'result': 'Результат: {passed}/{total} ключей действительны',
+      'testBtn': 'TEST',
+      'testAllBtn': 'ПРОТЕСТИРОВАТЬ ВСЕ',
+      'addKeyBtn': '+ Key',
+      'keyPlaceholder': 'Key {n}',
+      'namePlaceholder': 'Название',
+      'apiKeyPlaceholder': 'Ключ API — напр. sk-or-v1-...'
     },
     'modelStatus': {
-        'unavailable': 'Статус модели недоступен.',
-        'errorPrefix': 'Ошибка: '
+      'unavailable': 'Статус модели недоступен.',
+      'errorPrefix': 'Ошибка: '
     },
     'providerStats': {
-        'empty': 'Нет данных провайдера'
+      'empty': 'Нет данных провайдера'
     },
     'modManager': {
-        'noModsLoaded': 'Нет загруженных модов для {game}',
-        'startSyncHint': 'Начните СИНХРОНИЗАЦИЮ для сканирования модов и регистрации в БД.',
-        'unknownMod': 'Неизвестный мод',
-        'loadOrderLabel': 'LOAD',
-        'modCount': '{count} Модов'
+      'noModsLoaded': 'Нет загруженных модов для {game}',
+      'startSyncHint': 'Начните СИНХРОНИЗАЦИЮ для сканирования модов и регистрации в БД.',
+      'unknownMod': 'Неизвестный мод',
+      'loadOrderLabel': 'LOAD',
+      'modCount': '{count} Модов'
     },
     'minigame': {
-        'score': 'SCORE',
-        'multiplierPrefix': 'x',
-        'accuracy': '{n}% ТОЧНОСТЬ',
-        'seconds': '{n}s',
-        'finalScore': 'ИТОГОВЫЙ СЧЕТ',
-        'hits': 'hits',
-        'misses': 'misses',
-        'emptyAccuracy': '—'
+      'score': 'SCORE',
+      'multiplierPrefix': 'x',
+      'accuracy': '{n}% ТОЧНОСТЬ',
+      'seconds': '{n}s',
+      'finalScore': 'ИТОГОВЫЙ СЧЕТ',
+      'hits': 'hits',
+      'misses': 'misses',
+      'emptyAccuracy': '—'
     },
     'leaderboard': {
-        'networkError': 'Ошибка сети',
-        'hallOfFame': '🏆 Зал Славы',
-        'top10': 'Top 10',
-        'noEntries': 'Пока нет записей. Сделайте попытку!',
-        'hits': 'Попаданий',
-        'accuracy': 'Точность',
-        'duration': 'Длительность',
-        'submitScore': 'Отправить результат',
-        'cancel': 'Отмена',
-        'submitAnon': 'Отправить результат (анонимная телеметрия)'
+      'networkError': 'Ошибка сети',
+      'hallOfFame': '🏆 Зал Славы',
+      'top10': 'Top 10',
+      'noEntries': 'Пока нет записей. Сделайте попытку!',
+      'hits': 'Попаданий',
+      'accuracy': 'Точность',
+      'duration': 'Длительность',
+      'submitScore': 'Отправить результат',
+      'cancel': 'Отмена',
+      'submitAnon': 'Отправить результат (анонимная телеметрия)'
     },
     'dbBrowser': {
       'actionCol': 'Действие',

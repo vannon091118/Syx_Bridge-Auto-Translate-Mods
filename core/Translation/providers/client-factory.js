@@ -277,7 +277,7 @@ function createProviderClients(ctx) {
       const strictPayload = {
         model,
         messages: [
-          { role: 'system', content: (getGrammarContext() || `Translate to ${config.TARGET_LANG}.`) + `\nCRITICAL: Respond ONLY with a raw JSON array of strings. NO markdown, NO code fences, NO explanation. Just: ["result 1", "result 2"]` },
+          { role: 'system', content: (getGrammarContext() || `Translate to ${config.TARGET_LANG}.`) + '\nCRITICAL: Respond ONLY with a raw JSON array of strings. NO markdown, NO code fences, NO explanation. Just: ["result 1", "result 2"]' },
           { role: 'user', content: strictPrompt.prompt }
         ],
         temperature: 0.1

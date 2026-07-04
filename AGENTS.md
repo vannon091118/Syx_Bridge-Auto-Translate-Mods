@@ -1,5 +1,5 @@
 # AGENTS.md — SyxBridge Agenten-Regelwerk
-> **Version:** v0.25.0-alpha | **Stand:** 2026-07-02
+> **Version:** v0.25.0-alpha | **Stand:** 2026-07-04
 > **Roadmap:** ROADMAP.md — Zentrale Projekt-Roadmap (SSOT)
 > **Regel:** Keine Dependencies die wir selbst mit Code lösen können.
 > **Root-Archiv:** Root-Dateien sind SSOT (RULES.md §4). `core/archive/docs/` ist historische Referenz.

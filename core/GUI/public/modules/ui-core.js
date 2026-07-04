@@ -425,7 +425,7 @@ window.renderProviderStatsSorted = function(sortKey, sortDir) {
       '</div></div>';
   });
   container.innerHTML = html || '<div class="stat-label">' + ((window.t || function(k){return k;})('providerStats.empty')) + '</div>';
-}
+};
 
 function fetchProviderStatus() {
   apiClient('/api/provider-status')

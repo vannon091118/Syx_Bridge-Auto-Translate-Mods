@@ -2194,3 +2194,16 @@ fehlenden-Fall bereits abfaengt.
 
 Dateien:
 core/GUI/gui-handlers.js
+
+### [2026-07-04 06:14:13] [p236] [NARRATOR:Argos] [COMPOSITE:c231j69n7a5p17]
+**Erzähler:** Argos | **Stimme:** Bodenständig, direkt, manchmal bissig. Spricht wie ein erfahrener Handwerker der schon alles gesehen hat. 'Hab ich doch gesagt.' Verweist auf Warnungen die ignoriert wurden. Kurze Sätze, wenig Blumen.
+**Perspektive:** Monolog — nur Argoss Stimme.
+Der v0.25.0-alpha release-prep bringt das Repo auf release-ready Stand — der Verifier-Counter steht jetzt bei 0/0.
+
+Die größte Bewegung war die ESLint-Wave. Der Counter meldete 2,281 Warnings, während die Docu noch 96 behauptete, und diese Drift war auf Dauer ein GAU für die Release-Credibility; deshalb musste der Counter auf Null. Mit npx eslint --fix wurde der mechanisch reparierbare Teil aufgelöst; danach manuell nachgeput: cross-function scope-Cleanup von shieldMaps in quality_benchmark.js, destructure-Hygiene in 8 Tests, obsolete global-declaration-Kommentare und ein paar Unused-Vars. Resultat: 0 errors / 0 warnings — die Wahrheit, nicht die alte Doku-Lüge.
+
+Zweitens die Docu-Drift-Bereinigung. README in DE und EN, PLAN.md, CHANGELOG.md und ROADMAP.md zitierten Werte die schon überholt waren; jetzt sind sie konsistent, weil sie dieselbe Quelle (das aktuelle ESLint/Jest-Ergebnis) zitieren.
+
+Drittens die Audio-Engine. Der harte src-stop-Null auf verwaisten BGM-Sources verursachte beim schnellen TRANSLATE→QA→SAVE-Cycle hörbare Klicks. Fix: 0.3s linearRamp vor dem Stop. Kleine Änderung, hebt das letzte Audio-Restgefühl.
+
+Insgesamt: 51 modifizierte Dateien, +2,148/-2,087 Zeilen.

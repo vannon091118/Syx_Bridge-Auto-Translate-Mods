@@ -238,7 +238,7 @@ function checkRootDocDevPrints(repoRoot) {
 
   function walk(dir) {
     const out = [];
-    let list = [];
+    let list;
     try { list = fs.readdirSync(dir); } catch (_) { return out; }
     list.forEach(name => {
       const full = path.join(dir, name);

@@ -3387,5 +3387,371 @@
       "8ef663a: Echo erinnert: inventory-audio.js schreibt INDEX.md direkt auf Disk",
       "28977dc: Argos: 4 Dateien — Audio-Playlist-Konsistenz: 18 …"
     ]
+  },
+  {
+    "p_id": "p236",
+    "id": "plot-2026-07-04T06:14:13",
+    "timestamp": "2026-07-04 06:14:13",
+    "summary": "v0.25.0-alpha release-prep: ESLint 2,281→0, Doku-Drift-Korrektur auf echte 0/0, Audio fade-out Fix",
+    "narrator": "Argos",
+    "model_id": "mimo-v2.5-pro",
+    "composite": "c231j69n7a5p17",
+    "ref_to": "plot-2026-07-04T02:50:40",
+    "prev_narrator": "Spark",
+    "data_changes": [
+      {
+        "file": "AGENTS.md",
+        "insertions": 1,
+        "deletions": 1
+      },
+      {
+        "file": "CHANGELOG.md",
+        "insertions": 19,
+        "deletions": 2
+      },
+      {
+        "file": "INDEX.md",
+        "insertions": 2,
+        "deletions": 2
+      },
+      {
+        "file": "PLAN.md",
+        "insertions": 19,
+        "deletions": 9
+      },
+      {
+        "file": "README.md",
+        "insertions": 26,
+        "deletions": 9
+      },
+      {
+        "file": "ROADMAP.md",
+        "insertions": 3,
+        "deletions": 3
+      },
+      {
+        "file": "VISION.md",
+        "insertions": 1,
+        "deletions": 1
+      },
+      {
+        "file": "core/GUI/gui-handlers.js",
+        "insertions": 5,
+        "deletions": 2
+      },
+      {
+        "file": "core/GUI/public/modules/audio-engine.js",
+        "insertions": 22,
+        "deletions": 6
+      },
+      {
+        "file": "core/GUI/public/modules/lang/de.js",
+        "insertions": 45,
+        "deletions": 45
+      },
+      {
+        "file": "core/GUI/public/modules/lang/en.js",
+        "insertions": 45,
+        "deletions": 45
+      },
+      {
+        "file": "core/GUI/public/modules/lang/es.js",
+        "insertions": 45,
+        "deletions": 45
+      },
+      {
+        "file": "core/GUI/public/modules/lang/fr.js",
+        "insertions": 45,
+        "deletions": 45
+      },
+      {
+        "file": "core/GUI/public/modules/lang/it.js",
+        "insertions": 45,
+        "deletions": 45
+      },
+      {
+        "file": "core/GUI/public/modules/lang/ja.js",
+        "insertions": 45,
+        "deletions": 45
+      },
+      {
+        "file": "core/GUI/public/modules/lang/ko.js",
+        "insertions": 45,
+        "deletions": 45
+      },
+      {
+        "file": "core/GUI/public/modules/lang/nl.js",
+        "insertions": 45,
+        "deletions": 45
+      },
+      {
+        "file": "core/GUI/public/modules/lang/pl.js",
+        "insertions": 45,
+        "deletions": 45
+      },
+      {
+        "file": "core/GUI/public/modules/lang/pt.js",
+        "insertions": 45,
+        "deletions": 45
+      },
+      {
+        "file": "core/GUI/public/modules/lang/ru.js",
+        "insertions": 45,
+        "deletions": 45
+      },
+      {
+        "file": "core/GUI/public/modules/lang/sv.js",
+        "insertions": 45,
+        "deletions": 45
+      },
+      {
+        "file": "core/GUI/public/modules/lang/tr.js",
+        "insertions": 45,
+        "deletions": 45
+      },
+      {
+        "file": "core/GUI/public/modules/lang/uk.js",
+        "insertions": 45,
+        "deletions": 45
+      },
+      {
+        "file": "core/GUI/public/modules/lang/zh.js",
+        "insertions": 45,
+        "deletions": 45
+      },
+      {
+        "file": "core/GUI/public/modules/ui-core.js",
+        "insertions": 1,
+        "deletions": 1
+      },
+      {
+        "file": "core/GUI/public/modules/ui-data.js",
+        "insertions": 37,
+        "deletions": 37
+      },
+      {
+        "file": "core/GUI/public/modules/ui-pages.js",
+        "insertions": 176,
+        "deletions": 176
+      },
+      {
+        "file": "core/GUI/public/modules/ui-sse.js",
+        "insertions": 166,
+        "deletions": 166
+      },
+      {
+        "file": "core/GUI/server-routes.js",
+        "insertions": 577,
+        "deletions": 577
+      },
+      {
+        "file": "core/Translation/parser.js",
+        "insertions": 1,
+        "deletions": 1
+      },
+      {
+        "file": "core/Translation/providers/client-factory.js",
+        "insertions": 1,
+        "deletions": 1
+      },
+      {
+        "file": "core/Translation/router.js",
+        "insertions": 0,
+        "deletions": 1
+      },
+      {
+        "file": "core/Translation/runtime-ops.js",
+        "insertions": 2,
+        "deletions": 2
+      },
+      {
+        "file": "core/Translation/text-prompts.js",
+        "insertions": 2,
+        "deletions": 2
+      },
+      {
+        "file": "core/commit-layer/author_system.js",
+        "insertions": 25,
+        "deletions": 22
+      },
+      {
+        "file": "core/commit-layer/commit_lore/freeze_plotchain.js",
+        "insertions": 1,
+        "deletions": 2
+      },
+      {
+        "file": "core/commit-layer/commit_lore/migrate_to_arcs.js",
+        "insertions": 19,
+        "deletions": 19
+      },
+      {
+        "file": "core/commit-layer/commit_lore/template_engine.js",
+        "insertions": 19,
+        "deletions": 21
+      },
+      {
+        "file": "core/commit-layer/verify_commit_msg.js",
+        "insertions": 35,
+        "deletions": 35
+      },
+      {
+        "file": "core/index.js",
+        "insertions": 3,
+        "deletions": 5
+      },
+      {
+        "file": "core/jest.config.js",
+        "insertions": 11,
+        "deletions": 10
+      },
+      {
+        "file": "core/puter.js",
+        "insertions": 4,
+        "deletions": 4
+      },
+      {
+        "file": "core/scripts/check_syntax.js",
+        "insertions": 1,
+        "deletions": 1
+      },
+      {
+        "file": "core/scripts/diagnose_db_mods.js",
+        "insertions": 3,
+        "deletions": 3
+      },
+      {
+        "file": "core/scripts/fix_i18n_duplicates.js",
+        "insertions": 244,
+        "deletions": 244
+      },
+      {
+        "file": "core/scripts/quality_benchmark.js",
+        "insertions": 11,
+        "deletions": 4
+      },
+      {
+        "file": "core/tests/fulltest_run.js",
+        "insertions": 9,
+        "deletions": 10
+      },
+      {
+        "file": "core/tests/inventory-audio.js",
+        "insertions": 24,
+        "deletions": 24
+      },
+      {
+        "file": "core/tests/translation-runtime.test.js",
+        "insertions": 2,
+        "deletions": 2
+      },
+      {
+        "file": "core/tests/v025_gui_polish.test.js",
+        "insertions": 2,
+        "deletions": 2
+      },
+      {
+        "file": "core/tests/v21_p0_live_verify.js",
+        "insertions": 3,
+        "deletions": 5
+      }
+    ],
+    "recent_commits": [
+      {
+        "hash": "7a47f27",
+        "subject": "v0.25.0-alpha RELEASE — Das Command Center: Dashboard-Rebuild, Prompt-Konsolidierung, Multi-Game Mod-Scanner",
+        "date": "2026-07-04 06:38:00 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "PLAN.md",
+          "README.md",
+          "ROADMAP.md",
+          "RULES.md",
+          "core/GUI/gui-handlers.js",
+          "core/GUI/public/app.js",
+          "core/GUI/public/index.html",
+          "core/GUI/public/modules/audio-engine.js",
+          "core/GUI/public/modules/ui-core.js",
+          "core/GUI/public/modules/ui-data.js",
+          "core/GUI/server-routes.js",
+          "core/Translation/plugins/RimWorldPlugin.js",
+          "core/Translation/plugins/SongsOfSyxPlugin.js",
+          "core/Translation/providers/client-factory.js"
+        ]
+      },
+      {
+        "hash": "a8abd1b",
+        "subject": "Spark entdeckt: Mod Manager: Workshop-Ordner direkt scannen statt…",
+        "date": "2026-07-04 04:50:45 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/GUI/gui-handlers.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "c4c411c",
+        "subject": "CI-3 sync-controller.js extrahiert: synchronize…",
+        "date": "2026-07-04 04:40:32 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/Translation/sync-controller.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/index.js"
+        ]
+      },
+      {
+        "hash": "e2a89ac",
+        "subject": "[Buffy] Server-Stabilitaet: Port-Management,…",
+        "date": "2026-07-04 04:29:53 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/GUI/public/modules/ui-sse.js",
+          "core/GUI/server-routes.js",
+          "core/GUI/server.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "start.js"
+        ]
+      },
+      {
+        "hash": "bfc664f",
+        "subject": "Sage lehrt: i18n Cross-Language-Contamination bereinigt: 14…",
+        "date": "2026-07-04 04:21:13 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/GUI/public/modules/lang/de.js",
+          "core/GUI/public/modules/lang/es.js",
+          "core/GUI/public/modules/lang/fr.js",
+          "core/GUI/public/modules/lang/it.js",
+          "core/GUI/public/modules/lang/ja.js",
+          "core/GUI/public/modules/lang/ko.js",
+          "core/GUI/public/modules/lang/nl.js",
+          "core/GUI/public/modules/lang/pl.js",
+          "core/GUI/public/modules/lang/pt.js",
+          "core/GUI/public/modules/lang/ru.js",
+          "core/GUI/public/modules/lang/sv.js",
+          "core/GUI/public/modules/lang/tr.js",
+          "core/GUI/public/modules/lang/uk.js",
+          "core/GUI/public/modules/lang/zh.js"
+        ]
+      }
+    ],
+    "causal_chain_summary": [
+      "7a47f27: v0.25.0-alpha RELEASE — Das Command Center: Dashboard-Rebuild, Prompt-Konsolidierung, Multi-Game Mod-Scanner",
+      "a8abd1b: Spark entdeckt: Mod Manager: Workshop-Ordner direkt scannen statt…",
+      "c4c411c: CI-3 sync-controller.js extrahiert: synchronize…",
+      "e2a89ac: [Buffy] Server-Stabilitaet: Port-Management,…",
+      "bfc664f: Sage lehrt: i18n Cross-Language-Contamination bereinigt: 14…"
+    ]
   }
 ]

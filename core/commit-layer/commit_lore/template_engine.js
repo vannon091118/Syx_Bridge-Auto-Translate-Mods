@@ -8,7 +8,6 @@
 'use strict';
 
 const fs = require('fs');
-const path = require('path');
 
 class TemplateEngine {
   constructor(templatePath = null) {
@@ -65,8 +64,7 @@ class TemplateEngine {
     while (depth < maxDepth) {
       const before = result;
       
-      // Case-insensitive regex if needed
-      const flags = caseSensitive ? 'g' : 'gi';
+      // Case-insensitive regex if needed (currently template engine always uses 'g' flag)
       result = result.replace(/\{\{(\w+)\}\}/g, (match, key) => {
         const lookupKey = caseSensitive ? key : key.toUpperCase();
         const value = variables[lookupKey];
@@ -77,13 +75,13 @@ class TemplateEngine {
         
         // Handle missing variables
         switch (missingBehavior) {
-          case 'empty':
-            return '';
-          case 'error':
-            throw new Error(`Missing variable: ${lookupKey}`);
-          case 'keep_placeholder':
-          default:
-            return match;
+        case 'empty':
+          return '';
+        case 'error':
+          throw new Error(`Missing variable: ${lookupKey}`);
+        case 'keep_placeholder':
+        default:
+          return match;
         }
       });
       
@@ -293,20 +291,20 @@ class TemplateEngine {
    */
   getClosingText(character, mood) {
     const closings = {
-      Buffy: `Die Strategie ist klar. Nächster Schritt.`,
-      Basher: `Funktioniert. Getestet. Weiter geht's.`,
-      Vannon: `Das war der Plan. Oder auch nicht.`,
+      Buffy: 'Die Strategie ist klar. Nächster Schritt.',
+      Basher: 'Funktioniert. Getestet. Weiter geht\'s.',
+      Vannon: 'Das war der Plan. Oder auch nicht.',
       Thinker: `Die Analyse zeigt: ${mood}. Konsequenzen werden sich zeigen.`,
-      Devin: `Architektur steht. Sauber.`,
+      Devin: 'Architektur steht. Sauber.',
       Ghost: `Die Chronik verzeichnet. Datum: ${new Date().toISOString().substring(0, 10)}.`,
-      Glitch: `Verbindung? Zufall? Ich denke nicht.`,
-      Squizzle: `Aktenzeichen abgeschlossen. Beweise gesichert.`,
-      Echo: `Alles hängt zusammen.`,
-      Spark: `Neue Erkenntnis. Spannend!`,
-      Argos: `Lokal gelöst. Kein externer Aufwand nötig.`,
+      Glitch: 'Verbindung? Zufall? Ich denke nicht.',
+      Squizzle: 'Aktenzeichen abgeschlossen. Beweise gesichert.',
+      Echo: 'Alles hängt zusammen.',
+      Spark: 'Neue Erkenntnis. Spannend!',
+      Argos: 'Lokal gelöst. Kein externer Aufwand nötig.',
       Null: `Erledigt. ${mood}.`,
-      Flux: `Und weiter.`,
-      Sage: `Die Lektion ist erteilt. Gemerkt.`
+      Flux: 'Und weiter.',
+      Sage: 'Die Lektion ist erteilt. Gemerkt.'
     };
     
     return closings[character] || `${character} dokumentiert: ${mood}.`;

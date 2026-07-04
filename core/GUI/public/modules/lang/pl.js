@@ -36,65 +36,65 @@
       'networkError': 'Błąd sieci podczas tworzenia kopii zapasowej.'
     },
     'dbRepair': {
-        'confirmTitle': '🔧 NAPRAWA BAZY DANYCH',
-        'confirmBody': '{criticalIssues} wpisów zostanie oznaczonych do ponownego tłumaczenia.\nŻadne tłumaczenia nie zostaną utracone!\n\n• {unflaggedStale} nieoznaczonych przestarzałych\n• {lowScore} niski wynik\n• {nativeStale} natywnych przestarzałych\n\nKontynuować?',
-        'busyLabel': '⏳ NAPRAWIANIE...',
-        'networkError': '❌ Naprawa nie powiodła się: błąd sieci',
-        'btnLabel': '🔧 NAPRAWA BAZY DANYCH',
-        'successTitle': '✅ Naprawa zakończona sukcesem!',
-        'successBody': '{totalFixed} Einträge markiert:\n• {nativeStale} Native Stale\n• {unflaggedStale} Ungeflaggte Stale\n• {lowScore} Low-Score\n\nBeim nächsten Sync werden diese Einträge neu übersetzt.',
-        'errorTitle': '❌ Naprawa nie powiodła się: {error}',
-        'unknownError': 'Nieznany błąd'
+      'confirmTitle': '🔧 NAPRAWA BAZY DANYCH',
+      'confirmBody': '{criticalIssues} wpisów zostanie oznaczonych do ponownego tłumaczenia.\nŻadne tłumaczenia nie zostaną utracone!\n\n• {unflaggedStale} nieoznaczonych przestarzałych\n• {lowScore} niski wynik\n• {nativeStale} natywnych przestarzałych\n\nKontynuować?',
+      'busyLabel': '⏳ NAPRAWIANIE...',
+      'networkError': '❌ Naprawa nie powiodła się: błąd sieci',
+      'btnLabel': '🔧 NAPRAWA BAZY DANYCH',
+      'successTitle': '✅ Naprawa zakończona sukcesem!',
+      'successBody': '{totalFixed} Einträge markiert:\n• {nativeStale} Native Stale\n• {unflaggedStale} Ungeflaggte Stale\n• {lowScore} Low-Score\n\nBeim nächsten Sync werden diese Einträge neu übersetzt.',
+      'errorTitle': '❌ Naprawa nie powiodła się: {error}',
+      'unknownError': 'Nieznany błąd'
     },
     'sse': {
-        'waitingForResponse': 'Oczekiwanie na odpowiedź...'
+      'waitingForResponse': 'Oczekiwanie na odpowiedź...'
     },
     'keys': {
-        'noKeys': 'Żadne klucze nie zostały wprowadzone.',
-        'checking': 'Sprawdzanie wszystkich kluczy...',
-        'result': 'Wynik: {passed}/{total} kluczy prawidłowych',
-        'testBtn': 'TEST',
-        'testAllBtn': 'TESTUJ WSZYSTKO',
-        'addKeyBtn': '+ Key',
-        'keyPlaceholder': 'Key {n}',
-        'namePlaceholder': 'Nazwa',
-        'apiKeyPlaceholder': 'Klucz API — np. sk-or-v1-...'
+      'noKeys': 'Żadne klucze nie zostały wprowadzone.',
+      'checking': 'Sprawdzanie wszystkich kluczy...',
+      'result': 'Wynik: {passed}/{total} kluczy prawidłowych',
+      'testBtn': 'TEST',
+      'testAllBtn': 'TESTUJ WSZYSTKO',
+      'addKeyBtn': '+ Key',
+      'keyPlaceholder': 'Key {n}',
+      'namePlaceholder': 'Nazwa',
+      'apiKeyPlaceholder': 'Klucz API — np. sk-or-v1-...'
     },
     'modelStatus': {
-        'unavailable': 'Status modelu jest niedostępny.',
-        'errorPrefix': 'Błąd: '
+      'unavailable': 'Status modelu jest niedostępny.',
+      'errorPrefix': 'Błąd: '
     },
     'providerStats': {
-        'empty': 'Brak danych od dostawcy'
+      'empty': 'Brak danych od dostawcy'
     },
     'modManager': {
-        'noModsLoaded': 'Brak załadowanych modów dla {game}',
-        'startSyncHint': 'Uruchom SYNCHRONIZACJĘ, aby przeskanować mody i zarejestrować je w bazie.',
-        'unknownMod': 'Nieznany Mod',
-        'loadOrderLabel': 'LOAD',
-        'modCount': '{count} Modów'
+      'noModsLoaded': 'Brak załadowanych modów dla {game}',
+      'startSyncHint': 'Uruchom SYNCHRONIZACJĘ, aby przeskanować mody i zarejestrować je w bazie.',
+      'unknownMod': 'Nieznany Mod',
+      'loadOrderLabel': 'LOAD',
+      'modCount': '{count} Modów'
     },
     'minigame': {
-        'score': 'SCORE',
-        'multiplierPrefix': 'x',
-        'accuracy': '{n}% DOKŁADNOŚĆ',
-        'seconds': '{n}s',
-        'finalScore': 'WYNIK KOŃCOWY',
-        'hits': 'hits',
-        'misses': 'misses',
-        'emptyAccuracy': '—'
+      'score': 'SCORE',
+      'multiplierPrefix': 'x',
+      'accuracy': '{n}% DOKŁADNOŚĆ',
+      'seconds': '{n}s',
+      'finalScore': 'WYNIK KOŃCOWY',
+      'hits': 'hits',
+      'misses': 'misses',
+      'emptyAccuracy': '—'
     },
     'leaderboard': {
-        'networkError': 'Błąd sieci',
-        'hallOfFame': '🏆 Galeria Sław',
-        'top10': 'Top 10',
-        'noEntries': 'Brak wpisów. Rozpocznij próbę!',
-        'hits': 'Trafienia',
-        'accuracy': 'Dokładność',
-        'duration': 'Czas trwania',
-        'submitScore': 'Wyślij wynik',
-        'cancel': 'Anuluj',
-        'submitAnon': 'Wyślij wynik (anonimowe statystyki)'
+      'networkError': 'Błąd sieci',
+      'hallOfFame': '🏆 Galeria Sław',
+      'top10': 'Top 10',
+      'noEntries': 'Brak wpisów. Rozpocznij próbę!',
+      'hits': 'Trafienia',
+      'accuracy': 'Dokładność',
+      'duration': 'Czas trwania',
+      'submitScore': 'Wyślij wynik',
+      'cancel': 'Anuluj',
+      'submitAnon': 'Wyślij wynik (anonimowe statystyki)'
     },
     'dbBrowser': {
       'actionCol': 'Akcja',

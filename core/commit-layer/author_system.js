@@ -412,29 +412,32 @@ function generateTechnicalSummary(diffStats, stagedFiles) {
     }
   };
   
-  // Generate narrative prompt via template engine
-  let generatedStory = '';
-  try {
-    generatedStory = templateEngine.buildNarrativePrompt(
-      causalSignals.character,
-      causalSignals.mood,
-      causalSignals.relationship,
-      causalSignals.domain,
-      causalSignals.sequence,
-      causalSignals.codeContext
-    );
-    console.log('📜 Template-Engine Prompt generiert (kausal)');
-  } catch (templateError) {
-    console.warn('⚠️ Template-Engine fehlgeschlagen, fallback zu story_generator:', templateError.message);
-    // Fallback to original story generator
-    generatedStory = await generateStory({
-      impulse,
-      customBody,
-      selectedNarrator,
-      finalAttitudes,
-      mood: derived.mood
-    });
+  // Generate narrative prompt via template engine — pure helper to avoid
+  // eslint's no-useless-assignment false-positive on try/catch reassignment.
+  async function renderNarrativePrompt() {
+    try {
+      const result = templateEngine.buildNarrativePrompt(
+        causalSignals.character,
+        causalSignals.mood,
+        causalSignals.relationship,
+        causalSignals.domain,
+        causalSignals.sequence,
+        causalSignals.codeContext
+      );
+      console.log('📜 Template-Engine Prompt generiert (kausal)');
+      return result;
+    } catch (templateError) {
+      console.warn('⚠️ Template-Engine fehlgeschlagen, fallback zu story_generator:', templateError.message);
+      return await generateStory({
+        impulse,
+        customBody,
+        selectedNarrator,
+        finalAttitudes,
+        mood: derived.mood
+      });
+    }
   }
+  const generatedStory = await renderNarrativePrompt();
 
   commitBody += generatedStory;
 

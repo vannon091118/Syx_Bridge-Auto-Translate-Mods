@@ -306,13 +306,13 @@ function extractFunctionWithBraceCounter(src, startAnchor) {
     } else if (inBlockComment) {
       if (ch === '*' && next === '/') { inBlockComment = false; i++; }
     } else if (inSingle) {
-      if (ch === '\\') { i++; } else if (ch === "'") inSingle = false;
+      if (ch === '\\') { i++; } else if (ch === '\'') inSingle = false;
     } else if (inDouble) {
       if (ch === '\\') { i++; } else if (ch === '"') inDouble = false;
     } else {
       if (ch === '/' && next === '/') { inLineComment = true; i++; }
       else if (ch === '/' && next === '*') { inBlockComment = true; i++; }
-      else if (ch === "'") inSingle = true;
+      else if (ch === '\'') inSingle = true;
       else if (ch === '"') inDouble = true;
       else if (ch === '{') depth++;
       else if (ch === '}') { depth--; if (depth === 0) { i++; break; } }

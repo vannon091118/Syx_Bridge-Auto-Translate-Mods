@@ -36,65 +36,65 @@
       'networkError': 'Erreur réseau lors de la création de la sauvegarde.'
     },
     'dbRepair': {
-        'confirmTitle': '🔧 RÉPARATION DE LA BASE DE DONNÉES',
-        'confirmBody': '{criticalIssues} entrées seront marquées pour re-traduction.\nAucune traduction ne sera perdue !\n\n• {unflaggedStale} périmées non signalées\n• {lowScore} score faible\n• {nativeStale} natives périmées\n\nContinuer ?',
-        'busyLabel': '⏳ RÉPARATION EN COURS...',
-        'networkError': '❌ Réparation échouée : erreur réseau',
-        'btnLabel': '🔧 RÉPARER LA BD',
-        'successTitle': '✅ Réparation réussie !',
-        'successBody': '{totalFixed} Einträge markiert:\n• {nativeStale} Native Stale\n• {unflaggedStale} Ungeflaggte Stale\n• {lowScore} Low-Score\n\nBeim nächsten Sync werden diese Einträge neu übersetzt.',
-        'errorTitle': '❌ Réparation échouée : {error}',
-        'unknownError': 'Erreur inconnue'
+      'confirmTitle': '🔧 RÉPARATION DE LA BASE DE DONNÉES',
+      'confirmBody': '{criticalIssues} entrées seront marquées pour re-traduction.\nAucune traduction ne sera perdue !\n\n• {unflaggedStale} périmées non signalées\n• {lowScore} score faible\n• {nativeStale} natives périmées\n\nContinuer ?',
+      'busyLabel': '⏳ RÉPARATION EN COURS...',
+      'networkError': '❌ Réparation échouée : erreur réseau',
+      'btnLabel': '🔧 RÉPARER LA BD',
+      'successTitle': '✅ Réparation réussie !',
+      'successBody': '{totalFixed} Einträge markiert:\n• {nativeStale} Native Stale\n• {unflaggedStale} Ungeflaggte Stale\n• {lowScore} Low-Score\n\nBeim nächsten Sync werden diese Einträge neu übersetzt.',
+      'errorTitle': '❌ Réparation échouée : {error}',
+      'unknownError': 'Erreur inconnue'
     },
     'sse': {
-        'waitingForResponse': 'En attente de réponse...'
+      'waitingForResponse': 'En attente de réponse...'
     },
     'keys': {
-        'noKeys': 'Aucune clé définie.',
-        'checking': 'Vérification de toutes les clés...',
-        'result': 'Résultat : {passed}/{total} clés valides',
-        'testBtn': 'TEST',
-        'testAllBtn': 'TOUT TESTER',
-        'addKeyBtn': '+ Key',
-        'keyPlaceholder': 'Key {n}',
-        'namePlaceholder': 'Nom',
-        'apiKeyPlaceholder': 'Clé API — ex. sk-or-v1-...'
+      'noKeys': 'Aucune clé définie.',
+      'checking': 'Vérification de toutes les clés...',
+      'result': 'Résultat : {passed}/{total} clés valides',
+      'testBtn': 'TEST',
+      'testAllBtn': 'TOUT TESTER',
+      'addKeyBtn': '+ Key',
+      'keyPlaceholder': 'Key {n}',
+      'namePlaceholder': 'Nom',
+      'apiKeyPlaceholder': 'Clé API — ex. sk-or-v1-...'
     },
     'modelStatus': {
-        'unavailable': 'Statut du modèle non disponible.',
-        'errorPrefix': 'Erreur : '
+      'unavailable': 'Statut du modèle non disponible.',
+      'errorPrefix': 'Erreur : '
     },
     'providerStats': {
-        'empty': 'Aucune donnée fournisseur'
+      'empty': 'Aucune donnée fournisseur'
     },
     'modManager': {
-        'noModsLoaded': 'Aucun mod chargé pour {game}',
-        'startSyncHint': 'Lancez une SYNCHRONISATION pour scanner les mods et les enregistrer dans la base.',
-        'unknownMod': 'Mod inconnu',
-        'loadOrderLabel': 'LOAD',
-        'modCount': '{count} mod(s)'
+      'noModsLoaded': 'Aucun mod chargé pour {game}',
+      'startSyncHint': 'Lancez une SYNCHRONISATION pour scanner les mods et les enregistrer dans la base.',
+      'unknownMod': 'Mod inconnu',
+      'loadOrderLabel': 'LOAD',
+      'modCount': '{count} mod(s)'
     },
     'minigame': {
-        'score': 'SCORE',
-        'multiplierPrefix': 'x',
-        'accuracy': '{n}% PRÉCISION',
-        'seconds': '{n}s',
-        'finalScore': 'SCORE FINAL',
-        'hits': 'hits',
-        'misses': 'misses',
-        'emptyAccuracy': '—'
+      'score': 'SCORE',
+      'multiplierPrefix': 'x',
+      'accuracy': '{n}% PRÉCISION',
+      'seconds': '{n}s',
+      'finalScore': 'SCORE FINAL',
+      'hits': 'hits',
+      'misses': 'misses',
+      'emptyAccuracy': '—'
     },
     'leaderboard': {
-        'networkError': 'Erreur réseau',
-        'hallOfFame': '🏆 Panthéon',
-        'top10': 'Top 10',
-        'noEntries': 'Aucune entrée pour l\'instant. Lancez une partie !',
-        'hits': 'Coups',
-        'accuracy': 'Précision',
-        'duration': 'Durée',
-        'submitScore': 'Soumettre le score',
-        'cancel': 'Annuler',
-        'submitAnon': 'Soumettre le score (statistiques anonymes)'
+      'networkError': 'Erreur réseau',
+      'hallOfFame': '🏆 Panthéon',
+      'top10': 'Top 10',
+      'noEntries': 'Aucune entrée pour l\'instant. Lancez une partie !',
+      'hits': 'Coups',
+      'accuracy': 'Précision',
+      'duration': 'Durée',
+      'submitScore': 'Soumettre le score',
+      'cancel': 'Annuler',
+      'submitAnon': 'Soumettre le score (statistiques anonymes)'
     },
     'dbBrowser': {
       'actionCol': 'Action',

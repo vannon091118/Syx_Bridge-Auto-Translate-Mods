@@ -33,12 +33,10 @@ const { createRuntimeOps } = require('./Translation/runtime-ops');
 // Default is 'songs_of_syx' — backward compatible. New games register in plugin-registry.js.
 const { createPlugin, DEFAULT_GAME } = require('./Translation/plugin-registry');
 const { createTranslationRuntime } = require('./Translation/translation-runtime');
-const { 
-  ConfigRuntime, 
+const {
+  ConfigRuntime,
   persistConfigToEnv,
-  parseEnvFlag, 
-  parseKeys, 
-  isUsableTextModel, 
+  isUsableTextModel,
   filterLLMs,
   getDefaultModelForProvider,
   setMetricsCache

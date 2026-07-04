@@ -36,65 +36,65 @@
       'networkError': 'Netwerkfout bij het maken van de back-up.'
     },
     'dbRepair': {
-        'confirmTitle': '🔧 DATABASE HERSTEL',
-        'confirmBody': '{criticalIssues} items worden gemarkeerd voor hervertaling.\nEr gaan geen vertalingen verloren!\n\n• {unflaggedStale} ongemarkeerd verouderd\n• {lowScore} lage score\n• {nativeStale} native verouderd\n\nDoorgaan?',
-        'busyLabel': '⏳ REPAREREN...',
-        'networkError': '❌ Herstel mislukt: netwerkfout',
-        'btnLabel': '🔧 DB REPARATIE',
-        'successTitle': '✅ Herstel geslaagd!',
-        'successBody': '{totalFixed} Einträge markiert:\n• {nativeStale} Native Stale\n• {unflaggedStale} Ungeflaggte Stale\n• {lowScore} Low-Score\n\nBeim nächsten Sync werden diese Einträge neu übersetzt.',
-        'errorTitle': '❌ Herstel mislukt: {error}',
-        'unknownError': 'Onbekende fout'
+      'confirmTitle': '🔧 DATABASE HERSTEL',
+      'confirmBody': '{criticalIssues} items worden gemarkeerd voor hervertaling.\nEr gaan geen vertalingen verloren!\n\n• {unflaggedStale} ongemarkeerd verouderd\n• {lowScore} lage score\n• {nativeStale} native verouderd\n\nDoorgaan?',
+      'busyLabel': '⏳ REPAREREN...',
+      'networkError': '❌ Herstel mislukt: netwerkfout',
+      'btnLabel': '🔧 DB REPARATIE',
+      'successTitle': '✅ Herstel geslaagd!',
+      'successBody': '{totalFixed} Einträge markiert:\n• {nativeStale} Native Stale\n• {unflaggedStale} Ungeflaggte Stale\n• {lowScore} Low-Score\n\nBeim nächsten Sync werden diese Einträge neu übersetzt.',
+      'errorTitle': '❌ Herstel mislukt: {error}',
+      'unknownError': 'Onbekende fout'
     },
     'sse': {
-        'waitingForResponse': 'Wachten op antwoord...'
+      'waitingForResponse': 'Wachten op antwoord...'
     },
     'keys': {
-        'noKeys': 'Geen sleutels ingevoerd.',
-        'checking': 'Alle sleutels controleren...',
-        'result': 'Resultaat: {passed}/{total} sleutels geldig',
-        'testBtn': 'TEST',
-        'testAllBtn': 'ALLES TESTEN',
-        'addKeyBtn': '+ Key',
-        'keyPlaceholder': 'Key {n}',
-        'namePlaceholder': 'Naam',
-        'apiKeyPlaceholder': 'API Key — bijv. sk-or-v1-...'
+      'noKeys': 'Geen sleutels ingevoerd.',
+      'checking': 'Alle sleutels controleren...',
+      'result': 'Resultaat: {passed}/{total} sleutels geldig',
+      'testBtn': 'TEST',
+      'testAllBtn': 'ALLES TESTEN',
+      'addKeyBtn': '+ Key',
+      'keyPlaceholder': 'Key {n}',
+      'namePlaceholder': 'Naam',
+      'apiKeyPlaceholder': 'API Key — bijv. sk-or-v1-...'
     },
     'modelStatus': {
-        'unavailable': 'Modelstatus niet beschikbaar.',
-        'errorPrefix': 'Fout: '
+      'unavailable': 'Modelstatus niet beschikbaar.',
+      'errorPrefix': 'Fout: '
     },
     'providerStats': {
-        'empty': 'Geen provider gegevens'
+      'empty': 'Geen provider gegevens'
     },
     'modManager': {
-        'noModsLoaded': 'Geen mods geladen voor {game}',
-        'startSyncHint': 'Start een SYNC om mods te scannen en in de DB te registreren.',
-        'unknownMod': 'Onbekende Mod',
-        'loadOrderLabel': 'LOAD',
-        'modCount': '{count} mod(s)'
+      'noModsLoaded': 'Geen mods geladen voor {game}',
+      'startSyncHint': 'Start een SYNC om mods te scannen en in de DB te registreren.',
+      'unknownMod': 'Onbekende Mod',
+      'loadOrderLabel': 'LOAD',
+      'modCount': '{count} mod(s)'
     },
     'minigame': {
-        'score': 'SCORE',
-        'multiplierPrefix': 'x',
-        'accuracy': '{n}% NAUWKEURIGHEID',
-        'seconds': '{n}s',
-        'finalScore': 'EINDSCORE',
-        'hits': 'hits',
-        'misses': 'misses',
-        'emptyAccuracy': '—'
+      'score': 'SCORE',
+      'multiplierPrefix': 'x',
+      'accuracy': '{n}% NAUWKEURIGHEID',
+      'seconds': '{n}s',
+      'finalScore': 'EINDSCORE',
+      'hits': 'hits',
+      'misses': 'misses',
+      'emptyAccuracy': '—'
     },
     'leaderboard': {
-        'networkError': 'Netwerkfout',
-        'hallOfFame': '🏆 Eregalerij',
-        'top10': 'Top 10',
-        'noEntries': 'Nog geen invoeren. Start een sessie!',
-        'hits': 'Treffers',
-        'accuracy': 'Nauwkeurigheid',
-        'duration': 'Duur',
-        'submitScore': 'Score indienen',
-        'cancel': 'Annuleren',
-        'submitAnon': 'Score indienen (geanonimiseerde meetgegevens)'
+      'networkError': 'Netwerkfout',
+      'hallOfFame': '🏆 Eregalerij',
+      'top10': 'Top 10',
+      'noEntries': 'Nog geen invoeren. Start een sessie!',
+      'hits': 'Treffers',
+      'accuracy': 'Nauwkeurigheid',
+      'duration': 'Duur',
+      'submitScore': 'Score indienen',
+      'cancel': 'Annuleren',
+      'submitAnon': 'Score indienen (geanonimiseerde meetgegevens)'
     },
     'dbBrowser': {
       'actionCol': 'Actie',

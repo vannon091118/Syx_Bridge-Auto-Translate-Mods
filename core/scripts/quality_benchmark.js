@@ -14,6 +14,10 @@
  *   node scripts/quality_benchmark.js --help
  */
 
+/* shieldMaps is destructured from buildBatchPrompt() in translation/text-prompts.js
+   and propagated through callProvider()'s result object. No global declaration
+   needed — it's now properly scoped as a const inside callProvider(). */
+
 const fs = require('fs');
 const path = require('path');
 const axios = require('axios');
@@ -81,7 +85,7 @@ function loadEnv() {
     if (eqIdx === -1) continue;
     const key = trimmed.slice(0, eqIdx).trim();
     let val = trimmed.slice(eqIdx + 1).trim();
-    if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
+    if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith('\'') && val.endsWith('\''))) {
       val = val.slice(1, -1);
     }
     env[key] = val;
@@ -191,19 +195,22 @@ const TEST_CASES = [
 const PUTER_BASE = 'https://api.puter.com/puterai/openai/v1/chat/completions';
 
 // ── Translation Call ────────────────────────────────────────────────────────
+ 
 async function callProvider(providerConfig, texts) {
   const { id, model, url, apiKey, timeout } = providerConfig;
   const startedAt = Date.now();
 
   // Use production prompt-builder (text-prompts.js) for representative results.
   // Items are plain strings — buildBatchPrompt handles shielding + numbering.
-  const { prompt, shieldMaps } = buildBatchPrompt(
+  const buildResult = buildBatchPrompt(
     texts.map(t => ({ source: t })),
     'German',      // targetLang
     '',            // grammarContext (empty = English fallback)
     [],            // strictTerms
     ''             // customPrompt
   );
+  const prompt = buildResult.prompt;
+  const shieldMaps = buildResult.shieldMaps || [];
 
   const payload = {
     model,
@@ -247,7 +254,7 @@ async function callProvider(providerConfig, texts) {
       return { id, model, ok: false, error: 'JSON parse failed', raw: raw.substring(0, 200), ms: elapsed };
     }
 
-    return { id, model, ok: true, translations, ms: elapsed };
+    return { id, model, ok: true, translations, shieldMaps, ms: elapsed };
   } catch (e) {
     const elapsed = Date.now() - startedAt;
     const status = e.response?.status || 0;
@@ -433,7 +440,7 @@ async function main() {
       // buildBatchPrompt shields placeholders internally; scoring expects the
       // original [[0]] format, so we must restore before scoreTranslation().
       const restoredTranslations = result.translations.map((t, i) => {
-        const restored = restorePlaceholders(t || '', shieldMaps[i] || {});
+        const restored = restorePlaceholders(t || '', (result.shieldMaps || [])[i] || {});
         return restored.restored;
       });
 

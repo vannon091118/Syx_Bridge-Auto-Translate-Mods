@@ -391,8 +391,8 @@ var AudioEngine = (function() {
       // Calculate actual frequency from pentatonic scale + octave shift
       var baseFreq = PENTATONIC[noteIdx] || PENTATONIC[4];
       var freq = octaveOff < 0 ? baseFreq / Math.pow(2, Math.abs(octaveOff))
-               : octaveOff > 0 ? baseFreq * Math.pow(2, octaveOff)
-               : baseFreq;
+        : octaveOff > 0 ? baseFreq * Math.pow(2, octaveOff)
+          : baseFreq;
 
       var startTime = lastEndTime;
       var noteGain = velocity * cfg.gain;
@@ -926,12 +926,28 @@ var AudioEngine = (function() {
     var stem = String(name).replace(/\.mp3$/i, '');
     var url = '/audio/' + encodeURIComponent(stem) + '.mp3';
 
-    // AGGRESSIVE CLEANUP: stop all orphaned dying sources immediately to free CPU.
+    // GENTLE CLEANUP: 0.3s fade-out before stop on orphaned dying sources.
+    // v0.25.1: was hard `src.stop(0)` which caused audible clicks on rapid
+    // TRANSLATE→QA→SAVE→TRANSLATE mode switching. Fade-out allows final overlap.
+    var outNow = _ctx.currentTime;
+    var fadeOutAt = outNow + 0.3;
     while (_dyingBgmSources.length > 0) {
       var d = _dyingBgmSources.shift();
-      try { d.src.stop(0); } catch (e) {}
-      try { d.gain.disconnect(); } catch (e) {}
-      try { d.src.disconnect(); } catch (e) {}
+      try {
+        if (d.gain && d.gain.gain) {
+          d.gain.gain.cancelScheduledValues(outNow);
+          d.gain.gain.setValueAtTime(d.gain.gain.value, outNow);
+          d.gain.gain.linearRampToValueAtTime(0.0001, fadeOutAt);
+        }
+        d.src.stop(fadeOutAt + 0.05);
+      } catch (e) {}
+      // Schedule disconnect after fade completes (350ms safety margin)
+      (function(node) {
+        setTimeout(function() {
+          try { node.gain.disconnect(); } catch (e) {}
+          try { node.src.disconnect(); } catch (e) {}
+        }, 350);
+      })(d);
     }
 
     var p;

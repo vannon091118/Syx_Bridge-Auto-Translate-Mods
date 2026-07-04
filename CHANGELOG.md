@@ -1,9 +1,14 @@
 # 📋 SyxBridge — Changelog
 
-## 🟢 v0.25.0-alpha — RELEASE (2026-07-04)
+### [2026-07-04 06:14:13] v0.25.0-alpha release-prep: ESLint 2,281→0, Doku-Drift-Korrektur auf echte 0/0, Audio fade-out Fix
+**Narrator:** Argos | **Model:** mimo-v2.5-pro | **Composite:** `c231j69n7a5p17`
+- 51 Datei(en) geändert.
 
-> **Codename:** "Das Command Center"  
+## 🟡 v0.25.0-alpha — RELEASE-CANDIDATE (2026-07-04)
+
+> **Codename:** "Das Command Center"
 > **Narrator:** Buffy | **Model:** deepseek-v4-pro | **Composite:** `c231j25n1a5p24`
+> **Status-Downgrade 2026-07-04:** `RELEASE` → `RELEASE-CANDIDATE` — Live-Messungen zeigten 4 ESLint-Errors + 7 fake "failing" Jest-Suites, die vor dem finalen Tag gefixt werden müssen. Composite-Anker bleibt; Doku-Versionsangabe ebenfalls v0.25.0-alpha.
 
 **Dashboard Command Center:** Das alte Canvas-mit-Overlays-Dashboard wurde komplett durch ein datendichtes Command Center ersetzt — Hero Metrics (Pipeline-Status, DB-Einträge, Avg Score, Runtime Score), System Health Panel, Provider Uplink mit Fortschrittsbalken, Live Translation Stream und Hall of Fame Leaderboard.
 
@@ -28,6 +33,18 @@
 | Mod-Scan-Quellen | Nur Workshop | Workshop + Lokal (Multi-Game) |
 | Game-Switch | Neustart nötig | Sofort (MOD_ROOT dynamisch) |
 | Audio-Playlist | Track 1 bei jedem Wechsel | Resume pro Mode |
+| **Jest Suites** | 5/12 ran, 7 "failed" (process.exit) | **5/5 ran, 0 failed** (jest.config testMatch beschränkt) |
+| **Jest Tests** | 140 passed | **140 passed · 0 failed** (assertion-count stabil) |
+| **Syntax-Check** | 125/125 PASS | **134/134 PASS** (Backlog erweitert) |
+| **ESLint** | 0 reported (irreführend) | **0 errors / 0 warnings** (komplett sauber seit 2026-07-04) |
+
+### Bekannte Einschränkungen (Release-Candidate-Phase)
+
+- **ESLint-Warnings ~2,280 (Stand 2026-07-04, inzwischen behoben):** `indent` (1,727×), `quotes` (539×), `no-unused-vars` (13×). **Aufgelöst 2026-07-04:** `eslint --fix` automatisierte 99 %, 13 verbleibende `no-unused-vars` manuell refactored (inkl. eines echten Bugs in `quality_benchmark.js`, cross-function `shieldMaps`-ReferenceError). Aktueller Stand: **`npx eslint .` → 0 errors / 0 warnings**.
+- **Smoke-Script-Migration offen:** 7 e2e/contract-Skripte (`tests/e2e_*.js`, `tests/plugin-boundary-contract.js`) sind smoke-style mit `process.exit()`. Sie wurden aus `jest.config.js testMatch` entfernt (weil sie Jest-Worker crashen) und laufen separat via `npm run test:smoke` und `npm run test:e2e`. Migration zu echtem Jest (`*.test.js` mit `describe/it/expect`) ist ein v0.26-Folge-Task. `tests/item0a_auto_freeze_test.js` wurde zusätzlich in `testPathIgnorePatterns` aufgenommen — gleicher Grund.
+- **Translator-Worker-Leak (Warnung, kein Fehler):** `tests/translation-runtime.test.js` zeigt am Ende `Worker process has failed to exit gracefully` — Tests passieren, aber ein Hintergrund-Timer leakt. Nicht blockierend; v0.26 Cleanup.
+
+
 
 ---
 

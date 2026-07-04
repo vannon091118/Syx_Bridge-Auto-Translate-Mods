@@ -23,11 +23,10 @@ const {
   shouldTranslate,
   isProperNoun,
   extractReplacements,
-  protectPlaceholders,
-  applyTranslations
+  protectPlaceholders
 } = require('../core/Translation/text-core');
 
-const { restorePlaceholders, getHash } = require('../core/Translation/extractor');
+const { restorePlaceholders } = require('../core/Translation/extractor');
 
 const TEST_MODS = [
   {
@@ -145,8 +144,8 @@ async function main() {
       const total = db.prepare('SELECT COUNT(*) as c FROM translations').get();
       const stale = db.prepare('SELECT COUNT(*) as c FROM translations WHERE source_text = translation').get();
       const flagged = db.prepare('SELECT COUNT(*) as c FROM translations WHERE flagged = 1').get();
-      const failedPolish = db.prepare("SELECT COUNT(*) as c FROM translations WHERE polish_status = 'failed'").get();
-      const maxRev = db.prepare("SELECT COUNT(*) as c FROM translations WHERE flag_reason = 'max_revisions_exceeded'").get();
+      const failedPolish = db.prepare('SELECT COUNT(*) as c FROM translations WHERE polish_status = \'failed\'').get();
+      const maxRev = db.prepare('SELECT COUNT(*) as c FROM translations WHERE flag_reason = \'max_revisions_exceeded\'').get();
       
       dbBefore = { total: total.c, stale: stale.c, flagged: flagged.c, failedPolish: failedPolish.c, maxRev: maxRev.c };
       
@@ -316,7 +315,7 @@ async function main() {
     console.log(`  Starting translation of ${uniqueEntries.length} entries...`);
     console.log(`  Provider: ${CONFIG.PRIMARY_PROVIDER}, Model: ${CONFIG.PRIMARY_MODEL}`);
     console.log(`  QA: ${CONFIG.GRAMMAR_CHECK ? 'enabled' : 'disabled'}`);
-    console.log(`  WARNING: REAL API CALLS will consume OpenRouter/Groq/Google-Free credits.`);
+    console.log('  WARNING: REAL API CALLS will consume OpenRouter/Groq/Google-Free credits.');
     console.log(`  Estimated: ~${uniqueEntries.length * 3} API calls (translate + audit + polish).`);
     console.log(`  MAX_REVIEW_COUNT=${CONFIG.MAX_REVIEW_COUNT} (lower = faster termination).`);
     
@@ -391,8 +390,8 @@ async function main() {
       const total = db.prepare('SELECT COUNT(*) as c FROM translations').get();
       const stale = db.prepare('SELECT COUNT(*) as c FROM translations WHERE source_text = translation').get();
       const flagged = db.prepare('SELECT COUNT(*) as c FROM translations WHERE flagged = 1').get();
-      const failedPolish = db.prepare("SELECT COUNT(*) as c FROM translations WHERE polish_status = 'failed'").get();
-      const maxRev = db.prepare("SELECT COUNT(*) as c FROM translations WHERE flag_reason = 'max_revisions_exceeded'").get();
+      const failedPolish = db.prepare('SELECT COUNT(*) as c FROM translations WHERE polish_status = \'failed\'').get();
+      const maxRev = db.prepare('SELECT COUNT(*) as c FROM translations WHERE flag_reason = \'max_revisions_exceeded\'').get();
       
       dbAfter = { total: total.c, stale: stale.c, flagged: flagged.c, failedPolish: failedPolish.c, maxRev: maxRev.c };
       
@@ -422,7 +421,7 @@ async function main() {
   console.log(`  FULLTEST RESULT: ${totalPassed} PASS / ${totalFailed} FAIL`);
   console.log(`  Test mods: ${TEST_MODS.length} (text-heavy, script-heavy, complex)`);
   console.log(`  Strings: ${allReplacements.length} translatable`);
-  if (pipelineResult) console.log(`  Pipeline: completed`);
+  if (pipelineResult) console.log('  Pipeline: completed');
   if (dbBefore && dbAfter) console.log(`  DB: ${dbBefore.total} → ${dbAfter.total} entries (${dbAfter.total - dbBefore.total > 0 ? '+' : ''}${dbAfter.total - dbBefore.total})`);
   console.log('═══════════════════════════════════════════════════════');
 
@@ -433,7 +432,7 @@ async function main() {
     console.log(`\n${WARN} Pipeline did not complete — assertions skipped.`);
     process.exit(1);
   } else {
-    console.log(`\n✅ Fulltest complete — all checks passed.`);
+    console.log('\n✅ Fulltest complete — all checks passed.');
   }
 }
 

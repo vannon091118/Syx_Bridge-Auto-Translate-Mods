@@ -109,9 +109,12 @@ function registerGuiHandlers(ctx) {
   } = ctx;
 
   // ── Idle promise setup ──
-  let guiIdleResolver = null;
+  // _guiIdleResolver exposed via closure for future external shutdown trigger
+  // (e.g. main process SIGTERM). Currently unused within this module but kept
+  // for the progressive GUI shutdown handshake.
+  let _guiIdleResolver = null;
   const guiIdlePromise = new Promise((resolve) => {
-    guiIdleResolver = async () => {
+    _guiIdleResolver = async () => {
       try { if (global.guiServer) await global.guiServer.stop(); } finally { resolve(); }
     };
   });

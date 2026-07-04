@@ -286,14 +286,14 @@ function diagnose() {
       findings.push({
         level: 'ERROR',
         msg: 'MOD_PATH zeigt auf nicht-existenten Pfad',
-        nextStep: `Pruefe: (a) Ist Songs-of-Syx ueber Steam installiert? (b) Pfad korrekt geschrieben? (c) Teste lokal mit MOD_PATH="./test_mods" und erstelle ein Test-Mod mit _Info.txt.`,
+        nextStep: 'Pruefe: (a) Ist Songs-of-Syx ueber Steam installiert? (b) Pfad korrekt geschrieben? (c) Teste lokal mit MOD_PATH="./test_mods" und erstelle ein Test-Mod mit _Info.txt.',
       });
     } else if (!access.readable) {
       console.log(`  ${icon.fail} ${c('red', `Pfad nicht lesbar (${access.errorCode}):`)} ${c('dim', modPath)}`);
       findings.push({
         level: 'ERROR',
         msg: `MOD_PATH nicht lesbar (${access.errorCode})`,
-        nextStep: `Permissions pruefen — chmod/chown erforderlich. Auf Windows: Rechtsklick → Eigenschaften → Sicherheit.`,
+        nextStep: 'Permissions pruefen — chmod/chown erforderlich. Auf Windows: Rechtsklick → Eigenschaften → Sicherheit.',
       });
     } else {
       console.log(`  ${icon.ok} Pfad existiert und lesbar: ${c('dim', modPath)}`);
@@ -398,7 +398,7 @@ function diagnose() {
     console.log(`         Nach jedem Fix: ${c('cyan', 'node core/scripts/diagnose_db_mods.js')} erneut ausfuehren.`);
   } else if (errors.length > 0 || exitCode === 1) {
     console.log(`  ${icon.arrow} Starte SYNC: ${c('cyan', 'node start.js --cli sync')}`);
-    console.log(`         Oder GUI: Header-SYNC-Button druecken.`);
+    console.log('         Oder GUI: Header-SYNC-Button druecken.');
     console.log(`         Logs: ${c('dim', 'tail -200 logs/server_log.txt')} nach SYNC-Klick fuer Diagnose.`);
   } else {
     console.log(`  ${icon.arrow} Alles bereit. Starte SYNC ueber GUI oder CLI.`);

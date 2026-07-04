@@ -254,44 +254,44 @@ if (parsedComposite) {
 // }
 
 // P-/A-Validierung (now using lore_arcs)
-  let frozenMaxP = null;
-  if (fs.existsSync(loreArcsPath)) {
-    try {
-      const loreArcs = JSON.parse(fs.readFileSync(loreArcsPath, 'utf8'));
-      // Find the largest last_p from all arcs
-      for (const arc of Object.values(loreArcs.arcs || {})) {
-        if (arc.last_p) {
-          const pNum = parseInt(String(arc.last_p).replace('p', ''), 10);
-          if (!frozenMaxP || pNum > frozenMaxP) {
-            frozenMaxP = pNum;
-          }
+let frozenMaxP = null;
+if (fs.existsSync(loreArcsPath)) {
+  try {
+    const loreArcs = JSON.parse(fs.readFileSync(loreArcsPath, 'utf8'));
+    // Find the largest last_p from all arcs
+    for (const arc of Object.values(loreArcs.arcs || {})) {
+      if (arc.last_p) {
+        const pNum = parseInt(String(arc.last_p).replace('p', ''), 10);
+        if (!frozenMaxP || pNum > frozenMaxP) {
+          frozenMaxP = pNum;
         }
       }
-    } catch (_) {}
-  }
+    }
+  } catch (_) {}
+}
 
-  if (parsedComposite?.p && fs.existsSync(plotchainPath)) {
-    try {
-      const pc = JSON.parse(fs.readFileSync(plotchainPath, 'utf8'));
-      const activeMaxP = Array.isArray(pc) ? pc.length : 0;
-      const pNum = parsedComposite.p;
-      // Check if active plotchain has p, or if it's ≤ frozenMaxP
-      let valid = false;
-      if (pNum <= activeMaxP) {
-        valid = true;
-      } else if (frozenMaxP && pNum <= frozenMaxP) {
-        valid = true;
-      }
-      if (!valid) errors.push(`[COMPOSITE-P] p${parsedComposite.p} nicht in gültigem Bereich.`);
-    } catch (_) {}
-  }
-  if (parsedComposite?.a && fs.existsSync(loreArcsPath)) {
-    try {
-      const arcs = JSON.parse(fs.readFileSync(loreArcsPath, 'utf8'));
-      const arcId = `a${parsedComposite.a}`;
-      if (!arcs.arcs?.[arcId]) errors.push(`[COMPOSITE-A] Arc a${parsedComposite.a} nicht in lore_arcs.`);
-    } catch (_) {}
-  }
+if (parsedComposite?.p && fs.existsSync(plotchainPath)) {
+  try {
+    const pc = JSON.parse(fs.readFileSync(plotchainPath, 'utf8'));
+    const activeMaxP = Array.isArray(pc) ? pc.length : 0;
+    const pNum = parsedComposite.p;
+    // Check if active plotchain has p, or if it's ≤ frozenMaxP
+    let valid = false;
+    if (pNum <= activeMaxP) {
+      valid = true;
+    } else if (frozenMaxP && pNum <= frozenMaxP) {
+      valid = true;
+    }
+    if (!valid) errors.push(`[COMPOSITE-P] p${parsedComposite.p} nicht in gültigem Bereich.`);
+  } catch (_) {}
+}
+if (parsedComposite?.a && fs.existsSync(loreArcsPath)) {
+  try {
+    const arcs = JSON.parse(fs.readFileSync(loreArcsPath, 'utf8'));
+    const arcId = `a${parsedComposite.a}`;
+    if (!arcs.arcs?.[arcId]) errors.push(`[COMPOSITE-A] Arc a${parsedComposite.a} nicht in lore_arcs.`);
+  } catch (_) {}
+}
 
 // CHANGELOG-Anker — prüft staged Content bevor Working Directory
 if (compositeMatch) {

@@ -204,7 +204,7 @@ function buildBatchPrompt(items, targetLang, grammarContext = '', strictTerms = 
     // Fallback: englischer Hardcode (bestehendes Verhalten)
     lines.push(
       'RULES:',
-      `1. EXACTLY 1 translation per string. NO recommendations. NO multiple choices. NO explanations.`,
+      '1. EXACTLY 1 translation per string. NO recommendations. NO multiple choices. NO explanations.',
       '2. DO NOT modify placeholders (__SHLD_0__, __SHLD_1__, etc.) — leave them exactly as is.',
       ...ctx.rules.map((r, i) => `${i + 3}. ${r}`),
       ctx.styleGuide ? `${ctx.rules.length + 3}. ${ctx.styleGuide}` : '',
@@ -290,7 +290,7 @@ function buildProofreadPrompt(items, targetLang, grammarContext = '', strictTerm
     // Fallback: englischer Hardcode (bestehendes Verhalten)
     lines.push(
       'RULES:',
-      `1. Fix grammar/spelling. EXACTLY 1 polished version per string. NO options. NO explanations.`,
+      '1. Fix grammar/spelling. EXACTLY 1 polished version per string. NO options. NO explanations.',
       '2. DO NOT modify placeholders (__SHLD_0__, __SHLD_1__, etc.) — leave them exactly as is.',
       proofCtx.styleGuide ? `3. ${proofCtx.styleGuide}` : '3. Keep consistent terminology and tone.',
       '4. Do NOT add new placeholders, tags, or markup.',

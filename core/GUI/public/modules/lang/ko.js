@@ -36,65 +36,65 @@
       'networkError': '백업 생성 중 네트워크 오류가 발생했습니다.'
     },
     'dbRepair': {
-        'confirmTitle': '🔧 데이터베이스 복구',
-        'confirmBody': '{criticalIssues}개 항목이 재번역 대상으로 표시됩니다.\n번역은 손실되지 않습니다!\n\n• {unflaggedStale} 미플래그 스테일\n• {lowScore} 저점수\n• {nativeStale} 네이티브 스테일\n\n계속하시겠습니까?',
-        'busyLabel': '⏳ 복구 중...',
-        'networkError': '❌ 복구 실패: 네트워크 오류',
-        'btnLabel': '🔧 DB 복구',
-        'successTitle': '✅ 복구 성공!',
-        'successBody': '{totalFixed} Einträge markiert:\n• {nativeStale} Native Stale\n• {unflaggedStale} Ungeflaggte Stale\n• {lowScore} Low-Score\n\nBeim nächsten Sync werden diese Einträge neu übersetzt.',
-        'errorTitle': '❌ 복구 실패: {error}',
-        'unknownError': '알 수 없는 오류'
+      'confirmTitle': '🔧 데이터베이스 복구',
+      'confirmBody': '{criticalIssues}개 항목이 재번역 대상으로 표시됩니다.\n번역은 손실되지 않습니다!\n\n• {unflaggedStale} 미플래그 스테일\n• {lowScore} 저점수\n• {nativeStale} 네이티브 스테일\n\n계속하시겠습니까?',
+      'busyLabel': '⏳ 복구 중...',
+      'networkError': '❌ 복구 실패: 네트워크 오류',
+      'btnLabel': '🔧 DB 복구',
+      'successTitle': '✅ 복구 성공!',
+      'successBody': '{totalFixed} Einträge markiert:\n• {nativeStale} Native Stale\n• {unflaggedStale} Ungeflaggte Stale\n• {lowScore} Low-Score\n\nBeim nächsten Sync werden diese Einträge neu übersetzt.',
+      'errorTitle': '❌ 복구 실패: {error}',
+      'unknownError': '알 수 없는 오류'
     },
     'sse': {
-        'waitingForResponse': '응답 대기 중...'
+      'waitingForResponse': '응답 대기 중...'
     },
     'keys': {
-        'noKeys': '입력된 키가 없습니다.',
-        'checking': '모두 키 확인 중...',
-        'result': '결과: {passed}/{total} 키 유효',
-        'testBtn': 'TEST',
-        'testAllBtn': '모두 테스트',
-        'addKeyBtn': '+ Key',
-        'keyPlaceholder': 'Key {n}',
-        'namePlaceholder': '이름',
-        'apiKeyPlaceholder': 'API 키 — 예: sk-or-v1-...'
+      'noKeys': '입력된 키가 없습니다.',
+      'checking': '모두 키 확인 중...',
+      'result': '결과: {passed}/{total} 키 유효',
+      'testBtn': 'TEST',
+      'testAllBtn': '모두 테스트',
+      'addKeyBtn': '+ Key',
+      'keyPlaceholder': 'Key {n}',
+      'namePlaceholder': '이름',
+      'apiKeyPlaceholder': 'API 키 — 예: sk-or-v1-...'
     },
     'modelStatus': {
-        'unavailable': '모던 상태를 확인할 수 없습니다.',
-        'errorPrefix': '오류: '
+      'unavailable': '모던 상태를 확인할 수 없습니다.',
+      'errorPrefix': '오류: '
     },
     'providerStats': {
-        'empty': '제공자 데이터 없음'
+      'empty': '제공자 데이터 없음'
     },
     'modManager': {
-        'noModsLoaded': '{game}을(를) 위한 모드가 로드되지 않았습니다',
-        'startSyncHint': '동기화(SYNC)를 시작하여 모드를 스캔하고 DB에 등록하세요.',
-        'unknownMod': '알 수 없는 모드',
-        'loadOrderLabel': 'LOAD',
-        'modCount': '{count}개의 모드'
+      'noModsLoaded': '{game}을(를) 위한 모드가 로드되지 않았습니다',
+      'startSyncHint': '동기화(SYNC)를 시작하여 모드를 스캔하고 DB에 등록하세요.',
+      'unknownMod': '알 수 없는 모드',
+      'loadOrderLabel': 'LOAD',
+      'modCount': '{count}개의 모드'
     },
     'minigame': {
-        'score': 'SCORE',
-        'multiplierPrefix': 'x',
-        'accuracy': '정확도 {n}%',
-        'seconds': '{n}s',
-        'finalScore': '최종 점수',
-        'hits': 'hits',
-        'misses': 'misses',
-        'emptyAccuracy': '—'
+      'score': 'SCORE',
+      'multiplierPrefix': 'x',
+      'accuracy': '정확도 {n}%',
+      'seconds': '{n}s',
+      'finalScore': '최종 점수',
+      'hits': 'hits',
+      'misses': 'misses',
+      'emptyAccuracy': '—'
     },
     'leaderboard': {
-        'networkError': '네트워크 오류',
-        'hallOfFame': '🏆 명예의 전당',
-        'top10': 'Top 10',
-        'noEntries': '아직 기록이 없습니다. 실행을 시작하세요!',
-        'hits': '적중',
-        'accuracy': '정확도',
-        'duration': '진행 시간',
-        'submitScore': '점수 제출',
-        'cancel': '취소',
-        'submitAnon': '점수 제출 (읍명화된 메트릭)'
+      'networkError': '네트워크 오류',
+      'hallOfFame': '🏆 명예의 전당',
+      'top10': 'Top 10',
+      'noEntries': '아직 기록이 없습니다. 실행을 시작하세요!',
+      'hits': '적중',
+      'accuracy': '정확도',
+      'duration': '진행 시간',
+      'submitScore': '점수 제출',
+      'cancel': '취소',
+      'submitAnon': '점수 제출 (읍명화된 메트릭)'
     },
     'dbBrowser': {
       'actionCol': '작업',

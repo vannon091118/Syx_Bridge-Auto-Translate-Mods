@@ -36,65 +36,65 @@
       'networkError': 'Nätverksfel vid skapande av säkerhetskopia.'
     },
     'dbRepair': {
-        'confirmTitle': '🔧 DATABASREPARATION',
-        'confirmBody': '{criticalIssues} poster kommer att markeras för omöversättning.\nInga översättningar går förlorade!\n\n• {unflaggedStale} omärkta föråldrade\n• {lowScore} låg poäng\n• {nativeStale} infödda föråldrade\n\nFortsätta?',
-        'busyLabel': '⏳ REPARERAR...',
-        'networkError': '❌ Reparation misslyckades: nätverksfel',
-        'btnLabel': '🔧 DB REPARATION',
-        'successTitle': '✅ Reparation lyckades!',
-        'successBody': '{totalFixed} Einträge markiert:\n• {nativeStale} Native Stale\n• {unflaggedStale} Ungeflaggte Stale\n• {lowScore} Low-Score\n\nBeim nächsten Sync werden diese Einträge neu übersetzt.',
-        'errorTitle': '❌ Reparation misslyckades: {error}',
-        'unknownError': 'Okänt fel'
+      'confirmTitle': '🔧 DATABASREPARATION',
+      'confirmBody': '{criticalIssues} poster kommer att markeras för omöversättning.\nInga översättningar går förlorade!\n\n• {unflaggedStale} omärkta föråldrade\n• {lowScore} låg poäng\n• {nativeStale} infödda föråldrade\n\nFortsätta?',
+      'busyLabel': '⏳ REPARERAR...',
+      'networkError': '❌ Reparation misslyckades: nätverksfel',
+      'btnLabel': '🔧 DB REPARATION',
+      'successTitle': '✅ Reparation lyckades!',
+      'successBody': '{totalFixed} Einträge markiert:\n• {nativeStale} Native Stale\n• {unflaggedStale} Ungeflaggte Stale\n• {lowScore} Low-Score\n\nBeim nächsten Sync werden diese Einträge neu übersetzt.',
+      'errorTitle': '❌ Reparation misslyckades: {error}',
+      'unknownError': 'Okänt fel'
     },
     'sse': {
-        'waitingForResponse': 'Väntar på svar...'
+      'waitingForResponse': 'Väntar på svar...'
     },
     'keys': {
-        'noKeys': 'Inga nycklar angivna.',
-        'checking': 'Kontrollerar alla nycklar...',
-        'result': 'Resultat: {passed}/{total} nycklar giltiga',
-        'testBtn': 'TEST',
-        'testAllBtn': 'TESTA ALLA',
-        'addKeyBtn': '+ Key',
-        'keyPlaceholder': 'Key {n}',
-        'namePlaceholder': 'Beteckning',
-        'apiKeyPlaceholder': 'API-nyckel — t.ex. sk-or-v1-...'
+      'noKeys': 'Inga nycklar angivna.',
+      'checking': 'Kontrollerar alla nycklar...',
+      'result': 'Resultat: {passed}/{total} nycklar giltiga',
+      'testBtn': 'TEST',
+      'testAllBtn': 'TESTA ALLA',
+      'addKeyBtn': '+ Key',
+      'keyPlaceholder': 'Key {n}',
+      'namePlaceholder': 'Beteckning',
+      'apiKeyPlaceholder': 'API-nyckel — t.ex. sk-or-v1-...'
     },
     'modelStatus': {
-        'unavailable': 'Modellstatus ej tillgänglig.',
-        'errorPrefix': 'Fel: '
+      'unavailable': 'Modellstatus ej tillgänglig.',
+      'errorPrefix': 'Fel: '
     },
     'providerStats': {
-        'empty': 'Ingen leverantörsdata'
+      'empty': 'Ingen leverantörsdata'
     },
     'modManager': {
-        'noModsLoaded': 'Inga moddar laddade för {game}',
-        'startSyncHint': 'Starta en SYNKRONISERING för att skanna och registrera moddar i databasen.',
-        'unknownMod': 'Okänd mod',
-        'loadOrderLabel': 'LOAD',
-        'modCount': '{count} moddar'
+      'noModsLoaded': 'Inga moddar laddade för {game}',
+      'startSyncHint': 'Starta en SYNKRONISERING för att skanna och registrera moddar i databasen.',
+      'unknownMod': 'Okänd mod',
+      'loadOrderLabel': 'LOAD',
+      'modCount': '{count} moddar'
     },
     'minigame': {
-        'score': 'SCORE',
-        'multiplierPrefix': 'x',
-        'accuracy': '{n}% TRÄFFSÄKERHET',
-        'seconds': '{n}s',
-        'finalScore': 'SLUTPOÄNG',
-        'hits': 'hits',
-        'misses': 'misses',
-        'emptyAccuracy': '—'
+      'score': 'SCORE',
+      'multiplierPrefix': 'x',
+      'accuracy': '{n}% TRÄFFSÄKERHET',
+      'seconds': '{n}s',
+      'finalScore': 'SLUTPOÄNG',
+      'hits': 'hits',
+      'misses': 'misses',
+      'emptyAccuracy': '—'
     },
     'leaderboard': {
-        'networkError': 'Nätverksfel',
-        'hallOfFame': '🏆 Hedersgalleri',
-        'top10': 'Top 10',
-        'noEntries': 'Inga poster än. Kör igång!',
-        'hits': 'Träffar',
-        'accuracy': 'Noggrannhet',
-        'duration': 'Varaktighet',
-        'submitScore': 'Skicka in poäng',
-        'cancel': 'Avbryt',
-        'submitAnon': 'Skicka poäng (anonym mätdata)'
+      'networkError': 'Nätverksfel',
+      'hallOfFame': '🏆 Hedersgalleri',
+      'top10': 'Top 10',
+      'noEntries': 'Inga poster än. Kör igång!',
+      'hits': 'Träffar',
+      'accuracy': 'Noggrannhet',
+      'duration': 'Varaktighet',
+      'submitScore': 'Skicka in poäng',
+      'cancel': 'Avbryt',
+      'submitAnon': 'Skicka poäng (anonym mätdata)'
     },
     'dbBrowser': {
       'actionCol': 'Åtgärd',

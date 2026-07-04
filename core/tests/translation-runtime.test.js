@@ -171,11 +171,11 @@ afterAll(async () => {
   if (_sharedDbRun) {
     try {
       await _sharedDbRun(
-        "DELETE FROM translations WHERE target_lang = 'German' AND source_text LIKE '%[#%]%'",
+        'DELETE FROM translations WHERE target_lang = \'German\' AND source_text LIKE \'%[#%]%\'',
         []
       );
       await _sharedDbRun(
-        "DELETE FROM translation_revisions WHERE target_lang = 'German' AND source_text LIKE '%[#%]%'",
+        'DELETE FROM translation_revisions WHERE target_lang = \'German\' AND source_text LIKE \'%[#%]%\'',
         []
       );
     } catch (_) { /* non-critical cleanup */ }

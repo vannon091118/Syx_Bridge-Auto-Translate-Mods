@@ -1,6 +1,6 @@
 # 🔭 VISION — SyxBridge v0.25.0-alpha+ → v1.0
 
-> **Stand:** 2026-07-03 | **Stand-Back:** 2026-W27 (Beginn Q3) | **Ziel-Horizont:** v1.0 stable = Q4 2027
+> **Stand:** 2026-07-04 | **Stand-Back:** 2026-W27 (Beginn Q3) | **Ziel-Horizont:** v1.0 stable = Q4 2027
 > **Prinzip:** Tool → Platform. Langfristiges Wachstum ohne Tool-Funktionalität zu blockieren.
 > **Verantwortung dieser Datei:** Datum-Ranges, Aufwand, Owner und Definition-of-Done für jedes offene Repo-weite Schritt-Item, das Multi-Game, Workshop-Pipeline, Community-Glossare oder Multi-Instance-Cloud adressiert.
 > **Sync-Zuordnung:**

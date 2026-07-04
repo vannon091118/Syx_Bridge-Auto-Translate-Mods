@@ -14,8 +14,6 @@ const fs = require('fs');
 
 const {
   shouldTranslate,
-  isProperNoun,
-  extractReplacements,
   protectPlaceholders
 } = require('../core/Translation/text-core');
 
@@ -133,7 +131,7 @@ try {
   const testDb = new better_sqlite3(path.join(__dirname, '..', 'core', 'DB', 'translations.db'), { readonly: true });
   
   // Check polish_status column exists (needed for G1)
-  const cols = testDb.prepare("PRAGMA table_info(translations)").all();
+  const cols = testDb.prepare('PRAGMA table_info(translations)').all();
   const hasPolishStatus = cols.some(c => c.name === 'polish_status');
   assert('translations table has polish_status column (G1)', hasPolishStatus);
   
@@ -153,11 +151,11 @@ try {
   console.log(`\n  📊 DB Snapshot: ${total.c} total, ${stale.c} stale, ${flagged.c} flagged`);
   
   // Check for G1: entries with polish_status='failed'
-  const failedPolish = testDb.prepare("SELECT COUNT(*) as c FROM translations WHERE polish_status = 'failed'").get();
+  const failedPolish = testDb.prepare('SELECT COUNT(*) as c FROM translations WHERE polish_status = \'failed\'').get();
   console.log(`  📊 polish_status='failed': ${failedPolish.c} entries`);
   
   // Check for max_revisions_exceeded (P1 recovery candidates)
-  const maxRev = testDb.prepare("SELECT COUNT(*) as c FROM translations WHERE flag_reason = 'max_revisions_exceeded'").get();
+  const maxRev = testDb.prepare('SELECT COUNT(*) as c FROM translations WHERE flag_reason = \'max_revisions_exceeded\'').get();
   console.log(`  📊 max_revisions_exceeded: ${maxRev.c} entries`);
   
   testDb.close();

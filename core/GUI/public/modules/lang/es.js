@@ -36,65 +36,65 @@
       'networkError': 'Error de red al crear la copia de seguridad.'
     },
     'dbRepair': {
-        'confirmTitle': '🔧 REPARACIÓN DE BASE DE DATOS',
-        'confirmBody': '{criticalIssues} entradas serán marcadas para re-traducción.\n¡No se perderán traducciones!\n\n• {unflaggedStale} obsoletas sin marcar\n• {lowScore} puntuación baja\n• {nativeStale} nativas obsoletas\n\n¿Continuar?',
-        'busyLabel': '⏳ REPARANDO...',
-        'networkError': '❌ Error de reparación: error de red',
-        'btnLabel': '🔧 REPARAR BD',
-        'successTitle': '¡✅ Reparación exitosa!',
-        'successBody': '{totalFixed} Einträge markiert:\n• {nativeStale} Native Stale\n• {unflaggedStale} Ungeflaggte Stale\n• {lowScore} Low-Score\n\nBeim nächsten Sync werden diese Einträge neu übersetzt.',
-        'errorTitle': '❌ Error de reparación: {error}',
-        'unknownError': 'Error desconocido'
+      'confirmTitle': '🔧 REPARACIÓN DE BASE DE DATOS',
+      'confirmBody': '{criticalIssues} entradas serán marcadas para re-traducción.\n¡No se perderán traducciones!\n\n• {unflaggedStale} obsoletas sin marcar\n• {lowScore} puntuación baja\n• {nativeStale} nativas obsoletas\n\n¿Continuar?',
+      'busyLabel': '⏳ REPARANDO...',
+      'networkError': '❌ Error de reparación: error de red',
+      'btnLabel': '🔧 REPARAR BD',
+      'successTitle': '¡✅ Reparación exitosa!',
+      'successBody': '{totalFixed} Einträge markiert:\n• {nativeStale} Native Stale\n• {unflaggedStale} Ungeflaggte Stale\n• {lowScore} Low-Score\n\nBeim nächsten Sync werden diese Einträge neu übersetzt.',
+      'errorTitle': '❌ Error de reparación: {error}',
+      'unknownError': 'Error desconocido'
     },
     'sse': {
-        'waitingForResponse': 'Esperando respuesta...'
+      'waitingForResponse': 'Esperando respuesta...'
     },
     'keys': {
-        'noKeys': 'No se introdujeron claves.',
-        'checking': 'Comprobando todas las claves...',
-        'result': 'Resultado: {passed}/{total} claves válidas',
-        'testBtn': 'TEST',
-        'testAllBtn': 'PROBAR TODO',
-        'addKeyBtn': '+ Key',
-        'keyPlaceholder': 'Key {n}',
-        'namePlaceholder': 'Etiqueta',
-        'apiKeyPlaceholder': 'Clave API — p.ej. sk-or-v1-...'
+      'noKeys': 'No se introdujeron claves.',
+      'checking': 'Comprobando todas las claves...',
+      'result': 'Resultado: {passed}/{total} claves válidas',
+      'testBtn': 'TEST',
+      'testAllBtn': 'PROBAR TODO',
+      'addKeyBtn': '+ Key',
+      'keyPlaceholder': 'Key {n}',
+      'namePlaceholder': 'Etiqueta',
+      'apiKeyPlaceholder': 'Clave API — p.ej. sk-or-v1-...'
     },
     'modelStatus': {
-        'unavailable': 'Estado del modelo no disponible.',
-        'errorPrefix': 'Error: '
+      'unavailable': 'Estado del modelo no disponible.',
+      'errorPrefix': 'Error: '
     },
     'providerStats': {
-        'empty': 'Sin datos del proveedor'
+      'empty': 'Sin datos del proveedor'
     },
     'modManager': {
-        'noModsLoaded': 'No hay mods cargados para {game}',
-        'startSyncHint': 'Inicia una SINCRONIZACIÓN para escanear mods y registrarlos en la BD.',
-        'unknownMod': 'Mod desconocido',
-        'loadOrderLabel': 'LOAD',
-        'modCount': '{count} mod(s)'
+      'noModsLoaded': 'No hay mods cargados para {game}',
+      'startSyncHint': 'Inicia una SINCRONIZACIÓN para escanear mods y registrarlos en la BD.',
+      'unknownMod': 'Mod desconocido',
+      'loadOrderLabel': 'LOAD',
+      'modCount': '{count} mod(s)'
     },
     'minigame': {
-        'score': 'SCORE',
-        'multiplierPrefix': 'x',
-        'accuracy': '{n}% PRECISIÓN',
-        'seconds': '{n}s',
-        'finalScore': 'PUNTUACIÓN FINAL',
-        'hits': 'hits',
-        'misses': 'misses',
-        'emptyAccuracy': '—'
+      'score': 'SCORE',
+      'multiplierPrefix': 'x',
+      'accuracy': '{n}% PRECISIÓN',
+      'seconds': '{n}s',
+      'finalScore': 'PUNTUACIÓN FINAL',
+      'hits': 'hits',
+      'misses': 'misses',
+      'emptyAccuracy': '—'
     },
     'leaderboard': {
-        'networkError': 'Error de red',
-        'hallOfFame': '🏆 Salón de la Fama',
-        'top10': 'Top 10',
-        'noEntries': 'Aún no hay entradas. ¡Inicia una ejecución!',
-        'hits': 'Aciertos',
-        'accuracy': 'Precisión',
-        'duration': 'Duración',
-        'submitScore': 'Enviar puntuación',
-        'cancel': 'Cancelar',
-        'submitAnon': 'Enviar puntuación (métricas anónimas)'
+      'networkError': 'Error de red',
+      'hallOfFame': '🏆 Salón de la Fama',
+      'top10': 'Top 10',
+      'noEntries': 'Aún no hay entradas. ¡Inicia una ejecución!',
+      'hits': 'Aciertos',
+      'accuracy': 'Precisión',
+      'duration': 'Duración',
+      'submitScore': 'Enviar puntuación',
+      'cancel': 'Cancelar',
+      'submitAnon': 'Enviar puntuación (métricas anónimas)'
     },
     'dbBrowser': {
       'actionCol': 'Acción',

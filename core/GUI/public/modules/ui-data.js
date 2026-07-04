@@ -586,44 +586,44 @@ function escapeHtmlAttr(value) {
 // SECTION 9: Table Sorting — Requirements 4.1–4.9
 // ===========================================================================
 function sortTable(tableId, colIndex, direction) {
-    var table = document.getElementById(tableId);
-    if (!table) return;
-    var tbody = table.querySelector('tbody');
-    if (!tbody) return;
+  var table = document.getElementById(tableId);
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  if (!tbody) return;
 
-    var rows = Array.from(tbody.querySelectorAll('tr'));
+  var rows = Array.from(tbody.querySelectorAll('tr'));
 
-    rows.sort(function(a, b) {
-        var cellA = a.cells[colIndex];
-        var cellB = b.cells[colIndex];
-        if (!cellA || !cellB) return 0;
+  rows.sort(function(a, b) {
+    var cellA = a.cells[colIndex];
+    var cellB = b.cells[colIndex];
+    if (!cellA || !cellB) return 0;
 
-        var valA = cellA.getAttribute('data-sort-val') || cellA.textContent.trim();
-        var valB = cellB.getAttribute('data-sort-val') || cellB.textContent.trim();
+    var valA = cellA.getAttribute('data-sort-val') || cellA.textContent.trim();
+    var valB = cellB.getAttribute('data-sort-val') || cellB.textContent.trim();
 
-        var numA = parseFloat(valA);
-        var numB = parseFloat(valB);
-        if (isFinite(numA) && isFinite(numB) && String(numA) === valA && String(numB) === valB) {
-            return direction === 'asc' ? numA - numB : numB - numA;
-        }
-        return direction === 'asc'
-            ? valA.localeCompare(valB)
-            : valB.localeCompare(valA);
-    });
+    var numA = parseFloat(valA);
+    var numB = parseFloat(valB);
+    if (isFinite(numA) && isFinite(numB) && String(numA) === valA && String(numB) === valB) {
+      return direction === 'asc' ? numA - numB : numB - numA;
+    }
+    return direction === 'asc'
+      ? valA.localeCompare(valB)
+      : valB.localeCompare(valA);
+  });
 
-    var frag = document.createDocumentFragment();
-    rows.forEach(function(r) { frag.appendChild(r); });
-    tbody.appendChild(frag);
+  var frag = document.createDocumentFragment();
+  rows.forEach(function(r) { frag.appendChild(r); });
+  tbody.appendChild(frag);
 
-    table.querySelectorAll('th').forEach(function(th, i) {
-        th.classList.remove('sort-active', 'sort-asc', 'sort-desc');
-        if (i === colIndex) {
-            th.classList.add('sort-active', direction === 'asc' ? 'sort-asc' : 'sort-desc');
-        }
-    });
+  table.querySelectorAll('th').forEach(function(th, i) {
+    th.classList.remove('sort-active', 'sort-asc', 'sort-desc');
+    if (i === colIndex) {
+      th.classList.add('sort-active', direction === 'asc' ? 'sort-asc' : 'sort-desc');
+    }
+  });
 
-    // Re-apply table id on tbody rows (defensive — sortTable may be reused with ephemeral tables)
-    if (!table.id) table.id = 'sort-table-' + Date.now();
+  // Re-apply table id on tbody rows (defensive — sortTable may be reused with ephemeral tables)
+  if (!table.id) table.id = 'sort-table-' + Date.now();
 }
 window.sortTable = sortTable;
 
@@ -631,8 +631,8 @@ window.sortTable = sortTable;
 // Given the current state of a sortable <th>, returns the next direction.
 // 'asc' class → next is 'desc' (toggle); otherwise 'asc'.
 function getNextSortDirection(th) {
-    if (!th || !th.classList) return 'asc';
-    return th.classList.contains('sort-asc') ? 'desc' : 'asc';
+  if (!th || !th.classList) return 'asc';
+  return th.classList.contains('sort-asc') ? 'desc' : 'asc';
 }
 window.getNextSortDirection = getNextSortDirection;
 

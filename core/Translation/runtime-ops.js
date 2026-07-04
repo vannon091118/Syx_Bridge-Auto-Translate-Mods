@@ -456,7 +456,7 @@ function createRuntimeOps(options) {
                 const resolvedBackup = path.resolve(backupDest);
                 const resolvedGameRoot = path.resolve(config.GAME_MOD_ROOT);
                 if (resolvedBackup.startsWith(resolvedGameRoot + path.sep)) {
-                  console.warn(`[WARN] BACKUP_ROOT darf nicht GAME_MOD_ROOT sein — überspringe AppData-Pre-Backup.`);
+                  console.warn('[WARN] BACKUP_ROOT darf nicht GAME_MOD_ROOT sein — überspringe AppData-Pre-Backup.');
                 } else {
                   try {
                     if (fs.existsSync(backupDest)) {
@@ -465,7 +465,7 @@ function createRuntimeOps(options) {
                   } catch (rmErr) {
                     console.warn(`[WARN] Altes .bak-latest konnte nicht entfernt werden (${rmErr.code || rmErr.message}) — überschreibe trotzdem.`);
                   }                  console.log(`[NATIVE] Backup vor Ueberschreiben: ${backupDest}`);
-                await fsp.cp(resolvedDest, backupDest, { recursive: true, force: true });
+                  await fsp.cp(resolvedDest, backupDest, { recursive: true, force: true });
                 }
               } catch (e) {
                 if (e.code !== 'ENOENT') throw e;

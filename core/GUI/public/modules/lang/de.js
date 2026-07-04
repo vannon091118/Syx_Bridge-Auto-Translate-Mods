@@ -36,65 +36,65 @@
       'networkError': 'Netzwerkfehler beim Erstellen des Backups.'
     },
     'dbRepair': {
-        'confirmTitle': '🔧 DATENBANK-REPARATUR',
-        'confirmBody': '{criticalIssues} Einträge werden für Re-Translation markiert.\nKeine Übersetzungen gehen verloren!\n\n• {unflaggedStale} ungeflaggte Stale\n• {lowScore} Low-Score\n• {nativeStale} Native Stale\n\nFortfahren?',
-        'busyLabel': '⏳ REPARIERE...',
-        'networkError': '❌ Reparatur fehlgeschlagen: Netzwerkfehler',
-        'btnLabel': '🔧 DB-REPARATUR',
-        'successTitle': '✅ Reparatur erfolgreich!',
-        'successBody': '{totalFixed} Einträge markiert:\n• {nativeStale} Native Stale\n• {unflaggedStale} Ungeflaggte Stale\n• {lowScore} Low-Score\n\nBeim nächsten Sync werden diese Einträge neu übersetzt.',
-        'errorTitle': '❌ Reparatur fehlgeschlagen: {error}',
-        'unknownError': 'Unbekannter Fehler'
+      'confirmTitle': '🔧 DATENBANK-REPARATUR',
+      'confirmBody': '{criticalIssues} Einträge werden für Re-Translation markiert.\nKeine Übersetzungen gehen verloren!\n\n• {unflaggedStale} ungeflaggte Stale\n• {lowScore} Low-Score\n• {nativeStale} Native Stale\n\nFortfahren?',
+      'busyLabel': '⏳ REPARIERE...',
+      'networkError': '❌ Reparatur fehlgeschlagen: Netzwerkfehler',
+      'btnLabel': '🔧 DB-REPARATUR',
+      'successTitle': '✅ Reparatur erfolgreich!',
+      'successBody': '{totalFixed} Einträge markiert:\n• {nativeStale} Native Stale\n• {unflaggedStale} Ungeflaggte Stale\n• {lowScore} Low-Score\n\nBeim nächsten Sync werden diese Einträge neu übersetzt.',
+      'errorTitle': '❌ Reparatur fehlgeschlagen: {error}',
+      'unknownError': 'Unbekannter Fehler'
     },
     'sse': {
-        'waitingForResponse': 'Warte auf Antwort...'
+      'waitingForResponse': 'Warte auf Antwort...'
     },
     'keys': {
-        'noKeys': 'Keine Keys eingetragen.',
-        'checking': 'Prüfe alle Keys...',
-        'result': 'Ergebnis: {passed}/{total} Keys gültig',
-        'testBtn': 'TEST',
-        'testAllBtn': 'ALLE TESTEN',
-        'addKeyBtn': '+ Key',
-        'keyPlaceholder': 'Key {n}',
-        'namePlaceholder': 'Bezeichnung',
-        'apiKeyPlaceholder': 'API Key — z.B. sk-or-v1-...'
+      'noKeys': 'Keine Keys eingetragen.',
+      'checking': 'Prüfe alle Keys...',
+      'result': 'Ergebnis: {passed}/{total} Keys gültig',
+      'testBtn': 'TEST',
+      'testAllBtn': 'ALLE TESTEN',
+      'addKeyBtn': '+ Key',
+      'keyPlaceholder': 'Key {n}',
+      'namePlaceholder': 'Bezeichnung',
+      'apiKeyPlaceholder': 'API Key — z.B. sk-or-v1-...'
     },
     'modelStatus': {
-        'unavailable': 'Modell-Status nicht abrufbar.',
-        'errorPrefix': 'Fehler: '
+      'unavailable': 'Modell-Status nicht abrufbar.',
+      'errorPrefix': 'Fehler: '
     },
     'providerStats': {
-        'empty': 'Keine Provider-Daten'
+      'empty': 'Keine Provider-Daten'
     },
     'modManager': {
-        'noModsLoaded': 'Noch keine Mods fuer {game} geladen',
-        'startSyncHint': 'Starte einen SYNC um Mods zu scannen und in der DB zu registrieren.',
-        'unknownMod': 'Unbekannte Mod',
-        'loadOrderLabel': 'LOAD',
-        'modCount': '{count} Mod(s)'
+      'noModsLoaded': 'Noch keine Mods fuer {game} geladen',
+      'startSyncHint': 'Starte einen SYNC um Mods zu scannen und in der DB zu registrieren.',
+      'unknownMod': 'Unbekannte Mod',
+      'loadOrderLabel': 'LOAD',
+      'modCount': '{count} Mod(s)'
     },
     'minigame': {
-        'score': 'PUNKTE',
-        'multiplierPrefix': 'x',
-        'accuracy': '{n}% GENAUIGKEIT',
-        'seconds': '{n}s',
-        'finalScore': 'ERGEBNIS',
-        'hits': 'Treffer',
-        'misses': 'Fehler',
-        'emptyAccuracy': '—'
+      'score': 'PUNKTE',
+      'multiplierPrefix': 'x',
+      'accuracy': '{n}% GENAUIGKEIT',
+      'seconds': '{n}s',
+      'finalScore': 'ERGEBNIS',
+      'hits': 'Treffer',
+      'misses': 'Fehler',
+      'emptyAccuracy': '—'
     },
     'leaderboard': {
-        'networkError': 'Netzwerkfehler',
-        'hallOfFame': '🏆 Ruhmeshalle',
-        'top10': 'Top 10',
-        'noEntries': 'Noch keine Einträge. Starte einen Run!',
-        'hits': 'Treffer',
-        'accuracy': 'Genauigkeit',
-        'duration': 'Dauer',
-        'submitScore': 'Score einsenden',
-        'cancel': 'Abbrechen',
-        'submitAnon': 'Score einsenden (anonymisierte Metriken)'
+      'networkError': 'Netzwerkfehler',
+      'hallOfFame': '🏆 Ruhmeshalle',
+      'top10': 'Top 10',
+      'noEntries': 'Noch keine Einträge. Starte einen Run!',
+      'hits': 'Treffer',
+      'accuracy': 'Genauigkeit',
+      'duration': 'Dauer',
+      'submitScore': 'Score einsenden',
+      'cancel': 'Abbrechen',
+      'submitAnon': 'Score einsenden (anonymisierte Metriken)'
     },
     'dbBrowser': {
       'actionCol': 'Aktion',

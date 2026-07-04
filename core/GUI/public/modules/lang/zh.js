@@ -36,65 +36,65 @@
       'networkError': '创建备份时网络错误。'
     },
     'dbRepair': {
-        'confirmTitle': '🔧 数据库修复',
-        'confirmBody': '{criticalIssues} 个条目将被标记为重新翻译。\n翻译不会丢失！\n\n• {unflaggedStale} 未标记的过期条目\n• {lowScore} 低分\n• {nativeStale} 原生过期条目\n\n继续？',
-        'busyLabel': '⏳ 正在修复...',
-        'networkError': '❌ 修复失败: 网络错误',
-        'btnLabel': '🔧 数据库修复',
-        'successTitle': '✅ 修复成功！',
-        'successBody': '{totalFixed} Einträge markiert:\n• {nativeStale} Native Stale\n• {unflaggedStale} Ungeflaggte Stale\n• {lowScore} Low-Score\n\nBeim nächsten Sync werden diese Einträge neu übersetzt.',
-        'errorTitle': '❌ 修复失败: {error}',
-        'unknownError': '未知错误'
+      'confirmTitle': '🔧 数据库修复',
+      'confirmBody': '{criticalIssues} 个条目将被标记为重新翻译。\n翻译不会丢失！\n\n• {unflaggedStale} 未标记的过期条目\n• {lowScore} 低分\n• {nativeStale} 原生过期条目\n\n继续？',
+      'busyLabel': '⏳ 正在修复...',
+      'networkError': '❌ 修复失败: 网络错误',
+      'btnLabel': '🔧 数据库修复',
+      'successTitle': '✅ 修复成功！',
+      'successBody': '{totalFixed} Einträge markiert:\n• {nativeStale} Native Stale\n• {unflaggedStale} Ungeflaggte Stale\n• {lowScore} Low-Score\n\nBeim nächsten Sync werden diese Einträge neu übersetzt.',
+      'errorTitle': '❌ 修复失败: {error}',
+      'unknownError': '未知错误'
     },
     'sse': {
-        'waitingForResponse': '正在等待响应...'
+      'waitingForResponse': '正在等待响应...'
     },
     'keys': {
-        'noKeys': '未输入任何密钥。',
-        'checking': '正在检查所有密钥...',
-        'result': '结果: {passed}/{total} 个密钥有效',
-        'testBtn': 'TEST',
-        'testAllBtn': '测试所有',
-        'addKeyBtn': '+ Key',
-        'keyPlaceholder': 'Key {n}',
-        'namePlaceholder': '名称',
-        'apiKeyPlaceholder': 'API 密钥 — 例如 sk-or-v1-...'
+      'noKeys': '未输入任何密钥。',
+      'checking': '正在检查所有密钥...',
+      'result': '结果: {passed}/{total} 个密钥有效',
+      'testBtn': 'TEST',
+      'testAllBtn': '测试所有',
+      'addKeyBtn': '+ Key',
+      'keyPlaceholder': 'Key {n}',
+      'namePlaceholder': '名称',
+      'apiKeyPlaceholder': 'API 密钥 — 例如 sk-or-v1-...'
     },
     'modelStatus': {
-        'unavailable': '无法访问模型状态。',
-        'errorPrefix': '错误: '
+      'unavailable': '无法访问模型状态。',
+      'errorPrefix': '错误: '
     },
     'providerStats': {
-        'empty': '没有提供者数据'
+      'empty': '没有提供者数据'
     },
     'modManager': {
-        'noModsLoaded': '未加载针对 {game} 的 Mod',
-        'startSyncHint': '开始同步，以扫描 Mod 并将其注册至数据库中。',
-        'unknownMod': '未知 Mod',
-        'loadOrderLabel': 'LOAD',
-        'modCount': '{count} 个 Mod'
+      'noModsLoaded': '未加载针对 {game} 的 Mod',
+      'startSyncHint': '开始同步，以扫描 Mod 并将其注册至数据库中。',
+      'unknownMod': '未知 Mod',
+      'loadOrderLabel': 'LOAD',
+      'modCount': '{count} 个 Mod'
     },
     'minigame': {
-        'score': 'SCORE',
-        'multiplierPrefix': 'x',
-        'accuracy': '{n}% 准确率',
-        'seconds': '{n}s',
-        'finalScore': '最终得分',
-        'hits': 'hits',
-        'misses': 'misses',
-        'emptyAccuracy': '—'
+      'score': 'SCORE',
+      'multiplierPrefix': 'x',
+      'accuracy': '{n}% 准确率',
+      'seconds': '{n}s',
+      'finalScore': '最终得分',
+      'hits': 'hits',
+      'misses': 'misses',
+      'emptyAccuracy': '—'
     },
     'leaderboard': {
-        'networkError': '网络错误',
-        'hallOfFame': '🏆 名人堂',
-        'top10': 'Top 10',
-        'noEntries': '暂无记录。马上开始一次运行吧！',
-        'hits': '命中',
-        'accuracy': '准确率',
-        'duration': '时长',
-        'submitScore': '提交分数',
-        'cancel': '取消',
-        'submitAnon': '提交分数 (匿名统计)'
+      'networkError': '网络错误',
+      'hallOfFame': '🏆 名人堂',
+      'top10': 'Top 10',
+      'noEntries': '暂无记录。马上开始一次运行吧！',
+      'hits': '命中',
+      'accuracy': '准确率',
+      'duration': '时长',
+      'submitScore': '提交分数',
+      'cancel': '取消',
+      'submitAnon': '提交分数 (匿名统计)'
     },
     'dbBrowser': {
       'actionCol': '操作',

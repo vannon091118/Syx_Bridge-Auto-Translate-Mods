@@ -36,65 +36,65 @@
       'networkError': 'Yedek oluşturulurken ağ hatası oluştu.'
     },
     'dbRepair': {
-        'confirmTitle': '🔧 VERİTABANI ONARIMI',
-        'confirmBody': '{criticalIssues} girdi yeniden çeviri için işaretlenecek.\nÇeviriler kaybolmayacak!\n\n• {unflaggedStale} işaretsiz eski\n• {lowScore} düşük puan\n• {nativeStale} yerel eski\n\nDevam edilsin mi?',
-        'busyLabel': '⏳ ONARILIYOR...',
-        'networkError': '❌ Onarım başarısız: ağ hatası',
-        'btnLabel': '🔧 DB ONARIMI',
-        'successTitle': '✅ Onarım başarılı!',
-        'successBody': '{totalFixed} Einträge markiert:\n• {nativeStale} Native Stale\n• {unflaggedStale} Ungeflaggte Stale\n• {lowScore} Low-Score\n\nBeim nächsten Sync werden diese Einträge neu übersetzt.',
-        'errorTitle': '❌ Onarım başarısız: {error}',
-        'unknownError': 'Bilinmeyen hata'
+      'confirmTitle': '🔧 VERİTABANI ONARIMI',
+      'confirmBody': '{criticalIssues} girdi yeniden çeviri için işaretlenecek.\nÇeviriler kaybolmayacak!\n\n• {unflaggedStale} işaretsiz eski\n• {lowScore} düşük puan\n• {nativeStale} yerel eski\n\nDevam edilsin mi?',
+      'busyLabel': '⏳ ONARILIYOR...',
+      'networkError': '❌ Onarım başarısız: ağ hatası',
+      'btnLabel': '🔧 DB ONARIMI',
+      'successTitle': '✅ Onarım başarılı!',
+      'successBody': '{totalFixed} Einträge markiert:\n• {nativeStale} Native Stale\n• {unflaggedStale} Ungeflaggte Stale\n• {lowScore} Low-Score\n\nBeim nächsten Sync werden diese Einträge neu übersetzt.',
+      'errorTitle': '❌ Onarım başarısız: {error}',
+      'unknownError': 'Bilinmeyen hata'
     },
     'sse': {
-        'waitingForResponse': 'Yanıt bekleniyor...'
+      'waitingForResponse': 'Yanıt bekleniyor...'
     },
     'keys': {
-        'noKeys': 'Anahtar girilmedi.',
-        'checking': 'Tüm anahtarlar kontrol ediliyor...',
-        'result': 'Sonuç: {passed}/{total} anahtar geçerli',
-        'testBtn': 'TEST',
-        'testAllBtn': 'TÜMÜNÜ TEST ET',
-        'addKeyBtn': '+ Key',
-        'keyPlaceholder': 'Key {n}',
-        'namePlaceholder': 'İsim',
-        'apiKeyPlaceholder': 'API Anahtarı — örn. sk-or-v1-...'
+      'noKeys': 'Anahtar girilmedi.',
+      'checking': 'Tüm anahtarlar kontrol ediliyor...',
+      'result': 'Sonuç: {passed}/{total} anahtar geçerli',
+      'testBtn': 'TEST',
+      'testAllBtn': 'TÜMÜNÜ TEST ET',
+      'addKeyBtn': '+ Key',
+      'keyPlaceholder': 'Key {n}',
+      'namePlaceholder': 'İsim',
+      'apiKeyPlaceholder': 'API Anahtarı — örn. sk-or-v1-...'
     },
     'modelStatus': {
-        'unavailable': 'Model durumuna ulaşılamıyor.',
-        'errorPrefix': 'Hata: '
+      'unavailable': 'Model durumuna ulaşılamıyor.',
+      'errorPrefix': 'Hata: '
     },
     'providerStats': {
-        'empty': 'Sağlayıcı verisi yok'
+      'empty': 'Sağlayıcı verisi yok'
     },
     'modManager': {
-        'noModsLoaded': '{game} için yüklenen mod yok',
-        'startSyncHint': 'Modları taramak ve veritabanına kaydetmek için SENKRONİZASYON başlatın.',
-        'unknownMod': 'Bilinmeyen Mod',
-        'loadOrderLabel': 'LOAD',
-        'modCount': '{count} Mod'
+      'noModsLoaded': '{game} için yüklenen mod yok',
+      'startSyncHint': 'Modları taramak ve veritabanına kaydetmek için SENKRONİZASYON başlatın.',
+      'unknownMod': 'Bilinmeyen Mod',
+      'loadOrderLabel': 'LOAD',
+      'modCount': '{count} Mod'
     },
     'minigame': {
-        'score': 'SCORE',
-        'multiplierPrefix': 'x',
-        'accuracy': '%{n} DOĞRULUK',
-        'seconds': '{n}s',
-        'finalScore': 'NİHAİ SKOR',
-        'hits': 'hits',
-        'misses': 'misses',
-        'emptyAccuracy': '—'
+      'score': 'SCORE',
+      'multiplierPrefix': 'x',
+      'accuracy': '%{n} DOĞRULUK',
+      'seconds': '{n}s',
+      'finalScore': 'NİHAİ SKOR',
+      'hits': 'hits',
+      'misses': 'misses',
+      'emptyAccuracy': '—'
     },
     'leaderboard': {
-        'networkError': 'Ağ hatası',
-        'hallOfFame': '🏆 Şöhretler Geçidi',
-        'top10': 'Top 10',
-        'noEntries': 'Henüz giriş yok. Bir oturum başlat!',
-        'hits': 'İsabetler',
-        'accuracy': 'Doğruluk',
-        'duration': 'Süre',
-        'submitScore': 'Skoru gönder',
-        'cancel': 'İptal',
-        'submitAnon': 'Skoru gönder (anonimleştirilmiş ölçümler)'
+      'networkError': 'Ağ hatası',
+      'hallOfFame': '🏆 Şöhretler Geçidi',
+      'top10': 'Top 10',
+      'noEntries': 'Henüz giriş yok. Bir oturum başlat!',
+      'hits': 'İsabetler',
+      'accuracy': 'Doğruluk',
+      'duration': 'Süre',
+      'submitScore': 'Skoru gönder',
+      'cancel': 'İptal',
+      'submitAnon': 'Skoru gönder (anonimleştirilmiş ölçümler)'
     },
     'dbBrowser': {
       'actionCol': 'Eylem',
