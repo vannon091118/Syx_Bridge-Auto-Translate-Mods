@@ -1966,6 +1966,15 @@
       "narrator": "Spark",
       "model_id": "mimo-v2.5-pro",
       "date": "2026-07-04 00:31:55"
+    },
+    {
+      "seq": 224,
+      "hash": "cfc5ba1",
+      "composite": "c224j51n7a2p20",
+      "mood": "erschöpft",
+      "narrator": "Argos",
+      "model_id": "mimo-v2.5-pro",
+      "date": "2026-07-04 00:36:30"
     }
   ]
 }

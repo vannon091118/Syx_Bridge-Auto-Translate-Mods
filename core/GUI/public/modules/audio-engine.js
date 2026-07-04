@@ -826,7 +826,8 @@ var AudioEngine = (function() {
     IDLE: [
       'Ewigkeit_brennt',
       'Der_Gipfel_ruft',
-      'When_the_Logic_Ends'
+      'When_the_Logic_Ends',
+      'Beneath_the_Iron_Crown'
     ],
     // TRANSLATE: Boss/combat cluster for high-energy translation runs.
     TRANSLATE: [

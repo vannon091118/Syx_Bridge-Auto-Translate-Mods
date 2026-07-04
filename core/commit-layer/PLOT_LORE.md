@@ -1993,3 +1993,30 @@ eine Doppelrolle als Boot-Musik und Achievement-SFX hat.
 Dateien:
 core/GUI/public/modules/bootscreen.js
 core/tests/inventory-audio.js
+
+### [2026-07-04 00:36:30] [p229] [NARRATOR:Argos] [COMPOSITE:c224j51n7a2p20]
+**Erzähler:** Argos | **Stimme:** Bodenständig, direkt, manchmal bissig. Spricht wie ein erfahrener Handwerker der schon alles gesehen hat. 'Hab ich doch gesagt.' Verweist auf Warnungen die ignoriert wurden. Kurze Sätze, wenig Blumen.
+**Perspektive:** Monolog — nur Argoss Stimme.
+Audio-Playlist-Konsistenz: 18 Tracks auf Disk, 18 referenziert,
+keine 404s, keine Orphans mehr.
+
+Star_Loop Referenz entfernt (ui-sse.js): playTrack('Star_Loop')
+rief eine MP3 auf die nicht existierte — stiller 404 bei jedem
+Run-Start. Der Jingle und die Runtime-Melody bleiben erhalten.
+
+Beneath_the_Iron_Crown zur IDLE-Playlist hinzugefuegt
+(audio-engine.js): Der Track lag als 4258KB REFLECTIVE-Mood auf
+der Platte, war aber in keiner Playlist. Jetzt 4. Track in der
+IDLE-Playlist neben Ewigkeit_brennt, Der_Gipfel_ruft und
+When_the_Logic_Ends.
+
+Zwei Orphan-MP3s geloescht: IdleoundMusic.mp3 (ehemalige
+Boot-Musik, durch Quest_Complete ersetzt, keine Referenzen mehr)
+und Speck_in_der_Hosn.mp3 (nie referenziert, keine
+Mood-Zuweisung, untracked).
+
+Dateien:
+core/GUI/public/modules/ui-sse.js
+core/GUI/public/modules/audio-engine.js
+core/Audio/Beneath_the_Iron_Crown.mp3
+core/Audio/IdleoundMusic.mp3

@@ -131,8 +131,6 @@ function connectLogs() {
       // Run-mode jingle (bass-heavy) also plays at run start.
       if (typeof AudioEngine !== 'undefined') {
         if (!wasRunning && liveStats.isRunning) {
-          // ── Star Loop: user-prepared audio, 50%→100% fade over 3s ──
-          AudioEngine.playTrack('Star_Loop', { volume: 0.7 });
           // Bass-heavy intro jingle; onComplete advances to TRANSLATE only if no mode has been set yet
           // (avoids double-trigger when SSE phase updates already drove setMode).
           AudioEngine.playJingle('run', function() {
