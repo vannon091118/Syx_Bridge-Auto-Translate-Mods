@@ -45,6 +45,7 @@ const {
 const { setupLogging, setDb, logPayload } = require('./Translation/logger');
 const { restorePlaceholders, shieldPlaceholders } = require('./Translation/extractor');
 const { validateFileSyntax } = require('./Translation/validator');
+const { buildContextPacket } = require('./Translation/context-packets');
 const {
   protectPlaceholders,
   isProperNoun,
@@ -90,6 +91,7 @@ let translationRuntime;
 let activePlugin = createPlugin(envFirst('GAME') || DEFAULT_GAME);
 let gameAdapter = activePlugin;
 buildBatchPrompt._plugin = activePlugin;
+buildContextPacket._plugin = activePlugin;
 validateFileSyntax._plugin = activePlugin;
 shieldPlaceholders._plugin = activePlugin;
 
