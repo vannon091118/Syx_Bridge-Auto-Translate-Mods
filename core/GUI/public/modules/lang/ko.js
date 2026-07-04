@@ -38,63 +38,63 @@
     'dbRepair': {
         'confirmTitle': '🔧 데이터베이스 복구',
         'confirmBody': '{criticalIssues}개 항목이 재번역 대상으로 표시됩니다.\n번역은 손실되지 않습니다!\n\n• {unflaggedStale} 미플래그 스테일\n• {lowScore} 저점수\n• {nativeStale} 네이티브 스테일\n\n계속하시겠습니까?',
-        'busyLabel': '⏳ REPARIERE...',
+        'busyLabel': '⏳ 복구 중...',
         'networkError': '❌ 복구 실패: 네트워크 오류',
-        'btnLabel': '🔧 DB-REPARATUR',
+        'btnLabel': '🔧 DB 복구',
         'successTitle': '✅ 복구 성공!',
         'successBody': '{totalFixed} Einträge markiert:\n• {nativeStale} Native Stale\n• {unflaggedStale} Ungeflaggte Stale\n• {lowScore} Low-Score\n\nBeim nächsten Sync werden diese Einträge neu übersetzt.',
         'errorTitle': '❌ 복구 실패: {error}',
         'unknownError': '알 수 없는 오류'
     },
     'sse': {
-        'waitingForResponse': 'Warte auf Antwort...'
+        'waitingForResponse': '응답 대기 중...'
     },
     'keys': {
-        'noKeys': 'Keine Keys eingetragen.',
-        'checking': 'Prüfe alle Keys...',
+        'noKeys': '입력된 키가 없습니다.',
+        'checking': '모두 키 확인 중...',
         'result': '결과: {passed}/{total} 키 유효',
         'testBtn': 'TEST',
-        'testAllBtn': 'TEST ALL',
+        'testAllBtn': '모두 테스트',
         'addKeyBtn': '+ Key',
         'keyPlaceholder': 'Key {n}',
-        'namePlaceholder': 'Bezeichnung',
-        'apiKeyPlaceholder': 'API Key — z.B. sk-or-v1-...'
+        'namePlaceholder': '이름',
+        'apiKeyPlaceholder': 'API 키 — 예: sk-or-v1-...'
     },
     'modelStatus': {
-        'unavailable': 'Modell-Status nicht abrufbar.',
+        'unavailable': '모던 상태를 확인할 수 없습니다.',
         'errorPrefix': '오류: '
     },
     'providerStats': {
-        'empty': 'Keine Provider-Daten'
+        'empty': '제공자 데이터 없음'
     },
     'modManager': {
-        'noModsLoaded': 'No mods loaded for {game}',
-        'startSyncHint': 'Start a SYNC to scan mods and register them in the DB.',
-        'unknownMod': 'Unknown Mod',
+        'noModsLoaded': '{game}을(를) 위한 모드가 로드되지 않았습니다',
+        'startSyncHint': '동기화(SYNC)를 시작하여 모드를 스캔하고 DB에 등록하세요.',
+        'unknownMod': '알 수 없는 모드',
         'loadOrderLabel': 'LOAD',
-        'modCount': '{count} Mods'
+        'modCount': '{count}개의 모드'
     },
     'minigame': {
         'score': 'SCORE',
         'multiplierPrefix': 'x',
-        'accuracy': '{n}% ACCURACY',
+        'accuracy': '정확도 {n}%',
         'seconds': '{n}s',
-        'finalScore': 'FINAL SCORE',
+        'finalScore': '최종 점수',
         'hits': 'hits',
         'misses': 'misses',
         'emptyAccuracy': '—'
     },
     'leaderboard': {
-        'networkError': 'Network error',
-        'hallOfFame': '🏆 Hall of Fame',
+        'networkError': '네트워크 오류',
+        'hallOfFame': '🏆 명예의 전당',
         'top10': 'Top 10',
-        'noEntries': 'Noch keine Einträge. Starte einen Run!',
-        'hits': 'Treffer',
-        'accuracy': 'Genauigkeit',
-        'duration': 'Dauer',
-        'submitScore': 'Score einsenden',
-        'cancel': 'Abbrechen',
-        'submitAnon': 'Score einsenden (anonymisierte Metriken)'
+        'noEntries': '아직 기록이 없습니다. 실행을 시작하세요!',
+        'hits': '적중',
+        'accuracy': '정확도',
+        'duration': '진행 시간',
+        'submitScore': '점수 제출',
+        'cancel': '취소',
+        'submitAnon': '점수 제출 (읍명화된 메트릭)'
     },
     'dbBrowser': {
       'actionCol': '작업',
@@ -184,7 +184,7 @@
     'providerPanel': {
       'localNoKey': '(로컬/키 없음)',
       'noData': '제공자 데이터 없음',
-      'rateLimited': '[429 LIMIT]',
+      'rateLimited': '[429 한도 초과]',
       'successRate': '성공률:'
     },
     'revisionModal': {
@@ -230,7 +230,7 @@
       'title': '런타임 점수(Runtime Score)'
     },
     'settings': {
-      'loadingModels': 'Lade Modelle...',
+      'loadingModels': '모던 로딩 중...',
       'loadModelsError': '로드 오류',
       'activeModel': '활성 모델',
       'applyChanges': '변경 사항 적용',

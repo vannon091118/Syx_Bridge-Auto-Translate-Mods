@@ -4034,5 +4034,188 @@
       "3544ee5: Glitch ermittelt: i18n Phase-3 German Leak bereinigt: 117…",
       "25cdb23: Devin sagt: Audio Inventory Drift bereinigt: INDEX.md…"
     ]
+  },
+  {
+    "p_id": "p231",
+    "id": "plot-2026-07-04T02:21:08",
+    "timestamp": "2026-07-04 02:21:08",
+    "summary": "i18n Cross-Language-Contamination bereinigt: 14 Sprachdateien",
+    "narrator": "Sage",
+    "model_id": "mimo-v2.5-pro",
+    "composite": "c226j88n14a5p18",
+    "ref_to": "plot-2026-07-04T00:39:34",
+    "prev_narrator": "Echo",
+    "data_changes": [
+      {
+        "file": "CHANGELOG.md",
+        "insertions": 4,
+        "deletions": 0
+      },
+      {
+        "file": "core/GUI/public/modules/lang/de.js",
+        "insertions": 21,
+        "deletions": 21
+      },
+      {
+        "file": "core/GUI/public/modules/lang/es.js",
+        "insertions": 28,
+        "deletions": 28
+      },
+      {
+        "file": "core/GUI/public/modules/lang/fr.js",
+        "insertions": 32,
+        "deletions": 32
+      },
+      {
+        "file": "core/GUI/public/modules/lang/it.js",
+        "insertions": 26,
+        "deletions": 26
+      },
+      {
+        "file": "core/GUI/public/modules/lang/ja.js",
+        "insertions": 27,
+        "deletions": 27
+      },
+      {
+        "file": "core/GUI/public/modules/lang/ko.js",
+        "insertions": 27,
+        "deletions": 27
+      },
+      {
+        "file": "core/GUI/public/modules/lang/nl.js",
+        "insertions": 30,
+        "deletions": 30
+      },
+      {
+        "file": "core/GUI/public/modules/lang/pl.js",
+        "insertions": 27,
+        "deletions": 27
+      },
+      {
+        "file": "core/GUI/public/modules/lang/pt.js",
+        "insertions": 28,
+        "deletions": 28
+      },
+      {
+        "file": "core/GUI/public/modules/lang/ru.js",
+        "insertions": 27,
+        "deletions": 27
+      },
+      {
+        "file": "core/GUI/public/modules/lang/sv.js",
+        "insertions": 31,
+        "deletions": 31
+      },
+      {
+        "file": "core/GUI/public/modules/lang/tr.js",
+        "insertions": 26,
+        "deletions": 26
+      },
+      {
+        "file": "core/GUI/public/modules/lang/uk.js",
+        "insertions": 27,
+        "deletions": 27
+      },
+      {
+        "file": "core/GUI/public/modules/lang/zh.js",
+        "insertions": 26,
+        "deletions": 26
+      }
+    ],
+    "recent_commits": [
+      {
+        "hash": "8ef663a",
+        "subject": "Echo erinnert: inventory-audio.js schreibt INDEX.md direkt auf Disk",
+        "date": "2026-07-04 02:39:38 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/Audio/INDEX.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/tests/inventory-audio.js"
+        ]
+      },
+      {
+        "hash": "28977dc",
+        "subject": "Argos: 4 Dateien — Audio-Playlist-Konsistenz: 18 …",
+        "date": "2026-07-04 02:36:33 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/Audio/Beneath_the_Iron_Crown.mp3",
+          "core/Audio/IdleoundMusic.mp3",
+          "core/GUI/public/modules/audio-engine.js",
+          "core/GUI/public/modules/ui-sse.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "cfc5ba1",
+        "subject": "Spark entdeckt: Boot-Musik: Quest_Complete statt IdleoundMusic,…",
+        "date": "2026-07-04 02:31:57 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/GUI/public/modules/bootscreen.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/tests/inventory-audio.js"
+        ]
+      },
+      {
+        "hash": "61505f8",
+        "subject": "Squizzles Fall: 3 Bugfixes: Metadaten-Leck, Encoding-Mojibake, UI…",
+        "date": "2026-07-04 02:21:05 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/GUI/public/modules/ui-core.js",
+          "core/GUI/public/modules/ui-sse.js",
+          "core/Translation/extractor.js",
+          "core/Translation/file-ops.js",
+          "core/Translation/plugins/SongsOfSyxPlugin.js",
+          "core/Translation/runtime-ops.js",
+          "core/Translation/text-core.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "3544ee5",
+        "subject": "Glitch ermittelt: i18n Phase-3 German Leak bereinigt: 117…",
+        "date": "2026-07-04 01:59:02 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/GUI/public/modules/lang/de.js",
+          "core/GUI/public/modules/lang/en.js",
+          "core/GUI/public/modules/lang/es.js",
+          "core/GUI/public/modules/lang/fr.js",
+          "core/GUI/public/modules/lang/it.js",
+          "core/GUI/public/modules/lang/ja.js",
+          "core/GUI/public/modules/lang/ko.js",
+          "core/GUI/public/modules/lang/nl.js",
+          "core/GUI/public/modules/lang/pl.js",
+          "core/GUI/public/modules/lang/pt.js",
+          "core/GUI/public/modules/lang/ru.js",
+          "core/GUI/public/modules/lang/sv.js",
+          "core/GUI/public/modules/lang/tr.js",
+          "core/GUI/public/modules/lang/uk.js"
+        ]
+      }
+    ],
+    "causal_chain_summary": [
+      "8ef663a: Echo erinnert: inventory-audio.js schreibt INDEX.md direkt auf Disk",
+      "28977dc: Argos: 4 Dateien — Audio-Playlist-Konsistenz: 18 …",
+      "cfc5ba1: Spark entdeckt: Boot-Musik: Quest_Complete statt IdleoundMusic,…",
+      "61505f8: Squizzles Fall: 3 Bugfixes: Metadaten-Leck, Encoding-Mojibake, UI…",
+      "3544ee5: Glitch ermittelt: i18n Phase-3 German Leak bereinigt: 117…"
+    ]
   }
 ]

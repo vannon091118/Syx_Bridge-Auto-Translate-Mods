@@ -38,63 +38,63 @@
     'dbRepair': {
         'confirmTitle': '🔧 数据库修复',
         'confirmBody': '{criticalIssues} 个条目将被标记为重新翻译。\n翻译不会丢失！\n\n• {unflaggedStale} 未标记的过期条目\n• {lowScore} 低分\n• {nativeStale} 原生过期条目\n\n继续？',
-        'busyLabel': '⏳ REPARIERE...',
+        'busyLabel': '⏳ 正在修复...',
         'networkError': '❌ 修复失败: 网络错误',
-        'btnLabel': '🔧 DB-REPARATUR',
+        'btnLabel': '🔧 数据库修复',
         'successTitle': '✅ 修复成功！',
         'successBody': '{totalFixed} Einträge markiert:\n• {nativeStale} Native Stale\n• {unflaggedStale} Ungeflaggte Stale\n• {lowScore} Low-Score\n\nBeim nächsten Sync werden diese Einträge neu übersetzt.',
         'errorTitle': '❌ 修复失败: {error}',
         'unknownError': '未知错误'
     },
     'sse': {
-        'waitingForResponse': 'Warte auf Antwort...'
+        'waitingForResponse': '正在等待响应...'
     },
     'keys': {
-        'noKeys': 'Keine Keys eingetragen.',
-        'checking': 'Prüfe alle Keys...',
+        'noKeys': '未输入任何密钥。',
+        'checking': '正在检查所有密钥...',
         'result': '结果: {passed}/{total} 个密钥有效',
         'testBtn': 'TEST',
-        'testAllBtn': 'TEST ALL',
+        'testAllBtn': '测试所有',
         'addKeyBtn': '+ Key',
         'keyPlaceholder': 'Key {n}',
-        'namePlaceholder': 'Bezeichnung',
-        'apiKeyPlaceholder': 'API Key — z.B. sk-or-v1-...'
+        'namePlaceholder': '名称',
+        'apiKeyPlaceholder': 'API 密钥 — 例如 sk-or-v1-...'
     },
     'modelStatus': {
-        'unavailable': 'Modell-Status nicht abrufbar.',
+        'unavailable': '无法访问模型状态。',
         'errorPrefix': '错误: '
     },
     'providerStats': {
-        'empty': 'Keine Provider-Daten'
+        'empty': '没有提供者数据'
     },
     'modManager': {
-        'noModsLoaded': 'No mods loaded for {game}',
-        'startSyncHint': 'Start a SYNC to scan mods and register them in the DB.',
-        'unknownMod': 'Unknown Mod',
+        'noModsLoaded': '未加载针对 {game} 的 Mod',
+        'startSyncHint': '开始同步，以扫描 Mod 并将其注册至数据库中。',
+        'unknownMod': '未知 Mod',
         'loadOrderLabel': 'LOAD',
-        'modCount': '{count} Mods'
+        'modCount': '{count} 个 Mod'
     },
     'minigame': {
         'score': 'SCORE',
         'multiplierPrefix': 'x',
-        'accuracy': '{n}% ACCURACY',
+        'accuracy': '{n}% 准确率',
         'seconds': '{n}s',
-        'finalScore': 'FINAL SCORE',
+        'finalScore': '最终得分',
         'hits': 'hits',
         'misses': 'misses',
         'emptyAccuracy': '—'
     },
     'leaderboard': {
-        'networkError': 'Network error',
-        'hallOfFame': '🏆 Hall of Fame',
+        'networkError': '网络错误',
+        'hallOfFame': '🏆 名人堂',
         'top10': 'Top 10',
-        'noEntries': 'Noch keine Einträge. Starte einen Run!',
-        'hits': 'Treffer',
-        'accuracy': 'Genauigkeit',
-        'duration': 'Dauer',
-        'submitScore': 'Score einsenden',
-        'cancel': 'Abbrechen',
-        'submitAnon': 'Score einsenden (anonymisierte Metriken)'
+        'noEntries': '暂无记录。马上开始一次运行吧！',
+        'hits': '命中',
+        'accuracy': '准确率',
+        'duration': '时长',
+        'submitScore': '提交分数',
+        'cancel': '取消',
+        'submitAnon': '提交分数 (匿名统计)'
     },
     'dbBrowser': {
       'actionCol': '操作',
@@ -230,7 +230,7 @@
       'title': '运行时评分'
     },
     'settings': {
-      'loadingModels': 'Lade Modelle...',
+      'loadingModels': '正在加载模型...',
       'loadModelsError': '加载错误',
       'activeModel': '活跃模型',
       'applyChanges': '应用更改',

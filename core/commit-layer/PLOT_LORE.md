@@ -2041,3 +2041,33 @@ Konsolenmeldung aus mit Anzahl Tracks und Dateigroesse.
 Dateien:
 core/tests/inventory-audio.js
 core/Audio/INDEX.md
+
+### [2026-07-04 02:21:08] [p231] [NARRATOR:Sage] [COMPOSITE:c226j88n14a5p18]
+**Erzähler:** Sage | **Stimme:** Erklaert Dinge als wuerde er einen Neuling unterrichten. 'Stell dir vor...' Geduldig, klar, bildlich. Lehrt durch Commits. Jede Message ist eine Mini-Lektion mit Moral.
+**Perspektive:** Monolog — nur Sages Stimme.
+Die i18n Bereinigung betrifft jetzt alle 14 Sprachdateien im GUI-Modul:
+de, es, fr, it, ja, ko, nl, pl, pt, ru, sv, tr, uk und zh.
+Grund dafür war, dass in den vorherigen Iterationen deutsche und
+englische Texte in die Übersetzungen hineingeleakt sind — teilweise
+waren bis zu 30 Prozent der UI-Strings in nicht-deutschen Sprachdateien
+noch deutsch oder englisch verfasst. Diesmal wurden gezielt diejenigen
+Keys bereinigt, die in der vorherigen Runde (I18N-FIX) noch nicht
+erfasst wurden, weil sie damals entweder neu hinzugefügt wurden oder
+in tieferen Sektionen wie leaderboard, modManager, settings und terminal
+verborgen lagen.
+
+Konkret wurden in es.js die Strings "REPARIERE" durch "REPARANDO",
+"TEST ALL" durch "PROBAR TODO" und "Network error" durch "Error de red"
+ersetzt, weil diese Keys aus dem Deutschen stammten und nie übersetzt
+wurden. Analog dazu erhielt fr.js "TOUT TESTER" statt "TEST ALL",
+"RÉPARATION EN COURS" statt "REPARIERE" und "Panthéon" statt "Hall of
+Fame". In ja.js wurde "すべてテスト" eingefügt, in ko.js "모두 테스트",
+in zh.js die entsprechenden vereinfachten chinesischen Varianten.
+
+Für die skandinavischen und slawischen Sprachen — sv, nl, pl, pt, ru,
+tr und uk — galt dasselbe Muster: die Platzhalter-Strings wurden durch
+idiomatisch korrekte Lokalisierungen ersetzt. Zusätzlich wurden in der
+de.js selbst verbleibende englische Leaks behoben, sodass jetzt auch
+die deutsche Oberfläche vollständig deutschsprachig ist. Die betroffenen
+Sektionen umfassen dbRepair, sse, keys, modelPanel, providerPanel,
+settings, terminal, modManager, minigame und leaderboard.

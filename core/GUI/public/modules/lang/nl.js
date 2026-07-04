@@ -38,63 +38,63 @@
     'dbRepair': {
         'confirmTitle': '🔧 DATABASE HERSTEL',
         'confirmBody': '{criticalIssues} items worden gemarkeerd voor hervertaling.\nEr gaan geen vertalingen verloren!\n\n• {unflaggedStale} ongemarkeerd verouderd\n• {lowScore} lage score\n• {nativeStale} native verouderd\n\nDoorgaan?',
-        'busyLabel': '⏳ REPARIERE...',
+        'busyLabel': '⏳ REPAREREN...',
         'networkError': '❌ Herstel mislukt: netwerkfout',
-        'btnLabel': '🔧 DB-REPARATUR',
+        'btnLabel': '🔧 DB REPARATIE',
         'successTitle': '✅ Herstel geslaagd!',
         'successBody': '{totalFixed} Einträge markiert:\n• {nativeStale} Native Stale\n• {unflaggedStale} Ungeflaggte Stale\n• {lowScore} Low-Score\n\nBeim nächsten Sync werden diese Einträge neu übersetzt.',
         'errorTitle': '❌ Herstel mislukt: {error}',
         'unknownError': 'Onbekende fout'
     },
     'sse': {
-        'waitingForResponse': 'Warte auf Antwort...'
+        'waitingForResponse': 'Wachten op antwoord...'
     },
     'keys': {
-        'noKeys': 'Keine Keys eingetragen.',
-        'checking': 'Prüfe alle Keys...',
+        'noKeys': 'Geen sleutels ingevoerd.',
+        'checking': 'Alle sleutels controleren...',
         'result': 'Resultaat: {passed}/{total} sleutels geldig',
         'testBtn': 'TEST',
-        'testAllBtn': 'TEST ALL',
+        'testAllBtn': 'ALLES TESTEN',
         'addKeyBtn': '+ Key',
         'keyPlaceholder': 'Key {n}',
-        'namePlaceholder': 'Bezeichnung',
-        'apiKeyPlaceholder': 'API Key — z.B. sk-or-v1-...'
+        'namePlaceholder': 'Naam',
+        'apiKeyPlaceholder': 'API Key — bijv. sk-or-v1-...'
     },
     'modelStatus': {
-        'unavailable': 'Modell-Status nicht abrufbar.',
+        'unavailable': 'Modelstatus niet beschikbaar.',
         'errorPrefix': 'Fout: '
     },
     'providerStats': {
-        'empty': 'Keine Provider-Daten'
+        'empty': 'Geen provider gegevens'
     },
     'modManager': {
-        'noModsLoaded': 'No mods loaded for {game}',
-        'startSyncHint': 'Start a SYNC to scan mods and register them in the DB.',
-        'unknownMod': 'Unknown Mod',
+        'noModsLoaded': 'Geen mods geladen voor {game}',
+        'startSyncHint': 'Start een SYNC om mods te scannen en in de DB te registreren.',
+        'unknownMod': 'Onbekende Mod',
         'loadOrderLabel': 'LOAD',
-        'modCount': '{count} Mods'
+        'modCount': '{count} mod(s)'
     },
     'minigame': {
         'score': 'SCORE',
         'multiplierPrefix': 'x',
-        'accuracy': '{n}% ACCURACY',
+        'accuracy': '{n}% NAUWKEURIGHEID',
         'seconds': '{n}s',
-        'finalScore': 'FINAL SCORE',
+        'finalScore': 'EINDSCORE',
         'hits': 'hits',
         'misses': 'misses',
         'emptyAccuracy': '—'
     },
     'leaderboard': {
-        'networkError': 'Network error',
-        'hallOfFame': '🏆 Hall of Fame',
+        'networkError': 'Netwerkfout',
+        'hallOfFame': '🏆 Eregalerij',
         'top10': 'Top 10',
-        'noEntries': 'Noch keine Einträge. Starte einen Run!',
-        'hits': 'Treffer',
-        'accuracy': 'Genauigkeit',
-        'duration': 'Dauer',
-        'submitScore': 'Score einsenden',
-        'cancel': 'Abbrechen',
-        'submitAnon': 'Score einsenden (anonymisierte Metriken)'
+        'noEntries': 'Nog geen invoeren. Start een sessie!',
+        'hits': 'Treffers',
+        'accuracy': 'Nauwkeurigheid',
+        'duration': 'Duur',
+        'submitScore': 'Score indienen',
+        'cancel': 'Annuleren',
+        'submitAnon': 'Score indienen (geanonimiseerde meetgegevens)'
     },
     'dbBrowser': {
       'actionCol': 'Actie',
@@ -105,7 +105,7 @@
       'revBtn': 'Rev',
       'saveBtn': 'Opslaan',
       'searchPlaceholder': 'Zoeken...',
-      'title': 'Database Browser',
+      'title': 'Databank Verkenner',
       'translationCol': 'Vertaling'
     },
     'footer': {
@@ -145,7 +145,7 @@
       'nvidiaHint': 'nvapi-... sleutel van build.nvidia.com',
       'ollamaHint': 'Alleen als Ollama-auth is ingeschakeld',
       'openRouterHint': 'Gratis niveau: openrouter/free (geen sleutel nodig!)',
-      'openaiHint': 'platform.openai.com — GPT-4o, GPT-4o-mini, etc.',
+      'openaiHint': 'platform.openai.com — GPT-4o, GPT-4o-mini, enz.',
       'result': 'Resultaat:',
       'testAllBtn': 'ALLES TESTEN',
       'testBtn': 'TEST',
@@ -227,10 +227,10 @@
       'noData': 'Geen data — voer runtime_score.js --write-history uit.',
       'noRunData': 'Nog geen gegevens over runs. Start eerst een synchronisatie.',
       'poor': 'SLECHT',
-      'title': 'Runtime Score'
+      'title': 'Runtimescore'
     },
     'settings': {
-      'loadingModels': 'Lade Modelle...',
+      'loadingModels': 'Modellen laden...',
       'loadModelsError': 'Laadfout',
       'activeModel': 'Actief Model',
       'applyChanges': 'Wijzigingen Toepassen',
@@ -289,7 +289,7 @@
       'scan': 'SCAN',
       'simulation': 'SIMULATIE (DRY RUN)',
       'startBtn': 'START',
-      'steamUpload': 'STEAM UPLOAD',
+      'steamUpload': 'UPLOADEN NAAR STEAM',
       'stopBtn': 'STOP',
       'systemStatus': 'Systeemstatus',
       'threads': 'Threads',

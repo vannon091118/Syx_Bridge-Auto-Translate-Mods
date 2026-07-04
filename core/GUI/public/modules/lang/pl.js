@@ -38,63 +38,63 @@
     'dbRepair': {
         'confirmTitle': '🔧 NAPRAWA BAZY DANYCH',
         'confirmBody': '{criticalIssues} wpisów zostanie oznaczonych do ponownego tłumaczenia.\nŻadne tłumaczenia nie zostaną utracone!\n\n• {unflaggedStale} nieoznaczonych przestarzałych\n• {lowScore} niski wynik\n• {nativeStale} natywnych przestarzałych\n\nKontynuować?',
-        'busyLabel': '⏳ REPARIERE...',
+        'busyLabel': '⏳ NAPRAWIANIE...',
         'networkError': '❌ Naprawa nie powiodła się: błąd sieci',
-        'btnLabel': '🔧 DB-REPARATUR',
+        'btnLabel': '🔧 NAPRAWA BAZY DANYCH',
         'successTitle': '✅ Naprawa zakończona sukcesem!',
         'successBody': '{totalFixed} Einträge markiert:\n• {nativeStale} Native Stale\n• {unflaggedStale} Ungeflaggte Stale\n• {lowScore} Low-Score\n\nBeim nächsten Sync werden diese Einträge neu übersetzt.',
         'errorTitle': '❌ Naprawa nie powiodła się: {error}',
         'unknownError': 'Nieznany błąd'
     },
     'sse': {
-        'waitingForResponse': 'Warte auf Antwort...'
+        'waitingForResponse': 'Oczekiwanie na odpowiedź...'
     },
     'keys': {
-        'noKeys': 'Keine Keys eingetragen.',
-        'checking': 'Prüfe alle Keys...',
+        'noKeys': 'Żadne klucze nie zostały wprowadzone.',
+        'checking': 'Sprawdzanie wszystkich kluczy...',
         'result': 'Wynik: {passed}/{total} kluczy prawidłowych',
         'testBtn': 'TEST',
-        'testAllBtn': 'TEST ALL',
+        'testAllBtn': 'TESTUJ WSZYSTKO',
         'addKeyBtn': '+ Key',
         'keyPlaceholder': 'Key {n}',
-        'namePlaceholder': 'Bezeichnung',
-        'apiKeyPlaceholder': 'API Key — z.B. sk-or-v1-...'
+        'namePlaceholder': 'Nazwa',
+        'apiKeyPlaceholder': 'Klucz API — np. sk-or-v1-...'
     },
     'modelStatus': {
-        'unavailable': 'Modell-Status nicht abrufbar.',
+        'unavailable': 'Status modelu jest niedostępny.',
         'errorPrefix': 'Błąd: '
     },
     'providerStats': {
-        'empty': 'Keine Provider-Daten'
+        'empty': 'Brak danych od dostawcy'
     },
     'modManager': {
-        'noModsLoaded': 'No mods loaded for {game}',
-        'startSyncHint': 'Start a SYNC to scan mods and register them in the DB.',
-        'unknownMod': 'Unknown Mod',
+        'noModsLoaded': 'Brak załadowanych modów dla {game}',
+        'startSyncHint': 'Uruchom SYNCHRONIZACJĘ, aby przeskanować mody i zarejestrować je w bazie.',
+        'unknownMod': 'Nieznany Mod',
         'loadOrderLabel': 'LOAD',
-        'modCount': '{count} Mods'
+        'modCount': '{count} Modów'
     },
     'minigame': {
         'score': 'SCORE',
         'multiplierPrefix': 'x',
-        'accuracy': '{n}% ACCURACY',
+        'accuracy': '{n}% DOKŁADNOŚĆ',
         'seconds': '{n}s',
-        'finalScore': 'FINAL SCORE',
+        'finalScore': 'WYNIK KOŃCOWY',
         'hits': 'hits',
         'misses': 'misses',
         'emptyAccuracy': '—'
     },
     'leaderboard': {
-        'networkError': 'Network error',
-        'hallOfFame': '🏆 Hall of Fame',
+        'networkError': 'Błąd sieci',
+        'hallOfFame': '🏆 Galeria Sław',
         'top10': 'Top 10',
-        'noEntries': 'Noch keine Einträge. Starte einen Run!',
-        'hits': 'Treffer',
-        'accuracy': 'Genauigkeit',
-        'duration': 'Dauer',
-        'submitScore': 'Score einsenden',
-        'cancel': 'Abbrechen',
-        'submitAnon': 'Score einsenden (anonymisierte Metriken)'
+        'noEntries': 'Brak wpisów. Rozpocznij próbę!',
+        'hits': 'Trafienia',
+        'accuracy': 'Dokładność',
+        'duration': 'Czas trwania',
+        'submitScore': 'Wyślij wynik',
+        'cancel': 'Anuluj',
+        'submitAnon': 'Wyślij wynik (anonimowe statystyki)'
     },
     'dbBrowser': {
       'actionCol': 'Akcja',
@@ -230,7 +230,7 @@
       'title': 'Ocena Działania W Czasie Rzeczywistym'
     },
     'settings': {
-      'loadingModels': 'Lade Modelle...',
+      'loadingModels': 'Ładowanie modeli...',
       'loadModelsError': 'Błąd ładowania',
       'activeModel': 'Aktywny model',
       'applyChanges': 'Zastosuj Zmiany',
@@ -289,7 +289,7 @@
       'scan': 'SKAN',
       'simulation': 'SYMULACJA (TESTOWA)',
       'startBtn': 'START',
-      'steamUpload': 'STEAM UPLOAD',
+      'steamUpload': 'PRZESYŁANIE NA STEAM',
       'stopBtn': 'STOP',
       'systemStatus': 'Status Systemu',
       'threads': 'Wątki',

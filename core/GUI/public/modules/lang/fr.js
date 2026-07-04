@@ -38,63 +38,63 @@
     'dbRepair': {
         'confirmTitle': '🔧 RÉPARATION DE LA BASE DE DONNÉES',
         'confirmBody': '{criticalIssues} entrées seront marquées pour re-traduction.\nAucune traduction ne sera perdue !\n\n• {unflaggedStale} périmées non signalées\n• {lowScore} score faible\n• {nativeStale} natives périmées\n\nContinuer ?',
-        'busyLabel': '⏳ REPARIERE...',
+        'busyLabel': '⏳ RÉPARATION EN COURS...',
         'networkError': '❌ Réparation échouée : erreur réseau',
-        'btnLabel': '🔧 DB-REPARATUR',
+        'btnLabel': '🔧 RÉPARER LA BD',
         'successTitle': '✅ Réparation réussie !',
         'successBody': '{totalFixed} Einträge markiert:\n• {nativeStale} Native Stale\n• {unflaggedStale} Ungeflaggte Stale\n• {lowScore} Low-Score\n\nBeim nächsten Sync werden diese Einträge neu übersetzt.',
         'errorTitle': '❌ Réparation échouée : {error}',
         'unknownError': 'Erreur inconnue'
     },
     'sse': {
-        'waitingForResponse': 'Warte auf Antwort...'
+        'waitingForResponse': 'En attente de réponse...'
     },
     'keys': {
-        'noKeys': 'Keine Keys eingetragen.',
-        'checking': 'Prüfe alle Keys...',
+        'noKeys': 'Aucune clé définie.',
+        'checking': 'Vérification de toutes les clés...',
         'result': 'Résultat : {passed}/{total} clés valides',
         'testBtn': 'TEST',
-        'testAllBtn': 'TEST ALL',
+        'testAllBtn': 'TOUT TESTER',
         'addKeyBtn': '+ Key',
         'keyPlaceholder': 'Key {n}',
-        'namePlaceholder': 'Bezeichnung',
-        'apiKeyPlaceholder': 'API Key — z.B. sk-or-v1-...'
+        'namePlaceholder': 'Nom',
+        'apiKeyPlaceholder': 'Clé API — ex. sk-or-v1-...'
     },
     'modelStatus': {
-        'unavailable': 'Modell-Status nicht abrufbar.',
+        'unavailable': 'Statut du modèle non disponible.',
         'errorPrefix': 'Erreur : '
     },
     'providerStats': {
-        'empty': 'Keine Provider-Daten'
+        'empty': 'Aucune donnée fournisseur'
     },
     'modManager': {
-        'noModsLoaded': 'No mods loaded for {game}',
-        'startSyncHint': 'Start a SYNC to scan mods and register them in the DB.',
-        'unknownMod': 'Unknown Mod',
+        'noModsLoaded': 'Aucun mod chargé pour {game}',
+        'startSyncHint': 'Lancez une SYNCHRONISATION pour scanner les mods et les enregistrer dans la base.',
+        'unknownMod': 'Mod inconnu',
         'loadOrderLabel': 'LOAD',
-        'modCount': '{count} Mods'
+        'modCount': '{count} mod(s)'
     },
     'minigame': {
         'score': 'SCORE',
         'multiplierPrefix': 'x',
-        'accuracy': '{n}% ACCURACY',
+        'accuracy': '{n}% PRÉCISION',
         'seconds': '{n}s',
-        'finalScore': 'FINAL SCORE',
+        'finalScore': 'SCORE FINAL',
         'hits': 'hits',
         'misses': 'misses',
         'emptyAccuracy': '—'
     },
     'leaderboard': {
-        'networkError': 'Network error',
-        'hallOfFame': '🏆 Hall of Fame',
+        'networkError': 'Erreur réseau',
+        'hallOfFame': '🏆 Panthéon',
         'top10': 'Top 10',
-        'noEntries': 'Noch keine Einträge. Starte einen Run!',
-        'hits': 'Treffer',
-        'accuracy': 'Genauigkeit',
-        'duration': 'Dauer',
-        'submitScore': 'Score einsenden',
-        'cancel': 'Abbrechen',
-        'submitAnon': 'Score einsenden (anonymisierte Metriken)'
+        'noEntries': 'Aucune entrée pour l\'instant. Lancez une partie !',
+        'hits': 'Coups',
+        'accuracy': 'Précision',
+        'duration': 'Durée',
+        'submitScore': 'Soumettre le score',
+        'cancel': 'Annuler',
+        'submitAnon': 'Soumettre le score (statistiques anonymes)'
     },
     'dbBrowser': {
       'actionCol': 'Action',
@@ -145,7 +145,7 @@
       'nvidiaHint': 'Clé nvapi-... depuis build.nvidia.com',
       'ollamaHint': 'Uniquement si l\'authentification Ollama est activée',
       'openRouterHint': 'Niveau gratuit : openrouter/free (aucune clé nécessaire !)',
-      'openaiHint': 'platform.openai.com — GPT-4o, GPT-4o-mini, etc.',
+      'openaiHint': 'platform.openai.com — GPT-4o, GPT-4o-mini, et autres',
       'result': 'Résultat :',
       'testAllBtn': 'TOUT TESTER',
       'testBtn': 'TESTER',
@@ -230,7 +230,7 @@
       'title': 'Score d\'Exécution'
     },
     'settings': {
-      'loadingModels': 'Lade Modelle...',
+      'loadingModels': 'Chargement des modèles...',
       'loadModelsError': 'Erreur de chargement',
       'activeModel': 'Modèle actif',
       'applyChanges': 'Appliquer les Modifications',
@@ -252,7 +252,7 @@
       'modelStatus': 'Statut du modèle',
       'ollamaCloudActive': '☁️ Mode Cloud :',
       'ollamaCloudHint': 'Serveur distant au lieu de localhost',
-      'ollamaCloudLocal': '⛔ Local (localhost)',
+      'ollamaCloudLocal': '⛔ Local (hôte local)',
       'ollamaCloudMode': '☁️ Mode Cloud Ollama',
       'ollamaCloudNoUrl': '⚠️ Cloud actif mais aucune URL définie — utilise localhost comme fallback',
       'patchModeActivate': 'ACTIVER LE MODE PATCH',
@@ -274,22 +274,22 @@
       'actions': 'Actions',
       'dbQuality': 'Base de données & Qualité',
       'dbRepair': '🔧 RÉPARATION DB',
-      'deepPolish': 'DEEP POLISH',
+      'deepPolish': 'FINITION POUSSÉE',
       'factoryReset': 'RÉINITIALISATION D\'USINE',
       'fullAutoSync': 'SYNC AUTO COMPLÈTE',
       'integrityCheck': 'VÉRIFICATION D\'INTÉGRITÉ',
       'killAll': '🧨 TUER TOUS LES PROCESSUS',
       'llm': 'LLM',
-      'mergeCore': 'MERGE CORE',
+      'mergeCore': 'FUSIONNER NOYAU',
       'phase': 'Phase',
       'pipeline': 'Pipeline',
       'qa': 'QA',
       'ready': 'Prêt',
       'save': 'ENREGISTRER',
       'scan': 'SCAN',
-      'simulation': 'SIMULATION (DRY RUN)',
+      'simulation': 'SIMULATION (EXÉCUTION À BLANC)',
       'startBtn': 'DÉMARRER',
-      'steamUpload': 'STEAM UPLOAD',
+      'steamUpload': 'TÉLÉVERSEMENT STEAM',
       'stopBtn': 'ARRÊTER',
       'systemStatus': 'État du système',
       'threads': 'Threads',

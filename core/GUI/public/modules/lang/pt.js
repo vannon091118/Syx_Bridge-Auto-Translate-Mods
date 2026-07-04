@@ -38,63 +38,63 @@
     'dbRepair': {
         'confirmTitle': '🔧 REPARO DO BANCO DE DADOS',
         'confirmBody': '{criticalIssues} entradas serão marcadas para retradução.\nNenhuma tradução será perdida!\n\n• {unflaggedStale} desatualizadas não sinalizadas\n• {lowScore} pontuação baixa\n• {nativeStale} nativas desatualizadas\n\nContinuar?',
-        'busyLabel': '⏳ REPARIERE...',
+        'busyLabel': '⏳ A REPARAR...',
         'networkError': '❌ Reparo falhou: erro de rede',
-        'btnLabel': '🔧 DB-REPARATUR',
+        'btnLabel': '🔧 REPARAÇÃO BD',
         'successTitle': '✅ Reparo bem-sucedido!',
         'successBody': '{totalFixed} Einträge markiert:\n• {nativeStale} Native Stale\n• {unflaggedStale} Ungeflaggte Stale\n• {lowScore} Low-Score\n\nBeim nächsten Sync werden diese Einträge neu übersetzt.',
         'errorTitle': '❌ Reparo falhou: {error}',
         'unknownError': 'Erro desconhecido'
     },
     'sse': {
-        'waitingForResponse': 'Warte auf Antwort...'
+        'waitingForResponse': 'A aguardar resposta...'
     },
     'keys': {
-        'noKeys': 'Keine Keys eingetragen.',
-        'checking': 'Prüfe alle Keys...',
+        'noKeys': 'Nenhuma chave inserida.',
+        'checking': 'A verificar todas as chaves...',
         'result': 'Resultado: {passed}/{total} chaves válidas',
         'testBtn': 'TEST',
-        'testAllBtn': 'TEST ALL',
+        'testAllBtn': 'TESTAR TUDO',
         'addKeyBtn': '+ Key',
         'keyPlaceholder': 'Key {n}',
-        'namePlaceholder': 'Bezeichnung',
-        'apiKeyPlaceholder': 'API Key — z.B. sk-or-v1-...'
+        'namePlaceholder': 'Nome',
+        'apiKeyPlaceholder': 'Chave API — ex. sk-or-v1-...'
     },
     'modelStatus': {
-        'unavailable': 'Modell-Status nicht abrufbar.',
+        'unavailable': 'Status do modelo não disponível.',
         'errorPrefix': 'Erro: '
     },
     'providerStats': {
-        'empty': 'Keine Provider-Daten'
+        'empty': 'Sem dados do fornecedor'
     },
     'modManager': {
-        'noModsLoaded': 'No mods loaded for {game}',
-        'startSyncHint': 'Start a SYNC to scan mods and register them in the DB.',
-        'unknownMod': 'Unknown Mod',
+        'noModsLoaded': 'Nenhum mod carregado para {game}',
+        'startSyncHint': 'Inicie uma SINCRONIZAÇÃO para analisar mods e registá-los na BD.',
+        'unknownMod': 'Mod Desconhecido',
         'loadOrderLabel': 'LOAD',
-        'modCount': '{count} Mods'
+        'modCount': '{count} mod(s)'
     },
     'minigame': {
         'score': 'SCORE',
         'multiplierPrefix': 'x',
-        'accuracy': '{n}% ACCURACY',
+        'accuracy': '{n}% PRECISÃO',
         'seconds': '{n}s',
-        'finalScore': 'FINAL SCORE',
+        'finalScore': 'PONTUAÇÃO FINAL',
         'hits': 'hits',
         'misses': 'misses',
         'emptyAccuracy': '—'
     },
     'leaderboard': {
-        'networkError': 'Network error',
-        'hallOfFame': '🏆 Hall of Fame',
+        'networkError': 'Erro de rede',
+        'hallOfFame': '🏆 Corredor da Fama',
         'top10': 'Top 10',
-        'noEntries': 'Noch keine Einträge. Starte einen Run!',
-        'hits': 'Treffer',
-        'accuracy': 'Genauigkeit',
-        'duration': 'Dauer',
-        'submitScore': 'Score einsenden',
-        'cancel': 'Abbrechen',
-        'submitAnon': 'Score einsenden (anonymisierte Metriken)'
+        'noEntries': 'Sem registos ainda. Inicia uma sessão!',
+        'hits': 'Acertos',
+        'accuracy': 'Precisão',
+        'duration': 'Duração',
+        'submitScore': 'Enviar pontuação',
+        'cancel': 'Cancelar',
+        'submitAnon': 'Enviar pontuação (métricas anónimas)'
     },
     'dbBrowser': {
       'actionCol': 'Ação',
@@ -145,7 +145,7 @@
       'nvidiaHint': 'Chave nvapi-... de build.nvidia.com',
       'ollamaHint': 'Apenas se autenticação Ollama estiver ativada',
       'openRouterHint': 'Nível gratuito: openrouter/free (sem necessidade de chave!)',
-      'openaiHint': 'platform.openai.com — GPT-4o, GPT-4o-mini, etc.',
+      'openaiHint': 'platform.openai.com — GPT-4o, GPT-4o-mini, e outros',
       'result': 'Resultado:',
       'testAllBtn': 'TESTAR TUDO',
       'testBtn': 'TESTAR',
@@ -230,7 +230,7 @@
       'title': 'Pontuação de Execução'
     },
     'settings': {
-      'loadingModels': 'Lade Modelle...',
+      'loadingModels': 'A carregar modelos...',
       'loadModelsError': 'Erro ao carregar',
       'activeModel': 'Modelo Ativo',
       'applyChanges': 'Aplicar Alterações',
@@ -252,7 +252,7 @@
       'modelStatus': 'Estado do Modelo',
       'ollamaCloudActive': '☁️ Modo cloud:',
       'ollamaCloudHint': 'Servidor remoto em vez de localhost',
-      'ollamaCloudLocal': '⛔ Local (localhost)',
+      'ollamaCloudLocal': '⛔ Local (servidor local)',
       'ollamaCloudMode': '☁️ Modo Cloud Ollama',
       'ollamaCloudNoUrl': '⚠️ Cloud ativo mas sem URL definida — usando localhost como fallback',
       'patchModeActivate': 'ATIVAR MODO PATCH',

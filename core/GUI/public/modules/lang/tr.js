@@ -38,63 +38,63 @@
     'dbRepair': {
         'confirmTitle': '🔧 VERİTABANI ONARIMI',
         'confirmBody': '{criticalIssues} girdi yeniden çeviri için işaretlenecek.\nÇeviriler kaybolmayacak!\n\n• {unflaggedStale} işaretsiz eski\n• {lowScore} düşük puan\n• {nativeStale} yerel eski\n\nDevam edilsin mi?',
-        'busyLabel': '⏳ REPARIERE...',
+        'busyLabel': '⏳ ONARILIYOR...',
         'networkError': '❌ Onarım başarısız: ağ hatası',
-        'btnLabel': '🔧 DB-REPARATUR',
+        'btnLabel': '🔧 DB ONARIMI',
         'successTitle': '✅ Onarım başarılı!',
         'successBody': '{totalFixed} Einträge markiert:\n• {nativeStale} Native Stale\n• {unflaggedStale} Ungeflaggte Stale\n• {lowScore} Low-Score\n\nBeim nächsten Sync werden diese Einträge neu übersetzt.',
         'errorTitle': '❌ Onarım başarısız: {error}',
         'unknownError': 'Bilinmeyen hata'
     },
     'sse': {
-        'waitingForResponse': 'Warte auf Antwort...'
+        'waitingForResponse': 'Yanıt bekleniyor...'
     },
     'keys': {
-        'noKeys': 'Keine Keys eingetragen.',
-        'checking': 'Prüfe alle Keys...',
+        'noKeys': 'Anahtar girilmedi.',
+        'checking': 'Tüm anahtarlar kontrol ediliyor...',
         'result': 'Sonuç: {passed}/{total} anahtar geçerli',
         'testBtn': 'TEST',
-        'testAllBtn': 'TEST ALL',
+        'testAllBtn': 'TÜMÜNÜ TEST ET',
         'addKeyBtn': '+ Key',
         'keyPlaceholder': 'Key {n}',
-        'namePlaceholder': 'Bezeichnung',
-        'apiKeyPlaceholder': 'API Key — z.B. sk-or-v1-...'
+        'namePlaceholder': 'İsim',
+        'apiKeyPlaceholder': 'API Anahtarı — örn. sk-or-v1-...'
     },
     'modelStatus': {
-        'unavailable': 'Modell-Status nicht abrufbar.',
+        'unavailable': 'Model durumuna ulaşılamıyor.',
         'errorPrefix': 'Hata: '
     },
     'providerStats': {
-        'empty': 'Keine Provider-Daten'
+        'empty': 'Sağlayıcı verisi yok'
     },
     'modManager': {
-        'noModsLoaded': 'No mods loaded for {game}',
-        'startSyncHint': 'Start a SYNC to scan mods and register them in the DB.',
-        'unknownMod': 'Unknown Mod',
+        'noModsLoaded': '{game} için yüklenen mod yok',
+        'startSyncHint': 'Modları taramak ve veritabanına kaydetmek için SENKRONİZASYON başlatın.',
+        'unknownMod': 'Bilinmeyen Mod',
         'loadOrderLabel': 'LOAD',
-        'modCount': '{count} Mods'
+        'modCount': '{count} Mod'
     },
     'minigame': {
         'score': 'SCORE',
         'multiplierPrefix': 'x',
-        'accuracy': '{n}% ACCURACY',
+        'accuracy': '%{n} DOĞRULUK',
         'seconds': '{n}s',
-        'finalScore': 'FINAL SCORE',
+        'finalScore': 'NİHAİ SKOR',
         'hits': 'hits',
         'misses': 'misses',
         'emptyAccuracy': '—'
     },
     'leaderboard': {
-        'networkError': 'Network error',
-        'hallOfFame': '🏆 Hall of Fame',
+        'networkError': 'Ağ hatası',
+        'hallOfFame': '🏆 Şöhretler Geçidi',
         'top10': 'Top 10',
-        'noEntries': 'Noch keine Einträge. Starte einen Run!',
-        'hits': 'Treffer',
-        'accuracy': 'Genauigkeit',
-        'duration': 'Dauer',
-        'submitScore': 'Score einsenden',
-        'cancel': 'Abbrechen',
-        'submitAnon': 'Score einsenden (anonymisierte Metriken)'
+        'noEntries': 'Henüz giriş yok. Bir oturum başlat!',
+        'hits': 'İsabetler',
+        'accuracy': 'Doğruluk',
+        'duration': 'Süre',
+        'submitScore': 'Skoru gönder',
+        'cancel': 'İptal',
+        'submitAnon': 'Skoru gönder (anonimleştirilmiş ölçümler)'
     },
     'dbBrowser': {
       'actionCol': 'Eylem',
@@ -230,7 +230,7 @@
       'title': 'Çalışma Zamanı Puanı (Runtime Score)'
     },
     'settings': {
-      'loadingModels': 'Lade Modelle...',
+      'loadingModels': 'Modeller yükleniyor...',
       'loadModelsError': 'Yükleme hatası',
       'activeModel': 'Aktif Model',
       'applyChanges': 'Değişiklikleri Uygula',

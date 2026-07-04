@@ -38,63 +38,63 @@
     'dbRepair': {
         'confirmTitle': '🔧 DATABASREPARATION',
         'confirmBody': '{criticalIssues} poster kommer att markeras för omöversättning.\nInga översättningar går förlorade!\n\n• {unflaggedStale} omärkta föråldrade\n• {lowScore} låg poäng\n• {nativeStale} infödda föråldrade\n\nFortsätta?',
-        'busyLabel': '⏳ REPARIERE...',
+        'busyLabel': '⏳ REPARERAR...',
         'networkError': '❌ Reparation misslyckades: nätverksfel',
-        'btnLabel': '🔧 DB-REPARATUR',
+        'btnLabel': '🔧 DB REPARATION',
         'successTitle': '✅ Reparation lyckades!',
         'successBody': '{totalFixed} Einträge markiert:\n• {nativeStale} Native Stale\n• {unflaggedStale} Ungeflaggte Stale\n• {lowScore} Low-Score\n\nBeim nächsten Sync werden diese Einträge neu übersetzt.',
         'errorTitle': '❌ Reparation misslyckades: {error}',
         'unknownError': 'Okänt fel'
     },
     'sse': {
-        'waitingForResponse': 'Warte auf Antwort...'
+        'waitingForResponse': 'Väntar på svar...'
     },
     'keys': {
-        'noKeys': 'Keine Keys eingetragen.',
-        'checking': 'Prüfe alle Keys...',
+        'noKeys': 'Inga nycklar angivna.',
+        'checking': 'Kontrollerar alla nycklar...',
         'result': 'Resultat: {passed}/{total} nycklar giltiga',
         'testBtn': 'TEST',
-        'testAllBtn': 'TEST ALL',
+        'testAllBtn': 'TESTA ALLA',
         'addKeyBtn': '+ Key',
         'keyPlaceholder': 'Key {n}',
-        'namePlaceholder': 'Bezeichnung',
-        'apiKeyPlaceholder': 'API Key — z.B. sk-or-v1-...'
+        'namePlaceholder': 'Beteckning',
+        'apiKeyPlaceholder': 'API-nyckel — t.ex. sk-or-v1-...'
     },
     'modelStatus': {
-        'unavailable': 'Modell-Status nicht abrufbar.',
+        'unavailable': 'Modellstatus ej tillgänglig.',
         'errorPrefix': 'Fel: '
     },
     'providerStats': {
-        'empty': 'Keine Provider-Daten'
+        'empty': 'Ingen leverantörsdata'
     },
     'modManager': {
-        'noModsLoaded': 'No mods loaded for {game}',
-        'startSyncHint': 'Start a SYNC to scan mods and register them in the DB.',
-        'unknownMod': 'Unknown Mod',
+        'noModsLoaded': 'Inga moddar laddade för {game}',
+        'startSyncHint': 'Starta en SYNKRONISERING för att skanna och registrera moddar i databasen.',
+        'unknownMod': 'Okänd mod',
         'loadOrderLabel': 'LOAD',
-        'modCount': '{count} Mods'
+        'modCount': '{count} moddar'
     },
     'minigame': {
         'score': 'SCORE',
         'multiplierPrefix': 'x',
-        'accuracy': '{n}% ACCURACY',
+        'accuracy': '{n}% TRÄFFSÄKERHET',
         'seconds': '{n}s',
-        'finalScore': 'FINAL SCORE',
+        'finalScore': 'SLUTPOÄNG',
         'hits': 'hits',
         'misses': 'misses',
         'emptyAccuracy': '—'
     },
     'leaderboard': {
-        'networkError': 'Network error',
-        'hallOfFame': '🏆 Hall of Fame',
+        'networkError': 'Nätverksfel',
+        'hallOfFame': '🏆 Hedersgalleri',
         'top10': 'Top 10',
-        'noEntries': 'Noch keine Einträge. Starte einen Run!',
-        'hits': 'Treffer',
-        'accuracy': 'Genauigkeit',
-        'duration': 'Dauer',
-        'submitScore': 'Score einsenden',
-        'cancel': 'Abbrechen',
-        'submitAnon': 'Score einsenden (anonymisierte Metriken)'
+        'noEntries': 'Inga poster än. Kör igång!',
+        'hits': 'Träffar',
+        'accuracy': 'Noggrannhet',
+        'duration': 'Varaktighet',
+        'submitScore': 'Skicka in poäng',
+        'cancel': 'Avbryt',
+        'submitAnon': 'Skicka poäng (anonym mätdata)'
     },
     'dbBrowser': {
       'actionCol': 'Åtgärd',
@@ -145,7 +145,7 @@
       'nvidiaHint': 'nvapi-... nyckel från build.nvidia.com',
       'ollamaHint': 'Bara om Ollama-autentisering är aktiverad',
       'openRouterHint': 'Gratis nivå: openrouter/free (ingen nyckel behövs!)',
-      'openaiHint': 'platform.openai.com — GPT-4o, GPT-4o-mini, etc.',
+      'openaiHint': 'platform.openai.com — GPT-4o, GPT-4o-mini, m.m.',
       'result': 'Resultat:',
       'testAllBtn': 'TESTA ALLA',
       'testBtn': 'TESTA',
@@ -184,7 +184,7 @@
     'providerPanel': {
       'localNoKey': '(Lokal/Ingen Nyckel)',
       'noData': 'Ingen leverantörsdata',
-      'rateLimited': '[429 LIMIT]',
+      'rateLimited': '[429 GRÄNS]',
       'successRate': 'Lyckadfrekvens:'
     },
     'revisionModal': {
@@ -227,16 +227,16 @@
       'noData': 'Ingen data — kör runtime_score.js --write-history.',
       'noRunData': 'Ingen körningsdata ännu. Starta en synkronisering först.',
       'poor': 'DÅLIGT',
-      'title': 'Runtime Score'
+      'title': 'Körningspoäng'
     },
     'settings': {
-      'loadingModels': 'Lade Modelle...',
+      'loadingModels': 'Laddar modeller...',
       'loadModelsError': 'Laddningsfel',
       'activeModel': 'Aktiv Modell',
       'applyChanges': 'Verkställ Ändringar',
       'autoRefresh': 'Automatisk uppdatering:',
       'batchSize': 'Batchstorlek',
-      'bridgeMode': 'Bridge Mode',
+      'bridgeMode': 'Bryggläge',
       'controlPanel': '⚙️ Kontrollpanel',
       'currentNative': 'Nuvarande: NATIVE LÄGE (Överskrivning)',
       'currentPatch': 'Nuvarande: PATCH LÄGE (⚠️ EXPERIMENTELL)',
@@ -253,7 +253,7 @@
       'ollamaCloudActive': '☁️ Cloud Mode:',
       'ollamaCloudHint': 'Fjärrserver istället för localhost',
       'ollamaCloudLocal': '⛔ Lokal (localhost)',
-      'ollamaCloudMode': '☁️ Ollama Cloud Mode',
+      'ollamaCloudMode': '☁️ Ollama Molnläge',
       'ollamaCloudNoUrl': '⚠️ Cloud aktivt men ingen URL angiven — använder localhost som reserv',
       'patchModeActivate': 'AKTIVERA PATCH MODE',
       'patchModeActiveWarn': '⚠️ AKTIV (Experimentell)',

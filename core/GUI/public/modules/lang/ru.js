@@ -38,63 +38,63 @@
     'dbRepair': {
         'confirmTitle': '🔧 РЕМОНТ БАЗЫ ДАННЫХ',
         'confirmBody': '{criticalIssues} записей будут помечены для повторного перевода.\nПереводы не будут потеряны!\n\n• {unflaggedStale} непомеченных устаревших\n• {lowScore} низкий балл\n• {nativeStale} нативных устаревших\n\nПродолжить?',
-        'busyLabel': '⏳ REPARIERE...',
+        'busyLabel': '⏳ РЕМОНТ...',
         'networkError': '❌ Ремонт не удался: ошибка сети',
-        'btnLabel': '🔧 DB-REPARATUR',
+        'btnLabel': '🔧 РЕМОНТ БД',
         'successTitle': '✅ Ремонт выполнен успешно!',
         'successBody': '{totalFixed} Einträge markiert:\n• {nativeStale} Native Stale\n• {unflaggedStale} Ungeflaggte Stale\n• {lowScore} Low-Score\n\nBeim nächsten Sync werden diese Einträge neu übersetzt.',
         'errorTitle': '❌ Ремонт не удался: {error}',
         'unknownError': 'Неизвестная ошибка'
     },
     'sse': {
-        'waitingForResponse': 'Warte auf Antwort...'
+        'waitingForResponse': 'Ожидание ответа...'
     },
     'keys': {
-        'noKeys': 'Keine Keys eingetragen.',
-        'checking': 'Prüfe alle Keys...',
+        'noKeys': 'Ключи не добавлены.',
+        'checking': 'Идет проверка ключей...',
         'result': 'Результат: {passed}/{total} ключей действительны',
         'testBtn': 'TEST',
-        'testAllBtn': 'TEST ALL',
+        'testAllBtn': 'ПРОТЕСТИРОВАТЬ ВСЕ',
         'addKeyBtn': '+ Key',
         'keyPlaceholder': 'Key {n}',
-        'namePlaceholder': 'Bezeichnung',
-        'apiKeyPlaceholder': 'API Key — z.B. sk-or-v1-...'
+        'namePlaceholder': 'Название',
+        'apiKeyPlaceholder': 'Ключ API — напр. sk-or-v1-...'
     },
     'modelStatus': {
-        'unavailable': 'Modell-Status nicht abrufbar.',
+        'unavailable': 'Статус модели недоступен.',
         'errorPrefix': 'Ошибка: '
     },
     'providerStats': {
-        'empty': 'Keine Provider-Daten'
+        'empty': 'Нет данных провайдера'
     },
     'modManager': {
-        'noModsLoaded': 'No mods loaded for {game}',
-        'startSyncHint': 'Start a SYNC to scan mods and register them in the DB.',
-        'unknownMod': 'Unknown Mod',
+        'noModsLoaded': 'Нет загруженных модов для {game}',
+        'startSyncHint': 'Начните СИНХРОНИЗАЦИЮ для сканирования модов и регистрации в БД.',
+        'unknownMod': 'Неизвестный мод',
         'loadOrderLabel': 'LOAD',
-        'modCount': '{count} Mods'
+        'modCount': '{count} Модов'
     },
     'minigame': {
         'score': 'SCORE',
         'multiplierPrefix': 'x',
-        'accuracy': '{n}% ACCURACY',
+        'accuracy': '{n}% ТОЧНОСТЬ',
         'seconds': '{n}s',
-        'finalScore': 'FINAL SCORE',
+        'finalScore': 'ИТОГОВЫЙ СЧЕТ',
         'hits': 'hits',
         'misses': 'misses',
         'emptyAccuracy': '—'
     },
     'leaderboard': {
-        'networkError': 'Network error',
-        'hallOfFame': '🏆 Hall of Fame',
+        'networkError': 'Ошибка сети',
+        'hallOfFame': '🏆 Зал Славы',
         'top10': 'Top 10',
-        'noEntries': 'Noch keine Einträge. Starte einen Run!',
-        'hits': 'Treffer',
-        'accuracy': 'Genauigkeit',
-        'duration': 'Dauer',
-        'submitScore': 'Score einsenden',
-        'cancel': 'Abbrechen',
-        'submitAnon': 'Score einsenden (anonymisierte Metriken)'
+        'noEntries': 'Пока нет записей. Сделайте попытку!',
+        'hits': 'Попаданий',
+        'accuracy': 'Точность',
+        'duration': 'Длительность',
+        'submitScore': 'Отправить результат',
+        'cancel': 'Отмена',
+        'submitAnon': 'Отправить результат (анонимная телеметрия)'
     },
     'dbBrowser': {
       'actionCol': 'Действие',
@@ -230,7 +230,7 @@
       'title': 'Оценка во время выполнения (Runtime Score)'
     },
     'settings': {
-      'loadingModels': 'Lade Modelle...',
+      'loadingModels': 'Загрузка моделей...',
       'loadModelsError': 'Ошибка загрузки',
       'activeModel': 'Активная Модель',
       'applyChanges': 'Применить Изменения',
@@ -289,7 +289,7 @@
       'scan': 'СКАН',
       'simulation': 'СИМУЛЯЦИЯ (DRY RUN)',
       'startBtn': 'СТАРТ',
-      'steamUpload': 'STEAM UPLOAD',
+      'steamUpload': 'ЗАГРУЗКА В STEAM',
       'stopBtn': 'СТОП',
       'systemStatus': 'Статус системы',
       'threads': 'Потоки',

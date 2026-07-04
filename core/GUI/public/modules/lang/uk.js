@@ -38,63 +38,63 @@
     'dbRepair': {
         'confirmTitle': '🔧 РЕМОНТ БАЗИ ДАНИХ',
         'confirmBody': '{criticalIssues} записів будуть позначені для повторного перекладу.\nПереклади не будуть втрачені!\n\n• {unflaggedStale} непозначених застарілих\n• {lowScore} низький бал\n• {nativeStale} нативних застарілих\n\nПродовжити?',
-        'busyLabel': '⏳ REPARIERE...',
+        'busyLabel': '⏳ РЕМОНТ...',
         'networkError': '❌ Ремонт невдалий: помилка мережі',
-        'btnLabel': '🔧 DB-REPARATUR',
+        'btnLabel': '🔧 РЕМОНТ БД',
         'successTitle': '✅ Ремонт успішний!',
         'successBody': '{totalFixed} Einträge markiert:\n• {nativeStale} Native Stale\n• {unflaggedStale} Ungeflaggte Stale\n• {lowScore} Low-Score\n\nBeim nächsten Sync werden diese Einträge neu übersetzt.',
         'errorTitle': '❌ Ремонт невдалий: {error}',
         'unknownError': 'Невідома помилка'
     },
     'sse': {
-        'waitingForResponse': 'Warte auf Antwort...'
+        'waitingForResponse': 'Очікування на відповідь...'
     },
     'keys': {
-        'noKeys': 'Keine Keys eingetragen.',
-        'checking': 'Prüfe alle Keys...',
+        'noKeys': 'Ключі не додано.',
+        'checking': 'Перевірка всіх ключів...',
         'result': 'Результат: {passed}/{total} ключів дійсні',
         'testBtn': 'TEST',
-        'testAllBtn': 'TEST ALL',
+        'testAllBtn': 'ТЕСТУВАТИ ВСІ',
         'addKeyBtn': '+ Key',
         'keyPlaceholder': 'Key {n}',
-        'namePlaceholder': 'Bezeichnung',
-        'apiKeyPlaceholder': 'API Key — z.B. sk-or-v1-...'
+        'namePlaceholder': 'Назва',
+        'apiKeyPlaceholder': 'Ключ API — напр. sk-or-v1-...'
     },
     'modelStatus': {
-        'unavailable': 'Modell-Status nicht abrufbar.',
+        'unavailable': 'Статус моделі недоступний.',
         'errorPrefix': 'Помилка: '
     },
     'providerStats': {
-        'empty': 'Keine Provider-Daten'
+        'empty': 'Дані провайдера відсутні'
     },
     'modManager': {
-        'noModsLoaded': 'No mods loaded for {game}',
-        'startSyncHint': 'Start a SYNC to scan mods and register them in the DB.',
-        'unknownMod': 'Unknown Mod',
+        'noModsLoaded': 'Немає встановлених модів для {game}',
+        'startSyncHint': 'Запустіть СИНХРОНІЗАЦІЮ для сканування та реєстрації модів в БД.',
+        'unknownMod': 'Невідомий Мод',
         'loadOrderLabel': 'LOAD',
-        'modCount': '{count} Mods'
+        'modCount': '{count} Модів'
     },
     'minigame': {
         'score': 'SCORE',
         'multiplierPrefix': 'x',
-        'accuracy': '{n}% ACCURACY',
+        'accuracy': '{n}% ТОЧНІСТЬ',
         'seconds': '{n}s',
-        'finalScore': 'FINAL SCORE',
+        'finalScore': 'ФІНАЛЬНИЙ РАХУНОК',
         'hits': 'hits',
         'misses': 'misses',
         'emptyAccuracy': '—'
     },
     'leaderboard': {
-        'networkError': 'Network error',
-        'hallOfFame': '🏆 Hall of Fame',
+        'networkError': 'Помилка мережі',
+        'hallOfFame': '🏆 Зала слави',
         'top10': 'Top 10',
-        'noEntries': 'Noch keine Einträge. Starte einen Run!',
-        'hits': 'Treffer',
-        'accuracy': 'Genauigkeit',
-        'duration': 'Dauer',
-        'submitScore': 'Score einsenden',
-        'cancel': 'Abbrechen',
-        'submitAnon': 'Score einsenden (anonymisierte Metriken)'
+        'noEntries': 'Поки немає записів. Зробіть спробу!',
+        'hits': 'Влучання',
+        'accuracy': 'Точність',
+        'duration': 'Тривалість',
+        'submitScore': 'Відправити результат',
+        'cancel': 'Скасувати',
+        'submitAnon': 'Відправити результат (анонімна телеметрія)'
     },
     'dbBrowser': {
       'actionCol': 'Дія',
@@ -230,7 +230,7 @@
       'title': 'Оцінка Runtime'
     },
     'settings': {
-      'loadingModels': 'Lade Modelle...',
+      'loadingModels': 'Завантаження моделей...',
       'loadModelsError': 'Помилка завантаження',
       'activeModel': 'Активна модель',
       'applyChanges': 'Застосувати зміни',
@@ -289,7 +289,7 @@
       'scan': 'СКАН',
       'simulation': 'СИМУЛЯЦІЯ (DRY RUN)',
       'startBtn': 'СТАРТ',
-      'steamUpload': 'STEAM UPLOAD',
+      'steamUpload': 'ЗАВАНТАЖЕННЯ ДО STEAM',
       'stopBtn': 'СТОП',
       'systemStatus': 'Статус системи',
       'threads': 'Потоки',

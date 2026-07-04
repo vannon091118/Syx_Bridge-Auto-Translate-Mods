@@ -38,63 +38,63 @@
     'dbRepair': {
         'confirmTitle': '🔧 データベース修復',
         'confirmBody': '{criticalIssues} 件のエントリが再翻訳対象としてマークされます。\n翻訳は失われません！\n\n• {unflaggedStale} 未フラグの陳腐化\n• {lowScore} 低スコア\n• {nativeStale} ネイティブ陳腐化\n\n続行しますか？',
-        'busyLabel': '⏳ REPARIERE...',
+        'busyLabel': '⏳ 修復中...',
         'networkError': '❌ 修復失敗: ネットワークエラー',
-        'btnLabel': '🔧 DB-REPARATUR',
+        'btnLabel': '🔧 DB 修復',
         'successTitle': '✅ 修復成功！',
         'successBody': '{totalFixed} Einträge markiert:\n• {nativeStale} Native Stale\n• {unflaggedStale} Ungeflaggte Stale\n• {lowScore} Low-Score\n\nBeim nächsten Sync werden diese Einträge neu übersetzt.',
         'errorTitle': '❌ 修復失敗: {error}',
         'unknownError': '不明なエラー'
     },
     'sse': {
-        'waitingForResponse': 'Warte auf Antwort...'
+        'waitingForResponse': '応答を待機中...'
     },
     'keys': {
-        'noKeys': 'Keine Keys eingetragen.',
-        'checking': 'Prüfe alle Keys...',
+        'noKeys': 'キーが入力されていません。',
+        'checking': 'すべてのキーをチェック中...',
         'result': '結果: {passed}/{total} 個のキーが有効',
         'testBtn': 'TEST',
-        'testAllBtn': 'TEST ALL',
+        'testAllBtn': 'すべてテスト',
         'addKeyBtn': '+ Key',
         'keyPlaceholder': 'Key {n}',
-        'namePlaceholder': 'Bezeichnung',
-        'apiKeyPlaceholder': 'API Key — z.B. sk-or-v1-...'
+        'namePlaceholder': '名称',
+        'apiKeyPlaceholder': 'API キー — 例: sk-or-v1-...'
     },
     'modelStatus': {
-        'unavailable': 'Modell-Status nicht abrufbar.',
+        'unavailable': 'モデルステータスを取得できません。',
         'errorPrefix': 'エラー: '
     },
     'providerStats': {
-        'empty': 'Keine Provider-Daten'
+        'empty': 'プロバイダデータなし'
     },
     'modManager': {
-        'noModsLoaded': 'No mods loaded for {game}',
-        'startSyncHint': 'Start a SYNC to scan mods and register them in the DB.',
-        'unknownMod': 'Unknown Mod',
+        'noModsLoaded': '{game} の Mod は読み込まれていません',
+        'startSyncHint': '同期（SYNC）を開始して Mod をスキャンし、DB に登録してください。',
+        'unknownMod': '不明な Mod',
         'loadOrderLabel': 'LOAD',
-        'modCount': '{count} Mods'
+        'modCount': '{count} 個の Mod'
     },
     'minigame': {
         'score': 'SCORE',
         'multiplierPrefix': 'x',
-        'accuracy': '{n}% ACCURACY',
+        'accuracy': '精度 {n}%',
         'seconds': '{n}s',
-        'finalScore': 'FINAL SCORE',
+        'finalScore': '最終スコア',
         'hits': 'hits',
         'misses': 'misses',
         'emptyAccuracy': '—'
     },
     'leaderboard': {
-        'networkError': 'Network error',
-        'hallOfFame': '🏆 Hall of Fame',
+        'networkError': 'ネットワークエラー',
+        'hallOfFame': '🏆 殿堂入り',
         'top10': 'Top 10',
-        'noEntries': 'Noch keine Einträge. Starte einen Run!',
-        'hits': 'Treffer',
-        'accuracy': 'Genauigkeit',
-        'duration': 'Dauer',
-        'submitScore': 'Score einsenden',
-        'cancel': 'Abbrechen',
-        'submitAnon': 'Score einsenden (anonymisierte Metriken)'
+        'noEntries': 'まだエントリがありません。実行を開始してください！',
+        'hits': 'ヒット',
+        'accuracy': '精度',
+        'duration': '経過時間',
+        'submitScore': 'スコアを送信',
+        'cancel': 'キャンセル',
+        'submitAnon': 'スコアを送信（匿名化された指標）'
     },
     'dbBrowser': {
       'actionCol': '操作',
@@ -184,7 +184,7 @@
     'providerPanel': {
       'localNoKey': '（ローカル/キーなし）',
       'noData': 'プロバイダデータなし',
-      'rateLimited': '[429 LIMIT]',
+      'rateLimited': '[429 レート制限]',
       'successRate': '成功率：'
     },
     'revisionModal': {
@@ -230,7 +230,7 @@
       'title': 'ランタイムスコア'
     },
     'settings': {
-      'loadingModels': 'Lade Modelle...',
+      'loadingModels': 'モデルを読み込み中...',
       'loadModelsError': '読み込みエラー',
       'activeModel': 'アクティブ モデル',
       'applyChanges': '変更を適用',

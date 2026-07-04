@@ -38,63 +38,63 @@
     'dbRepair': {
         'confirmTitle': '🔧 RIPARAZIONE DATABASE',
         'confirmBody': '{criticalIssues} voci saranno contrassegnate per la ri-traduzione.\nNessuna traduzione andrà persa!\n\n• {unflaggedStale} obsolete non segnalate\n• {lowScore} punteggio basso\n• {nativeStale} native obsolete\n\nProcedere?',
-        'busyLabel': '⏳ REPARIERE...',
+        'busyLabel': '⏳ RIPARAZIONE...',
         'networkError': '❌ Riparazione fallita: errore di rete',
-        'btnLabel': '🔧 DB-REPARATUR',
+        'btnLabel': '🔧 RIPARA DB',
         'successTitle': '✅ Riparazione riuscita!',
         'successBody': '{totalFixed} Einträge markiert:\n• {nativeStale} Native Stale\n• {unflaggedStale} Ungeflaggte Stale\n• {lowScore} Low-Score\n\nBeim nächsten Sync werden diese Einträge neu übersetzt.',
         'errorTitle': '❌ Riparazione fallita: {error}',
         'unknownError': 'Errore sconosciuto'
     },
     'sse': {
-        'waitingForResponse': 'Warte auf Antwort...'
+        'waitingForResponse': 'In attesa di risposta...'
     },
     'keys': {
-        'noKeys': 'Keine Keys eingetragen.',
-        'checking': 'Prüfe alle Keys...',
+        'noKeys': 'Nessuna chiave inserita.',
+        'checking': 'Verifica di tutte le chiavi...',
         'result': 'Risultato: {passed}/{total} chiavi valide',
         'testBtn': 'TEST',
-        'testAllBtn': 'TEST ALL',
+        'testAllBtn': 'TESTA TUTTO',
         'addKeyBtn': '+ Key',
         'keyPlaceholder': 'Key {n}',
-        'namePlaceholder': 'Bezeichnung',
-        'apiKeyPlaceholder': 'API Key — z.B. sk-or-v1-...'
+        'namePlaceholder': 'Nome',
+        'apiKeyPlaceholder': 'Chiave API — es. sk-or-v1-...'
     },
     'modelStatus': {
-        'unavailable': 'Modell-Status nicht abrufbar.',
+        'unavailable': 'Stato del modello non disponibile.',
         'errorPrefix': 'Errore: '
     },
     'providerStats': {
-        'empty': 'Keine Provider-Daten'
+        'empty': 'Nessun dato del fornitore'
     },
     'modManager': {
-        'noModsLoaded': 'No mods loaded for {game}',
-        'startSyncHint': 'Start a SYNC to scan mods and register them in the DB.',
-        'unknownMod': 'Unknown Mod',
+        'noModsLoaded': 'Nessuna mod caricata per {game}',
+        'startSyncHint': 'Avvia una SINCRONIZZAZIONE per scansionare le mod e registrarle nel DB.',
+        'unknownMod': 'Mod sconosciuta',
         'loadOrderLabel': 'LOAD',
-        'modCount': '{count} Mods'
+        'modCount': '{count} Mod'
     },
     'minigame': {
         'score': 'SCORE',
         'multiplierPrefix': 'x',
-        'accuracy': '{n}% ACCURACY',
+        'accuracy': '{n}% DI PRECISIONE',
         'seconds': '{n}s',
-        'finalScore': 'FINAL SCORE',
+        'finalScore': 'PUNTEGGIO FINALE',
         'hits': 'hits',
         'misses': 'misses',
         'emptyAccuracy': '—'
     },
     'leaderboard': {
-        'networkError': 'Network error',
-        'hallOfFame': '🏆 Hall of Fame',
+        'networkError': 'Errore di rete',
+        'hallOfFame': '🏆 Sala degli Eroi',
         'top10': 'Top 10',
-        'noEntries': 'Noch keine Einträge. Starte einen Run!',
-        'hits': 'Treffer',
-        'accuracy': 'Genauigkeit',
-        'duration': 'Dauer',
-        'submitScore': 'Score einsenden',
-        'cancel': 'Abbrechen',
-        'submitAnon': 'Score einsenden (anonymisierte Metriken)'
+        'noEntries': 'Ancora nessuna voce. Inizia una sfida!',
+        'hits': 'Centrati',
+        'accuracy': 'Precisione',
+        'duration': 'Durata',
+        'submitScore': 'Invia il punteggio',
+        'cancel': 'Annulla',
+        'submitAnon': 'Invia il punteggio (metriche anonime)'
     },
     'dbBrowser': {
       'actionCol': 'Azione',
@@ -230,7 +230,7 @@
       'title': 'Punteggio di Esecuzione'
     },
     'settings': {
-      'loadingModels': 'Lade Modelle...',
+      'loadingModels': 'Caricamento modelli...',
       'loadModelsError': 'Errore di caricamento',
       'activeModel': 'Modello Attivo',
       'applyChanges': 'Applica Modifiche',
