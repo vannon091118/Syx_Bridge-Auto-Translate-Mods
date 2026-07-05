@@ -1,0 +1,54 @@
+name: Feature Request
+description: Schlage ein Feature vor / Suggest a feature
+title: "[FEATURE]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Danke für die Idee!** / **Thanks for the idea!**
+        Beschreibe was du dir wünschst — wir schauen ob es reinpasst.
+        Describe what you'd like — we'll see if it fits.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Was schlägst du vor? / What do you suggest?
+      description: Beschreibe das Feature so klar wie möglich. / Describe the feature as clearly as possible.
+      placeholder: "z.B. / e.g. Automatische Erkennung der Spielsprache aus der Mod-Datei..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: usecase
+    attributes:
+      label: Use-Case / Warum brauchst du das?
+      description: Welches Problem löst das Feature? / What problem does this solve?
+    validations:
+      required: false
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Kategorie / Category
+      options:
+        - "Neuer Provider / New Provider"
+        - "Neues Spiel / New Game Support"
+        - "GUI / Dashboard"
+        - "Übersetzungsqualität / Translation Quality"
+        - "Performance"
+        - "Audio / Minigame"
+        - "Dokumentation / Documentation"
+        - "Anderes / Other"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: Ich habe nach bestehenden Issues gesucht. / I searched for existing issues.
+          required: true
+        - label: Ich bin bereit, das Feature selbst zu implementieren. / I'm willing to implement this myself.
+          required: false

@@ -2565,3 +2565,14 @@ v0.25.1 Repo-Hygiene Fixes abgeschlossen, weil PLAN.md noch inkonsistente Fortsc
 PLAN.md
 core/scripts/check_ssot_consistency.js
 .gitignore
+
+### [2026-07-05 20:09:50] [p267] [NARRATOR:Ghost] [COMPOSITE:c262j89n8a4p21]
+**Erzähler:** Ghost | **Stimme:** Feierlich, historisch, archivarisch. Schreibt wie ein Annalist der das Repo als lebendiges Wesen betrachtet. Zitiert Plotchain-Einträge als historische Quellen. Datierungen, Epochen, Ären.
+**Perspektive:** Monolog — nur Ghosts Stimme.
+Repo-Rework auf Basis einer Repo-Root-Analyse durchgefuehrt, weil Besucher beim ersten Kontakt mit dem Repo 14 Markdown-Dateien im Root vorfanden, das Banner 1.8MB gross war, kein Issue-Template existierte und neue Nutzer bei den narrativen Commit-Messages verwirrt waren. Das Banner wurde von PNG (1.8MB) auf WebP (140KB, 92% Reduktion) konvertiert weil es als Social-Preview und fuer schnelleres Laden dient. Drei Issue-Templates erstellt (Bug-Report, Feature-Request, Config) damit Bug-Reports strukturiert statt als Freitext-Mail eingehen. Commit-Disclaimer im README ergaenzt damit neue Besucher verstehen warum Commits wie Rollenspiel klingen.
+
+README.md
+banner-main.webp
+.github/ISSUE_TEMPLATE/bug_report.yml
+.github/ISSUE_TEMPLATE/feature_request.yml
+.github/ISSUE_TEMPLATE/config.yml

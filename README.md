@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="banner-main.png" alt="SyxBridge — Auto-Translate Your Mods with AI" width="100%">
+<img src="banner-main.webp" alt="SyxBridge — Auto-Translate Your Mods with AI" width="100%">
 
 <br/>
 
@@ -25,6 +25,11 @@
 ---
 
 > **🇩🇪 / 🇬🇧 Dieses README ist vollständig bilingual.** Jede Sektion gibt es auf Deutsch und Englisch. Klappe aus, was du brauchst.
+
+> [!NOTE]
+> **Zu den Commit-Messages:** Ja, unsere Commits lesen sich wie ein Rollenspiel. Das ist Absicht. SyxBridge hat ein narratives Commit-System mit 14 fiktiven Charakteren (Ghost, Squizzle, Null, Devin, ...), die per Zufallsgenerator gewählt werden. Die technischen Infos stehen trotzdem drin — im Footer jedes Commits. Siehe [RULES.md](RULES.md) für Details.
+
+> **About the commit messages:** Yes, our commits read like a role-playing game. That's intentional. SyxBridge has a narrative commit system with 14 fictional characters (Ghost, Squizzle, Null, Devin, ...) chosen by a random generator. The technical info is still there — in the footer of every commit. See [RULES.md](RULES.md) for details.
 
 ---
 

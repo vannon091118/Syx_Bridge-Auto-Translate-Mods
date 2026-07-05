@@ -3204,5 +3204,151 @@
       "899090c: Phase 2.7 GUI-Refactoring komplett:…",
       "3b869f9: Squizzles Fall: PLAN.md Phase 2.7 GUI-Refactoring + Audit…"
     ]
+  },
+  {
+    "p_id": "p267",
+    "id": "plot-2026-07-05T20:09:50",
+    "timestamp": "2026-07-05 20:09:50",
+    "summary": "Repo-Rework: Banner, Issue-Templates, Disclaimer",
+    "narrator": "Ghost",
+    "model_id": "mimo-v2.5-pro",
+    "composite": "c262j89n8a4p21",
+    "ref_to": "plot-2026-07-05T19:58:57",
+    "prev_narrator": "Null",
+    "data_changes": [
+      {
+        "file": ".github/ISSUE_TEMPLATE/bug_report.yml",
+        "insertions": 113,
+        "deletions": 0
+      },
+      {
+        "file": ".github/ISSUE_TEMPLATE/config.yml",
+        "insertions": 5,
+        "deletions": 0
+      },
+      {
+        "file": ".github/ISSUE_TEMPLATE/feature_request.yml",
+        "insertions": 54,
+        "deletions": 0
+      },
+      {
+        "file": "CHANGELOG.md",
+        "insertions": 4,
+        "deletions": 0
+      },
+      {
+        "file": "README.md",
+        "insertions": 6,
+        "deletions": 1
+      },
+      {
+        "file": "banner-main.webp",
+        "insertions": 0,
+        "deletions": 0
+      }
+    ],
+    "recent_commits": [
+      {
+        "hash": "fdafac9",
+        "subject": "Null: v0.25.1 Repo-Hygiene Fixes",
+        "date": "2026-07-05 21:58:59 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          ".gitignore",
+          "CHANGELOG.md",
+          "PLAN.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/scripts/check_ssot_consistency.js"
+        ]
+      },
+      {
+        "hash": "2df5fd3",
+        "subject": "Ghost verzeichnet: README V0.22-Vergleich ergaenzt",
+        "date": "2026-07-05 21:56:23 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "README.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "c682b75",
+        "subject": "Ghost verzeichnet: Screenshots + README-In-Game-Sektion",
+        "date": "2026-07-05 21:52:46 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "README.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "screenshots/garthimi-mixed.png",
+          "screenshots/gui-dashboard-idle.png",
+          "screenshots/gui-database-browser.png",
+          "screenshots/gui-terminal-running.png",
+          "screenshots/old-v022-gui.png",
+          "screenshots/onari-de.png",
+          "screenshots/vargen-de.png"
+        ]
+      },
+      {
+        "hash": "59dfd95",
+        "subject": "Squizzles Fall: SSOT-Konsistenz + README + Repo-Hygiene",
+        "date": "2026-07-05 21:23:42 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          ".github/workflows/ssot-check.yml",
+          "AGENTS.md",
+          "ARCHITECTURE.md",
+          "CHANGELOG.md",
+          "INDEX.md",
+          "PLAN.md",
+          "README.md",
+          "ROADMAP.md",
+          "VISION.md",
+          "banner-main.jpg",
+          "core/DB/INDEX.md",
+          "core/GUI/INDEX.md",
+          "core/GUI/public/index.html",
+          "core/GUI/public/modules/ui-core.js",
+          "core/GUI/public/modules/ui-sse.js"
+        ]
+      },
+      {
+        "hash": "899090c",
+        "subject": "Phase 2.7 GUI-Refactoring komplett:…",
+        "date": "2026-07-05 19:38:04 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "PLAN.md",
+          "core/.body_text.txt",
+          "core/DB/admin-db.js",
+          "core/DB/db_repair.js",
+          "core/DB/preflight.js",
+          "core/GUI/GAME/minigame.js",
+          "core/GUI/public/index.html",
+          "core/GUI/public/modules/pipeline.js",
+          "core/GUI/public/modules/ui-data.js",
+          "core/GUI/public/modules/ui-sse.js",
+          "core/GUI/public/modules/ui-utils.js",
+          "core/GUI/server-routes.js",
+          "core/Translation/plugins/RimWorldPlugin.js",
+          "core/archive/docs/MEMORY_DUMP_2026-07-05.md"
+        ]
+      }
+    ],
+    "causal_chain_summary": [
+      "fdafac9: Null: v0.25.1 Repo-Hygiene Fixes",
+      "2df5fd3: Ghost verzeichnet: README V0.22-Vergleich ergaenzt",
+      "c682b75: Ghost verzeichnet: Screenshots + README-In-Game-Sektion",
+      "59dfd95: Squizzles Fall: SSOT-Konsistenz + README + Repo-Hygiene",
+      "899090c: Phase 2.7 GUI-Refactoring komplett:…"
+    ]
   }
 ]

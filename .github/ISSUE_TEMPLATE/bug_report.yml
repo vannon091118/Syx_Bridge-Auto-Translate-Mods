@@ -1,0 +1,113 @@
+name: Bug Report
+description: Melde einen Bug / Report a bug
+title: "[BUG]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Danke für den Bug-Report!** / **Thanks for the bug report!**
+        Bitte fülle die Felder unten aus, damit wir das Problem reproduzieren können.
+        Please fill out the fields below so we can reproduce the issue.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Was ist passiert? / What happened?
+      description: Beschreibe den Bug kurz und klar. / Describe the bug briefly and clearly.
+      placeholder: "z.B. / e.g. Die Übersetzung von X hat Y statt Z geliefert..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Reproduktionsschritte / Steps to reproduce
+      description: Wie kann der Bug reproduziert werden? / How can the bug be reproduced?
+      placeholder: |
+        1. start.bat gestartet
+        2. Mod-Pfad gesetzt auf ...
+        3. Sprache auf DE gestellt
+        4. Apply Changes → Start
+        5. Fehler tritt auf bei ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Was hast du erwartet? / What did you expect?
+      description: Was hätte passieren sollen? / What should have happened?
+    validations:
+      required: false
+
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Schweregrad / Severity
+      options:
+        - "Crash — SyxBridge stürzt ab / crashes"
+        - "P0 — Übersetzung zerstört Daten / translation corrupts data"
+        - "P1 — Falsches Ergebnis / wrong result"
+        - "P2 — Kosmetisch / cosmetic"
+        - "P3 — Nice-to-have"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: provider
+    attributes:
+      label: Welcher Provider war aktiv? / Which provider was active?
+      options:
+        - Google Translate
+        - Argos Translate
+        - Groq
+        - OpenRouter
+        - Gemini
+        - NVIDIA NIM
+        - OpenAI
+        - Ollama
+        - Custom API
+        - Puter
+        - Unbekannt / Unknown
+    validations:
+      required: false
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / Log-Auszug
+      description: |
+        Hänge einen Auszug aus `logs/server_log.txt` an. API-Keys in `.env` vorher unkenntlich machen!
+        Attach an excerpt from `logs/server_log.txt`. Redact any API keys from `.env` first!
+      render: shell
+    validations:
+      required: false
+
+  - type: input
+    id: version
+    attributes:
+      label: SyxBridge Version
+      placeholder: "z.B. v0.25.0"
+    validations:
+      required: false
+
+  - type: input
+    id: os
+    attributes:
+      label: Betriebssystem / Operating System
+      placeholder: "z.B. Windows 11, Ubuntu 24.04"
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: Ich habe nach bestehenden Issues gesucht. / I searched for existing issues.
+          required: true
+        - label: Ich nutze die neueste Version. / I'm using the latest version.
+          required: false
+        - label: API-Keys sind unkenntlich gemacht. / API keys are redacted.
+          required: false
