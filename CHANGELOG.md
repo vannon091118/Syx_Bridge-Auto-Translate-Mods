@@ -1,5 +1,9 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-05 19:52:44] Screenshots + README-In-Game-Sektion
+**Narrator:** Ghost | **Model:** mimo-v2.5-pro | **Composite:** `c259j88n8a5p13`
+- 8 Datei(en) geändert.
+
 ### [2026-07-05 19:23:40] SSOT-Konsistenz + README + Repo-Hygiene
 **Narrator:** Squizzle | **Model:** mimo-v2.5-pro | **Composite:** `c258j76n5a2p9`
 - 27 Datei(en) geändert.

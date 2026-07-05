@@ -151,7 +151,7 @@ No black box. The dashboard shows live which string is running, which provider i
 
 | 📊 Dashboard | 🖥 Terminal | 🗄 Database |
 |:---:|:---:|:---:|
-| <img src="screenshots/gui-dashboard-idle.jpg" alt="Dashboard" width="300"/> | <img src="screenshots/gui-terminal-running.jpg" alt="Terminal" width="300"/> | <img src="screenshots/gui-database-browser.jpg" alt="Database" width="300"/> |
+| <img src="screenshots/gui-dashboard-idle.png" alt="Dashboard" width="300"/> | <img src="screenshots/gui-terminal-running.png" alt="Terminal" width="300"/> | <img src="screenshots/gui-database-browser.png" alt="Database" width="300"/> |
 | **Command Center:** Hero Metrics, System Health, Provider Uplink, Live Stream, Hall of Fame | **Live-Terminal:** Farbcodierte Pipeline-Schritte, LLM Request/Response Stream | **SQLite-Browser:** Übersetzungen durchsuchen, editieren, Revisionshistorie |
 
 **Features auf einen Blick:**
@@ -170,7 +170,7 @@ No black box. The dashboard shows live which string is running, which provider i
 
 | 📊 Dashboard | 🖥 Terminal | 🗄 Database |
 |:---:|:---:|:---:|
-| <img src="screenshots/gui-dashboard-idle.jpg" alt="Dashboard" width="300"/> | <img src="screenshots/gui-terminal-running.jpg" alt="Terminal" width="300"/> | <img src="screenshots/gui-database-browser.jpg" alt="Database" width="300"/> |
+| <img src="screenshots/gui-dashboard-idle.png" alt="Dashboard" width="300"/> | <img src="screenshots/gui-terminal-running.png" alt="Terminal" width="300"/> | <img src="screenshots/gui-database-browser.png" alt="Database" width="300"/> |
 | **Command Center:** Hero Metrics, System Health, Provider Uplink, Live Stream, Hall of Fame | **Live Terminal:** Color-coded pipeline steps, LLM request/response stream | **SQLite Browser:** Search, edit translations, full revision history |
 
 **Features at a glance:**
@@ -509,31 +509,27 @@ start.bat
 
 ---
 
-## 🎮 In-Game Ergebnisse / In-Game Results
+## 🎮 Workflow-Features / Workflow Features
 
 <details open>
-<summary><b>🇩🇪 Echte Screenshots</b></summary>
+<summary><b>🇩🇪 Weitere Eindrücke</b></summary>
 <br/>
 
-| ✅ Vollständig übersetzt | 🏷️ Traits + UI | ⏳ Erster Run (noch im Cache-Aufbau) |
+| 🌐 Sprachauswahl | ⚡ Quick Changes | 🎵 Pipeline-Rhythmus |
 |:---:|:---:|:---:|
-| <img src="screenshots/vargen-de.jpg" alt="Vargen DE" width="280"/> | <img src="screenshots/onari-de.jpg" alt="Onari DE" width="280"/> | <img src="screenshots/garthimi-mixed.jpg" alt="Garthimi mixed" width="280"/> |
-| **Vargen Race** — alles auf DE | **Onari Traits** — Lore korrekt | **Garthimi** — 2. Run: vollständig |
-
-> Das dritte Bild ist **normal beim ersten Run**. Der Cache baut sich mit jedem Lauf auf. Zweiter Durchgang: Cache trifft, alles konsistent, API-Kosten gegen Null.
+| <img src="screenshots/vargen-de.png" alt="Sprachauswahl" width="280"/> | <img src="screenshots/onari-de.png" alt="Quick Changes" width="280"/> | <img src="screenshots/garthimi-mixed.png" alt="Pipeline" width="280"/> |
+| **In-GUI-Sprachauswahl** — 14 Sprachen, sofort umschaltbar | **Quick Changes** — V0.25 Live-Pipeline-Status | **Pipeline-Rhythmus** — Phasen-Visualisierung im Takt |
 
 </details>
 
 <details>
-<summary><b>🇬🇧 Real Screenshots</b></summary>
+<summary><b>🇬🇧 More Impressions</b></summary>
 <br/>
 
-| ✅ Fully translated | 🏷️ Traits + UI | ⏳ First run (still building cache) |
+| 🌐 Language Selection | ⚡ Quick Changes | 🎵 Pipeline Rhythm |
 |:---:|:---:|:---:|
-| <img src="screenshots/vargen-de.jpg" alt="Vargen DE" width="280"/> | <img src="screenshots/onari-de.jpg" alt="Onari DE" width="280"/> | <img src="screenshots/garthimi-mixed.jpg" alt="Garthimi mixed" width="280"/> |
-| **Vargen Race** — everything in DE | **Onari Traits** — lore correct | **Garthimi** — 2nd run: complete |
-
-> The third picture is **normal for a first run**. The cache builds up with each pass. Second run: cache hits, everything consistent, API costs near zero.
+| <img src="screenshots/vargen-de.png" alt="Language Selection" width="280"/> | <img src="screenshots/onari-de.png" alt="Quick Changes" width="280"/> | <img src="screenshots/garthimi-mixed.png" alt="Pipeline" width="280"/> |
+| **In-GUI language selection** — 14 languages, switch instantly | **Quick Changes** — V0.25 live pipeline status | **Pipeline rhythm** — phase visualization on beat |
 
 </details>
 

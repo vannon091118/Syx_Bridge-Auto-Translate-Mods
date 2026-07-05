@@ -2533,3 +2533,17 @@ SSOT-Konsistenz-Prüfung über alle Root-Dokumente durchgeführt, weil sich übe
 **Erzähler:** Squizzle | **Stimme:** Detektiv-Logbuch. Rekonstruiert Kausalketten aus Plotchain-Einträgen wie ein Kriminaltechniker am Tatort. Zitiert echte p-IDs als Beweisstücke. Spricht in Metaphern von Spuren, Verdächtigen und Indizien.
 **Perspektive:** Monolog — nur Squizzles Stimme.
 SSOT-Konsistenz-Prüfung über alle Root-Dokumente durchgeführt, weil sich über mehrere Sessions hinweg Widersprüche in Dateizahlen, Versionsnummern und Referenzen angesammelt hatten. Die README wurde komplett neu geschrieben als bilinguales Dokument mit selbstironischem Ton und GitHub-Formatierung, weil die alte Version veraltete Badges und falsche Roadmap-Referenzen enthielt. Ein automatisierter SSOT-Validator (check_ssot_consistency.js) wurde erstellt, damit zukünftige Inkonsistenzen deterministisch erkannt werden statt durch Agenten-Kaskaden. Das Dashboard wurde um klickbare Interaktivität erweitert (Hero-Cards, Status-Rows, Provider-Navigation) weil bisher keine Möglichkeit bestand, direkt von den Metriken zu den relevanten Einstellungen zu navigieren. Repo-Hygiene: Windows-Artefakte gelöscht, Duplikate entfernt, .gitignore erweitert.
+
+### [2026-07-05 19:52:44] [p264] [NARRATOR:Ghost] [COMPOSITE:c259j88n8a5p13]
+**Erzähler:** Ghost | **Stimme:** Feierlich, historisch, archivarisch. Schreibt wie ein Annalist der das Repo als lebendiges Wesen betrachtet. Zitiert Plotchain-Einträge als historische Quellen. Datierungen, Epochen, Ären.
+**Perspektive:** Monolog — nur Ghosts Stimme.
+Screenshots hinzugefuegt und README aktualisiert, weil die alten Referenzen auf nicht existierende .jpg Dateien zeigten und die In-Game-Beschreibungen (Vargen Race, Onari Traits, Garthimi) nicht zu den tatsaechlichen GUI-Screenshots passten. Die 7 vom User bereitgestellten Screenshots wurden korrekt umbenannt (keine Leerzeichen, keine Tippfehler) und dem README zugeordnet: Dashboard, Terminal, Database, Sprachauswahl, Quick Changes, Pipeline-Rhythmus, Archiv-Vergleich v0.22.
+
+core/GUI/public/screenshots/gui-dashboard-idle.png
+screenshots/gui-terminal-running.png
+screenshots/gui-database-browser.png
+screenshots/vargen-de.png
+screenshots/onari-de.png
+screenshots/garthimi-mixed.png
+screenshots/old-v022-gui.png
+README.md
