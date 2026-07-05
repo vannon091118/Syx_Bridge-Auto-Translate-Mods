@@ -50,6 +50,10 @@ core/screenshots/
 # CI-needed scripts (tracked exceptions — must use /* not / for exceptions to work)
 !core/scripts/check_syntax.js
 !core/scripts/check_ssot_consistency.js
+# Runtime scripts (required by core/index.js at startup — crash without these)
+!core/scripts/check_argos.js
+!core/scripts/start_ollama.js
+!core/scripts/cleanup_zombies.js
 # Runtime-Score-Test (tracked exception)
 !core/tests/runtime_score.test.js
 core/archive/plans/

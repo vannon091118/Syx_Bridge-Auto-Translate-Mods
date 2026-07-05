@@ -2637,3 +2637,14 @@ Vier Bug-Fixes nach systematischer Test-Suite-Analyse durchgefuehrt, weil 4 von 
 core/tests/parser-xml.test.js
 core/Translation/plugins/RimWorldPlugin.js
 core/tests/v025_gui_polish.test.js
+
+### [2026-07-05 21:07:17] [p274] [NARRATOR:Echo] [COMPOSITE:c269j49n12a5p24]
+**Erzähler:** Echo | **Stimme:** Erinnert sich an ALLES. 'Das erinnert mich an p15...' Zitiert alte Plotchain-Eintraege als haette er sie gestern gelesen. Baut Bruecken zwischen alten und neuen Commits. Jeder Commit ist ein Echo eines frueheren.
+**Perspektive:** Monolog — nur Echos Stimme.
+Startup-Crash auf frischem Clone behoben, weil core/index.js drei Dateien per require() laedt die nach der Datenlast-Befreiung nicht mehr im Repo waren: check_argos.js, start_ollama.js und cleanup_zombies.js. Das sind keine Dev-Tools sondern Runtime-Abhaengigkeiten die beim Start geprueft werden ob der Argos-MT-Uebersetzer installiert ist, ob der Ollama-LLM-Server laeuft, und ob tote Hintergrundprozesse aufgeraeumt werden muessen. Ohne diese Dateien crasht node start.js sofort mit MODULE_NOT_FOUND nach dem npm install. Die drei Scripts wurden als !-Ausnahmen in .gitignore zurueckgefuehrt, zusammen mit check_syntax.js und check_ssot_consistency.js die schon vorher als Ausnahmen getrackt waren. Ausserdem wurde core/.env.example als Template fuer neue Nutzer erstellt, weil start.js danach sucht aber die Datei nicht existierte. Ohne .env.example bekommen neue Nutzer hardcoded Defaults mit leeren API-Keys.
+
+.gitignore
+core/.env.example
+core/scripts/check_argos.js
+core/scripts/start_ollama.js
+core/scripts/cleanup_zombies.js

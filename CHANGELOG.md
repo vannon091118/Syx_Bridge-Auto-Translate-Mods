@@ -1,5 +1,9 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-05 21:07:17] Startup-Crash Fix: Runtime-Scripts ins Repo zurueckgeholt
+**Narrator:** Echo | **Model:** mimo-v2.5-pro | **Composite:** `c269j49n12a5p24`
+- 5 Datei(en) geändert.
+
 ### [2026-07-05 20:54:56] Test-Suite Reparatur: 4 Bugs in 3 Dateien gefixt
 **Narrator:** Flux | **Model:** mimo-v2.5-pro | **Composite:** `c268j37n13a2p7`
 - 3 Datei(en) geändert.
