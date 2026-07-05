@@ -22017,5 +22017,135 @@
       "6e7297d: Glitch ermittelt: Datenlast-Befreiung: 1868 Dateien aus Tracking entfernt",
       "76e27bb: Echo erinnert: Repo-Rework Code-Review-Fixes"
     ]
+  },
+  {
+    "p_id": "p276",
+    "id": "plot-2026-07-05T21:29:51",
+    "timestamp": "2026-07-05 21:29:51",
+    "summary": "RimWorld Phase 3.3 Integration: RW-17..RW-19 abgeschlossen",
+    "narrator": "Echo",
+    "model_id": "mimo-v2.5-pro",
+    "composite": "c271j49n12a3p14",
+    "ref_to": "plot-2026-07-05T21:08:22",
+    "prev_narrator": "Flux",
+    "data_changes": [
+      {
+        "file": "ARCHITECTURE.md",
+        "insertions": 10,
+        "deletions": 5
+      },
+      {
+        "file": "CHANGELOG.md",
+        "insertions": 4,
+        "deletions": 0
+      },
+      {
+        "file": "PLAN.md",
+        "insertions": 9,
+        "deletions": 5
+      },
+      {
+        "file": "core/Translation/plugins/RimWorldPlugin.js",
+        "insertions": 8,
+        "deletions": 5
+      },
+      {
+        "file": "core/tests/rimworld-plugin.test.js",
+        "insertions": 495,
+        "deletions": 0
+      }
+    ],
+    "recent_commits": [
+      {
+        "hash": "c6d7671",
+        "subject": "Flux — also — Code-Review-Fix: .env.example optional keys ergaenzt",
+        "date": "2026-07-05 23:08:23 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.env.example",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "91ab0a8",
+        "subject": "Echo erinnert: Startup-Crash Fix: Runtime-Scripts ins Repo…",
+        "date": "2026-07-05 23:07:19 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          ".gitignore",
+          "CHANGELOG.md",
+          "core/.env.example",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/scripts/check_argos.js",
+          "core/scripts/cleanup_zombies.js",
+          "core/scripts/start_ollama.js"
+        ]
+      },
+      {
+        "hash": "9b4f555",
+        "subject": "Flux — also — Test-Suite Reparatur: 4 Bugs in…",
+        "date": "2026-07-05 22:54:58 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/Translation/plugins/RimWorldPlugin.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/tests/parser-xml.test.js",
+          "core/tests/v025_gui_polish.test.js"
+        ]
+      },
+      {
+        "hash": "92829c1",
+        "subject": "Ghost verzeichnet: Code-Review-Fix: commit-layer Scripts restored",
+        "date": "2026-07-05 22:37:04 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          ".gitignore",
+          "CHANGELOG.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/author_system.js",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/commit-layer/verify_commit_msg.js"
+        ]
+      },
+      {
+        "hash": "6e7297d",
+        "subject": "Glitch ermittelt: Datenlast-Befreiung: 1868 Dateien aus Tracking entfernt",
+        "date": "2026-07-05 22:33:04 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          ".gitignore",
+          "CHANGELOG.md",
+          "PLAN.md",
+          "README.md",
+          "core/Audio/Beneath_the_Iron_Crown.mp3",
+          "core/Audio/Broken_Minute.mp3",
+          "core/Audio/Dawn_of_the_First_Gate.mp3",
+          "core/Audio/Der_Gipfel_ruft.mp3",
+          "core/Audio/Ewigkeit_brennt.mp3",
+          "core/Audio/Gewitter_und_Stahl.mp3",
+          "core/Audio/Gloria_Victoria.mp3",
+          "core/Audio/High_Score_Secured.mp3",
+          "core/Audio/INDEX.md",
+          "core/Audio/Im_Takt_der_Turbine.mp3",
+          "core/Audio/Iron_Pulse_Requiem.mp3"
+        ]
+      }
+    ],
+    "causal_chain_summary": [
+      "c6d7671: Flux — also — Code-Review-Fix: .env.example optional keys ergaenzt",
+      "91ab0a8: Echo erinnert: Startup-Crash Fix: Runtime-Scripts ins Repo…",
+      "9b4f555: Flux — also — Test-Suite Reparatur: 4 Bugs in…",
+      "92829c1: Ghost verzeichnet: Code-Review-Fix: commit-layer Scripts restored",
+      "6e7297d: Glitch ermittelt: Datenlast-Befreiung: 1868 Dateien aus Tracking entfernt"
+    ]
   }
 ]

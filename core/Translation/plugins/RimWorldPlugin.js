@@ -203,12 +203,12 @@ class RimWorldPlugin extends GamePlugin {
   parseMetadata(content) {
     if (!content) return { name: 'Unknown', author: 'Unknown', packageId: '', supportedVersions: [], description: '' };
     const getTag = (tag) => {
-      const m = content.match(new RegExp('<' + tag + '>([\\s\\S]*?)</' + tag + '>'));
+      const m = content.match(new RegExp('<' + tag + '>([\\s\\S]*?)<\\/' + tag + '>'));
       return m ? m[1].trim() : '';
     };
     const versions = [];
     const versionRegex = /<li>([^<]+)<\/li>/g;
-    const versionBlock = content.match(/<supportedVersions>([\\s\\S]*?)<\/supportedVersions>/);
+    const versionBlock = content.match(/<supportedVersions>([\s\S]*?)<\/supportedVersions>/);
     if (versionBlock) {
       let vm;
       while ((vm = versionRegex.exec(versionBlock[1])) !== null) {
@@ -459,8 +459,10 @@ class RimWorldPlugin extends GamePlugin {
 
     // Patches/: <Operation> tags are structural PatchOperation* XML,
     // not user-facing. Same for any child tags under xpath or match.
-    if (key === 'operation' ||
-        chain.some(t => /^patchoperation/i.test(t) || t === 'xpath' || t === 'match')) {
+    const inPatchContext = chain.some(t => t === 'patch');
+    if (key === 'operation' || key === 'xpath' || key === 'match' ||
+        chain.some(t => /^patchoperation/i.test(t) || t === 'operation' || t === 'xpath' || t === 'match') ||
+        (inPatchContext && key === 'value')) {
       return false;
     }
 
@@ -481,7 +483,8 @@ class RimWorldPlugin extends GamePlugin {
   }
 
   classifyFile(relativePath) {
-    const lowerPath = relativePath.toLowerCase();
+    if (!relativePath) return 'UNKNOWN';
+    const lowerPath = String(relativePath).toLowerCase();
     const parts = lowerPath.split(/[/\\]/);
 
     // About.xml — metadata

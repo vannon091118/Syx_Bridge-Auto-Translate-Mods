@@ -1,6 +1,6 @@
 # ARCHITECTURE.md — Plugin / GUI / DB Architecture
 
-> **Version:** v0.25.0 | **Stand:** 2026-07-02 | **Aktualisiert:** 2026-07-05
+> **Version:** v0.25.0 | **Stand:** 2026-07-02 | **Aktualisiert:** 2026-07-05 | **RW-17..19:** 2026-07-05
 
 ---
 
@@ -24,7 +24,7 @@ Jede Methode hat sinnvolle Defaults — konkrete Plugins überschreiben nur was 
 ### Ebene 3 — Konkrete Implementierungen
 - `SongsOfSyxPlugin.js` (~573 LOC, 36 Contract-Methoden) — Vollständig. SoS-Format (KEY:"value"),
   Backslash-Escaping, V71-Dateien, _Info.txt-Metadaten, BridgeCore-Generierung, Proper-Noun-Denylist.
-- `RimWorldPlugin.js` (~340 LOC, 34 Methoden) — **✅ KOMPLETT.** Format-Hooks (11/11), Adapter-Hooks (13/13, RW-1..RW-13), Scanner/Parser (RW-14..RW-16), v0.26 Phase-4 Hierarchical Hooks (getDefTypeContext, isTranslatableEntry, Per-DefType-Hints).
+- `RimWorldPlugin.js` (~420 LOC, 36 Methoden) — **✅ KOMPLETT.** Format-Hooks (11/11), Adapter-Hooks (13/13, RW-1..RW-13), Scanner/Parser (RW-14..RW-16), v0.26 Phase-4 Hierarchical Hooks (getDefTypeContext, isTranslatableEntry, Per-DefType-Hints), Integration-Tests (RW-17..RW-19, 54 Jest-Tests).
 
 ### Factory — `plugin-registry.js`
 `createPlugin(gameName)` → instanziiert das richtige Plugin.
@@ -36,9 +36,9 @@ Jede Methode hat sinnvolle Defaults — konkrete Plugins überschreiben nur was 
 > 3. Adapter-Hooks implementieren (scanMod, getLauncherSettingsPath, ...)
 > 4. Testen via `plugin-boundary-contract.js` (92 dynamische Interface-Checks)
 
-### 13.2 RimWorld-Status (✅ KOMPLETT — Phase 1+2+4)
+### 13.2 RimWorld-Status (✅ KOMPLETT — Phase 1+2+3+4)
 
-> RimWorld Plugin: `Translation/plugins/RimWorldPlugin.js` (~340 LOC, 34 Methoden)
+> RimWorld Plugin: `Translation/plugins/RimWorldPlugin.js` (~420 LOC, 36 Methoden)
 > Detailplan: `core/docs/plans/PLAN_RIMWORLD.md`
 
 **✅ FERTIG — Format-Hooks (11 Methoden):**
@@ -59,7 +59,12 @@ XML-Parser (`registerFormat('xml')`), Mod-Scanner, XML-Exporter
 Hierarchischer XML-Walker, getDefTypeContext, isTranslatableEntry, Per-DefType-Hints
 (ThingDef/BackstoryDef/PawnKindDef/IncidentDef/TraitDef/HediffDef/JobDef/ResearchProjectDef)
 
-**OFFEN:** Phase 3.3 (RW-17..RW-19): Plugin-Boundary-Tests, E2E-Test, Dokumentation (~4h)
+**✅ FERTIG — Phase 3.3 Integration (RW-17..RW-19):**
+- RW-17: Plugin-Boundary-Smoke — 34 Jest-Tests für alle 36 Methoden (Instance-Chain, Callability, Return-Types, Edge-Cases, File-Classification, Launcher-Settings)
+- RW-18: E2E Parser-Pipeline — 6 Jest-Tests: Parse→Filter(defName, numerische Stats, PatchOperation*)→Hierarchie(parentPath, defType)→Translate→Serialize→Validate-Roundtrip, Patch-Struktur-Filter, supportedVersions-Filter
+- RW-19: Dokumentation — ARCHITECTURE.md §13.2 + INDEX.md aktualisiert
+- Bugs gefixt: classifyFile(null) Null-Guard, parseMetadata Regex-Escaping, isTranslatableEntry Patch-Filter (xpath/match/value als Keys)
+- Verifikation: 216/216 Jest PASS, 126/126 Syntax PASS
 
 ---
 

@@ -21,7 +21,7 @@
 | 4 | P8-6: WAL-Checkpointing | DB-HÄRTUNG | 1h | 🟡 Performance | P2 | ✅ |
 | 5 | P8-7: DB-Stats im GUI | DB-HÄRTUNG | 2h | 🟢 Monitoring | P2 | ✅ |
 | 6 | P8-8: FK processed_files | DB-HÄRTUNG | 0.5h | 🟢 Konsistenz | P2 | ✅ |
-| 7 | **RW-1..RW-19: RimWorld** | RIMWORLD | ~16h | 🟢 Multi-Game | P3 | 🟡 |
+| 7 | **RW-1..RW-19: RimWorld** | RIMWORLD | ~16h | 🟢 Multi-Game | P3 | ✅ |
 | 8 | P-001: Puter "Free Premium" Provider | SOS-POLISH | 2h | 🟡 Fallback-Qualität | P2 | ✅ |
 | 9 | B-001: Quality Benchmark Script | SOS-POLISH | 1h | 🟢 Monitoring | P2 | ✅ |
 | 10 | **GUI-001: GUI Verbesserungen** | GUI-POLISH | 4h | 🟡 UX/Visuell | P1 | 🟡 |
@@ -418,7 +418,7 @@ Standalone Batch-Test (`core/scripts/quality_benchmark.js`): 12 Testfälle × 6 
 ## 🟢 PHASE 3 — RIMWORLD (v0.26) ⏱️ ~16h
 
 > **Detailplan:** `core/docs/plans/PLAN_RIMWORLD.md`
-> **Status:** 13/19 Tasks — Format-Hooks komplett (11/11), Adapter-Hooks IMPLEMENTIERT (13/13) ✅
+> **Status:** 19/19 Tasks — ✅ KOMPLETT (Phase 1+2+3+4)
 
 ### Phase 3.1: Adapter-Hooks ⏱️ ~8h ✅ 2026-07-03
 RW-1..RW-13 — scanMod, parseMetadata, formatMetadata, applyPatchModifications, Launcher-Settings, Backup-System.
@@ -431,8 +431,12 @@ RW-14..RW-16 — XML-Parser, Mod-Scanner, XML-Exporter — **KOMPLETT (2026-07-0
 - RW-16: `serializeTranslation()` + `getFileHeader()` bereits implementiert (RW-Phase 1)
 - PATCH_FILE Typ eingeführt (Patches werden NICHT übersetzt)
 
-### Phase 3.3: Integration & Tests ⏱️ ~4h
+### Phase 3.3: Integration & Tests ⏱️ ~4h ✅ 2026-07-05
 RW-17..RW-19 — Plugin-Boundary, E2E-Test, Dokumentation
+- RW-17: Plugin-Boundary-Smoke — 34 Jest-Tests (Instance-Chain, Callability, Return-Types, Edge-Cases, File-Classification, Launcher-Settings, Metadata-Roundtrip)
+- RW-18: E2E Parser-Pipeline — 6 Jest-Tests (Parse→Filter→Hierarchie→Translate→Serialize→Validate-Roundtrip, Patch-Filter, supportedVersions-Filter)
+- RW-19: ARCHITECTURE.md §13.2 + PLAN.md aktualisiert
+- Bugs gefixt: classifyFile(null) Null-Guard, parseMetadata Regex-Escaping, isTranslatableEntry Patch-Filter (xpath/match/value)
 
 ---
 
@@ -554,7 +558,7 @@ RW-17..RW-19 — Plugin-Boundary, E2E-Test, Dokumentation
 |-------|-------|----------|-------|--------|
 | DB-HÄRTUNG (P0–P2) | 8 | 8 | 0 | 🟢 v0.25 |
 | SOS-POLISH | 4 | 4 | 0 | 🟢 v0.25 |
-| RIMWORLD | 19 | 16 | 3 | 🔧 Phase 1+2 ✅, Phase 3 (RW-17..19) in Arbeit |
+| RIMWORLD | 19 | 19 | 0 | 🟢 KOMPLETT — Phase 1+2+3+4 ✅ |
 | GUI-POLISH | 5 | 5 | 0 | 🟢 v0.25 |
 | GUI-REFACTORING (Phase 2.7) | 11 | 11 | 0 | 🟢 11/11 (100%) — inkl. Audit-001..003, Map-Routing, Quick-Wins, Utils |
 | PERFORMANCE (OPT-1–5) | 5 | 4 | 1 | 🔵 OPT-1 analysiert, Implementation Q3/Q4 |
@@ -563,7 +567,7 @@ RW-17..RW-19 — Plugin-Boundary, E2E-Test, Dokumentation
 | PROMPT-KONSOLIDIERUNG | 7 | 7 | 0 | 🟢 7/7 (100%) |
 | REPO-HYGIENE (v0.25.1) | 6 | 6 | 0 | 🟢 DONE — stale bugs ✅, syntax scan ✅, dead exports ✅, README ✅, SSOT-Validator ✅, CI-Workflow ✅ |
 | MINIGAME-ENHANCEMENT | 5 | 0 | 5 | ⚪ v0.27 — MP3-Sync, Patterns, Combo, Feedback, Logs |
-| **TOTAL** | **69** | **64** | **5** | **~93%** |
+| **TOTAL** | **69** | **67** | **2** | **~97%** |
 
 ---
 

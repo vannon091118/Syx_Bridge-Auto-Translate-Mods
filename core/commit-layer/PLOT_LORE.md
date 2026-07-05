@@ -2655,3 +2655,21 @@ core/scripts/cleanup_zombies.js
 .env.example um optionale API-Keys erweitert, weil der Code-Reviewer bemerkte dass OPENAI_ENABLED, CUSTOM_API_ENABLED, CUSTOM_API_KEY, CUSTOM_API_URL und CUSTOM_API_MODEL in config-builder.js gelesen werden aber nicht im Template standen. Diese Keys sind zwar Nischen-Features, aber ein Template sollte alle Optionen dokumentieren damit neue Nutzer die volle Konfiguration sehen.
 
 core/.env.example
+
+### [2026-07-05 21:29:51] [p276] [NARRATOR:Echo] [COMPOSITE:c271j49n12a3p14]
+**Erzähler:** Echo | **Stimme:** Erinnert sich an ALLES. 'Das erinnert mich an p15...' Zitiert alte Plotchain-Eintraege als haette er sie gestern gelesen. Baut Bruecken zwischen alten und neuen Commits. Jeder Commit ist ein Echo eines frueheren.
+**Perspektive:** Monolog — nur Echos Stimme.
+RimWorld Phase 3.3 Integration abgeschlossen (RW-17..RW-19), weil die letzten drei Tasks des RimWorld-Meilensteins fehlten: Plugin-Boundary-Smoke-Test, E2E-Parser-Pipeline-Test und Dokumentation.
+
+RW-17: 34 Jest-Tests fuer alle 36 RimWorldPlugin-Methoden hinzugefuegt — Instance-Chain-Verifikation (RimWorldPlugin→GamePlugin→GameAdapter), Callability+Return-Types fuer GameAdapter-Hooks (15 Methoden: parseMetadata, formatMetadata, scanMod, classifyFile, getLauncherSettingsPath, etc.) und GamePlugin-Hooks (11 Methoden: serializeTranslation XML-Tag-Wrapping, extractTextValue Entity-Unescaping, validateTranslation Tag-Balance, getPromptContext RimWorld-Kontext, getPathRules Defs/Languages/Patches, getFileHeader XML-Declaration). Edge-Cases: null-Inputs crashen keine Methode, File-Classification (XML_FILE/PATCH_FILE/INFO_FILE/ASSET), Launcher-Settings-Pfad plattformabhaengig.
+
+RW-18: 6 E2E-Tests fuer die Parse→Translate→Serialize→Validate-Pipeline. Parser filtert korrekt defName (interne IDs), numerische Stats (MarketValue/Mass) und PatchOperation-Strukturen (Operation/xpath/match/value). Hierarchischer Kontext wird verifiziert (parentPath, defType). Roundtrip-Test: XML-Parse→simulierte LLM-Uebersetzung→serializeTranslation→validateFileSyntax bestaegt Strukturerhalt. Patch-XML wird komplett gefiltert, supportedVersions-li-Tags werden nicht als uebersetzbar markiert.
+
+Bug-Fixes waehrend der Testentwicklung: classifyFile(null) warf TypeError statt UNKNOWN zuruezugeben (Null-Guard hinzugefuegt). parseMetadata hatte doppelt-escapte Regex-Backslashes die supportedVersions immer leer zurueckgaben ([\s\S]→[\s\S]). isTranslatableEntry erkannte xpath/match/value nicht als Patches-Keys weil nur parentTagChain geprueft wurde, nicht der Key selbst.
+
+RW-19: ARCHITECTURE.md Sektion 13.2 von Phase 1+2+4 auf Phase 1+2+3+4 aktualisiert, RimWorld-Status auf KOMPLETT gesetzt mit vollstaendiger Aufzaehlung aller Testabdeckung. PLAN.md RIMWORLD-Zeile von 16/19 auf 19/19 aktualisiert, Phase 3.3 als abgeschlossen markiert.
+
+core/tests/rimworld-plugin.test.js
+core/Translation/plugins/RimWorldPlugin.js
+ARCHITECTURE.md
+PLAN.md
