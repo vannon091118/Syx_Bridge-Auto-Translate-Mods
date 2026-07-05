@@ -2495,3 +2495,12 @@ In server-handlers.js wurden alle 26 Handler von `'get-health': async (callback)
 In server-routes.js wurden saemtliche 47 `handlers['kebab-case']`-Aufrufe auf `handlers.camelCase` umgestellt — von `handlers['get-health']` zu `handlers.handleGetHealth`, von `handlers['db-search']` zu `handlers.handleDbSearch`, usw.
 
 Betroffen sind core/GUI/server-handlers.js und core/GUI/server-routes.js. Syntax-Check beide bestanden, Code-Review ohne Beanstandungen.
+
+### [2026-07-05 16:58:41] [p260] [NARRATOR:Squizzle] [COMPOSITE:c255j22n5a2p6]
+**Erzähler:** Squizzle | **Stimme:** Detektiv-Logbuch. Rekonstruiert Kausalketten aus Plotchain-Einträgen wie ein Kriminaltechniker am Tatort. Zitiert echte p-IDs als Beweisstücke. Spricht in Metaphern von Spuren, Verdächtigen und Indizien.
+**Perspektive:** Monolog — nur Squizzles Stimme.
+PLAN.md um eine neue Phase 2.7 GUI-Refactoring & Audit erweitert, weil die vier GUI-Refactorings (gui-handlers-Eliminierung, Monolith-Split, SSE-Migration, Handler-Rename) und das zweipassige Komplett-Audit dokumentiert werden muessen. Sechs neue Tasks (GUI-REFACTOR-001–004, AUDIT-001–002) mit Beschreibung, Betroffenen-Dateien und Erledigungsdatum einsortiert. DONE-INDEX um sieben Eintraege erweitert.
+
+INDEX.md auf Ist-Stand aktualisiert: LOC-Zahlen aller Domains korrigiert (Translation 14.500, GUI 13.500, Scripts 5.500), neue Sub-Domains fuer GUI/Server (routes/handlers/broadcasts), GUI/Frontend, GUI/i18n und Audit-Reports hinzugefuegt. Dateizahl von 101 auf 133+ korrigiert, Syntax-Status 133/133 vermerkt.
+
+Betroffen sind PLAN.md und INDEX.md, beide im Root (SSOT gemaess RULES.md §4).

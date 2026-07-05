@@ -1,8 +1,9 @@
 # 📖 INDEX — Master-Index
 
-> **Version:** v0.25.0 | **Stand:** 2026-07-04
+> **Version:** v0.25.0 | **Stand:** 2026-07-05
 > **Zweck:** Schnelle Navigation zu allen Domain-INDEX-Dateien. Jeder Agent findet hier die Referenz für seinen Task.
 > **CL-Refs:** Kanonische Quelle ist `CHANGELOG.md` (Root).
+> **Syntax:** 133/133 Dateien projektweit ✅
 
 ---
 
@@ -10,15 +11,19 @@
 
 | Domain | Pfad | Dateien | LOC | Beschreibung |
 |--------|------|---------|-----|--------------|
-| Translation | `core/Translation/` | 37 | ~12.900 | Pipelines, Plugins, Adapter, Provider, Text-Core |
-| Translation/Plugins | `core/Translation/plugins/` | 3 | ~911 | GameAdapter, GamePlugin, SongsOfSyx, RimWorld |
+| Translation | `core/Translation/` | 56 | ~14.500 | Pipelines, Plugins, Adapter, Provider, Text-Core |
+| Translation/Plugins | `core/Translation/plugins/` | 3 | ~1.100 | GamePlugin, SongsOfSyx, RimWorld |
 | Translation/Adapters | `core/Translation/adapters/` | 1 | 124 | GameAdapter abstract base |
-| Translation/Providers | `core/Translation/providers/` | 4 | ~690 | Provider-Client-Factory, Argos, Gemini, Chat-Config |
-| GUI | `core/GUI/` | 7 | ~8.200 | HTTP-Server, SSE, REST, Client-Module, i18n |
-| Scripts | `core/scripts/` | 16 | ~3.650 | Release, Vendor, Quality, Operations, Dev-Tools |
-| Tests | `core/tests/` | 13 | ~3.600 | Static, Unit, Smoke, E2E, Remote (inkl. i18n-unified-smoke 58 Checks) |
-| DB | `core/DB/` | 11 | ~3.010 | SQLite Connection, Init, Migration, Stats |
-| Commit-Layer | `core/commit-layer/` | 15 | ~1.750 | Narrative Commit System, Author, RNG, Lore |
+| Translation/Providers | `core/Translation/providers/` | 5 | ~870 | Client-Factory, Argos, Gemini, Chat-Config, Provider-Registry |
+| GUI | `core/GUI/` | 37 | ~13.500 | HTTP-Server (Routes/Handlers/Broadcasts), SSE, REST, Client-Module, i18n, Minigame |
+| GUI/Server | `core/GUI/` (Top-Level) | 3 | ~720 | `server-routes.js` (Routing), `server-handlers.js` (Handler), `server-broadcasts.js` (SSE) |
+| GUI/Frontend | `core/GUI/public/modules/` | 11 | ~4.800 | ui-core, ui-data, ui-sse, ui-settings, ui-pages, pipeline, leaderboard, audio-engine, i18n, state, bootscreen |
+| GUI/i18n | `core/GUI/public/modules/lang/` | 15 | ~3.500 | de, en, es, fr, it, ja, ko, nl, pl, pt, ru, sv, tr, uk, zh |
+| Scripts | `core/scripts/` | 20 | ~5.500 | Release, Vendor, Quality, Operations, Dev-Tools |
+| DB | `core/DB/` | 11 | ~3.060 | SQLite Connection, Init, Migration, Stats, Admin, Repair |
+| Commit-Layer | `core/commit-layer/` | 11 | ~2.880 | Narrative Commit System, Author, RNG, Verify, Lore |
+| Root | `.` (Top-Level) | 4 | ~650 | start.js, index.js, inline_1.js, inline_3.js |
+| Audit-Reports | `core/archive/docs/` | 4 | ~500 | CODEBASE_AUDIT, MEMORY_DUMP, MODULARISIERUNGSPLAN, VERDICHTET |
 | Data | `core/data/` | 1 | — | Runtime data, runs.jsonl, scores, debug payloads |
 
 ---
@@ -41,5 +46,5 @@
 
 ---
 
-*📖 Master-INDEX v0.25.0 — 10 Domains, 101+ Dateien (Hauptdomains), 109+ inkl. Sub-Domains.*
-*Generiert: 2026-07-04*
+*📖 Master-INDEX v0.25.0 — 12 Domains, 133+ Dateien (Hauptdomains), 168+ inkl. Sub-Domains & Audit-Reports.*
+*Syntax: 133/133 ✅ | Generiert: 2026-07-05*

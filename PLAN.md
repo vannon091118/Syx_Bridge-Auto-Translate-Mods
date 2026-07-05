@@ -334,6 +334,56 @@ Standalone Batch-Test (`core/scripts/quality_benchmark.js`): 12 Testfälle × 6 
 
 ---
 
+## 🟡 PHASE 2.7 — GUI-REFACTORING & AUDIT (v0.25 Post-Release) ⏱️ ~12h
+
+> **Ziel:** Monolith-Split, Polling→SSE, String-Keys eliminieren, Komplett-Audit
+> **Zeitraum:** 2026-07-04–05 | **Nachfolge:** v0.26-Phase-4-Transition
+
+### GUI-REFACTOR-001: gui-handlers.js Elimination ⏱️ 2h ✅ 2026-07-05
+- gui-handlers.js (670 LOC) komplett gelöscht. Alle 25+ Event-Handler von `server.emit('name')` → direkte Funktionsaufrufe.
+- server.js: deferred `_requestHandler` Pattern, `_onIdle` Callback statt `emit('idle')`.
+- Betroffen: `core/GUI/gui-handlers.js` (gelöscht), `core/GUI/server.js`, `core/index.js`
+
+### GUI-REFACTOR-002: Monolith-Split server-routes.js ⏱️ 3h ✅ 2026-07-05
+- server-routes.js (1000+ LOC) → 3 fokussierte Module:
+  - `server-routes.js` (380 LOC) — reines HTTP-Routing
+  - `server-handlers.js` (350 LOC) — 26 Business-Logik-Handler als `createHandlers(ctx, server)`
+  - `server-broadcasts.js` (170 LOC) — SSE-Broadcasts + Stats + Idle-Handler
+- Betroffen: `core/GUI/server-routes.js`, `core/GUI/server-handlers.js` (NEU), `core/GUI/server-broadcasts.js` (NEU)
+
+### GUI-REFACTOR-003: SSE-Polling-Migration ⏱️ 2h ✅ 2026-07-05
+- 5 Frontend-Polling-Intervalle durch SSE-Broadcasts ersetzt:
+  - fetchHealth(5s) → health+db_stats SSE-Events vom Backend
+  - fetchPreflightStatus(30s) → preflight SSE-Event
+  - loadBackups(15s) → backups SSE-Event
+  - fetchRuntimeScore(120s) → runtime_score SSE-Event
+  - Session-Keepalive(30s) → SSE-Keepalive mit `?session=` Auto-Touch
+- DOM-Update-Logik in `_applyXDOM`-Helfer extrahiert, von SSE-Wrappern und fetch-Funktionen geteilt.
+- Client-Aware-Guard: Broadcasts nur wenn `clients.size > 0`.
+- Betroffen: `core/GUI/server-routes.js`, `core/GUI/server-broadcasts.js`, `core/GUI/public/modules/ui-sse.js`, `core/GUI/public/modules/ui-core.js`, `core/GUI/public/modules/ui-data.js`, `core/GUI/public/app.js`
+
+### GUI-REFACTOR-004: Handler-Objekt → benannte Funktionen ⏱️ 1h ✅ 2026-07-05
+- 26 String-Keyed Handler (`handlers['get-health']`) → benannte CamelCase-Funktionen (`handlers.handleGetHealth`)
+- server-routes.js: 47 `handlers['kebab-case']`-Aufrufe → `handlers.camelCase`
+- Betroffen: `core/GUI/server-handlers.js`, `core/GUI/server-routes.js`
+
+### AUDIT-001: Komplett-Audit (2 Passes) ⏱️ 4h ✅ 2026-07-05
+- **Erster Pass (6 Subagents):** 40.062 LOC in 136 Dateien analysiert. 3 Strategien: Deduplikation (~425 LOC), Komplexität (~835 LOC), Trimming (~1.010 LOC).
+- **Zweiter Pass (5 Code-Searcher + Thinker):** Muster-basiert: 104+ leere Catch-Blöcke, 4× HTML-Escaping, 100× `fs.existsSync+readFileSync`, 4× manuelle Body-Parser.
+- **Gesamt-Redundanz:** ~2.670-2.770 LOC (6,7%). 7.289 LOC Freeze-Kandidaten (18,2%).
+- **Verdichteter Report:** `core/archive/docs/VERDICHTET_2026-07-05.md`
+
+### AUDIT-002: Modularisierungspläne (4 Subagents) ⏱️ 2h ✅ 2026-07-05
+- 4 unabhängige Agenten (nur Memory Dump als Input) konvergieren auf ~1.970 LOC Reduktion.
+- Pläne: GUI (~275), Translation (~650), DB+Scripts (~475), Commit-Layer+Root (~570).
+- Neue Cross-Cutting-Module: `core/utils/fs-utils.js` + `core/utils/string-utils.js`.
+- Report: `core/archive/docs/MODULARISIERUNGSPLAN_2026-07-05.md`
+
+### SYNTAX-CHECK: Projektweit ⏱️ 0.5h ✅ 2026-07-05
+- 133/133 Dateien syntaxfehlerfrei (core/GUI 35, core/DB 11, core/Translation 56, core/commit-layer 11, core/scripts 20).
+
+---
+
 ## 🟢 PHASE 3 — RIMWORLD (v0.27–v0.30a) ⏱️ ~16h
 
 > **Detailplan:** `core/docs/plans/PLAN_RIMWORLD.md`
@@ -381,6 +431,18 @@ RW-17..RW-19 — Plugin-Boundary, E2E-Test, Dokumentation
 
 > Erledigte Tasks. Keine Maßnahmen nötig.
 
+### GUI-Refactoring (2026-07-05)
+| ID | Beschreibung | Erledigt |
+|----|--------------|---------|
+| GUI-REFACTOR-001 | gui-handlers.js (670 LOC) eliminiert — 25 Handler direkt statt server.emit() | 2026-07-05 |
+| GUI-REFACTOR-002 | Monolith-Split: server-routes.js→3 Module (routes/handlers/broadcasts) | 2026-07-05 |
+| GUI-REFACTOR-003 | SSE-Migration: 5 Polling-Intervalle→SSE-Push (health/db_stats/preflight/backups/runtime_score) | 2026-07-05 |
+| GUI-REFACTOR-004 | Handler-Objekt: 26 String-Keys→benannte Funktionen (handleGetHealth etc.) | 2026-07-05 |
+| AUDIT-001 | Komplett-Audit 2 Pässe (11 Agents): ~2.700 LOC Redundanz + 7.289 LOC Freeze-Kandidaten | 2026-07-05 |
+| AUDIT-002 | 4 Modularisierungspläne (~1.970 LOC Reduktion, cross-cutting utils/) | 2026-07-05 |
+| SYNTAX-133 | 133/133 Dateien projektweit syntaxfehlerfrei | 2026-07-05 |
+
+### Frühere Tasks
 | ID | Beschreibung | Erledigt |
 |----|--------------|---------|
 | S-001–S-012 | Modularisierung (safeRecord, vendor-utils, config-*, translation-*, text-prompts, diagnostics, backup-utils) | 2026-06-23–29 |

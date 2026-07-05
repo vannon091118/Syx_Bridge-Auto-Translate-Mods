@@ -1,5 +1,9 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-05 16:58:41] PLAN.md Phase 2.7 GUI-Refactoring + Audit einsortiert, INDEX.md LOC-Zahlen + neue Sub-Domains aktualisiert
+**Narrator:** Squizzle | **Model:** deepseek-v4-pro | **Composite:** `c255j22n5a2p6`
+- 3 Datei(en) geändert.
+
 ### [2026-07-05 16:36:45] handlers-Objekt String-Keys durch benannte Funktionen ersetzt (handleGetHealth statt handlers['get-health'])
 **Narrator:** Null | **Model:** deepseek-v4-pro | **Composite:** `c254j99n11a3p2`
 - 3 Datei(en) geändert.
