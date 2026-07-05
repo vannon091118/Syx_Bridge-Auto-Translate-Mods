@@ -3508,5 +3508,129 @@
       "810f6f9: Basher (1 files): Plotchain-Schema-Doku: frozen-vs-live-Form-Differe…",
       "df84ae7: Ghost verzeichnet: Gitignore-Redundancy-Cleanup: e2e-live-backup-Zeil…"
     ]
+  },
+  {
+    "p_id": "p255",
+    "id": "plot-2026-07-05T15:51:29",
+    "timestamp": "2026-07-05 15:51:29",
+    "summary": "Datenstrom-Cleanup: parseJsonBody Fix, apiClient Sichtbarkeit, Config Fire-and-Forget, Bootscreen 2200ms, defer Scripts, inline_2.js geloescht",
+    "narrator": "Echo",
+    "model_id": "deepseek-v4",
+    "composite": "c250j89n12a3p9",
+    "ref_to": "plot-2026-07-04T09:41:56",
+    "prev_narrator": "Flux",
+    "data_changes": [
+      {
+        "file": "CHANGELOG.md",
+        "insertions": 4,
+        "deletions": 0
+      },
+      {
+        "file": "core/GUI/public/app.js",
+        "insertions": 11,
+        "deletions": 9
+      },
+      {
+        "file": "core/GUI/public/index.html",
+        "insertions": 15,
+        "deletions": 15
+      },
+      {
+        "file": "core/GUI/public/modules/bootscreen.js",
+        "insertions": 7,
+        "deletions": 23
+      },
+      {
+        "file": "core/GUI/public/modules/state.js",
+        "insertions": 8,
+        "deletions": 2
+      },
+      {
+        "file": "core/GUI/server-routes.js",
+        "insertions": 32,
+        "deletions": 8
+      },
+      {
+        "file": "inline_2.js",
+        "insertions": 0,
+        "deletions": 86
+      }
+    ],
+    "recent_commits": [
+      {
+        "hash": "388812d",
+        "subject": "Flux — also — K-6 Marker-Bump vor v0.25.0-final Tag-Lock:…",
+        "date": "2026-07-04 11:41:58 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "PLAN.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "496f31f",
+        "subject": "Glitch ermittelt: Routine-Baseline-Checker + v0.25.0-final…",
+        "date": "2026-07-04 11:41:01 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/scripts/INDEX.md",
+          "core/scripts/check_plan_baseline.js",
+          "core/tests/check_plan_baseline_smoke.js"
+        ]
+      },
+      {
+        "hash": "b802c89",
+        "subject": "Flux — also — Session-Handoff-Marker 2026-07-04: PLAN.md K-6…",
+        "date": "2026-07-04 11:17:43 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "PLAN.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "4626984",
+        "subject": "Null: Auto-Managed-Aufnahme: arcs/frozen_plotc…",
+        "date": "2026-07-04 11:14:22 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "AGENTS.md",
+          "CHANGELOG.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "810f6f9",
+        "subject": "Basher (1 files): Plotchain-Schema-Doku: frozen-vs-live-Form-Differe…",
+        "date": "2026-07-04 11:09:50 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/commit-layer/INDEX.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      }
+    ],
+    "causal_chain_summary": [
+      "388812d: Flux — also — K-6 Marker-Bump vor v0.25.0-final Tag-Lock:…",
+      "496f31f: Glitch ermittelt: Routine-Baseline-Checker + v0.25.0-final…",
+      "b802c89: Flux — also — Session-Handoff-Marker 2026-07-04: PLAN.md K-6…",
+      "4626984: Null: Auto-Managed-Aufnahme: arcs/frozen_plotc…",
+      "810f6f9: Basher (1 files): Plotchain-Schema-Doku: frozen-vs-live-Form-Differe…"
+    ]
   }
 ]

@@ -11,12 +11,32 @@ const fs = require('fs');
 const path = require('path');
 
 function parseJsonBody(req) {
-  return new Promise((resolve) => {
+  return new Promise((resolve, reject) => {
     let body = '';
+    let done = false;
+    const timer = setTimeout(() => {
+      if (!done) { done = true; reject(new Error('Timeout')); }
+    }, 30000);
+
     req.on('data', chunk => body += chunk);
     req.on('end', () => {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
       try { resolve(JSON.parse(body || '{}')); }
       catch (e) { console.warn('[GUI] JSON parse error:', e.message); resolve({}); }
+    });
+    req.on('error', err => {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      reject(err);
+    });
+    req.on('close', () => {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      reject(new Error('Request closed'));
     });
   });
 }
@@ -111,18 +131,22 @@ function registerRoutes(server) {
           return;
         }
         if (req.method === 'POST') {
-          let body = '';
-          req.on('data', chunk => body += chunk);
-          req.on('end', () => {
+          parseJsonBody(req).then(async (newConfig) => {
             try {
-              const newConfig = JSON.parse(body);
-              server.emit('update-config', newConfig);
+              Object.assign(server.config, newConfig);
+              const { persistConfigToEnv } = require('../Translation/config/config-runtime');
+              await persistConfigToEnv(server.config);
+              console.log('[GUI] Konfiguration aktualisiert.');
               res.writeHead(200, { 'Content-Type': 'application/json' });
               res.end(JSON.stringify({ ok: true }));
             } catch (e) {
-              res.writeHead(400);
-              res.end('Invalid JSON');
+              console.error('[GUI] Config persist error:', e.message);
+              res.writeHead(500, { 'Content-Type': 'application/json' });
+              res.end(JSON.stringify({ ok: false, error: e.message }));
             }
+          }).catch(() => {
+            res.writeHead(400);
+            res.end('Bad request');
           });
           return;
         }

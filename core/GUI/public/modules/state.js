@@ -129,8 +129,14 @@ function apiClient(url, opts) {
   return fetch(url, fetchOpts)
     .then(function(res) {
       if (opts.raw) return res;
-      if (!res.ok) return null;
+      if (!res.ok) {
+        console.warn('[API] HTTP Error:', res.status, url);
+        return null;
+      }
       return res.json();
     })
-    .catch(function() { return null; });
+    .catch(function(err) {
+      console.warn('[API] Fetch Error:', err, url);
+      return null;
+    });
 }

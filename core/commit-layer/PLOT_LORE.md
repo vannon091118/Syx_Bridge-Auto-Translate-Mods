@@ -2408,3 +2408,24 @@ Geaenderte Dateien: core/scripts/check_plan_baseline.js (NEU), core/tests/check_
 Der K-6-Marker-Bump + v0.25.0-final-Tag-Vorbereitung-Pass in PLAN.md aktualisiert den Session-Handoff-Anker auf den aktuellen HEAD 496f31f und macht den Tag v0.25.0-final als kanonischen Baseline-Anker verfügbar, weil die Funktions-Check-Welle vor dem Tag-Lock gezeigt hat dass das Routine-Baseline-Checker-Commit 496f31f alle Suites grün hat (plugin-boundary-contract 181/181, plugin-boundary-smoke 100/100, i18n-unified-smoke 72/72, baseline-smoke 9/9, alle Jest-Suites OK, check_syntax OK) und der v0.25 Branch damit bereit ist den Tag-Lock zu setzen, während die K-6 Zeile gleichzeitig sowohl den Hash referenziert als auch den Tag-Pfad vorschlägt (git rev-parse v0.25.0-final) damit künftige Sessions nicht mehr manuell die K-6 Zeile in PLAN.md grep'en müssen sondern einfach den Tag-Hash lesen können der als kanonischer Anker fungiert. Die sechste Push-Reihe (496f31f Routine-Baseline-Checker + INDEX.md Chain E + row 17) ergänzt die fünf bereits gelisteten (247cc61 + 7385d0e + df84ae7 + 810f6f9 + 4626984). Die Tag-Strategie folgt der Thinker-Empfehlung: annotiert (git tag -a), Erklärung im Tag-Message mit Funktions-Check-Status + Policy-Statement, single-explicit Push nach origin (git push origin v0.25.0-final statt --tags oder --follow-tags für maximale Kontrolle). [IMPULSE:K-6 Marker-Bump vor v0.25.0-final Tag-Lock: HEAD bei 496f31f, Tag als kanonischer Anker]
 
 Geaenderte Dateien: PLAN.md (K-6 Zeile auf HEAD bei 496f31f gebumped, plus Tag-Verweis v0.25.0-final als Alternative).
+
+### [2026-07-05 15:51:29] [p255] [NARRATOR:Echo] [COMPOSITE:c250j89n12a3p9]
+**Erzähler:** Echo | **Stimme:** Erinnert sich an ALLES. 'Das erinnert mich an p15...' Zitiert alte Plotchain-Eintraege als haette er sie gestern gelesen. Baut Bruecken zwischen alten und neuen Commits. Jeder Commit ist ein Echo eines frueheren.
+**Perspektive:** Monolog — nur Echos Stimme.
+Technische Schulden-Tilgung: Datenstrom-Cleanup zwischen Frontend und Backend.
+
+Sieben Änderungen in sechs Dateien weil der Datenstrom zwischen Browser und Server nie sauber war. parseJsonBody() in core/GUI/server-routes.js hatte keinen Error-, Close- oder Timeout-Handler, deshalb blieben Promises für immer hängen wenn der Browser-Tab vor dem 'end'-Event geschlossen wurde — ein Memory Leak. Jetzt gibt es req.on('error'), req.on('close') und einen 30s-Timeout die den Promise sauber rejecten.
+
+apiClient() in core/GUI/public/modules/state.js hat ALLE Netzwerkfehler mit catch(() => null) still geschluckt, deshalb waren Fehler unsichtbar. Jetzt werden sie mit console.warn geloggt damit Debugging möglich ist.
+
+Der /api/config POST in core/GUI/server-routes.js war Fire-and-Forget — er antwortete 200 OK bevor persistConfigToEnv() fertig war, deshalb wusste das Frontend nie ob die Konfiguration wirklich gespeichert wurde. Jetzt ruft die Route persistConfigToEnv() direkt auf und antwortet erst nach Completion — kein server.emit('update-config') Wrapper mehr.
+
+Der Bootscreen in core/GUI/public/modules/bootscreen.js lief 6.2 Sekunden Minimum obwohl das Backend meist in unter einer Sekunde fertig war — 4 Sekunden verschwendete Ladezeit. Jetzt auf 2.2s gekürzt, CSS-Phase-Timings proportional angepasst. Das Quest_Complete.mp3 Audio wurde komplett entfernt weil Browser Autoplay blockieren und es eh stumm blieb.
+
+Das Onboarding-Modal in core/GUI/public/app.js war im IIFE und wurde 500ms nach Script-Load gezeigt — während der Bootscreen noch das Overlay blockierte. Deshalb war es unsichtbar. Jetzt in _initApp() verschoben, nach dem Bootscreen-Dismissal.
+
+Alle 15 <script>-Tags in core/GUI/public/index.html hatten kein defer-Attribut, deshalb blockierten sie das HTML-Parsing. Jetzt haben alle defer — sie laden in Reihenfolge aber parallel zum DOM-Aufbau.
+
+inline_2.js war ein 1:1-Duplikat von bootscreen.js mit NULL Referenzen im gesamten Projekt. Komplett gelöscht — 86 Zeilen toter Code.
+
+Dateien: core/GUI/server-routes.js, core/GUI/public/modules/state.js, core/GUI/public/modules/bootscreen.js, core/GUI/public/app.js, core/GUI/public/index.html, inline_2.js

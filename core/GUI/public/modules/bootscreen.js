@@ -3,31 +3,15 @@
   var tStart = (window.performance && performance.now) ? performance.now() : Date.now();
   var dismissed = false;
   var backendReady = false;
-  // ── Intro Audio: Quest_Complete.mp3 for boot, dynamically created if absent ──
-  var introAudio = document.getElementById('intro-audio');
-  if (!introAudio) {
-    introAudio = document.createElement('audio');
-    introAudio.id = 'intro-audio';
-    introAudio.src = '/audio/Quest_Complete.mp3';
-    introAudio.preload = 'auto';
-    document.body.appendChild(introAudio);
-  }
-  if (introAudio) {
-    introAudio.volume = 0.5;
-    introAudio.play().catch(function() {});
-  }
 
   function tryDismiss() {
     if (dismissed || !backendReady) return;
     var elapsed = ((window.performance && performance.now) ? performance.now() : Date.now()) - tStart;
-    if (elapsed < 6200) {
-      setTimeout(tryDismiss, 6200 - elapsed);
+    if (elapsed < 2200) {
+      setTimeout(tryDismiss, 2200 - elapsed);
       return;
     }
     dismissed = true;
-    // Stop boot audio cleanly before transitioning to mode-playlist BGM.
-    // Without this, Quest_Complete (~23s) would overlap with the IDLE playlist.
-    if (introAudio) { try { introAudio.pause(); introAudio.currentTime = 0; } catch(e) {} }
     var overlay = document.getElementById('init-overlay');
     if (overlay) {
       overlay.style.opacity = '0';
@@ -64,7 +48,7 @@
     var w = document.getElementById('boot-title-wrap');
     if (w) {
       w.classList.add('boot-shine');
-      setTimeout(function() { w.classList.remove('boot-shine'); }, 5300);
+      setTimeout(function() { w.classList.remove('boot-shine'); }, 1800);
     }
   }, 400);
 
@@ -72,19 +56,19 @@
   setTimeout(function() {
     var w = document.getElementById('boot-title-wrap');
     if (w) w.classList.add('boot-elegant');
-  }, 5300);
+  }, 1800);
 
   // ── Phase 4: byline rise (1400ms)
   setTimeout(function() {
     var b = document.getElementById('boot-byline');
     if (b) b.classList.add('boot-byline-visible');
-  }, 5200);
+  }, 1700);
 
   // ── Phase 5: progress bar visibility (1800ms) — show only if backend reports progress
   setTimeout(function() {
     var wrap = document.getElementById('boot-progress-wrap');
     if (wrap) wrap.classList.add('boot-progress-shown');
-  }, 5600);
+  }, 1900);
 
   // ── Safety fallback: 8s timeout in case init_complete never fires
   setTimeout(function() {
@@ -92,5 +76,5 @@
       backendReady = true;
       tryDismiss();
     }
-  }, 15000);
+  }, 10000);
 })();

@@ -1,5 +1,9 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-05 15:51:29] Datenstrom-Cleanup: parseJsonBody Fix, apiClient Sichtbarkeit, Config Fire-and-Forget, Bootscreen 2200ms, defer Scripts, inline_2.js geloescht
+**Narrator:** Echo | **Model:** deepseek-v4 | **Composite:** `c250j89n12a3p9`
+- 6 Datei(en) geändert.
+
 ### [2026-07-04 09:41:56] K-6 Marker-Bump vor v0.25.0-final Tag-Lock: HEAD bei 496f31f, Tag als kanonischer Anker
 **Narrator:** Flux | **Model:** minimax-m3 | **Composite:** `c249j41n13a1p4`
 - 1 Datei(en) geändert.

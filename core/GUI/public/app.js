@@ -14,15 +14,7 @@
   if (window.localizeDOM) {
     window.localizeDOM();
   }
-  try {
-    var onboardingDone = localStorage.getItem('syxbridge-ui-lang-selected');
-    if (!onboardingDone) {
-      setTimeout(function() {
-        var modal = document.getElementById('onboarding-modal');
-        if (modal) modal.style.display = 'flex';
-      }, 500);
-    }
-  } catch (e) {}
+
 })();
 
 // ── Insight Panel: restore localStorage state ──────────────────────────
@@ -237,6 +229,16 @@ function _initApp() {
       AudioEngine.playJingle('ambient');
     }
   }, 3000);
+
+  try {
+    var onboardingDone = localStorage.getItem('syxbridge-ui-lang-selected');
+    if (!onboardingDone) {
+      setTimeout(function() {
+        var modal = document.getElementById('onboarding-modal');
+        if (modal) modal.style.display = 'flex';
+      }, 500);
+    }
+  } catch (e) {}
 }
 window._initApp = _initApp;
 
