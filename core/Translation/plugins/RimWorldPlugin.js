@@ -62,7 +62,10 @@ class RimWorldPlugin extends GamePlugin {
     // ── Per-tag balance ─────────────────────────────────────────────────
     // For each unique tag name, source and target must have equal counts of
     // <Tag> openers and </Tag> closers. Self-closing tags are ignored.
+    // Strip XML comments before counting — tags inside <!-- --> are not real structure.
+    const stripComments = (t) => t.replace(/<!--[\s\S]*?-->/g, '');
     const tagBalance = (text) => {
+      text = stripComments(text);
       const map = {};
       const re = /<(\/?)([A-Za-z0-9_.-]+)(?:\s[^>]*?)?(\/?)>/g;
       let m;
@@ -75,6 +78,28 @@ class RimWorldPlugin extends GamePlugin {
       }
       return map;
     };
+
+    // Self-balance check: each tag must have equal openers and closers within the SAME file.
+    // Catches missing </ThingDef> even when source === target (same imbalanced XML).
+    const checkSelfBalance = (text, label) => {
+      const bal = tagBalance(text);
+      const tagNames = new Set();
+      for (const k of Object.keys(bal)) {
+        if (k.startsWith('/')) tagNames.add(k.substring(1));
+        else tagNames.add(k);
+      }
+      for (const tag of tagNames) {
+        const opens = bal[tag] || 0;
+        const closes = bal['/' + tag] || 0;
+        if (opens !== closes) {
+          issues.push(`CLOSING_TAG_MISMATCH: <${tag}> ${label} opens=${opens} closes=${closes}`);
+        }
+      }
+    };
+    checkSelfBalance(sourceContent, 'source');
+    checkSelfBalance(targetContent, 'target');
+
+    // Cross-file balance: source and target must have equal counts per tag.
     const srcBal = tagBalance(sourceContent);
     const tgtBal = tagBalance(targetContent);
     const allKeys = new Set([...Object.keys(srcBal), ...Object.keys(tgtBal)]);
@@ -353,7 +378,7 @@ class RimWorldPlugin extends GamePlugin {
       'melee', 'ranged', 'social', 'intellectual', 'animals', 'artistic',
       'medical', 'cooking', 'construction', 'mining', 'growing', 'crafting',
       'shooting', 'plants', 'animals', 'medicine', 'drug', 'drugs',
-      'food', 'meal', 'meals', 'cloth', 'clothes', 'armor', 'weapon', 'weapons',
+      'food', 'meal', 'meals', 'cloth', 'clothes', 'armor', 'armour', 'weapon', 'weapons',
       'wood', 'steel', 'plasteel', 'component', 'components', 'chemfuel',
       'silver', 'gold', 'uranium', 'jade', 'marble', 'granite', 'limestone',
       'slate', 'sandstone', 'cloth', 'leather', 'wool', 'fur',

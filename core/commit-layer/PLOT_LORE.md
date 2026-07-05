@@ -2620,3 +2620,20 @@ Code-Review-Fix: author_system.js und verify_commit_msg.js muessen im Repo bleib
 Code-Review-Fix durchgefuehrt, weil der Code-Reviewer nach dem Datenlast-Befreiung-Commit einen kritischen Fehler fand: author_system.js und verify_commit_msg.js waren nicht mehr im Repo getrackt. Das ist ein Problem weil AGENTS.md vorschreibt dass jeder Commit ueber author_system.js laeuft und ohne diese Dateien der komplette Commit-Workflow fuer jeden neuen Clone gebrochen waere. Die .gitignore Regel core/commit-layer/* blendete diese Dateien aus, deshalb wurden zwei explizite Ausnahmen hinzugefuegt: !core/commit-layer/author_system.js und !core/commit-layer/verify_commit_msg.js. Diese Ausnahmen stellen sicher dass die Commit-Layer-Scripts trotz der allgemeinen Ignore-Regel weiterhin im Repo verfuegbar sind, waehrend alle anderen Dateien in core/commit-layer/ weiterhin ignoriert werden. Die Anzahl der getrackten Dateien stieg dadurch von 212 auf 214, was korrekt ist weil genau zwei Dateien wieder hinzugefuegt wurden.
 
 .gitignore
+
+### [2026-07-05 20:54:56] [p273] [NARRATOR:Flux] [COMPOSITE:c268j37n13a2p7]
+**Erzähler:** Flux | **Stimme:** Denkt laut, springt zwischen Gedanken. 'Also erstmal — ne Moment — eigentlich — ja genau so.' Halbfertige Saetze, Einschube, Ellipsen. Raw, ungefilterter Brain-Dump statt strukturierter Doku.
+**Perspektive:** Monolog — nur Fluxs Stimme.
+Vier Bug-Fixes nach systematischer Test-Suite-Analyse durchgefuehrt, weil 4 von 8 Test-Suiten fehlgeschlagen sind (22 von 168 Tests failed). Die Syntax-Checker-Exklusion der Test-Dateien hatte verhindert dass diese Fehler jemals auffielen.
+
+1. parser-xml.test.js: Malformedes Regex [/^[\d\.\-+]+$/] erzeugte Range-out-of-order Error weil doppelte Backslashes den Digit-Container \d literal statt als Klassen-Shortcut interpretierten. Ausserdem Test-Erwartungen korrigiert: der Parser gibt full OHNE schliessenden Tag zurueck und Keys behalten Original-Grossschreibung.
+
+2. RimWorldPlugin.js getProperNounDenylist: Britische Schreibweise armour fehlte neben amerikanischem armor. Fuer einen Mod-Translator der mit UK- und US-Englisch arbeitet ist beides noetig.
+
+3. RimWorldPlugin.js validateFileSyntax: Self-Balance-Check hinzugefuegt weil die bisherige Logik nur source-gegen-target verglich. Wenn man identisches unbalanciertes XML als source UND target uebergibt wurde kein Fehler erkannt. Ausserdem XML-Kommentare vor dem Tag-Counting entfernt damit Tags in <!-- --> nicht als echte Struktur gezaehlt werden.
+
+4. v025_gui_polish.test.js: escHtml-Funktion musste zusammen mit syxhl aus ui-sse.js extrahiert werden weil syxhl intern escHtml aufruft. Ausserdem window-Objekt im VM-Context bereitgestellt weil escHtml sich selbst als window.escHtml registriert.
+
+core/tests/parser-xml.test.js
+core/Translation/plugins/RimWorldPlugin.js
+core/tests/v025_gui_polish.test.js
