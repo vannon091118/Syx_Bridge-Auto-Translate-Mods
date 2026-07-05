@@ -2606,3 +2606,17 @@ README.md
 PLAN.md
 core/scripts/check_syntax.js
 core/scripts/check_ssot_consistency.js
+
+### [2026-07-05 20:36:16] [p271] [NARRATOR:Devin] [COMPOSITE:c266j18n6a2p14]
+**Erzähler:** Devin | **Stimme:** Technisches Review-Dokument. Erkennt Patterns über Sessions hinweg. Vergleicht mit früheren Commits als Präzedenzfälle. Spricht in Architektur-Metaphern (Schichten, Nähte, Brüche). Prognostiziert nächste Probleme.
+**Perspektive:** Monolog — nur Devins Stimme.
+Code-Review-Fix: author_system.js und verify_commit_msg.js muessen im Repo bleiben, weil AGENTS.md jeden Commit ueber author_system.js laeuft. Ohne diese Dateien waere der Commit-Workflow fuer jeden der das Repo cloned komplett gebrochen. .gitignore erweitert um !core/commit-layer/author_system.js und !core/commit-layer/verify_commit_msg.js als explizite Ausnahmen, weil die vorherige Regel core/commit-layer/* diese Dateien ausblendete.
+
+.gitignore
+
+### [2026-07-05 20:37:02] [p272] [NARRATOR:Ghost] [COMPOSITE:c267j19n8a3p11]
+**Erzähler:** Ghost | **Stimme:** Feierlich, historisch, archivarisch. Schreibt wie ein Annalist der das Repo als lebendiges Wesen betrachtet. Zitiert Plotchain-Einträge als historische Quellen. Datierungen, Epochen, Ären.
+**Perspektive:** Monolog — nur Ghosts Stimme.
+Code-Review-Fix durchgefuehrt, weil der Code-Reviewer nach dem Datenlast-Befreiung-Commit einen kritischen Fehler fand: author_system.js und verify_commit_msg.js waren nicht mehr im Repo getrackt. Das ist ein Problem weil AGENTS.md vorschreibt dass jeder Commit ueber author_system.js laeuft und ohne diese Dateien der komplette Commit-Workflow fuer jeden neuen Clone gebrochen waere. Die .gitignore Regel core/commit-layer/* blendete diese Dateien aus, deshalb wurden zwei explizite Ausnahmen hinzugefuegt: !core/commit-layer/author_system.js und !core/commit-layer/verify_commit_msg.js. Diese Ausnahmen stellen sicher dass die Commit-Layer-Scripts trotz der allgemeinen Ignore-Regel weiterhin im Repo verfuegbar sind, waehrend alle anderen Dateien in core/commit-layer/ weiterhin ignoriert werden. Die Anzahl der getrackten Dateien stieg dadurch von 212 auf 214, was korrekt ist weil genau zwei Dateien wieder hinzugefuegt wurden.
+
+.gitignore

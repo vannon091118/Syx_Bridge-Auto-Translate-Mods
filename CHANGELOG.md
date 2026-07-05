@@ -1,5 +1,13 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-05 20:37:02] Code-Review-Fix: commit-layer Scripts restored
+**Narrator:** Ghost | **Model:** mimo-v2.5-pro | **Composite:** `c267j19n8a3p11`
+- 7 Datei(en) geändert.
+
+### [2026-07-05 20:36:16] Code-Review-Fix: commit-layer Scripts restored
+**Narrator:** Devin | **Model:** mimo-v2.5-pro | **Composite:** `c266j18n6a2p14`
+- 3 Datei(en) geändert.
+
 ### [2026-07-05 20:33:01] Datenlast-Befreiung: 1868 Dateien aus Tracking entfernt
 **Narrator:** Glitch | **Model:** mimo-v2.5-pro | **Composite:** `c265j3n10a1p13`
 - 1891 Datei(en) geändert.

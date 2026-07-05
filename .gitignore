@@ -42,6 +42,9 @@ core/commit-layer/*
 !core/commit-layer/commit_lore/
 !core/commit-layer/PLOT_LORE.md
 !core/commit-layer/INDEX.md
+# Commit-Layer scripts (AGENTS.md mandates these for every commit)
+!core/commit-layer/author_system.js
+!core/commit-layer/verify_commit_msg.js
 core/Audio/
 core/screenshots/
 # CI-needed scripts (tracked exceptions — must use /* not / for exceptions to work)
