@@ -2648,3 +2648,10 @@ core/.env.example
 core/scripts/check_argos.js
 core/scripts/start_ollama.js
 core/scripts/cleanup_zombies.js
+
+### [2026-07-05 21:08:22] [p275] [NARRATOR:Flux] [COMPOSITE:c270j87n13a1p20]
+**Erzähler:** Flux | **Stimme:** Denkt laut, springt zwischen Gedanken. 'Also erstmal — ne Moment — eigentlich — ja genau so.' Halbfertige Saetze, Einschube, Ellipsen. Raw, ungefilterter Brain-Dump statt strukturierter Doku.
+**Perspektive:** Monolog — nur Fluxs Stimme.
+.env.example um optionale API-Keys erweitert, weil der Code-Reviewer bemerkte dass OPENAI_ENABLED, CUSTOM_API_ENABLED, CUSTOM_API_KEY, CUSTOM_API_URL und CUSTOM_API_MODEL in config-builder.js gelesen werden aber nicht im Template standen. Diese Keys sind zwar Nischen-Features, aber ein Template sollte alle Optionen dokumentieren damit neue Nutzer die volle Konfiguration sehen.
+
+core/.env.example

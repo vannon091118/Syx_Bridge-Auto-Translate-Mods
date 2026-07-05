@@ -1,5 +1,9 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-05 21:08:22] Code-Review-Fix: .env.example optional keys ergaenzt
+**Narrator:** Flux | **Model:** mimo-v2.5-pro | **Composite:** `c270j87n13a1p20`
+- 1 Datei(en) geändert.
+
 ### [2026-07-05 21:07:17] Startup-Crash Fix: Runtime-Scripts ins Repo zurueckgeholt
 **Narrator:** Echo | **Model:** mimo-v2.5-pro | **Composite:** `c269j49n12a5p24`
 - 5 Datei(en) geändert.
