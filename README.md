@@ -520,6 +520,13 @@ start.bat
 | <img src="screenshots/vargen-de.png" alt="Sprachauswahl" width="280"/> | <img src="screenshots/onari-de.png" alt="Quick Changes" width="280"/> | <img src="screenshots/garthimi-mixed.png" alt="Pipeline" width="280"/> |
 | **In-GUI-Sprachauswahl** — 14 Sprachen, sofort umschaltbar | **Quick Changes** — V0.25 Live-Pipeline-Status | **Pipeline-Rhythmus** — Phasen-Visualisierung im Takt |
 
+**Vergleich: V0.22 → V0.25:**
+
+| ⏪ V0.22 (Alt) | ⏩ V0.25 (Aktuell) |
+|:---:|:---:|
+| <img src="screenshots/old-v022-gui.png" alt="V0.22 GUI" width="380"/> | <img src="screenshots/gui-dashboard-idle.png" alt="V0.25 Dashboard" width="380"/> |
+| **V0.22:** Erste Version, rudimentäres UI | **V0.25:** Command Center mit Hero Metrics, SSE, Leaderboard |
+
 </details>
 
 <details>
@@ -530,6 +537,13 @@ start.bat
 |:---:|:---:|:---:|
 | <img src="screenshots/vargen-de.png" alt="Language Selection" width="280"/> | <img src="screenshots/onari-de.png" alt="Quick Changes" width="280"/> | <img src="screenshots/garthimi-mixed.png" alt="Pipeline" width="280"/> |
 | **In-GUI language selection** — 14 languages, switch instantly | **Quick Changes** — V0.25 live pipeline status | **Pipeline rhythm** — phase visualization on beat |
+
+**Comparison: V0.22 → V0.25:**
+
+| ⏪ V0.22 (Old) | ⏩ V0.25 (Current) |
+|:---:|:---:|
+| <img src="screenshots/old-v022-gui.png" alt="V0.22 GUI" width="380"/> | <img src="screenshots/gui-dashboard-idle.png" alt="V0.25 Dashboard" width="380"/> |
+| **V0.22:** First version, rudimentary UI | **V0.25:** Command Center with Hero Metrics, SSE, Leaderboard |
 
 </details>
 

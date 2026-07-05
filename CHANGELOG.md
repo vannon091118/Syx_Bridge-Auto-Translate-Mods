@@ -1,5 +1,9 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-05 19:56:22] README V0.22-Vergleich ergaenzt
+**Narrator:** Ghost | **Model:** mimo-v2.5-pro | **Composite:** `c260j29n8a5p4`
+- 1 Datei(en) geändert.
+
 ### [2026-07-05 19:52:44] Screenshots + README-In-Game-Sektion
 **Narrator:** Ghost | **Model:** mimo-v2.5-pro | **Composite:** `c259j88n8a5p13`
 - 8 Datei(en) geändert.

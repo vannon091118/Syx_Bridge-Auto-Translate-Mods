@@ -2940,5 +2940,133 @@
       "c22c934: Null: handlers-Objekt String-Keys durch benann…",
       "a9ef338: Devin sagt: gui-handlers.js Eliminierung + Monolith-Split…"
     ]
+  },
+  {
+    "p_id": "p265",
+    "id": "plot-2026-07-05T19:56:22",
+    "timestamp": "2026-07-05 19:56:22",
+    "summary": "README V0.22-Vergleich ergaenzt",
+    "narrator": "Ghost",
+    "model_id": "mimo-v2.5-pro",
+    "composite": "c260j29n8a5p4",
+    "ref_to": "plot-2026-07-05T19:52:44",
+    "prev_narrator": "Squizzle",
+    "data_changes": [
+      {
+        "file": "CHANGELOG.md",
+        "insertions": 4,
+        "deletions": 0
+      },
+      {
+        "file": "README.md",
+        "insertions": 14,
+        "deletions": 0
+      }
+    ],
+    "recent_commits": [
+      {
+        "hash": "c682b75",
+        "subject": "Ghost verzeichnet: Screenshots + README-In-Game-Sektion",
+        "date": "2026-07-05 21:52:46 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "README.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "screenshots/garthimi-mixed.png",
+          "screenshots/gui-dashboard-idle.png",
+          "screenshots/gui-database-browser.png",
+          "screenshots/gui-terminal-running.png",
+          "screenshots/old-v022-gui.png",
+          "screenshots/onari-de.png",
+          "screenshots/vargen-de.png"
+        ]
+      },
+      {
+        "hash": "59dfd95",
+        "subject": "Squizzles Fall: SSOT-Konsistenz + README + Repo-Hygiene",
+        "date": "2026-07-05 21:23:42 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          ".github/workflows/ssot-check.yml",
+          "AGENTS.md",
+          "ARCHITECTURE.md",
+          "CHANGELOG.md",
+          "INDEX.md",
+          "PLAN.md",
+          "README.md",
+          "ROADMAP.md",
+          "VISION.md",
+          "banner-main.jpg",
+          "core/DB/INDEX.md",
+          "core/GUI/INDEX.md",
+          "core/GUI/public/index.html",
+          "core/GUI/public/modules/ui-core.js",
+          "core/GUI/public/modules/ui-sse.js"
+        ]
+      },
+      {
+        "hash": "899090c",
+        "subject": "Phase 2.7 GUI-Refactoring komplett:…",
+        "date": "2026-07-05 19:38:04 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "PLAN.md",
+          "core/.body_text.txt",
+          "core/DB/admin-db.js",
+          "core/DB/db_repair.js",
+          "core/DB/preflight.js",
+          "core/GUI/GAME/minigame.js",
+          "core/GUI/public/index.html",
+          "core/GUI/public/modules/pipeline.js",
+          "core/GUI/public/modules/ui-data.js",
+          "core/GUI/public/modules/ui-sse.js",
+          "core/GUI/public/modules/ui-utils.js",
+          "core/GUI/server-routes.js",
+          "core/Translation/plugins/RimWorldPlugin.js",
+          "core/archive/docs/MEMORY_DUMP_2026-07-05.md"
+        ]
+      },
+      {
+        "hash": "3b869f9",
+        "subject": "Squizzles Fall: PLAN.md Phase 2.7 GUI-Refactoring + Audit…",
+        "date": "2026-07-05 18:58:42 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "INDEX.md",
+          "PLAN.md",
+          "core/.body_text.txt",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "c22c934",
+        "subject": "Null: handlers-Objekt String-Keys durch benann…",
+        "date": "2026-07-05 18:36:47 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/GUI/server-handlers.js",
+          "core/GUI/server-routes.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      }
+    ],
+    "causal_chain_summary": [
+      "c682b75: Ghost verzeichnet: Screenshots + README-In-Game-Sektion",
+      "59dfd95: Squizzles Fall: SSOT-Konsistenz + README + Repo-Hygiene",
+      "899090c: Phase 2.7 GUI-Refactoring komplett:…",
+      "3b869f9: Squizzles Fall: PLAN.md Phase 2.7 GUI-Refactoring + Audit…",
+      "c22c934: Null: handlers-Objekt String-Keys durch benann…"
+    ]
   }
 ]

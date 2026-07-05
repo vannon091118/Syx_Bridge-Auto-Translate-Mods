@@ -2547,3 +2547,12 @@ screenshots/onari-de.png
 screenshots/garthimi-mixed.png
 screenshots/old-v022-gui.png
 README.md
+
+### [2026-07-05 19:56:22] [p265] [NARRATOR:Ghost] [COMPOSITE:c260j29n8a5p4]
+**Erzähler:** Ghost | **Stimme:** Feierlich, historisch, archivarisch. Schreibt wie ein Annalist der das Repo als lebendiges Wesen betrachtet. Zitiert Plotchain-Einträge als historische Quellen. Datierungen, Epochen, Ären.
+**Perspektive:** Monolog — nur Ghosts Stimme.
+README V0.22-Vergleichs-Sektion ergaenzt, weil die old-v022-gui.png zwar im screenshots-Ordner lag aber nirgends referenziert war. Die neue Sektion zeigt den visuellen Fortschritt zwischen der rudimentaeren V0.22 und dem aktuellen V0.25 Command Center Dashboard, damit Besucher sofort sehen wie weit das Projekt gekommen ist.
+
+README.md
+screenshots/old-v022-gui.png
+screenshots/gui-dashboard-idle.png
