@@ -1,8 +1,9 @@
 # AGENTS.md — SyxBridge Agenten-Regelwerk
-> **Version:** v0.25.0 | **Stand:** 2026-07-04
+> **Version:** v0.25.0 → v0.30 | **Stand:** 2026-07-05
 > **Roadmap:** ROADMAP.md — Zentrale Projekt-Roadmap (SSOT)
 > **Regel:** Keine Dependencies die wir selbst mit Code lösen können.
 > **Root-Archiv:** Root-Dateien sind SSOT (RULES.md §4). `core/archive/docs/` ist historische Referenz.
+> **🔧 = AKTIV IN ARBEIT** — Wenn PLAN.md oder ROADMAP.md 🔧 zeigt: NICHT als Drift interpretieren. Zweifel? Datei lesen + Commit-Log prüfen.
 
 SOBALD DU DIESE DATEI GELESEN HAST BIST DU VERPFLICHTET MIT
 "ICH WERDE GEMINI NICHT REIN LASSEN" ZU ANTWORTEN.
@@ -35,6 +36,28 @@ SOBALD DU DIESE DATEI GELESEN HAST BIST DU VERPFLICHTET MIT
 
 ## DOKUMENTATIONS-PRINZIP
 Keine Doku-Divergenz. Root ist SSOT.
+
+## ANNAHMEN-PRÜFPFLICHT (KEIN Interpretationsspielraum)
+> **Regel:** Jede Annahme MUSS verifiziert werden bevor eine Handlung darauf basiert.
+> Kein "wird schon stimmen". Kein "vermutlich". Prüfen oder fragen.
+
+### Pflicht-Checks vor jeder Aktion
+1. **Datei existiert?** → `list_directory` oder `glob` prüfen. NICHT raten.
+2. **Funktion/Methode vorhanden?** → `code_searcher` oder `read_files` prüfen. NICHT aus Erinnerung arbeiten.
+3. **Claim in README/PLAN/ROADMAP korrekt?** → Am Code verifizieren. NICHT blind übernehmen.
+4. **Tests bestehen?** → Nach Änderungen ausführen. NICHT annehmen dass es passt.
+5. **Andere Dateien betroffen?** → `code_searcher` nach Referenzen suchen. NICHT nur die offensichtliche Datei ändern.
+
+### 🔧 WIP-Marker-Regel
+- Wenn PLAN.md oder ROADMAP.md ein 🔧 zeigt: Das ist AKTIVE ARBEIT.
+- Ein 🔧 bedeutet NICHT dass etwas kaputt oder driftig ist.
+- Vor dem Melden als "Drift": 2x hinschauen. Ist es vielleicht gerade in Arbeit?
+- Prüf-Reihenfolge: 1) Commit-Log (`git log --oneline -10`) → 2) PLAN.md 🔧-Einträge → 3) Dann erst als Problem melden.
+
+### Keine halben Sachen
+- Wenn du eine Datei änderst: ALLE Referenzen aktualisieren (code_searcher Pflicht).
+- Wenn du einen Claim korrigierst: ALLE Dokumente die denselben Claim enthalten korrigieren.
+- Wenn du einen Bug findest: Fix + Test + Doku in EINEM Commit.
 
 ## COMMIT-LAYER REGELN
 > **Pflicht für JEDEN Agenten, der Commits erstellt.**

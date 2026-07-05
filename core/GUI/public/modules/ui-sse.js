@@ -295,6 +295,19 @@ function connectLogs() {
       card.innerHTML =
         '<div class="sample-source">' + syxhl(srcShort, 'sos') + srcTail + '</div>' +
         '<div class="sample-target">' + syxhl(tgtShort, 'sos') + tgtTail + '</div>';
+      // Clickable: open Database tab with source text pre-filled in search
+      card.setAttribute('data-source', data.source || '');
+      card.onclick = function() {
+        var src = this.getAttribute('data-source') || '';
+        if (typeof switchTab === 'function') switchTab('database');
+        setTimeout(function() {
+          var searchEl = document.getElementById('db-search');
+          if (searchEl) {
+            searchEl.value = src.substring(0, 80);
+            if (typeof searchDb === 'function') searchDb();
+          }
+        }, 200);
+      };
       dbSamplesContainer.prepend(card);
       if (dbSamplesContainer.childNodes.length > 50) dbSamplesContainer.removeChild(dbSamplesContainer.lastChild);
     }

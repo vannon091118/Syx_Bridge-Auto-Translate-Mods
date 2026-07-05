@@ -1,6 +1,6 @@
 # ARCHITECTURE.md — Plugin / GUI / DB Architecture
 
-> **Version:** v0.25.0 | **Stand:** 2026-07-02
+> **Version:** v0.25.0 | **Stand:** 2026-07-02 | **Aktualisiert:** 2026-07-05
 
 ---
 
@@ -24,8 +24,7 @@ Jede Methode hat sinnvolle Defaults — konkrete Plugins überschreiben nur was 
 ### Ebene 3 — Konkrete Implementierungen
 - `SongsOfSyxPlugin.js` (~573 LOC, 36 Contract-Methoden) — Vollständig. SoS-Format (KEY:"value"),
   Backslash-Escaping, V71-Dateien, _Info.txt-Metadaten, BridgeCore-Generierung, Proper-Noun-Denylist.
-- `RimWorldPlugin.js` (~229 LOC, 15 Stub-Methoden) — **STUB.** Format-Hooks vollständig (11/11),
-  Adapter-Hooks werfen "not yet implemented" (15/15, inkl. getDefaultModRoot/getWorkshopContentPath).
+- `RimWorldPlugin.js` (~340 LOC, 34 Methoden) — **✅ KOMPLETT.** Format-Hooks (11/11), Adapter-Hooks (13/13, RW-1..RW-13), Scanner/Parser (RW-14..RW-16), v0.26 Phase-4 Hierarchical Hooks (getDefTypeContext, isTranslatableEntry, Per-DefType-Hints).
 
 ### Factory — `plugin-registry.js`
 `createPlugin(gameName)` → instanziiert das richtige Plugin.
@@ -37,40 +36,42 @@ Jede Methode hat sinnvolle Defaults — konkrete Plugins überschreiben nur was 
 > 3. Adapter-Hooks implementieren (scanMod, getLauncherSettingsPath, ...)
 > 4. Testen via `plugin-boundary-contract.js` (92 dynamische Interface-Checks)
 
-### 13.2 RimWorld-Status (v0.23 Scope, ~16h)
+### 13.2 RimWorld-Status (✅ KOMPLETT — Phase 1+2+4)
 
-> RimWorld Plugin: `Translation/plugins/RimWorldPlugin.js`
+> RimWorld Plugin: `Translation/plugins/RimWorldPlugin.js` (~340 LOC, 34 Methoden)
+> Detailplan: `core/docs/plans/PLAN_RIMWORLD.md`
 
-**FERTIG — Format-Hooks (11 Methoden):**
-- `serializeTranslation` — XML Entity-Escaping + Tag-Wrapping (`<key>escaped</key>`)
-- `extractTextValue` — XML Entity-Unescaping
-- `validateFileSyntax` — Tag-Balance, Closing-Tag-Count, Line-Count-Sanity
-- `getPlaceholderRegex` — `{N}`, `$VAR`, `%d/s/f` (KEINE strukturellen XML-Tags shielden)
-- `validateTranslation` — Tag-Balancing pro Einzelübersetzung
-- `getPromptContext` — Sci-fi/Survival-Tone, 3 Prompt-Rules
-- `getPathRules` — Defs/, Languages/, Patches/
-- `getFileHeader` — `<?xml version="1.0" encoding="utf-8"?>\n`
-- `classifyFile`, `getParserFormat`, `isTranslatableFile`
+**✅ FERTIG — Format-Hooks (11 Methoden):**
+`serializeTranslation`, `extractTextValue`, `validateFileSyntax`, `getPlaceholderRegex`,
+`validateTranslation`, `getPromptContext`, `getPathRules`, `getFileHeader`,
+`classifyFile`, `getParserFormat`, `isTranslatableFile`
 
-**STUB — Adapter-Hooks (13 Methoden):** Werfen via Base-Class aktuell `"not yet implemented"`:
-`getLauncherSettingsPath`, `parseMetadata`, `formatMetadata`, `getCoreModFolderName`,
-`getCoreModMetadata`, `applyPatchModifications`, `getBackupDirectoryName`, `isBackupDirectory`,
-`isVersionDirectory`, `getOverrideHeader`, `formatPatchNotice`, `scanMod`.
+**✅ FERTIG — Adapter-Hooks (13 Methoden, RW-1..RW-13):**
+`scanMod`, `parseMetadata`, `formatMetadata`, `applyPatchModifications`,
+`getLauncherSettingsPath`, `getCoreModFolderName`, `getCoreModMetadata`,
+`getBackupDirectoryName`, `isBackupDirectory`, `isVersionDirectory`,
+`getOverrideHeader`, `formatPatchNotice`, `getDefaultModRoot`, `getWorkshopContentPath`
 
-**Was fehlt:** RimWorld-Mod-Ordnerstruktur (`Mods/` statt SoS `V71/assets/text/`),
-Launcher-Settings-Pfad (Steam-Installation), _Info.txt-Äquivalent (About.xml?).
+**✅ FERTIG — Scanner/Parser (RW-14..RW-16):**
+XML-Parser (`registerFormat('xml')`), Mod-Scanner, XML-Exporter
+
+**✅ FERTIG — v0.26 Phase-4 Hooks:**
+Hierarchischer XML-Walker, getDefTypeContext, isTranslatableEntry, Per-DefType-Hints
+(ThingDef/BackstoryDef/PawnKindDef/IncidentDef/TraitDef/HediffDef/JobDef/ResearchProjectDef)
+
+**OFFEN:** Phase 3.3 (RW-17..RW-19): Plugin-Boundary-Tests, E2E-Test, Dokumentation (~4h)
 
 ---
 
 ## 13.3 GUI-Architektur
 
-### Server — `GUI/server.js` + `GUI/server-routes.js`
+### Server — `GUI/server.js` + `GUI/server-routes.js` + `server-handlers.js` + `server-broadcasts.js`
 - `GuiServer extends EventEmitter` — HTTP-Server auf `localhost:3000` (server.js)
 - SSE (Server-Sent Events) für Echtzeit-Logs, Status-Updates, DB-Samples, Payloads
-- REST-Endpoints in server-routes.js: `/api/config`, `/api/system-health`, `/api/models/*`, `/api/db/*`,
-  `/api/action/*`, `/api/backups/*`, `/api/preflight-status`, `/api/db-repair`,
-  `/api/key-check`, `/api/revisions/*`, `/api/runtime-score`,
-  `/api/run-evaluation`, `/api/provider-status`, `/api/session`
+- **server-routes.js** (~380 LOC): Map-basiertes Routing (EXACT Map O(1) + PREFIX Array). Response-Helper: json200/400/500
+- **server-handlers.js** (~350 LOC): 26 Business-Logik-Handler als `createHandlers(ctx, server)` mit benannten CamelCase-Funktionen
+- **server-broadcasts.js** (~170 LOC): SSE-Broadcasts (health, preflight, backups, runtime_score, db_stats). Client-Aware-Guard
+- gui-handlers.js (ehem. 670 LOC) wurde 2026-07-05 gelöscht — direkte Funktionsaufrufe statt server.emit()
 - Auto-Shutdown bei Inaktivität (1.5s nach letzter Session-Close)
 - Port-Fallback: EADDRINUSE → Port+1
 
@@ -100,11 +101,11 @@ Launcher-Settings-Pfad (Steam-Installation), _Info.txt-Äquivalent (About.xml?).
 
 | Domäne | Pfad | Dateien | Zweck |
 |--------|------|---------|-------|
-| **Translation** | `core/Translation/` | 37 | Übersetzung: Pipeline, Plugins, Providers, Config |
-| **GUI** | `core/GUI/` | 7 | Web-Interface: Server, Handler, Frontend, i18n |
+| **Translation** | `core/Translation/` | 56 | Übersetzung: Pipeline, Plugins, Providers, Config |
+| **GUI** | `core/GUI/` | 38 | Web-Interface: Server (8), Public (3), Modules (13), i18n-Lang (15), Game (1) |
 | **Scripts** | `core/scripts/` | 16 | DevOps: Checks, Build, Release, Vendor |
 | **Tests** | `core/tests/` | 14 | Test-Suiten: Smoke, E2E, Contract |
-| **DB** | `core/DB/` | 11 | Datenbank: Schema, Repair, Audit, Snapshots |
+| **DB** | `core/DB/` | 10 | Datenbank: Schema, Repair, Audit, Snapshots |
 | **Commit-Layer** | `core/commit-layer/` | 15 | Narrative Commit System, Author, RNG, Lore |
 | **Data** | `core/data/` | 1 | Runtime-Daten: runs.jsonl, scores |
 

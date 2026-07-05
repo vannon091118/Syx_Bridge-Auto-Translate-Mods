@@ -1,4 +1,4 @@
-# 📖 INDEX — core/Translation/ (37 Dateien, ~10.300 LOC)
+# 📖 INDEX — core/Translation/ (36 Dateien, ~9.800 LOC)
 
 > **Generiert:** 2026-07-02 | **Version:** v0.25.0
 > **Zuletzt verifiziert:** 2026-07-02 (S-010 index.js Modularisierung: startup-wizard.js, file-ops.js, reset-ops.js)
@@ -29,7 +29,6 @@
 | [extractor.js](#extractorjs) | 185 | 8 | String-Extraction, Shielding, Escaping |
 | [gate-counter.js](#gate-counterjs) | 87 | 9 | Telemetrie-Events, Gate-Counter |
 | [glossary.js](#glossaryjs) | 38 | 3 | Glossary-Lernen, Term-Matching |
-| [gui-handlers.js](#gui-handlersjs) | 663 | 5 | GUI-Event-Handler, Stats-Broadcast |
 | [logger.js](#loggerjs) | 105 | 6 | Logging, Run-Tracking, Payload-Log |
 | [model-registry.js](#model-registryjs) | 210 | 6 | Modell-Status, Install, Ollama-Pull |
 | [parser.js](#parserjs) | 190 | 7 | Format-Parser (SoS, Raw, JSON) |
@@ -341,21 +340,6 @@
 | 28 | `findRelevantGlossaryTerms(entries, glossaryRows)` | Relevante Terms finden |
 
 ---
-
-## gui-handlers.js (~540 LOC)
-*GUI-Event-Handler, Stats-Broadcast, Backup-Handler (verschlankt via backup-utils.js v0.24)*
-
-| Zeile | Funktion | Beschreibung |
-|-------|----------|--------------|
-| 16 | `readDisplayName(dirPath, adapter)` | Mod-Name lesen |
-| 39 | `restoreBackup(backupDir, targetDir)` | Backup wiederherstellen |
-| 78 | `collectAllFiles(dir, baseDir)` | Alle Dateien sammeln |
-| 93 | `startStatsBroadcast(ctx)` | **Stats-Broadcast** mit Heartbeat |
-| 175 | `registerGuiHandlers(ctx)` | GUI-Events registrieren |
-
-**CHANGELOG-Ref (2× gui-handlers):**
-- [CL:0.20.0-alpha.2] H6 Metadata delegiert, readDisplayName
-- [CL:0.20.0-alpha.3] Heartbeat-Timer + subPhase-Tracking in startStatsBroadcast
 
 ---
 
@@ -730,7 +714,8 @@
 
 ---
 
-*📖 INDEX v0.25.0 — 2026-07-04*
-*30 Dateien, ~10.500 LOC, 255 Function/Class-Definitionen (verifiziert via wc -l + grep).*
+*📖 INDEX v0.25.0 — 2026-07-05*
+*36 Dateien, ~9.800 LOC, 250 Function/Class-Definitionen.*
+*gui-handlers.js (663 LOC) wurde 2026-07-05 in Phase 2.7 GUI-Refactoring gelöscht — aufgeteilt in server-routes.js, server-handlers.js, server-broadcasts.js (core/GUI/).*
 *Generiert durch Buffy (Codebuff) — Built accidentally. Runs intentionally.*
 

@@ -1,6 +1,6 @@
-# 📖 INDEX — core/GUI/ (30 Dateien, ~6.450 LOC)
+# 📖 INDEX — core/GUI/ (32 Dateien, ~6.200 LOC)
 
-> **Generiert:** 2026-07-02 | **Version:** v0.25.0
+> **Generiert:** 2026-07-02 | **Aktualisiert:** 2026-07-05 | **Version:** v0.25.0
 > **Zweck:** Referenzbuch für die GUI-Schicht (HTTP-Server + Client-Dashboard)
 > **CL-Refs:** Kanonische Quelle ist `../INDEX.md`. Lokale CL-Refs sind Kurzform. Bei Konflikt gilt `../INDEX.md`.
 
@@ -11,8 +11,9 @@
 ```
 core/GUI/
 ├── server.js              # GuiServer-Klasse (Infrastruktur: SSE, Sessions, Log-Watcher)
-├── server-routes.js       # Alle 17 HTTP-Routen-Handler (extrahiert aus server.js)
-├── gui-handlers.js        # Backend-Event-Handler (~550 LOC, 2 Extraktionen)
+├── server-routes.js       # HTTP-Routing (Map-basiert, 34 Einträge, ~380 LOC)
+├── server-handlers.js     # 26 Business-Logik-Handler als createHandlers(ctx, server) (~350 LOC)
+├── server-broadcasts.js   # SSE-Broadcasts + Stats + Idle-Handler (~170 LOC)
 ├── run-evaluation.js      # computeRunEvaluation() + RUN_CATEGORY_DESCRIPTIONS (extrahiert aus gui-handlers.js)
 ├── backup-utils.js        # readDisplayName() + restoreBackup() + collectAllFiles() (extrahiert aus gui-handlers.js)
 ├── reset_now.js           # Vollständiger programmatischer Reset (5 Steps: Restore → Clean → DB)
@@ -66,8 +67,8 @@ core/GUI/
 
 ---
 
-## server-routes.js (~394 LOC) — HTTP-Routen-Handler
-*Funktion: `registerRoutes(server)` — gibt `handleRequest(req, res)` zurück, registriert im `http.createServer`*
+## server-routes.js (~380 LOC) — HTTP-Routen-Handler (Map-basiert)
+*Funktion: `registerRoutes(server)` — gibt `handleRequest(req, res)` zurück. EXACT Map (34 Einträge) + PREFIX Array (3 Einträge). Response-Helper: json200(), json400(), json500().*
 
 | Endpoint | Methode | Emittiertes Event | Beschreibung |
 |----------|---------|-------------------|--------------|
@@ -290,7 +291,18 @@ core/GUI/
 
 ---
 
-*📖 GUI-INDEX v0.25.0 — 30 Dateien, ~6.450 LOC.*
+## server-handlers.js (~350 LOC) — Business-Logik
+*Funktion: `createHandlers(ctx, server)` — gibt Handler-Objekt mit 26 benannten CamelCase-Funktionen zurück (handleGetHealth, handlePostConfig, etc.)*
 
-> **Letztes Update:** 2026-07-02 — i18n Modularisierung: lang-strings.js Monolith (178k) → i18n.js + 15 Per-Language-Module. 89% weniger Bytes beim Laden. Sprachspezifische LLM-Prompts via grammar_context_*.txt.
+## server-broadcasts.js (~170 LOC) — SSE-Broadcasts
+*Funktionen: broadcastHealth(), broadcastPreflight(), broadcastBackups(), broadcastRuntimeScore(), broadcastDbStats(). Client-Aware-Guard: nur wenn clients.size > 0.*
+
+## public/modules/ui-utils.js (NEU, ~50 LOC) — Shared Canvas/UI-Helper
+*Funktionen: roundRect(), hexToRgba(). Ersetzt Duplikate aus pipeline.js + minigame.js.*
+
+---
+
+*📖 GUI-INDEX v0.25.0 — 32 Dateien, ~6.200 LOC.*
+
+> **Letztes Update:** 2026-07-05 — GUI-Refactoring: gui-handlers.js gelöscht, Monolith→3 Module, Map-Routing, SSE-Migration, ui-utils.js extrahiert. — i18n Modularisierung: lang-strings.js Monolith (178k) → i18n.js + 15 Per-Language-Module. 89% weniger Bytes beim Laden. Sprachspezifische LLM-Prompts via grammar_context_*.txt.
 

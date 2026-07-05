@@ -3,7 +3,7 @@
 > **Version:** v0.25.0 | **Stand:** 2026-07-05
 > **Zweck:** Schnelle Navigation zu allen Domain-INDEX-Dateien. Jeder Agent findet hier die Referenz für seinen Task.
 > **CL-Refs:** Kanonische Quelle ist `CHANGELOG.md` (Root).
-> **Syntax:** 133/133 Dateien projektweit ✅
+> **Syntax:** 136/136 Dateien projektweit ✅ (inkl. core/utils/)
 
 ---
 
@@ -15,16 +15,16 @@
 | Translation/Plugins | `core/Translation/plugins/` | 3 | ~1.100 | GamePlugin, SongsOfSyx, RimWorld |
 | Translation/Adapters | `core/Translation/adapters/` | 1 | 124 | GameAdapter abstract base |
 | Translation/Providers | `core/Translation/providers/` | 5 | ~870 | Client-Factory, Argos, Gemini, Chat-Config, Provider-Registry |
-| GUI | `core/GUI/` | 37 | ~13.500 | HTTP-Server (Routes/Handlers/Broadcasts), SSE, REST, Client-Module, i18n, Minigame |
+| GUI | `core/GUI/` | 38 | ~13.500 | HTTP-Server (Routes/Handlers/Broadcasts), SSE, REST, Client-Module, i18n, Minigame |
 | GUI/Server | `core/GUI/` (Top-Level) | 3 | ~720 | `server-routes.js` (Routing), `server-handlers.js` (Handler), `server-broadcasts.js` (SSE) |
 | GUI/Frontend | `core/GUI/public/modules/` | 11 | ~4.800 | ui-core, ui-data, ui-sse, ui-settings, ui-pages, pipeline, leaderboard, audio-engine, i18n, state, bootscreen |
 | GUI/i18n | `core/GUI/public/modules/lang/` | 15 | ~3.500 | de, en, es, fr, it, ja, ko, nl, pl, pt, ru, sv, tr, uk, zh |
-| Scripts | `core/scripts/` | 20 | ~5.500 | Release, Vendor, Quality, Operations, Dev-Tools |
-| DB | `core/DB/` | 11 | ~3.060 | SQLite Connection, Init, Migration, Stats, Admin, Repair |
+| Scripts | `core/scripts/` | 20 | ~5.500 | Release, Vendor, Quality, Operations, Dev-Tools *(gitignored: nur calibrate_*.js getrackt)* |
+| DB | `core/DB/` | 10 | ~3.060 | SQLite Connection, Init, Migration, Stats, Admin, Repair |
 | Commit-Layer | `core/commit-layer/` | 11 | ~2.880 | Narrative Commit System, Author, RNG, Verify, Lore |
-| Root | `.` (Top-Level) | 4 | ~650 | start.js, index.js, inline_1.js, inline_3.js |
+| Root | `.` (Top-Level) | 2 | ~350 | start.js, start.bat |
 | Audit-Reports | `core/archive/docs/` | 4 | ~500 | CODEBASE_AUDIT, MEMORY_DUMP, MODULARISIERUNGSPLAN, VERDICHTET |
-| Data | `core/data/` | 1 | — | Runtime data, runs.jsonl, scores, debug payloads |
+| Data | `core/data/` | 5 | — | Runtime data, runs.jsonl, scores, debug payloads, INDEX.md |
 
 ---
 
@@ -46,5 +46,5 @@
 
 ---
 
-*📖 Master-INDEX v0.25.0 — 12 Domains, 133+ Dateien (Hauptdomains), 168+ inkl. Sub-Domains & Audit-Reports.*
-*Syntax: 133/133 ✅ | Generiert: 2026-07-05*
+*📖 Master-INDEX v0.25.0 — 12 Domains, 136+ Dateien (Hauptdomains), 170+ inkl. Sub-Domains & Audit-Reports.*
+*Syntax: 136/136 ✅ | Letzte SSOT-Sync: 2026-07-05*

@@ -7,6 +7,10 @@ const path = require('path');
  * BU-030: Aus CLI-Body in wiederverwendbare Funktion extrahiert.
  * @param {string} coreDir — Pfad zum core/-Verzeichnis
  * @returns {{ pass: boolean, fileCount: number, failures: number, failedFiles: string[] }}
+ *
+ * WICHTIG: scannedDirs hier MUSS mit check_ssot_consistency.js scannedDirs übereinstimmen.
+ * Aktuell: DB, Translation, GUI, commit-layer (domainDirs) + scripts + core/index.js.
+ * NICHT: core/utils/, core/tests/, core/data/.
  */
 function checkSyntax(coreDir) {
   function getFiles(dir) {

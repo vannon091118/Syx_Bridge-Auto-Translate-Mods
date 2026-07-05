@@ -1,8 +1,10 @@
-# 📋 SyxBridge — Master-Plan (v0.25.0)
+# 📋 SyxBridge — Master-Plan (v0.25.0 → v0.30)
 
-> **Stand:** 2026-07-04 | **MAX-EFFORT-Priorisierung**
+> **Stand:** 2026-07-05 | **MAX-EFFORT-Priorisierung**
 > **Roadmap:** [ROADMAP.md](ROADMAP.md) — Zentrale Versionierungs-Übersicht (SSOT)
 > **Smoke-Test-Suite:** `node core/scripts/check_syntax.js` + `npm run test`
+> **🔧 = AKTIV IN ARBEIT** — Nicht als Drift interpretieren. Zweifel? → Datei lesen, Commit-Log prüfen.
+> **Zielstand v0.30:** Alles was existiert ist fertig, poliert, erweiterbar. Kein neues Spiel vor v0.30.
 
 ---
 
@@ -177,7 +179,7 @@ Standalone Batch-Test (`core/scripts/quality_benchmark.js`): 12 Testfälle × 6 
 #### [x] GUI-003: Mod Loader Lite ⏱️ 4h 🟢 ✅ 2026-07-03
 - **Problem:** Keine Möglichkeit, Mods direkt im GUI auszuwählen und Load-Order zu setzen
 - **Fix:** Game-Selector-Dropdown (Songs of Syx / RimWorld), Mod-Liste mit Enable/Disable-Toggle, Load-Order-Input, 4 REST-Endpoints (`/api/mods`, `/api/mods/enable`, `/api/mods/loadorder`, `/api/game`), i18n-ready.
-- **Betroffen:** `core/GUI/public/index.html`, `core/GUI/server-routes.js`, `core/GUI/gui-handlers.js`
+- **Betroffen:** `core/GUI/public/index.html`, `core/GUI/server-routes.js`, `core/GUI/server-handlers.js`
 
 #### [x] GUI-004: Custom Prompter (max 200 Chars) ⏱️ 3h 🟡 ✅ 2026-07-03
 - **Problem:** Kein einfacher Prompter für tonale Anpassungen, stattdellen LLM-Input/Output
@@ -434,8 +436,6 @@ RW-17..RW-19 — Plugin-Boundary, E2E-Test, Dokumentation
 
 ---
 
----
-
 ## 🟡 POST-V0.25 FOLGEARBEITEN (in Bearbeitung)
 
 > **Status:** v0.26-Phase-4-Transition ohne Versions-Bump. Diese Arbeit ist im `git log` sichtbar, aber NICHT im v0.25-Subtotal oben eingerechnet. SSOT für Versions-Pin: [ROADMAP.md](ROADMAP.md) (kein Bump vorgesehen — v0.26 bleibt „entfernt").
@@ -554,30 +554,37 @@ RW-17..RW-19 — Plugin-Boundary, E2E-Test, Dokumentation
 |-------|-------|----------|-------|--------|
 | DB-HÄRTUNG (P0–P2) | 8 | 8 | 0 | 🟢 v0.25 |
 | SOS-POLISH | 4 | 4 | 0 | 🟢 v0.25 |
-| PERFORMANCE (OPT-1–5) | 5 | 4 | 1 | 🔵 OPT-1 analysiert, Implementation Q3/Q4 → [VISION.md](VISION.md) |
-| RIMWORLD | 19 | 16 | 3 | 🟢 Phase 1+2 fertig, Phase 3 offen |
+| RIMWORLD | 19 | 16 | 3 | 🔧 Phase 1+2 ✅, Phase 3 (RW-17..19) in Arbeit |
 | GUI-POLISH | 5 | 5 | 0 | 🟢 v0.25 |
+| GUI-REFACTORING (Phase 2.7) | 11 | 11 | 0 | 🟢 11/11 (100%) — inkl. Audit-001..003, Map-Routing, Quick-Wins, Utils |
+| PERFORMANCE (OPT-1–5) | 5 | 4 | 1 | 🔵 OPT-1 analysiert, Implementation Q3/Q4 |
+| CODE-QUALITÄT (CI-1–CI-7) | 7 | 6 | 1 | 🟢 CI-3 ✅, CI-4 (Security Hardening) offen |
+| PROMPT-ENGINEERING | 1 | 1 | 0 | 🟢 v0.25 |
 | PROMPT-KONSOLIDIERUNG | 7 | 7 | 0 | 🟢 7/7 (100%) |
-| **v0.25-Kern-Subtotal** | **48** | **44** | **4** | **~92%** |
-| GUI-REFACTORING (Phase 2.7) | 7 | 7 | 0 | 🟢 7/7 (100%) |
+| REPO-HYGIENE (v0.25.1) | 6 | 0 | 6 | 🔧 SOFORT — stale bugs, syntax scan, dead exports, README |
+| MINIGAME-ENHANCEMENT | 5 | 0 | 5 | ⚪ v0.27 — MP3-Sync, Patterns, Combo, Feedback, Logs |
+| **TOTAL** | **69** | **58** | **11** | **~84%** |
 
 ---
 
 ## 🔭 VISION-SYNC — Nächste Meilensteine (aus VISION.md)
 
 > **Regel:** VISION.md = Langzeit-Horizont (Datum-Ranges, Owner, DoD). PLAN.md = aktive Phasen.
-> **Sync-Datum:** 2026-07-05 | **Nächster Checkpoint:** RimWorld CP-5 **HEUTE fällig**
+> **Sync-Datum:** 2026-07-05 | **Nächster Checkpoint:** v0.25.1 Repo-Hygiene, dann RimWorld RW-17..19, dann v0.30
 
 | VISION-Milestone | Deadline | PLAN-Phase | Status |
 |:---|:---|:---|:---|
-| **RimWorld v0.30a** | 2026-07-05 (CP-5) | Phase 3.3 | 🟡 16/19 Tasks, RW-17..19 offen (Integration/Tests, ~4h) |
-| **Kenshi v0.31+** | 2026-07-15 | Noch keine Phase | ⚪ Plugin-Design + Format-Hooks (Lua/JSON-Hybrid) |
-| **Stardew Valley v0.32+** | 2026-07-25 | Noch keine Phase | ⚪ JSON-Fokus, geringere Komplexität |
-| **Workshop-Pipeline** | 2026-08-05–20 | Noch keine Phase | ⚪ 4 Phasen: Builder→Validation→Metadata→One-Click-Publish |
-| **Community-Glossare** | 2026-10-15–11-20 | Noch keine Phase | ⚪ Shared-Cache→Lore-Drift→User-Contribution |
-| **Cloud/Multi-Instance** | 2027-02-01–04-01 | Noch keine Phase | ⚪ Docker→Instance-Locking→Cloud-Worker |
+| **v0.25.1 Repo-Hygiene** | 🔧 SOFORT | Repo-Hygiene | 🔧 6 Sofort-Maßnahmen identifiziert (stale bug, syntax scan, dead export, README) |
+| **RimWorld E2E** | v0.26 | Phase 3.3 | 🔧 16/19 Tasks, RW-17..19 offen (E2E-Test, Boundary-Test, Doku, ~8h) |
+| **Minigame v2** | v0.27 | Minigame-Enhancement | ⚪ MP3-Beat-Sync, diverse Patterns, Combo-Multiplier, One-Click-Feedback (~10h) |
+| **Audio-Engine Polish** | v0.28 | Audio-Paket | ⚪ MP3-Verifikation, BPM-Konstanten, Fallbacks (~4h) |
+| **Doku-Sync** | v0.29 | Repo-Hygiene-2 | ⚪ CHANGELOG bereinigen, Archive entrümpeln (~4h) |
+| **v0.30 Polish-Pass** | v0.30 | Final-Pass | ⚪ Everything-works, GitHub-Ready, Screenshots aktuell (~4h) |
+| **Kenshi v0.31+** | After v0.30 | Noch keine Phase | ⚪ Plugin-Design + Format-Hooks (Lua/JSON-Hybrid) |
+| **Stardew Valley v0.32+** | After v0.30 | Noch keine Phase | ⚪ JSON-Fokus, geringere Komplexität |
+| **Workshop-Pipeline** | After v0.30 | Noch keine Phase | ⚪ 4 Phasen: Builder→Validation→Metadata→One-Click-Publish |
 
-> **⚠️ Aktion nötig:** RimWorld CP-5 ist HEUTE. RW-17..19 (Integration & Tests, ~4h) müssen abgeschlossen werden um den Meilenstein zu halten. Siehe VISION.md Action-Checkliste #1.
+> **Regel ab v0.25.1:** Kein neues Spiel (Kenshi, SDV) wird implementiert bevor v0.30 DONE ist. Alles was existiert muss fertig, poliert und erweiterbar sein.
 
 ---
 
@@ -672,26 +679,38 @@ RW-17..RW-19 — Plugin-Boundary, E2E-Test, Dokumentation
 
 ---
 
-## 📊 Fortschritt (erweitert)
+## 🎯 ZIELSTAND v0.30 — "Finish What Exists"
 
-| Phase | Tasks | Erledigt | Offen | Status |
-|-------|-------|----------|-------|--------|
-| DB-HÄRTUNG (P0–P2) | 8 | 8 | 0 | 🟢 v0.25 |
-| SOS-POLISH | 4 | 4 | 0 | 🟢 v0.25 |
-| RIMWORLD | 19 | 16 | 3 | 🟢 Phase 1+2 ✅, Phase 3 offen |
-| GUI-POLISH | 5 | 5 | 0 | 🟢 v0.25 |
-| GUI-REFACTORING (Phase 2.7) | 7 | 7 | 0 | 🟢 7/7 (100%) |
-| PERFORMANCE (OPT-1–5) | 5 | 4 | 1 | 🔵 OPT-1 analysiert, Implementation Q3/Q4 |
-| CODE-QUALITÄT (CI-1–CI-7) | 7 | 5 | 2 | 🟢 CI-3/CI-4 offen |
-| PROMPT-ENGINEERING | 1 | 1 | 0 | 🟢 v0.25 |
-| PROMPT-KONSOLIDIERUNG | 7 | 7 | 0 | 🟢 7/7 (100%) |
-| **TOTAL** | **56** | **52** | **4** | **~93%** |
+> **Regel ab sofort:** Vor JEDER Implementierung diese 3 Fragen beantworten:
+> 1. **WARUM?** — Welches konkrete Problem löst das für den User?
+> 2. **WAS FEHLT?** — Was braucht es damit es kein Platzhalter wirkt?
+> 3. **NÜTZLICH?** — Würde ein User das merken wenn es weg wäre?
+
+### Was v0.30 DONE bedeutet:
+
+| Kriterium | Messung |
+|-----------|---------|
+| Jedes Feature beantwortet WHY/WHAT/USEFUL | Doku in PLAN.md pro Feature |
+| `npx jest` = 100% PASS (inkl. Smoke-Migration) | CI grün |
+| `check_syntax.js` = 100% PASS (inkl. utils/) | Keine blinden Flecken |
+| `npx eslint .` = 0/0 | Code-Qualität |
+| README = exakt wie IST | Kein überholter Badge, kein gelogener Claim |
+| RimWorld = E2E bestätigt | RW-17..19 DONE |
+| Minigame = MP3-sync + Combo + Feedback | Fühlt sich fertig an |
+| GitHub = sauber, überzeugend, aktuell | Screenshots, Badges, Doku = Realität |
+
+### Was AFTER v0.30 kommt (NICHT vorher):
+- Kenshi Plugin (v0.31+)
+- Stardew Valley Plugin (v0.32+)
+- Workshop-Pipeline (v0.33+)
+- Community-Glossare (v1.0)
+- Cloud/Multi-Instance (v1.0+)
 
 ---
 
 ## 🔍 Verifikation
 
-- [x] `node core/scripts/check_syntax.js` — **134/134 PASS** (2026-07-04)
+- [x] `node core/scripts/check_syntax.js` — **137/137 PASS** (2026-07-05)
 - [x] `npx jest` — **5 Suites, 140 Tests PASS, 0 failed** (2026-07-04)
 - [x] `npm run test:smoke` + `npm run test:e2e` — führen die 7 smoke-Style-Scripts separat aus (migration zu .test.js offen, dokumentiert in CHANGELOG)
 - [x] `npx eslint .` — **0 errors, 0 warnings** (2026-07-04, ESLint komplett sauber)

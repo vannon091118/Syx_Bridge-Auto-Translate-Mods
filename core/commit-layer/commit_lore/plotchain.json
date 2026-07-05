@@ -1,1105 +1,5 @@
 [
   {
-    "p_id": "p238",
-    "id": "plot-2026-07-04T07:31:33",
-    "timestamp": "2026-07-04 07:31:33",
-    "summary": "v0.25.0 final release: public release notes, global version bump, README banner, GitHub surface sync",
-    "narrator": "Vannon",
-    "model_id": "gpt-5.4",
-    "composite": "c233j1n4a4p16",
-    "ref_to": "plot-2026-07-04T07:30:46",
-    "prev_narrator": "Ghost",
-    "data_changes": [
-      {
-        "file": "AGENTS.md",
-        "insertions": 2,
-        "deletions": 1
-      },
-      {
-        "file": "ARCHITECTURE.md",
-        "insertions": 3,
-        "deletions": 2
-      },
-      {
-        "file": "CHANGELOG.md",
-        "insertions": 159,
-        "deletions": 4
-      },
-      {
-        "file": "INDEX.md",
-        "insertions": 3,
-        "deletions": 3
-      },
-      {
-        "file": "PLAN.md",
-        "insertions": 4,
-        "deletions": 3
-      },
-      {
-        "file": "README.md",
-        "insertions": 62,
-        "deletions": 16
-      },
-      {
-        "file": "ROADMAP.md",
-        "insertions": 8,
-        "deletions": 7
-      },
-      {
-        "file": "SECURITY.md",
-        "insertions": 2,
-        "deletions": 1
-      },
-      {
-        "file": "TUTORIAL.txt",
-        "insertions": 3,
-        "deletions": 2
-      },
-      {
-        "file": "VISION.md",
-        "insertions": 2,
-        "deletions": 1
-      },
-      {
-        "file": "WORKFLOWS.md",
-        "insertions": 2,
-        "deletions": 1
-      },
-      {
-        "file": "banner-main.png",
-        "insertions": 0,
-        "deletions": 0
-      },
-      {
-        "file": "core/DB/INDEX.md",
-        "insertions": 2,
-        "deletions": 2
-      },
-      {
-        "file": "core/GUI/INDEX.md",
-        "insertions": 4,
-        "deletions": 3
-      },
-      {
-        "file": "core/GUI/public/app.js",
-        "insertions": 4,
-        "deletions": 3
-      },
-      {
-        "file": "core/GUI/public/index.html",
-        "insertions": 9,
-        "deletions": 8
-      },
-      {
-        "file": "core/GUI/public/modules/lang/de.js",
-        "insertions": 3,
-        "deletions": 2
-      },
-      {
-        "file": "core/GUI/public/modules/lang/en.js",
-        "insertions": 3,
-        "deletions": 2
-      },
-      {
-        "file": "core/GUI/public/modules/lang/es.js",
-        "insertions": 3,
-        "deletions": 2
-      },
-      {
-        "file": "core/GUI/public/modules/lang/fr.js",
-        "insertions": 3,
-        "deletions": 2
-      },
-      {
-        "file": "core/GUI/public/modules/lang/it.js",
-        "insertions": 3,
-        "deletions": 2
-      },
-      {
-        "file": "core/GUI/public/modules/lang/ja.js",
-        "insertions": 3,
-        "deletions": 2
-      },
-      {
-        "file": "core/GUI/public/modules/lang/ko.js",
-        "insertions": 3,
-        "deletions": 2
-      },
-      {
-        "file": "core/GUI/public/modules/lang/nl.js",
-        "insertions": 3,
-        "deletions": 2
-      },
-      {
-        "file": "core/GUI/public/modules/lang/pl.js",
-        "insertions": 3,
-        "deletions": 2
-      },
-      {
-        "file": "core/GUI/public/modules/lang/pt.js",
-        "insertions": 3,
-        "deletions": 2
-      },
-      {
-        "file": "core/GUI/public/modules/lang/ru.js",
-        "insertions": 3,
-        "deletions": 2
-      },
-      {
-        "file": "core/GUI/public/modules/lang/sv.js",
-        "insertions": 3,
-        "deletions": 2
-      },
-      {
-        "file": "core/GUI/public/modules/lang/tr.js",
-        "insertions": 3,
-        "deletions": 2
-      },
-      {
-        "file": "core/GUI/public/modules/lang/uk.js",
-        "insertions": 3,
-        "deletions": 2
-      },
-      {
-        "file": "core/GUI/public/modules/lang/zh.js",
-        "insertions": 3,
-        "deletions": 2
-      },
-      {
-        "file": "core/GUI/public/modules/leaderboard.js",
-        "insertions": 2,
-        "deletions": 1
-      },
-      {
-        "file": "core/Translation/INDEX.md",
-        "insertions": 6,
-        "deletions": 5
-      },
-      {
-        "file": "core/Translation/adapters/INDEX.md",
-        "insertions": 3,
-        "deletions": 2
-      },
-      {
-        "file": "core/Translation/plugins/INDEX.md",
-        "insertions": 3,
-        "deletions": 2
-      },
-      {
-        "file": "core/Translation/providers/INDEX.md",
-        "insertions": 5,
-        "deletions": 4
-      },
-      {
-        "file": "core/archive/releases/v0.25/RELEASE_NOTES.md",
-        "insertions": 71,
-        "deletions": 115
-      },
-      {
-        "file": "core/commit-layer/INDEX.md",
-        "insertions": 3,
-        "deletions": 2
-      },
-      {
-        "file": "core/commit-layer/PLOT_LORE.md",
-        "insertions": 57,
-        "deletions": 0
-      },
-      {
-        "file": "core/commit-layer/author_system.js",
-        "insertions": 2,
-        "deletions": 1
-      },
-      {
-        "file": "core/commit-layer/commit_lore/composite_chain.json",
-        "insertions": 9,
-        "deletions": 0
-      },
-      {
-        "file": "core/commit-layer/commit_lore/plotchain.json",
-        "insertions": 331,
-        "deletions": 0
-      },
-      {
-        "file": "core/data/INDEX.md",
-        "insertions": 3,
-        "deletions": 2
-      },
-      {
-        "file": "core/package.json",
-        "insertions": 3,
-        "deletions": 2
-      },
-      {
-        "file": "core/scripts/INDEX.md",
-        "insertions": 3,
-        "deletions": 2
-      },
-      {
-        "file": "core/scripts/check_syntax.js",
-        "insertions": 2,
-        "deletions": 1
-      },
-      {
-        "file": "core/tests/INDEX.md",
-        "insertions": 5,
-        "deletions": 4
-      }
-    ],
-    "recent_commits": [
-      {
-        "hash": "7a64c7c",
-        "subject": "Argos: 51 Dateien — v0.25.0-alpha release-prep: ES…",
-        "date": "2026-07-04 08:14:15 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "AGENTS.md",
-          "CHANGELOG.md",
-          "INDEX.md",
-          "PLAN.md",
-          "README.md",
-          "ROADMAP.md",
-          "VISION.md",
-          "core/GUI/gui-handlers.js",
-          "core/GUI/public/modules/audio-engine.js",
-          "core/GUI/public/modules/lang/de.js",
-          "core/GUI/public/modules/lang/en.js",
-          "core/GUI/public/modules/lang/es.js",
-          "core/GUI/public/modules/lang/fr.js",
-          "core/GUI/public/modules/lang/it.js",
-          "core/GUI/public/modules/lang/ja.js"
-        ]
-      },
-      {
-        "hash": "7a47f27",
-        "subject": "v0.25.0-alpha RELEASE — Das Command Center: Dashboard-Rebuild, Prompt-Konsolidierung, Multi-Game Mod-Scanner",
-        "date": "2026-07-04 06:38:00 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "PLAN.md",
-          "README.md",
-          "ROADMAP.md",
-          "RULES.md",
-          "core/GUI/gui-handlers.js",
-          "core/GUI/public/app.js",
-          "core/GUI/public/index.html",
-          "core/GUI/public/modules/audio-engine.js",
-          "core/GUI/public/modules/ui-core.js",
-          "core/GUI/public/modules/ui-data.js",
-          "core/GUI/server-routes.js",
-          "core/Translation/plugins/RimWorldPlugin.js",
-          "core/Translation/plugins/SongsOfSyxPlugin.js",
-          "core/Translation/providers/client-factory.js"
-        ]
-      },
-      {
-        "hash": "a8abd1b",
-        "subject": "Spark entdeckt: Mod Manager: Workshop-Ordner direkt scannen statt…",
-        "date": "2026-07-04 04:50:45 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/GUI/gui-handlers.js",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json"
-        ]
-      },
-      {
-        "hash": "c4c411c",
-        "subject": "CI-3 sync-controller.js extrahiert: synchronize…",
-        "date": "2026-07-04 04:40:32 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/Translation/sync-controller.js",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json",
-          "core/index.js"
-        ]
-      },
-      {
-        "hash": "e2a89ac",
-        "subject": "[Buffy] Server-Stabilitaet: Port-Management,…",
-        "date": "2026-07-04 04:29:53 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/GUI/public/modules/ui-sse.js",
-          "core/GUI/server-routes.js",
-          "core/GUI/server.js",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json",
-          "start.js"
-        ]
-      }
-    ],
-    "causal_chain_summary": [
-      "7a64c7c: Argos: 51 Dateien — v0.25.0-alpha release-prep: ES…",
-      "7a47f27: v0.25.0-alpha RELEASE — Das Command Center: Dashboard-Rebuild, Prompt-Konsolidierung, Multi-Game Mod-Scanner",
-      "a8abd1b: Spark entdeckt: Mod Manager: Workshop-Ordner direkt scannen statt…",
-      "c4c411c: CI-3 sync-controller.js extrahiert: synchronize…",
-      "e2a89ac: [Buffy] Server-Stabilitaet: Port-Management,…"
-    ]
-  },
-  {
-    "p_id": "p239",
-    "id": "plot-2026-07-04T08:06:55",
-    "timestamp": "2026-07-04 08:06:55",
-    "summary": "v0.25 Post-Release Drift-Bereinigung + v0.25.1-Hotfix-Backlog",
-    "narrator": "Argos",
-    "model_id": "minimax-m3",
-    "composite": "c234j80n7a3p17",
-    "ref_to": "plot-2026-07-04T07:31:33",
-    "prev_narrator": "Vannon",
-    "data_changes": [
-      {
-        "file": ".gitignore",
-        "insertions": 4,
-        "deletions": 0
-      },
-      {
-        "file": "CHANGELOG.md",
-        "insertions": 36,
-        "deletions": 0
-      },
-      {
-        "file": "README.md",
-        "insertions": 2,
-        "deletions": 2
-      },
-      {
-        "file": "ROADMAP.md",
-        "insertions": 3,
-        "deletions": 1
-      },
-      {
-        "file": "logs/server_log.txt",
-        "insertions": 0,
-        "deletions": 12
-      }
-    ],
-    "recent_commits": [
-      {
-        "hash": "b169345",
-        "subject": "v0.25.0 final release: public…",
-        "date": "2026-07-04 09:31:36 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "AGENTS.md",
-          "ARCHITECTURE.md",
-          "CHANGELOG.md",
-          "INDEX.md",
-          "PLAN.md",
-          "README.md",
-          "ROADMAP.md",
-          "SECURITY.md",
-          "TUTORIAL.txt",
-          "VISION.md",
-          "WORKFLOWS.md",
-          "banner-main.png",
-          "core/DB/INDEX.md",
-          "core/GUI/INDEX.md",
-          "core/GUI/public/app.js"
-        ]
-      },
-      {
-        "hash": "7a64c7c",
-        "subject": "Argos: 51 Dateien — v0.25.0-alpha release-prep: ES…",
-        "date": "2026-07-04 08:14:15 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "AGENTS.md",
-          "CHANGELOG.md",
-          "INDEX.md",
-          "PLAN.md",
-          "README.md",
-          "ROADMAP.md",
-          "VISION.md",
-          "core/GUI/gui-handlers.js",
-          "core/GUI/public/modules/audio-engine.js",
-          "core/GUI/public/modules/lang/de.js",
-          "core/GUI/public/modules/lang/en.js",
-          "core/GUI/public/modules/lang/es.js",
-          "core/GUI/public/modules/lang/fr.js",
-          "core/GUI/public/modules/lang/it.js",
-          "core/GUI/public/modules/lang/ja.js"
-        ]
-      },
-      {
-        "hash": "7a47f27",
-        "subject": "v0.25.0-alpha RELEASE — Das Command Center: Dashboard-Rebuild, Prompt-Konsolidierung, Multi-Game Mod-Scanner",
-        "date": "2026-07-04 06:38:00 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "PLAN.md",
-          "README.md",
-          "ROADMAP.md",
-          "RULES.md",
-          "core/GUI/gui-handlers.js",
-          "core/GUI/public/app.js",
-          "core/GUI/public/index.html",
-          "core/GUI/public/modules/audio-engine.js",
-          "core/GUI/public/modules/ui-core.js",
-          "core/GUI/public/modules/ui-data.js",
-          "core/GUI/server-routes.js",
-          "core/Translation/plugins/RimWorldPlugin.js",
-          "core/Translation/plugins/SongsOfSyxPlugin.js",
-          "core/Translation/providers/client-factory.js"
-        ]
-      },
-      {
-        "hash": "a8abd1b",
-        "subject": "Spark entdeckt: Mod Manager: Workshop-Ordner direkt scannen statt…",
-        "date": "2026-07-04 04:50:45 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/GUI/gui-handlers.js",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json"
-        ]
-      },
-      {
-        "hash": "c4c411c",
-        "subject": "CI-3 sync-controller.js extrahiert: synchronize…",
-        "date": "2026-07-04 04:40:32 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/Translation/sync-controller.js",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json",
-          "core/index.js"
-        ]
-      }
-    ],
-    "causal_chain_summary": [
-      "b169345: v0.25.0 final release: public…",
-      "7a64c7c: Argos: 51 Dateien — v0.25.0-alpha release-prep: ES…",
-      "7a47f27: v0.25.0-alpha RELEASE — Das Command Center: Dashboard-Rebuild, Prompt-Konsolidierung, Multi-Game Mod-Scanner",
-      "a8abd1b: Spark entdeckt: Mod Manager: Workshop-Ordner direkt scannen statt…",
-      "c4c411c: CI-3 sync-controller.js extrahiert: synchronize…"
-    ]
-  },
-  {
-    "p_id": "p240",
-    "id": "plot-2026-07-04T08:30:19",
-    "timestamp": "2026-07-04 08:30:19",
-    "summary": "v0.26 Phase 4: RimWorld Hierarchical XML Walker + DefType-Aware Prompts",
-    "narrator": "Spark",
-    "model_id": "minimax-m3",
-    "composite": "c235j84n9a1p20",
-    "ref_to": "plot-2026-07-04T08:06:55",
-    "prev_narrator": "Argos",
-    "data_changes": [
-      {
-        "file": "CHANGELOG.md",
-        "insertions": 4,
-        "deletions": 0
-      },
-      {
-        "file": "core/Translation/parser.js",
-        "insertions": 130,
-        "deletions": 29
-      },
-      {
-        "file": "core/Translation/plugins/GamePlugin.js",
-        "insertions": 27,
-        "deletions": 0
-      },
-      {
-        "file": "core/Translation/plugins/INDEX.md",
-        "insertions": 7,
-        "deletions": 5
-      },
-      {
-        "file": "core/Translation/plugins/RimWorldPlugin.js",
-        "insertions": 112,
-        "deletions": 4
-      },
-      {
-        "file": "core/Translation/plugins/SongsOfSyxPlugin.js",
-        "insertions": 23,
-        "deletions": 0
-      },
-      {
-        "file": "core/tests/parser-xml.test.js",
-        "insertions": 172,
-        "deletions": 0
-      },
-      {
-        "file": "core/tests/rimworld-plugin.test.js",
-        "insertions": 165,
-        "deletions": 0
-      }
-    ],
-    "recent_commits": [
-      {
-        "hash": "517aca2",
-        "subject": "Argos: 4 Dateien — v0.25 Post-Release Drift-Berei…",
-        "date": "2026-07-04 10:06:57 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          ".gitignore",
-          "CHANGELOG.md",
-          "README.md",
-          "ROADMAP.md",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/arcs/a5/frozen_plotchain.json",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json",
-          "logs/server_log.txt"
-        ]
-      },
-      {
-        "hash": "b169345",
-        "subject": "v0.25.0 final release: public…",
-        "date": "2026-07-04 09:31:36 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "AGENTS.md",
-          "ARCHITECTURE.md",
-          "CHANGELOG.md",
-          "INDEX.md",
-          "PLAN.md",
-          "README.md",
-          "ROADMAP.md",
-          "SECURITY.md",
-          "TUTORIAL.txt",
-          "VISION.md",
-          "WORKFLOWS.md",
-          "banner-main.png",
-          "core/DB/INDEX.md",
-          "core/GUI/INDEX.md",
-          "core/GUI/public/app.js"
-        ]
-      },
-      {
-        "hash": "7a64c7c",
-        "subject": "Argos: 51 Dateien — v0.25.0-alpha release-prep: ES…",
-        "date": "2026-07-04 08:14:15 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "AGENTS.md",
-          "CHANGELOG.md",
-          "INDEX.md",
-          "PLAN.md",
-          "README.md",
-          "ROADMAP.md",
-          "VISION.md",
-          "core/GUI/gui-handlers.js",
-          "core/GUI/public/modules/audio-engine.js",
-          "core/GUI/public/modules/lang/de.js",
-          "core/GUI/public/modules/lang/en.js",
-          "core/GUI/public/modules/lang/es.js",
-          "core/GUI/public/modules/lang/fr.js",
-          "core/GUI/public/modules/lang/it.js",
-          "core/GUI/public/modules/lang/ja.js"
-        ]
-      },
-      {
-        "hash": "7a47f27",
-        "subject": "v0.25.0-alpha RELEASE — Das Command Center: Dashboard-Rebuild, Prompt-Konsolidierung, Multi-Game Mod-Scanner",
-        "date": "2026-07-04 06:38:00 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "PLAN.md",
-          "README.md",
-          "ROADMAP.md",
-          "RULES.md",
-          "core/GUI/gui-handlers.js",
-          "core/GUI/public/app.js",
-          "core/GUI/public/index.html",
-          "core/GUI/public/modules/audio-engine.js",
-          "core/GUI/public/modules/ui-core.js",
-          "core/GUI/public/modules/ui-data.js",
-          "core/GUI/server-routes.js",
-          "core/Translation/plugins/RimWorldPlugin.js",
-          "core/Translation/plugins/SongsOfSyxPlugin.js",
-          "core/Translation/providers/client-factory.js"
-        ]
-      },
-      {
-        "hash": "a8abd1b",
-        "subject": "Spark entdeckt: Mod Manager: Workshop-Ordner direkt scannen statt…",
-        "date": "2026-07-04 04:50:45 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/GUI/gui-handlers.js",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json"
-        ]
-      }
-    ],
-    "causal_chain_summary": [
-      "517aca2: Argos: 4 Dateien — v0.25 Post-Release Drift-Berei…",
-      "b169345: v0.25.0 final release: public…",
-      "7a64c7c: Argos: 51 Dateien — v0.25.0-alpha release-prep: ES…",
-      "7a47f27: v0.25.0-alpha RELEASE — Das Command Center: Dashboard-Rebuild, Prompt-Konsolidierung, Multi-Game Mod-Scanner",
-      "a8abd1b: Spark entdeckt: Mod Manager: Workshop-Ordner direkt scannen statt…"
-    ]
-  },
-  {
-    "p_id": "p241",
-    "id": "plot-2026-07-04T08:30:44",
-    "timestamp": "2026-07-04 08:30:44",
-    "summary": "v0.26 Phase 4: RimWorld Hierarchical XML Walker + DefType-Aware Prompts",
-    "narrator": "Echo",
-    "model_id": "minimax-m3",
-    "composite": "c236j50n12a3p13",
-    "ref_to": "plot-2026-07-04T08:30:19",
-    "prev_narrator": "Spark",
-    "data_changes": [
-      {
-        "file": "CHANGELOG.md",
-        "insertions": 8,
-        "deletions": 0
-      },
-      {
-        "file": "core/Translation/parser.js",
-        "insertions": 130,
-        "deletions": 29
-      },
-      {
-        "file": "core/Translation/plugins/GamePlugin.js",
-        "insertions": 27,
-        "deletions": 0
-      },
-      {
-        "file": "core/Translation/plugins/INDEX.md",
-        "insertions": 7,
-        "deletions": 5
-      },
-      {
-        "file": "core/Translation/plugins/RimWorldPlugin.js",
-        "insertions": 112,
-        "deletions": 4
-      },
-      {
-        "file": "core/Translation/plugins/SongsOfSyxPlugin.js",
-        "insertions": 23,
-        "deletions": 0
-      },
-      {
-        "file": "core/commit-layer/PLOT_LORE.md",
-        "insertions": 18,
-        "deletions": 0
-      },
-      {
-        "file": "core/commit-layer/commit_lore/composite_chain.json",
-        "insertions": 9,
-        "deletions": 0
-      },
-      {
-        "file": "core/commit-layer/commit_lore/plotchain.json",
-        "insertions": 161,
-        "deletions": 0
-      },
-      {
-        "file": "core/tests/parser-xml.test.js",
-        "insertions": 172,
-        "deletions": 0
-      },
-      {
-        "file": "core/tests/rimworld-plugin.test.js",
-        "insertions": 165,
-        "deletions": 0
-      }
-    ],
-    "recent_commits": [
-      {
-        "hash": "517aca2",
-        "subject": "Argos: 4 Dateien — v0.25 Post-Release Drift-Berei…",
-        "date": "2026-07-04 10:06:57 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          ".gitignore",
-          "CHANGELOG.md",
-          "README.md",
-          "ROADMAP.md",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/arcs/a5/frozen_plotchain.json",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json",
-          "logs/server_log.txt"
-        ]
-      },
-      {
-        "hash": "b169345",
-        "subject": "v0.25.0 final release: public…",
-        "date": "2026-07-04 09:31:36 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "AGENTS.md",
-          "ARCHITECTURE.md",
-          "CHANGELOG.md",
-          "INDEX.md",
-          "PLAN.md",
-          "README.md",
-          "ROADMAP.md",
-          "SECURITY.md",
-          "TUTORIAL.txt",
-          "VISION.md",
-          "WORKFLOWS.md",
-          "banner-main.png",
-          "core/DB/INDEX.md",
-          "core/GUI/INDEX.md",
-          "core/GUI/public/app.js"
-        ]
-      },
-      {
-        "hash": "7a64c7c",
-        "subject": "Argos: 51 Dateien — v0.25.0-alpha release-prep: ES…",
-        "date": "2026-07-04 08:14:15 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "AGENTS.md",
-          "CHANGELOG.md",
-          "INDEX.md",
-          "PLAN.md",
-          "README.md",
-          "ROADMAP.md",
-          "VISION.md",
-          "core/GUI/gui-handlers.js",
-          "core/GUI/public/modules/audio-engine.js",
-          "core/GUI/public/modules/lang/de.js",
-          "core/GUI/public/modules/lang/en.js",
-          "core/GUI/public/modules/lang/es.js",
-          "core/GUI/public/modules/lang/fr.js",
-          "core/GUI/public/modules/lang/it.js",
-          "core/GUI/public/modules/lang/ja.js"
-        ]
-      },
-      {
-        "hash": "7a47f27",
-        "subject": "v0.25.0-alpha RELEASE — Das Command Center: Dashboard-Rebuild, Prompt-Konsolidierung, Multi-Game Mod-Scanner",
-        "date": "2026-07-04 06:38:00 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "PLAN.md",
-          "README.md",
-          "ROADMAP.md",
-          "RULES.md",
-          "core/GUI/gui-handlers.js",
-          "core/GUI/public/app.js",
-          "core/GUI/public/index.html",
-          "core/GUI/public/modules/audio-engine.js",
-          "core/GUI/public/modules/ui-core.js",
-          "core/GUI/public/modules/ui-data.js",
-          "core/GUI/server-routes.js",
-          "core/Translation/plugins/RimWorldPlugin.js",
-          "core/Translation/plugins/SongsOfSyxPlugin.js",
-          "core/Translation/providers/client-factory.js"
-        ]
-      },
-      {
-        "hash": "a8abd1b",
-        "subject": "Spark entdeckt: Mod Manager: Workshop-Ordner direkt scannen statt…",
-        "date": "2026-07-04 04:50:45 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/GUI/gui-handlers.js",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json"
-        ]
-      }
-    ],
-    "causal_chain_summary": [
-      "517aca2: Argos: 4 Dateien — v0.25 Post-Release Drift-Berei…",
-      "b169345: v0.25.0 final release: public…",
-      "7a64c7c: Argos: 51 Dateien — v0.25.0-alpha release-prep: ES…",
-      "7a47f27: v0.25.0-alpha RELEASE — Das Command Center: Dashboard-Rebuild, Prompt-Konsolidierung, Multi-Game Mod-Scanner",
-      "a8abd1b: Spark entdeckt: Mod Manager: Workshop-Ordner direkt scannen statt…"
-    ]
-  },
-  {
-    "p_id": "p242",
-    "id": "plot-2026-07-04T08:38:14",
-    "timestamp": "2026-07-04 08:38:14",
-    "summary": "v0.26 Phase 4 L2b-Stub-Doku-Sync: SongsOfSyxPlugin INDEX.md",
-    "narrator": "Sage",
-    "model_id": "minimax-m3",
-    "composite": "c237j15n14a5p6",
-    "ref_to": "plot-2026-07-04T08:30:44",
-    "prev_narrator": "Echo",
-    "data_changes": [
-      {
-        "file": "CHANGELOG.md",
-        "insertions": 4,
-        "deletions": 0
-      },
-      {
-        "file": "core/Translation/plugins/INDEX.md",
-        "insertions": 3,
-        "deletions": 1
-      }
-    ],
-    "recent_commits": [
-      {
-        "hash": "202cd8e",
-        "subject": "Echo erinnert: v0.26 Phase 4: RimWorld Hierarchical XML Walker +…",
-        "date": "2026-07-04 10:30:47 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/Translation/parser.js",
-          "core/Translation/plugins/GamePlugin.js",
-          "core/Translation/plugins/INDEX.md",
-          "core/Translation/plugins/RimWorldPlugin.js",
-          "core/Translation/plugins/SongsOfSyxPlugin.js",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json",
-          "core/tests/parser-xml.test.js",
-          "core/tests/rimworld-plugin.test.js"
-        ]
-      },
-      {
-        "hash": "517aca2",
-        "subject": "Argos: 4 Dateien — v0.25 Post-Release Drift-Berei…",
-        "date": "2026-07-04 10:06:57 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          ".gitignore",
-          "CHANGELOG.md",
-          "README.md",
-          "ROADMAP.md",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/arcs/a5/frozen_plotchain.json",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json",
-          "logs/server_log.txt"
-        ]
-      },
-      {
-        "hash": "b169345",
-        "subject": "v0.25.0 final release: public…",
-        "date": "2026-07-04 09:31:36 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "AGENTS.md",
-          "ARCHITECTURE.md",
-          "CHANGELOG.md",
-          "INDEX.md",
-          "PLAN.md",
-          "README.md",
-          "ROADMAP.md",
-          "SECURITY.md",
-          "TUTORIAL.txt",
-          "VISION.md",
-          "WORKFLOWS.md",
-          "banner-main.png",
-          "core/DB/INDEX.md",
-          "core/GUI/INDEX.md",
-          "core/GUI/public/app.js"
-        ]
-      },
-      {
-        "hash": "7a64c7c",
-        "subject": "Argos: 51 Dateien — v0.25.0-alpha release-prep: ES…",
-        "date": "2026-07-04 08:14:15 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "AGENTS.md",
-          "CHANGELOG.md",
-          "INDEX.md",
-          "PLAN.md",
-          "README.md",
-          "ROADMAP.md",
-          "VISION.md",
-          "core/GUI/gui-handlers.js",
-          "core/GUI/public/modules/audio-engine.js",
-          "core/GUI/public/modules/lang/de.js",
-          "core/GUI/public/modules/lang/en.js",
-          "core/GUI/public/modules/lang/es.js",
-          "core/GUI/public/modules/lang/fr.js",
-          "core/GUI/public/modules/lang/it.js",
-          "core/GUI/public/modules/lang/ja.js"
-        ]
-      },
-      {
-        "hash": "7a47f27",
-        "subject": "v0.25.0-alpha RELEASE — Das Command Center: Dashboard-Rebuild, Prompt-Konsolidierung, Multi-Game Mod-Scanner",
-        "date": "2026-07-04 06:38:00 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "PLAN.md",
-          "README.md",
-          "ROADMAP.md",
-          "RULES.md",
-          "core/GUI/gui-handlers.js",
-          "core/GUI/public/app.js",
-          "core/GUI/public/index.html",
-          "core/GUI/public/modules/audio-engine.js",
-          "core/GUI/public/modules/ui-core.js",
-          "core/GUI/public/modules/ui-data.js",
-          "core/GUI/server-routes.js",
-          "core/Translation/plugins/RimWorldPlugin.js",
-          "core/Translation/plugins/SongsOfSyxPlugin.js",
-          "core/Translation/providers/client-factory.js"
-        ]
-      }
-    ],
-    "causal_chain_summary": [
-      "202cd8e: Echo erinnert: v0.26 Phase 4: RimWorld Hierarchical XML Walker +…",
-      "517aca2: Argos: 4 Dateien — v0.25 Post-Release Drift-Berei…",
-      "b169345: v0.25.0 final release: public…",
-      "7a64c7c: Argos: 51 Dateien — v0.25.0-alpha release-prep: ES…",
-      "7a47f27: v0.25.0-alpha RELEASE — Das Command Center: Dashboard-Rebuild, Prompt-Konsolidierung, Multi-Game Mod-Scanner"
-    ]
-  },
-  {
-    "p_id": "p243",
-    "id": "plot-2026-07-04T08:48:50",
-    "timestamp": "2026-07-04 08:48:50",
-    "summary": "v0.26 Phase 4: RimWorld DefType-Aware Prompts — Production-Wiring",
-    "narrator": "Argos",
-    "model_id": "minimax-m3",
-    "composite": "c238j30n7a2p14",
-    "ref_to": "plot-2026-07-04T08:38:14",
-    "prev_narrator": "Sage",
-    "data_changes": [
-      {
-        "file": "CHANGELOG.md",
-        "insertions": 4,
-        "deletions": 0
-      },
-      {
-        "file": "core/Translation/context-packets.js",
-        "insertions": 12,
-        "deletions": 0
-      },
-      {
-        "file": "core/index.js",
-        "insertions": 2,
-        "deletions": 0
-      },
-      {
-        "file": "core/tests/context-packets.test.js",
-        "insertions": 132,
-        "deletions": 0
-      }
-    ],
-    "recent_commits": [
-      {
-        "hash": "e075ea9",
-        "subject": "Sage lehrt: v0.26 Phase 4 L2b-Stub-Doku-Sync:…",
-        "date": "2026-07-04 10:38:18 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/Translation/plugins/INDEX.md",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json"
-        ]
-      },
-      {
-        "hash": "202cd8e",
-        "subject": "Echo erinnert: v0.26 Phase 4: RimWorld Hierarchical XML Walker +…",
-        "date": "2026-07-04 10:30:47 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/Translation/parser.js",
-          "core/Translation/plugins/GamePlugin.js",
-          "core/Translation/plugins/INDEX.md",
-          "core/Translation/plugins/RimWorldPlugin.js",
-          "core/Translation/plugins/SongsOfSyxPlugin.js",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json",
-          "core/tests/parser-xml.test.js",
-          "core/tests/rimworld-plugin.test.js"
-        ]
-      },
-      {
-        "hash": "517aca2",
-        "subject": "Argos: 4 Dateien — v0.25 Post-Release Drift-Berei…",
-        "date": "2026-07-04 10:06:57 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          ".gitignore",
-          "CHANGELOG.md",
-          "README.md",
-          "ROADMAP.md",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/arcs/a5/frozen_plotchain.json",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json",
-          "logs/server_log.txt"
-        ]
-      },
-      {
-        "hash": "b169345",
-        "subject": "v0.25.0 final release: public…",
-        "date": "2026-07-04 09:31:36 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "AGENTS.md",
-          "ARCHITECTURE.md",
-          "CHANGELOG.md",
-          "INDEX.md",
-          "PLAN.md",
-          "README.md",
-          "ROADMAP.md",
-          "SECURITY.md",
-          "TUTORIAL.txt",
-          "VISION.md",
-          "WORKFLOWS.md",
-          "banner-main.png",
-          "core/DB/INDEX.md",
-          "core/GUI/INDEX.md",
-          "core/GUI/public/app.js"
-        ]
-      },
-      {
-        "hash": "7a64c7c",
-        "subject": "Argos: 51 Dateien — v0.25.0-alpha release-prep: ES…",
-        "date": "2026-07-04 08:14:15 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "AGENTS.md",
-          "CHANGELOG.md",
-          "INDEX.md",
-          "PLAN.md",
-          "README.md",
-          "ROADMAP.md",
-          "VISION.md",
-          "core/GUI/gui-handlers.js",
-          "core/GUI/public/modules/audio-engine.js",
-          "core/GUI/public/modules/lang/de.js",
-          "core/GUI/public/modules/lang/en.js",
-          "core/GUI/public/modules/lang/es.js",
-          "core/GUI/public/modules/lang/fr.js",
-          "core/GUI/public/modules/lang/it.js",
-          "core/GUI/public/modules/lang/ja.js"
-        ]
-      }
-    ],
-    "causal_chain_summary": [
-      "e075ea9: Sage lehrt: v0.26 Phase 4 L2b-Stub-Doku-Sync:…",
-      "202cd8e: Echo erinnert: v0.26 Phase 4: RimWorld Hierarchical XML Walker +…",
-      "517aca2: Argos: 4 Dateien — v0.25 Post-Release Drift-Berei…",
-      "b169345: v0.25.0 final release: public…",
-      "7a64c7c: Argos: 51 Dateien — v0.25.0-alpha release-prep: ES…"
-    ]
-  },
-  {
     "p_id": "p244",
     "id": "plot-2026-07-04T08:52:16",
     "timestamp": "2026-07-04 08:52:16",
@@ -3386,6 +2286,493 @@
       "a9ef338: Devin sagt: gui-handlers.js Eliminierung + Monolith-Split…",
       "d39cff2: Echo erinnert: Datenstrom-Cleanup: parseJsonBody Fix, apiClient…",
       "388812d: Flux — also — K-6 Marker-Bump vor v0.25.0-final Tag-Lock:…"
+    ]
+  },
+  {
+    "p_id": "p262",
+    "id": "plot-2026-07-05T19:23:18",
+    "timestamp": "2026-07-05 19:23:18",
+    "summary": "SSOT-Konsistenz + README + Repo-Hygiene",
+    "narrator": "Buffy",
+    "model_id": "mimo-v2.5-pro",
+    "composite": "c257j17n8a3p7",
+    "ref_to": "plot-2026-07-05T17:38:01",
+    "prev_narrator": "Vannon",
+    "data_changes": [
+      {
+        "file": ".github/workflows/ssot-check.yml",
+        "insertions": 26,
+        "deletions": 0
+      },
+      {
+        "file": "AGENTS.md",
+        "insertions": 24,
+        "deletions": 1
+      },
+      {
+        "file": "ARCHITECTURE.md",
+        "insertions": 30,
+        "deletions": 29
+      },
+      {
+        "file": "CHANGELOG.md",
+        "insertions": 8,
+        "deletions": 4
+      },
+      {
+        "file": "INDEX.md",
+        "insertions": 8,
+        "deletions": 8
+      },
+      {
+        "file": "PLAN.md",
+        "insertions": 52,
+        "deletions": 33
+      },
+      {
+        "file": "README.md",
+        "insertions": 335,
+        "deletions": 450
+      },
+      {
+        "file": "ROADMAP.md",
+        "insertions": 47,
+        "deletions": 40
+      },
+      {
+        "file": "VISION.md",
+        "insertions": 14,
+        "deletions": 12
+      },
+      {
+        "file": "banner-main.jpg",
+        "insertions": 0,
+        "deletions": 0
+      },
+      {
+        "file": "core/DB/INDEX.md",
+        "insertions": 6,
+        "deletions": 3
+      },
+      {
+        "file": "core/GUI/INDEX.md",
+        "insertions": 20,
+        "deletions": 8
+      },
+      {
+        "file": "core/GUI/public/index.html",
+        "insertions": 14,
+        "deletions": 11
+      },
+      {
+        "file": "core/GUI/public/modules/ui-core.js",
+        "insertions": 24,
+        "deletions": 7
+      },
+      {
+        "file": "core/GUI/public/modules/ui-sse.js",
+        "insertions": 13,
+        "deletions": 0
+      },
+      {
+        "file": "core/GUI/public/styles.css",
+        "insertions": 12,
+        "deletions": 3
+      },
+      {
+        "file": "core/Translation/INDEX.md",
+        "insertions": 4,
+        "deletions": 19
+      },
+      {
+        "file": "core/Translation/plugins/INDEX.md",
+        "insertions": 4,
+        "deletions": 2
+      },
+      {
+        "file": "core/archive/docs/PREFLIGHT_LATEST.md",
+        "insertions": 5,
+        "deletions": 5
+      },
+      {
+        "file": "core/{ => archive}/puter.js",
+        "insertions": 0,
+        "deletions": 0
+      },
+      {
+        "file": "core/commit-layer/commit_lore/arcs/a5/frozen_plotchain.json",
+        "insertions": 66,
+        "deletions": 0
+      },
+      {
+        "file": "core/data/INDEX.md",
+        "insertions": 1,
+        "deletions": 1
+      },
+      {
+        "file": "core/scripts/check_ssot_consistency.js",
+        "insertions": 302,
+        "deletions": 0
+      },
+      {
+        "file": "core/scripts/check_syntax.js",
+        "insertions": 4,
+        "deletions": 0
+      }
+    ],
+    "recent_commits": [
+      {
+        "hash": "899090c",
+        "subject": "Phase 2.7 GUI-Refactoring komplett:…",
+        "date": "2026-07-05 19:38:04 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "PLAN.md",
+          "core/.body_text.txt",
+          "core/DB/admin-db.js",
+          "core/DB/db_repair.js",
+          "core/DB/preflight.js",
+          "core/GUI/GAME/minigame.js",
+          "core/GUI/public/index.html",
+          "core/GUI/public/modules/pipeline.js",
+          "core/GUI/public/modules/ui-data.js",
+          "core/GUI/public/modules/ui-sse.js",
+          "core/GUI/public/modules/ui-utils.js",
+          "core/GUI/server-routes.js",
+          "core/Translation/plugins/RimWorldPlugin.js",
+          "core/archive/docs/MEMORY_DUMP_2026-07-05.md"
+        ]
+      },
+      {
+        "hash": "3b869f9",
+        "subject": "Squizzles Fall: PLAN.md Phase 2.7 GUI-Refactoring + Audit…",
+        "date": "2026-07-05 18:58:42 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "INDEX.md",
+          "PLAN.md",
+          "core/.body_text.txt",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "c22c934",
+        "subject": "Null: handlers-Objekt String-Keys durch benann…",
+        "date": "2026-07-05 18:36:47 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/GUI/server-handlers.js",
+          "core/GUI/server-routes.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "a9ef338",
+        "subject": "Devin sagt: gui-handlers.js Eliminierung + Monolith-Split…",
+        "date": "2026-07-05 18:29:16 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/GUI/gui-handlers.js",
+          "core/GUI/public/app.js",
+          "core/GUI/public/modules/ui-core.js",
+          "core/GUI/public/modules/ui-data.js",
+          "core/GUI/public/modules/ui-sse.js",
+          "core/GUI/server-broadcasts.js",
+          "core/GUI/server-handlers.js",
+          "core/GUI/server-routes.js",
+          "core/GUI/server.js",
+          "core/archive/docs/CODEBASE_AUDIT_2026-07-05.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "d39cff2",
+        "subject": "Echo erinnert: Datenstrom-Cleanup: parseJsonBody Fix, apiClient…",
+        "date": "2026-07-05 17:51:30 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/GUI/public/app.js",
+          "core/GUI/public/index.html",
+          "core/GUI/public/modules/bootscreen.js",
+          "core/GUI/public/modules/state.js",
+          "core/GUI/server-routes.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "inline_2.js"
+        ]
+      }
+    ],
+    "causal_chain_summary": [
+      "899090c: Phase 2.7 GUI-Refactoring komplett:…",
+      "3b869f9: Squizzles Fall: PLAN.md Phase 2.7 GUI-Refactoring + Audit…",
+      "c22c934: Null: handlers-Objekt String-Keys durch benann…",
+      "a9ef338: Devin sagt: gui-handlers.js Eliminierung + Monolith-Split…",
+      "d39cff2: Echo erinnert: Datenstrom-Cleanup: parseJsonBody Fix, apiClient…"
+    ]
+  },
+  {
+    "p_id": "p263",
+    "id": "plot-2026-07-05T19:23:40",
+    "timestamp": "2026-07-05 19:23:40",
+    "summary": "SSOT-Konsistenz + README + Repo-Hygiene",
+    "narrator": "Squizzle",
+    "model_id": "mimo-v2.5-pro",
+    "composite": "c258j76n5a2p9",
+    "ref_to": "plot-2026-07-05T19:23:18",
+    "prev_narrator": "Buffy",
+    "data_changes": [
+      {
+        "file": ".github/workflows/ssot-check.yml",
+        "insertions": 26,
+        "deletions": 0
+      },
+      {
+        "file": "AGENTS.md",
+        "insertions": 24,
+        "deletions": 1
+      },
+      {
+        "file": "ARCHITECTURE.md",
+        "insertions": 30,
+        "deletions": 29
+      },
+      {
+        "file": "CHANGELOG.md",
+        "insertions": 12,
+        "deletions": 4
+      },
+      {
+        "file": "INDEX.md",
+        "insertions": 8,
+        "deletions": 8
+      },
+      {
+        "file": "PLAN.md",
+        "insertions": 52,
+        "deletions": 33
+      },
+      {
+        "file": "README.md",
+        "insertions": 335,
+        "deletions": 450
+      },
+      {
+        "file": "ROADMAP.md",
+        "insertions": 47,
+        "deletions": 40
+      },
+      {
+        "file": "VISION.md",
+        "insertions": 14,
+        "deletions": 12
+      },
+      {
+        "file": "banner-main.jpg",
+        "insertions": 0,
+        "deletions": 0
+      },
+      {
+        "file": "core/DB/INDEX.md",
+        "insertions": 6,
+        "deletions": 3
+      },
+      {
+        "file": "core/GUI/INDEX.md",
+        "insertions": 20,
+        "deletions": 8
+      },
+      {
+        "file": "core/GUI/public/index.html",
+        "insertions": 14,
+        "deletions": 11
+      },
+      {
+        "file": "core/GUI/public/modules/ui-core.js",
+        "insertions": 24,
+        "deletions": 7
+      },
+      {
+        "file": "core/GUI/public/modules/ui-sse.js",
+        "insertions": 13,
+        "deletions": 0
+      },
+      {
+        "file": "core/GUI/public/styles.css",
+        "insertions": 12,
+        "deletions": 3
+      },
+      {
+        "file": "core/Translation/INDEX.md",
+        "insertions": 4,
+        "deletions": 19
+      },
+      {
+        "file": "core/Translation/plugins/INDEX.md",
+        "insertions": 4,
+        "deletions": 2
+      },
+      {
+        "file": "core/archive/docs/PREFLIGHT_LATEST.md",
+        "insertions": 5,
+        "deletions": 5
+      },
+      {
+        "file": "core/{ => archive}/puter.js",
+        "insertions": 0,
+        "deletions": 0
+      },
+      {
+        "file": "core/commit-layer/PLOT_LORE.md",
+        "insertions": 5,
+        "deletions": 0
+      },
+      {
+        "file": "core/commit-layer/commit_lore/arcs/a5/frozen_plotchain.json",
+        "insertions": 66,
+        "deletions": 0
+      },
+      {
+        "file": "core/commit-layer/commit_lore/composite_chain.json",
+        "insertions": 9,
+        "deletions": 0
+      },
+      {
+        "file": "core/commit-layer/commit_lore/plotchain.json",
+        "insertions": 236,
+        "deletions": 0
+      },
+      {
+        "file": "core/data/INDEX.md",
+        "insertions": 1,
+        "deletions": 1
+      },
+      {
+        "file": "core/scripts/check_ssot_consistency.js",
+        "insertions": 302,
+        "deletions": 0
+      },
+      {
+        "file": "core/scripts/check_syntax.js",
+        "insertions": 4,
+        "deletions": 0
+      }
+    ],
+    "recent_commits": [
+      {
+        "hash": "899090c",
+        "subject": "Phase 2.7 GUI-Refactoring komplett:…",
+        "date": "2026-07-05 19:38:04 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "PLAN.md",
+          "core/.body_text.txt",
+          "core/DB/admin-db.js",
+          "core/DB/db_repair.js",
+          "core/DB/preflight.js",
+          "core/GUI/GAME/minigame.js",
+          "core/GUI/public/index.html",
+          "core/GUI/public/modules/pipeline.js",
+          "core/GUI/public/modules/ui-data.js",
+          "core/GUI/public/modules/ui-sse.js",
+          "core/GUI/public/modules/ui-utils.js",
+          "core/GUI/server-routes.js",
+          "core/Translation/plugins/RimWorldPlugin.js",
+          "core/archive/docs/MEMORY_DUMP_2026-07-05.md"
+        ]
+      },
+      {
+        "hash": "3b869f9",
+        "subject": "Squizzles Fall: PLAN.md Phase 2.7 GUI-Refactoring + Audit…",
+        "date": "2026-07-05 18:58:42 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "INDEX.md",
+          "PLAN.md",
+          "core/.body_text.txt",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "c22c934",
+        "subject": "Null: handlers-Objekt String-Keys durch benann…",
+        "date": "2026-07-05 18:36:47 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/GUI/server-handlers.js",
+          "core/GUI/server-routes.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "a9ef338",
+        "subject": "Devin sagt: gui-handlers.js Eliminierung + Monolith-Split…",
+        "date": "2026-07-05 18:29:16 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/GUI/gui-handlers.js",
+          "core/GUI/public/app.js",
+          "core/GUI/public/modules/ui-core.js",
+          "core/GUI/public/modules/ui-data.js",
+          "core/GUI/public/modules/ui-sse.js",
+          "core/GUI/server-broadcasts.js",
+          "core/GUI/server-handlers.js",
+          "core/GUI/server-routes.js",
+          "core/GUI/server.js",
+          "core/archive/docs/CODEBASE_AUDIT_2026-07-05.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "d39cff2",
+        "subject": "Echo erinnert: Datenstrom-Cleanup: parseJsonBody Fix, apiClient…",
+        "date": "2026-07-05 17:51:30 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/GUI/public/app.js",
+          "core/GUI/public/index.html",
+          "core/GUI/public/modules/bootscreen.js",
+          "core/GUI/public/modules/state.js",
+          "core/GUI/server-routes.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "inline_2.js"
+        ]
+      }
+    ],
+    "causal_chain_summary": [
+      "899090c: Phase 2.7 GUI-Refactoring komplett:…",
+      "3b869f9: Squizzles Fall: PLAN.md Phase 2.7 GUI-Refactoring + Audit…",
+      "c22c934: Null: handlers-Objekt String-Keys durch benann…",
+      "a9ef338: Devin sagt: gui-handlers.js Eliminierung + Monolith-Split…",
+      "d39cff2: Echo erinnert: Datenstrom-Cleanup: parseJsonBody Fix, apiClient…"
     ]
   }
 ]

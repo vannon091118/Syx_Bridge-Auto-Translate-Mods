@@ -463,7 +463,7 @@ function renderDashboardProviders() {
     if (api.availability_pct != null && api.availability_pct < 100) {
       availStr = ' <span style="color:var(--muted);font-size:0.55rem;">\u2191' + api.availability_pct + '%</span>';
     }
-    html += '<div style="margin-bottom:8px;">' +
+    html += '<div style="margin-bottom:8px;cursor:pointer;transition:border-color 0.15s ease;" onclick="openSettingsForProvider(\'' + p + '\')" onmouseover="this.style.borderLeft=\'2px solid var(--accent)\'" onmouseout="this.style.borderLeft=\'\'" title="Klicke um ' + p.toUpperCase() + ' in Settings zu konfigurieren">' +
       '<div style="display:flex;justify-content:space-between;font-size:0.62rem;margin-bottom:3px;">' +
         '<span style="font-weight:700;color:var(--text);">' + p.toUpperCase() + availStr + '</span>' +
         '<span style="color:' + barColor + ';font-family:var(--mono);">' + rate + '%</span>' +
@@ -616,17 +616,34 @@ function toggleStreamView() {
 }
 window.toggleStreamView = toggleStreamView;
 
+// ── Navigate to Settings with Provider pre-selected ──────────────────
+window.openSettingsForProvider = function(provider) {
+  // Open settings panel
+  var dropdown = document.getElementById('settings-dropdown');
+  if (dropdown && !dropdown.classList.contains('open')) {
+    if (typeof toggleSettings === 'function') toggleSettings();
+  }
+  // Pre-select the provider in the dropdown
+  setTimeout(function() {
+    var select = document.getElementById('cfg-provider');
+    if (select) {
+      select.value = provider;
+      if (typeof onProviderChange === 'function') onProviderChange();
+    }
+  }, 200);
+};
+
 function toggleInsightPanel() {
-  var appBody = document.getElementById('app-body');
+  var panel = document.getElementById('insight-panel');
   var btn = document.getElementById('insight-toggle-btn');
-  if (!appBody) return;
-  var isCollapsed = appBody.classList.contains('insight-collapsed');
-  if (isCollapsed) {
-    appBody.classList.remove('insight-collapsed');
+  if (!panel) return;
+  var isOpen = panel.classList.contains('open');
+  if (!isOpen) {
+    panel.classList.add('open');
     try { localStorage.setItem('syxbridge-insight-open', 'true'); } catch (e) {}
     if (btn) { btn.classList.add('accent'); btn.style.borderColor = 'var(--accent-glow)'; btn.style.color = 'var(--accent)'; btn.style.background = 'var(--accent-dim)'; }
   } else {
-    appBody.classList.add('insight-collapsed');
+    panel.classList.remove('open');
     try { localStorage.removeItem('syxbridge-insight-open'); } catch (e) {}
     if (btn) { btn.classList.remove('accent'); btn.style.borderColor = ''; btn.style.color = ''; btn.style.background = ''; }
   }

@@ -1,6 +1,6 @@
 # 📖 INDEX — core/Translation/plugins/ (3 Dateien, ~911 LOC)
 
-> **Generiert:** 2026-06-23 | **Aktualisiert:** 2026-07-02 | **Version:** v0.25.0
+> **Generiert:** 2026-06-23 | **Aktualisiert:** 2026-07-05 | **Version:** v0.25.0
 > **Zweck:** Referenzbuch für die Plugin-Schicht (GameAdapter → GamePlugin → SongsOfSyxPlugin / RimWorldPlugin)
 > **CL-Refs:** Kanonische Quelle ist `../INDEX.md`. Lokale CL-Refs sind Kurzform. Bei Konflikt gilt `../INDEX.md`.
 
@@ -77,7 +77,7 @@
 - `core/tests/plugin-boundary-smoke.js` — 100/100 PASS
 - `core/tests/plugin-boundary-contract.js` — 86/86 PASS
 
----## RimWorldPlugin.js (~340 LOC, 34 Methoden)
+---## RimWorldPlugin.js (~340 LOC, 34 Methoden) — ✅ KOMPLETT
 
 *Klasse: `RimWorldPlugin extends GamePlugin` — RimWorld vollständig (Adapter-Hooks RW-1..RW-13 + Format-Hooks + RW-14/15 Parser/Scanner + v0.26 Phase-4 Hierarchical Hooks)*
 
@@ -105,6 +105,8 @@
 **Detailplan:** `core/docs/plans/PLAN_RIMWORLD.md` — Phase 1+2+4 erledigt.
 
 ---
+
+> **2026-07-05:** RimWorldPlugin vollständig implementiert: 13 Adapter-Hooks (RW-1..RW-13), Format-Hooks (11/11), Scanner/Parser (RW-14..RW-16), v0.26 Phase-4 Hierarchical Hooks (getDefTypeContext, isTranslatableEntry, Per-DefType-Hints). Siehe PLAN.md Phase 3 + POST-V0.25 FOLGEARBEITEN.
 
 *📖 Plugin-INDEX v0.25.0 — 3 Dateien, ~911 LOC, 35+ Methoden über 3 Ebenen*
 

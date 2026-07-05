@@ -1,8 +1,8 @@
 # 🗺 SyxBridge — Roadmap
 
-> **Stand:** 2026-07-04 | **Aktuelle Version:** v0.25.0 🟢 **RELEASED** *(offene Nacharbeiten sind v0.26-Follow-ups, keine Release-Blocker)*
-> **Hotfix-Backlog:** `v0.25.1` 🟡 HOTFIX-CANDIDATE — `ReferenceError: rel is not defined` in `core/GUI/server-routes.js:649` (Details in CHANGELOG.md → „Post-V0.25 Findings").
-> **Transitional Post-Release:** Phase-4-Folgearbeiten (Hierarchischer XML-Walker, DefType-Aware Prompts, Plugin-Boundary L2b-Stubs, plugin-boundary-contract auf 181/181) sind seit 2026-07-04 aktiv und im `git log` unter Composite-Tags „v0.26 Phase 4" materialisiert, bleiben aber unter v0.25.0 aggregiert, weil die Policy „v0.26 als Zwischenversion entfernt" weiterhin gilt. Doku-Sync siehe `PLAN.md` §„🟡 POST-V0.25 FOLGEARBEITEN (in Bearbeitung)". Bei einem zukünftigen v0.26-Release: vorher Versions-Bump in dieser Datei + CHANGELOG-Bump-Hook im author_system dokumentieren.
+> **Stand:** 2026-07-05 | **Aktuelle Version:** v0.25.0 🟢 **RELEASED**
+> **Nächster Release:** v0.25.1 (Repo-Hygiene, sofort) → v0.26 (RimWorld E2E) → v0.27 (Minigame v2) → v0.30 (Polish-Pass, alles fertig)
+> **Scope-Regel:** Kein neues Spiel (Kenshi, SDV) vor v0.30 DONE. Alles was existiert muss fertig, poliert, erweiterbar sein.
 > **SSOT:** Diese Datei ist die Single Source of Truth für die Projekt-Roadmap.
 > README.md, PLAN.md, AGENTS.md referenzieren diese Datei.
 
@@ -73,26 +73,26 @@ timeline
               : RimWorld Plugin Boundary Contract aktiviert
               : i18n German Leak bereinigt (13 Non-DE Dateien)
               : Sprachen-Strategie RULES.md Regel 14
-    section 🎯 RimWorld · Implementierung
-        v0.27 : RimWorld Adapter-Hooks (13 Methoden)
-              : scanMod · parseMetadata · getLauncherSettings
-              : applyPatchModifications · Backup-System
-        v0.28 : RimWorld Scanner & Parser
-              : XML-Parser für Def-Dateien
-              : Mods/-Struktur-Scanner
-              : XML-Exporter für LanguageData
-        v0.29 : RimWorld Integration & Tests
-              : Plugin-Boundary-Contract (89 Checks)
-              : RimWorld E2E-Test
-              : About.xml + Workshop-Integration
-        v0.30a : RimWorld Alpha-Release
-              : Vollständiger EN→DE Sync
-              : Steam-Workshop Upload
-              : Dokumentation abgeschlossen
-    section 🌍 Multi-Game · Zukunft
-        v1.0 : Kenshi · Stardew Valley
-              : Mod-Loader · Community-Glossare
-              : Geteilte Glossar-Caches
+    section 🎯 v0.25.1–v0.30 · Scope-Finish (kein neues Spiel)
+        v0.25.1 : Repo-Hygiene
+              : Stale Bugs · Syntax-Scan-Lücke · Dead Exports · README
+        v0.26 : RimWorld E2E (RW-17..19)
+              : Boundary-Test · E2E-Test · Doku · Smoke→Jest
+        v0.27 : Minigame v2
+              : MP3-Beat-Sync · Patterns · Combo · One-Click-Feedback
+        v0.28 : Audio-Paket
+              : MP3-Verifikation · BPM · Fallbacks
+        v0.29 : Doku-Sync
+              : CHANGELOG bereinigen · Archive entrümpeln
+        v0.30 : Polish-Pass
+              : Alles fertig · GitHub-Ready · 100% Tests/Docs
+    section 🌍 v1.0 · Multi-Game (after v0.30)
+        v1.0a : Kenshi Plugin
+              : Lua/JSON-Hybrid · Plugin-Boundary-Contract
+        v1.0b : Stardew Valley
+              : JSON-Fokus · SMAPI-i18n-Sync
+        v1.0c : Workshop + Glossare
+              : 1-Click-Publish · Community-Glossare · Cloud
 ```
 
 ---
@@ -110,11 +110,12 @@ timeline
 | **v0.23** | Polish Pass | Refactoring, RimWorld-Basis | 11 | 111 | 🟢 DONE |
 | **v0.24** | Hardening | ESLint, DAOs, PREF-IGNORE | 10* | 119 | 🟢 DONE |
 | **v0.25** | **GUI, i18n & SoS** | **Dashboard Command Center, Prompt-Konsolidierung, Multi-Game Mod-Scanner, 14 Sprachen, DB-Härtung, Visual Polish** | **10*** | **140 (Jest) / 5 Suites / 134 syntax** | 🟢 **RELEASED** *(0/0 ESLint, 7 Smoke-Skripte bleiben als v0.26-Polish offen)* |
-| **v0.25.1** | **Server-Stability Hotfix (Backlog)** | **`ReferenceError: rel is not defined` in `core/GUI/server-routes.js:649` — Audio-Route Hardening + Reproduzierbarkeits-Test** | **10*** | **140 (Ziel: keine Regression)** | 🟡 **HOTFIX-CANDIDATE** *(nicht reproduziert; vor `v0.25.1`-Cut manueller Audio-Endpoint-Re-Test nötig)* |
-| **v0.27** | RW Adapter | 13 Adapter-Hooks | 10* | 287+ | 🟡 GEPLANT |
-| **v0.28** | RW Scanner | XML-Parser, Exporter | 10* | 287+ | 🟡 GEPLANT |
-| **v0.29** | RW Integration | E2E-Test, Workshop | 10* | 300+ | 🟡 GEPLANT |
-| **v0.30a** | **RW Alpha** | **Erster RimWorld-Sync** | **10*** | **300+** | 🔮 ZUKUNFT |
+| **v0.25.1** | **Repo-Hygiene** | **Stale Bugs entfernen, Syntax-Scan-Lücke fixen, Dead Exports, README-Korrekturen** | **10*** | **140+** | 🔧 **SOFORT** *(6 identifizierte Maßnahmen, ~2h)* |
+| **v0.26** | **RimWorld E2E** | **RW-17..19: Boundary-Test, E2E-Test mit echtem Mod, Doku, Smoke→Jest Migration** | **10*** | **150+** | 🔧 **GEPLANT** *(~8h)* |
+| **v0.27** | **Minigame v2** | **MP3-Beat-Sync, diverse Patterns, Combo-Multiplier, One-Click-Feedback mit Logs** | **10*** | **150+** | ⚪ **GEPLANT** *(~10h)* |
+| **v0.28** | **Audio-Paket** | **MP3-Verifikation, BPM-Konstanten, Synth-Fallbacks, Runtime-Melody-Quantize** | **10*** | **150+** | ⚪ **GEPLANT** *(~4h)* |
+| **v0.29** | **Doku-Sync** | **CHANGELOG bereinigen, Archive entrümpeln, Root-Dateien SSOT-verifizieren** | **10*** | **150+** | ⚪ **GEPLANT** *(~4h)* |
+| **v0.30** | **Polish-Pass** | **Everything-Works, GitHub-Ready, Screenshots aktuell, 100% Tests/Docs/Syntax** | **10*** | **150+** | ⚪ **GEPLANT** *(~4h)* |
 | **v1.0** | Multi-Game | Kenshi, Stardew Valley | TBD | TBD | 🔮 VISION |
 
 > \* FCM in v0.24 entfernt, Player2 in v0.25 entfernt, Puter in v0.25 hinzugefügt. 11→10 Provider (10 aktiv).
@@ -141,7 +142,7 @@ timeline
 | I18N-FIX | 19 Cross-Language-Contamination-Fixes in 8 Sprachdateien | `lang/*.js` (8 Dateien) |
 | I18N-SMOKE | Unified i18n Smoke-Test (58 Checks: Syntax+Completeness+Tokens) | `tests/i18n-unified-smoke.js` |
 | I18N-CI | i18n-Smoke in CI-Pipeline (9 Plattform-Kombinationen) | `.github/workflows/ci.yml` |
-| MOD-LOADER | Mod Loader Lite + Game Selector + 4 REST-Endpoints | `index.html`, `server-routes.js`, `gui-handlers.js` |
+| MOD-LOADER | Mod Loader Lite + Game Selector + 4 REST-Endpoints | `index.html`, `server-routes.js`, `server-handlers.js` |
 | GUI-001 | GUI Visual Improvements (Gradienten, Design-Tokens) | `index.html` |
 | GUI-002 | Minigame Flow Fix (Start/End-Screen, Score) | `minigame.js`, `index.html` |
 | GUI-004 | Custom Prompter (200 Chars, Config-Persistenz) | `text-prompts.js`, `server-routes.js` |
@@ -170,8 +171,13 @@ timeline
 | 🏁 **CP-1** | v0.20 | ✅ | Plugin-Architektur, SQLite-Cache, erster Sync ohne Crash |
 | 🏁 **CP-2** | v0.22 | ✅ | 11 Provider, Vanilla-Texte nicht mehr zerstört |
 | 🏁 **CP-3** | v0.23 | ✅ | Code aufgeräumt, RimWorld Foundation, README professionell |
-| 🏁 **CP-4** | v0.25 | ✅ | Dashboard Command Center, Prompt-Konsolidierung, Multi-Game Mod-Scanner, i18n, DB-Härtung, Vendor-Sync, Visual Polish. **Post-Release offen:** 7 Smoke-Style-Scripts außerhalb Jest (Migration zu *.test.js) als v0.26-Folge-Tasks. ESLint ist sauber (0/0). **Hotfix-Backlog v0.25.1:** CRASH-001 (`server-routes.js:649` `rel is not defined`) — noch nicht reproduziert, vor Cut: manueller Audio-Endpoint-Re-Test. |
-| 🔄 **CP-5** | v0.30a | 🟡 | Erster RimWorld EN→DE Sync, Workshop-Upload |
+| 🏁 **CP-4** | v0.25 | ✅ | Dashboard Command Center, Prompt-Konsolidierung, Multi-Game Mod-Scanner, i18n, DB-Härtung, Vendor-Sync, Visual Polish. GUI-Refactoring Phase 2.7 (11/11). ESLint 0/0. |
+| 🔄 **CP-4.1** | v0.25.1 | 🔧 | Repo-Hygiene: stale Bugs, Syntax-Scan-Lücke, Dead Exports, README-Korrekturen (~2h) |
+| 🔄 **CP-4.2** | v0.26 | 🔧 | RimWorld E2E (RW-17..19) + Smoke→Jest Migration (~8h) |
+| 🔄 **CP-4.3** | v0.27 | ⚪ | Minigame v2: MP3-Sync, Patterns, Combo, One-Click-Feedback (~10h) |
+| 🔄 **CP-4.4** | v0.28 | ⚪ | Audio-Paket: MP3-Verifikation, BPM, Fallbacks (~4h) |
+| 🔄 **CP-4.5** | v0.29 | ⚪ | Doku-Sync + Repo-Hygiene Phase 2 (~4h) |
+| 🔄 **CP-5** | v0.30 | ⚪ | Alles fertig, poliert, erweiterbar. GitHub-Ready. 100% Tests/Docs/Syntax. (~4h) |
 | 🔮 **CP-6** | v1.0 | 🔮 | Kenshi + Stardew Valley, Community-Glossare |
 
 ---
@@ -199,16 +205,17 @@ gantt
         GUI Visual Polish               :done, guiv, 2026-07-02, 2d
         Release v0.25.0                 :milestone, rel25, 2026-07-04, 0d
     
-    section 🎯 v0.27–v0.30a · RimWorld
-        Adapter-Hooks (13 Methoden)     :rw1, 2026-07-09, 4d
-        XML-Parser + Scanner            :rw2, 2026-07-13, 3d
-        Exporter + Integration          :rw3, after rw2, 3d
-        E2E-Test + Workshop             :rw4, after rw3, 3d
-        Alpha-Release v0.30a            :milestone, after rw4, 0d
+    section 🔧 v0.25.1–v0.30 · Scope-Finish
+        v0.25.1 Repo-Hygiene           :active, hyg1, 2026-07-05, 0.5d
+        v0.26 RimWorld E2E+Tests        :rw17, after hyg1, 2d
+        v0.27 Minigame v2               :mini1, after rw17, 3d
+        v0.28 Audio-Paket               :audio1, after mini1, 1d
+        v0.29 Doku-Sync                 :docu1, after audio1, 1d
+        v0.30 Polish-Pass               :milestone, v30, after docu1, 1d
     
-    section 🔮 v1.0 · Multi-Game
-        Kenshi Plugin                   :kenshi, after rw4, 7d
-        Stardew Valley Plugin           :sdv, after rw4, 7d
+    section 🔮 v1.0 · Multi-Game (after v0.30)
+        Kenshi Plugin                   :kenshi, after v30, 7d
+        Stardew Valley Plugin           :sdv, after v30, 7d
         Community-Glossare              :gloss, after kenshi, 5d
 ```
 

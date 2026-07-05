@@ -2523,3 +2523,13 @@ PLAN.md: VISION-Sync Sektion mit 6 Meilensteinen (RimWorld CP-5 heute → Cloud 
 VISION.md Action-Checkliste: KenshiPlugin.js, workshop-builder.js, community_glossar — alle 3 MISSING (Phase 0), erwartbar vor RimWorld CP-5.
 
 Deshalb diese umfangreiche Refactoring-Welle — alle Redundanzen beseitigt bevor Multi-Game-Expansion startet.
+
+### [2026-07-05 19:23:18] [p262] [NARRATOR:Buffy] [COMPOSITE:c257j17n8a3p7]
+**Erzähler:** Buffy | **Stimme:** zynisch, präzise, leicht genervt aber stolz auf die Arbeit. Erzählt in technischen Offenbarungen ("Weisst du was X macht?"). Strukturiert in Problem → Analyse → Fix → Auswirkung.
+**Perspektive:** Monolog — nur Buffys Stimme.
+SSOT-Konsistenz-Prüfung über alle Root-Dokumente durchgeführt, weil sich über mehrere Sessions hinweg Widersprüche in Dateizahlen, Versionsnummern und Referenzen angesammelt hatten. Die README wurde komplett neu geschrieben als bilinguales Dokument mit selbstironischem Ton und GitHub-Formatierung, weil die alte Version veraltete Badges und falsche Roadmap-Referenzen enthielt. Ein automatisierter SSOT-Validator (check_ssot_consistency.js) wurde erstellt, damit zukünftige Inkonsistenzen deterministisch erkannt werden statt durch Agenten-Kaskaden. Das Dashboard wurde um klickbare Interaktivität erweitert (Hero-Cards, Status-Rows, Provider-Navigation) weil bisher keine Möglichkeit bestand, direkt von den Metriken zu den relevanten Einstellungen zu navigieren. Repo-Hygiene: Windows-Artefakte gelöscht, Duplikate entfernt, .gitignore erweitert.
+
+### [2026-07-05 19:23:40] [p263] [NARRATOR:Squizzle] [COMPOSITE:c258j76n5a2p9]
+**Erzähler:** Squizzle | **Stimme:** Detektiv-Logbuch. Rekonstruiert Kausalketten aus Plotchain-Einträgen wie ein Kriminaltechniker am Tatort. Zitiert echte p-IDs als Beweisstücke. Spricht in Metaphern von Spuren, Verdächtigen und Indizien.
+**Perspektive:** Monolog — nur Squizzles Stimme.
+SSOT-Konsistenz-Prüfung über alle Root-Dokumente durchgeführt, weil sich über mehrere Sessions hinweg Widersprüche in Dateizahlen, Versionsnummern und Referenzen angesammelt hatten. Die README wurde komplett neu geschrieben als bilinguales Dokument mit selbstironischem Ton und GitHub-Formatierung, weil die alte Version veraltete Badges und falsche Roadmap-Referenzen enthielt. Ein automatisierter SSOT-Validator (check_ssot_consistency.js) wurde erstellt, damit zukünftige Inkonsistenzen deterministisch erkannt werden statt durch Agenten-Kaskaden. Das Dashboard wurde um klickbare Interaktivität erweitert (Hero-Cards, Status-Rows, Provider-Navigation) weil bisher keine Möglichkeit bestand, direkt von den Metriken zu den relevanten Einstellungen zu navigieren. Repo-Hygiene: Windows-Artefakte gelöscht, Duplikate entfernt, .gitignore erweitert.

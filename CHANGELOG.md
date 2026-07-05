@@ -1,5 +1,13 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-05 19:23:40] SSOT-Konsistenz + README + Repo-Hygiene
+**Narrator:** Squizzle | **Model:** mimo-v2.5-pro | **Composite:** `c258j76n5a2p9`
+- 27 Datei(en) geändert.
+
+### [2026-07-05 19:23:18] SSOT-Konsistenz + README + Repo-Hygiene
+**Narrator:** Buffy | **Model:** mimo-v2.5-pro | **Composite:** `c257j17n8a3p7`
+- 24 Datei(en) geändert.
+
 ### [2026-07-05 17:38:01] Phase 2.7 GUI-Refactoring komplett: Map-Routing, parseJsonBody Fix, Quick-Wins, db_repair Merge, Canvas-Helper, core/utils, VISION-Sync, PLAN.md DONE-INDEX
 **Narrator:** Vannon | **Model:** deepseek-v4-pro | **Composite:** `c256j14n4a2p19`
 - 20 Datei(en) geändert.
@@ -731,11 +739,11 @@ Die 7 `[NO_COMPOSITE]` Commits sind separate, manuelle `git commit`-Aufrufe (Sub
 
 ---
 
-## 🩹 Post-V0.25 Findings — v0.25.1 Hotfix-Candidate
+## 🩹 Post-V0.25 Findings — ~~v0.25.1 Hotfix-Candidate~~ RESOLVED
 
-> **Stand:** 2026-07-04 | **Status:** Offene Findings nach Public Release `v0.25.0` (`v0.25.0` bleibt „Latest" auf GitHub — dies ist Vorab-Doku für den nächsten Hotfix-Cycle)
-> **Quelle:** Backtrace aus `logs/live_stderr.txt` (Audit-Datei wurde aus dem Working Tree entfernt, da Staging-Drift — der Befund ist hier kanonisch dokumentiert)
-> **Referenz-Datei:** `core/GUI/server-routes.js:649`
+> **Stand:** 2026-07-04 | **Status:** ✅ RESOLVED (2026-07-05) — Bug existiert nicht mehr nach Phase 2.7 GUI-Refactoring.
+> `server-routes.js` wurde komplett neu geschrieben (Map-basiertes Routing). Die Variable `rel` gibt es nicht mehr. Datei ist ~380 LOC (nicht mehr 649).
+> **Referenz-Datei:** `core/GUI/server-routes.js` (Phase 2.7 Rewritten)
 
 ### 🐞 Server-Routes Uncaught Exception — CRASH-001
 

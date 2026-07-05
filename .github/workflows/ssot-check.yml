@@ -1,0 +1,26 @@
+name: SSOT Consistency Check
+
+on:
+  push:
+    paths:
+      - '**/*.md'
+      - 'core/scripts/check_ssot_consistency.js'
+      - 'core/scripts/check_syntax.js'
+  pull_request:
+    paths:
+      - '*.md'
+
+jobs:
+  ssot-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: SSOT Consistency
+        run: node core/scripts/check_ssot_consistency.js
+
+      # Syntax-Check wird bereits von ci.yml abgedeckt (triggert auf *.js Änderungen)

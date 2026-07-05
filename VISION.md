@@ -1,6 +1,7 @@
 # 🔭 VISION — SyxBridge v0.25.0+ → v1.0
 
-> **Stand:** 2026-07-04 | **Stand-Back:** 2026-W27 (Beginn Q3) | **Ziel-Horizont:** v1.0 stable = Q4 2027
+> **Stand:** 2026-07-05 | **Stand-Back:** 2026-W27 (Beginn Q3) | **Ziel-Horizont:** v1.0 stable = Q4 2027
+> **Scope-Regel:** Kein neues Spiel vor v0.30 DONE (ROADMAP.md SSOT).
 > **Prinzip:** Tool → Platform. Langfristiges Wachstum ohne Tool-Funktionalität zu blockieren.
 > **Verantwortung dieser Datei:** Datum-Ranges, Aufwand, Owner und Definition-of-Done für jedes offene Repo-weite Schritt-Item, das Multi-Game, Workshop-Pipeline, Community-Glossare oder Multi-Instance-Cloud adressiert.
 > **Sync-Zuordnung:**
@@ -17,7 +18,7 @@ SyxBridge startete als **Tool** (Mod → Sprache). Die Plattform-Vision erweiter
 
 | Dimension | Tool (heute) | Plattform (v1.0+) |
 |:---|:---|:---|
-| **Spiele** | 2 (Songs of Syx ✅, RimWorld 🟡 85%) | 4 (Songs of Syx, RimWorld, Kenshi, Stardew Valley) |
+| **Spiele** | 2 (Songs of Syx ✅, RimWorld 🟢 Phase 1+2 done, Phase 3 offen) | 4 (Songs of Syx, RimWorld, Kenshi, Stardew Valley) |
 | **Modder** | Konsumiert Mods | Erstellt + veröffentlicht Übersetzungen im Workshop (1-Click) |
 | **Glossare** | Pro Mod isoliert | Community-Glossare geteilt zwischen Spielen + Mods |
 | **Distribution** | Lokal (Native + Patch Mode) | Workshop-Pipeline + Docker-Compose + Optional Cloud |
@@ -33,17 +34,18 @@ SyxBridge startete als **Tool** (Mod → Sprache). Die Plattform-Vision erweiter
 
 ---
 
-## 📅 MEILENSTEIN-PLAN (v0.30a → v1.0)
+## 📅 MEILENSTEIN-PLAN (v0.26 → v1.0)
 
 > **Velocity-Basis:** ~5h/Tag Solo-Plugin-Arbeit, ~3h/Tag Konsolidierung/Cleanup.
-> **Bearbeitungs-Reihenfolge:** Erst RimWorld → Kenshi/SDV → Workshop → Glossare → Cloud-Reife.
+> **Bearbeitungs-Reihenfolge:** Erst RimWorld E2E (v0.26) → Scope-Finish (v0.27–v0.30) → Kenshi/SDV → Workshop → Glossare → Cloud-Reife.
+> **⚠️ Scope-Regel:** ROADMAP.md ist SSOT für Versionen. v0.30a als RimWorld-Version existiert nicht mehr — RimWorld E2E ist v0.26.
 
 ### 🎯 TABELLE 1 — Multi-Game Plugin-Meilensteine
 
 | Spiel | Version | Phasen | Aufwand | Ziel-Datum | Owner | DoD (Definition of Done) |
 |:---|:---|:---|:---:|:---|:---|:---|
 | **Songs of Syx** | `v0.25` | ✅ DONE — Production | — | 2026-07-02 erledigt | Basher | 100% Coverage, E2E PASS, alle 14 Sprachen übersetzbar |
-| **RimWorld** | `v0.30a` | 🟡 Phase 3 — Integration/Tests, Workshop-E2E, Boilerplate-Finalize | ~4h | **2026-07-05** (CP-5) | Vannon | E2E RimWorld-Mod PASS, Workshop-Ready (About.xml + PublishedFileId.txt erhalten) |
+| **RimWorld** | `v0.26` | 🟡 Phase 3 — RW-17..19: Boundary-Test, E2E-Test, Doku | ~4h | **CP-4.2** (ROADMAP.md) | Vannon | E2E RimWorld-Mod PASS, Plugin-Boundary-Contract vollständig, Dokumentation aktuell |
 | **Kenshi** | `v0.31+` | ⚪ Format-Hooks → Adapter-Hooks → Scanner → Exporter → Integration → Tests | ~16h | **2026-07-15** | Ghost | Lua/JSON-Hybrid parst korrekt, Exporter schreibt Workshop-kompatible .cfg-Dateien, Plugin-Boundary-Contract ≥ 90% Coverage |
 | **Stardew Valley** | `v0.32+` | ⚪ Hook-Design → Format-Mapping → Integration (JSON-Fokus, geringere Komplexität) | ~12h | **2026-07-25** | Devin | `.zh-CN.json` korrekt verarbeitet, SMAPI-i18n-Sync läuft isoliert, kein Doppel-Plugin-Conflict mit SoS-Glossar |
 
@@ -53,7 +55,7 @@ SyxBridge startete als **Tool** (Mod → Sprache). Die Plattform-Vision erweiter
 
 ### 📦 TABELLE 2 — Workshop-Pipeline (Steam Integration)
 
-> **Start nach v0.30a abschluss.** Sequenzielle Phasen — jede baut auf der vorherigen auf.
+> **Start nach Scope-Finish (v0.30).** Sequenzielle Phasen — jede baut auf der vorherigen auf.
 
 | Phase | Funktionsumfang | Aufwand | Ziel-Datum | DoD |
 |:---|:---|:---:|:---|:---|
@@ -62,7 +64,7 @@ SyxBridge startete als **Tool** (Mod → Sprache). Die Plattform-Vision erweiter
 | **3. Metadata-Generator** | Auto-Credit-Snippet, Multi-Language-Tag-Generation (ISO 639-1), Asset-Preview-Bild-Generator (Text→Vorschau) | 4h | **2026-08-15** | Lokal erzeugte Assets + Tags in `./dist/workshop/` liegen strukturiert vor |
 | **4. One-Click-Publish** | Workshop-Login-API (via Steam Web API Key), Upload-Stream-Integration (Chunked-Upload für große Mods), Metadata-Sync (RimWorld About.xml ↔ SoS _Info.txt Mapping) | 5h | **2026-08-20** | Erfolgreicher Test-Upload auf Steam Workshop, Rückgabe-PublishedFileId, Modder-UX ≤ 3 Klicks |
 
-**Dependency:** Tabelle 1 Phase 4 (RimWorld v0.30a) MUSS DONE sein vor Workshop-Phase 1. Kenshi-v0.31+ und SDV-v0.32+ MÜSSEN vor Workshop-Phase 4 stable sein.
+**Dependency:** RimWorld E2E (v0.26) MUSS DONE sein vor Workshop-Phase 1. Kenshi und SDV MÜSSEN vor Workshop-Phase 4 stable sein. Alle nach v0.30.
 
 ---
 
@@ -142,11 +144,11 @@ SyxBridge startete als **Tool** (Mod → Sprache). Die Plattform-Vision erweiter
 
 > **Wenn du als nächster Agent dieses Repository übernimmst, gehe so vor:**
 
-1. **Prüfe aktives Datum:** Ist 2026-07-05 erreicht (CP-5)? Falls ja → RimWorld DONE in PLAN.md verschieben.
-2. **Prüfe Kenshi:** Wurde `core/Translation/plugins/KenshiPlugin.js` + `plugin-registry.js` Eintrag erstellt? Falls nein → Tabelle 1 Phase 1 starten.
-3. **Prüfe Workshop:** Existiert `core/scripts/workshop-builder.js`? Falls nein → Tabelle 2 Phase 1 vorbereiten.
-4. **Prüfe Glossar:** Existiert `community_glossar` Table im Schema? Falls nein → Migration vor Tabelle 3 Phase 1.
-5. **Prüfe Push-Status:** Vergleiche `git log origin/main..HEAD`. Falls lokale Commits vorhanden → `git push origin main` zuerst (sonst inkonsistente lokale+remote History).
+1. **Prüfe Scope-Finish:** Ist v0.30 (Polish-Pass) erreicht? Falls nein → ROADMAP.md Checkpoints CP-4.1–CP-5 abarbeiten.
+2. **Prüfe RimWorld:** Sind RW-17..19 (Boundary-Test, E2E-Test, Doku) DONE? Falls nein → v0.26 Scope abschließen.
+3. **Prüfe Kenshi:** Wurde `core/Translation/plugins/KenshiPlugin.js` + `plugin-registry.js` Eintrag erstellt? Falls nein → erst nach v0.30 starten.
+4. **Prüfe Workshop:** Existiert `core/scripts/workshop-builder.js`? Falls nein → erst nach v0.30 starten.
+5. **Prüfe Push-Status:** Vergleiche `git log origin/main..HEAD`. Falls lokale Commits vorhanden → `git push origin main` zuerst.
 
 ---
 

@@ -436,9 +436,13 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 4px 0;
+            padding: 4px 6px;
             font-size: 0.73rem;
+            border-radius: 4px;
+            transition: background 0.15s ease;
         }
+        .status-row.clickable { cursor: pointer; }
+        .status-row.clickable:hover { background: rgba(255,255,255,0.04); }
         .status-key { color: var(--text-hi); }
         .status-val { font-weight: 600; color: var(--text); font-family: var(--mono); font-size: 0.7rem; }
         .status-val.accent  { color: var(--accent); }
@@ -546,7 +550,8 @@
             border-left: 3px solid transparent;
         }
         .metric-hero-card:last-child { border-right: none; }
-        .metric-hero-card:hover { background: rgba(255,255,255,0.025); }
+        .metric-hero-card:hover { background: rgba(255,255,255,0.04); cursor: pointer; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
+        .metric-hero-card:active { transform: none; }
         /* Color-coded left stripe per card type */
         .metric-hero-card.card-accent  { border-left-color: var(--accent); }
         .metric-hero-card.card-success { border-left-color: var(--success); }
@@ -604,7 +609,10 @@
             justify-content: space-between;
             flex-shrink: 0;
             background: rgba(255,255,255,0.015);
+            transition: background 0.15s ease;
         }
+        .dash-panel-header.clickable { cursor: pointer; }
+        .dash-panel-header.clickable:hover { background: rgba(255,255,255,0.035); }
         
 .dash-panel-title {
             font-size: 0.65rem;
@@ -633,7 +641,8 @@
             animation: slide-in 0.3s ease;
             transition: border-color 0.2s;
         }
-        .sample-card:hover { border-color: var(--border-hi); }
+        .sample-card { cursor: pointer; }
+        .sample-card:hover { border-color: var(--border-hi); background: var(--surface-3); transform: translateY(-1px); }
         @keyframes slide-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
         .sample-source { color: var(--muted); padding-bottom: 3px; margin-bottom: 3px; border-bottom: 1px solid var(--border); font-style: italic; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .sample-target { color: var(--success); font-weight: 500; }

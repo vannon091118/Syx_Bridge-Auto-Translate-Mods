@@ -21,7 +21,7 @@
 
 - `runs.jsonl`: Wird von `translation-runtime.js` + `logger.js` geschrieben.
 - `current_score.json`: Wird von `runtime_score.js` aktualisiert.
-- `debug_payloads.txt`: Wird von `gui-handlers.js` + SSE geschrieben.
+- `debug_payloads.txt`: Wird von `server-handlers.js` + SSE geschrieben.
 - `.native_confirmed`: Wird von `runtime-ops.js` gesetzt.
 
 *📖 Data-INDEX v0.25.0 — 4 Dateien, Runtime-Daten.*

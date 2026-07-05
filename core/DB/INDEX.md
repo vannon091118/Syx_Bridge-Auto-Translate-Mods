@@ -1,6 +1,6 @@
-# 📖 INDEX — core/DB/ (5 Dateien)
+# 📖 INDEX — core/DB/ (6 Dateien)
 
-> **Version:** v0.25.0 | **Stand:** 2026-07-02
+> **Version:** v0.25.0 | **Stand:** 2026-07-02 | **Aktualisiert:** 2026-07-05
 > **Zweck:** Referenzbuch für die Datenbank-Schicht
 > **CL-Refs:** Kanonische Quelle ist `../../CHANGELOG.md`.
 
@@ -15,6 +15,7 @@
 | db_stats.js | 163 | 5 | DB Statistics, Stats-Endpoint |
 | db_snapshot.js | 303 | 3 | DB Snapshots, Auto-Cleanup |
 | preflight.js | 402 | 5 | Preflight Checks, Auto-Repair, WAL-Checkpoint |
+| admin-db.js | ~200 | 6 | Admin-DB: Repair, CLI main(), createAdminDb() (merged aus db_repair.js) |
 
 ## db.js
 | Zeile | Funktion | Beschreibung |
@@ -69,7 +70,9 @@
 | 20 | createPreflight(dbManager) | Factory-Funktion, erstellt Preflight-Instanz |
 | 28 | runPreflight(options) | Hauptroutine: Check, Repair, Report |
 | 209 | countIssues() | Aggregiert alle Issue-Kategorien in einem Query |
-| 241 | runRepairs(issues) | Delegiert Reparaturen an db_repair.js |
+| 241 | runRepairs(issues) | Delegiert Reparaturen an admin-db.js (createAdminDb) |
 | 290 | writeReport(report) | Schreibt PREFLIGHT_LATEST.md Report |
+
+> **2026-07-05:** db_repair.js → admin-db.js gemerged (AUDIT-003). preflight.js nutzt createAdminDb(dbManager) direkt.
 
 *📖 DB-INDEX v0.25.0*
