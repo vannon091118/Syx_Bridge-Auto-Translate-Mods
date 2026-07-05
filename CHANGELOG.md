@@ -1,5 +1,9 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-05 17:38:01] Phase 2.7 GUI-Refactoring komplett: Map-Routing, parseJsonBody Fix, Quick-Wins, db_repair Merge, Canvas-Helper, core/utils, VISION-Sync, PLAN.md DONE-INDEX
+**Narrator:** Vannon | **Model:** deepseek-v4-pro | **Composite:** `c256j14n4a2p19`
+- 20 Datei(en) geändert.
+
 ### [2026-07-05 16:58:41] PLAN.md Phase 2.7 GUI-Refactoring + Audit einsortiert, INDEX.md LOC-Zahlen + neue Sub-Domains aktualisiert
 **Narrator:** Squizzle | **Model:** deepseek-v4-pro | **Composite:** `c255j22n5a2p6`
 - 3 Datei(en) geändert.

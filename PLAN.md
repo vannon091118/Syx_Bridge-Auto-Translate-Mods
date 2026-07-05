@@ -329,15 +329,16 @@ Standalone Batch-Test (`core/scripts/quality_benchmark.js`): 12 Testfälle × 6 
 | PROMPT-005 | executeStageRequest Mehrsprachigkeit | P1 | ✅ |
 | PROMPT-006 | quality_benchmark entkoppeln | P1 | ✅ |
 | PROMPT-007 | Sprachen-Strategie definieren | P2 | ✅ |
-| PROMPT-008 | JSON-Anweisungen vereinheitlichen | P2 | ⬜ |
+| PROMPT-008 | JSON-Anweisungen vereinheitlichen | P2 | ✅ |
 | **TOTAL** | **7 Tasks** | — | **7/7 ✅** |
 
 ---
 
-## 🟡 PHASE 2.7 — GUI-REFACTORING & AUDIT (v0.25 Post-Release) ⏱️ ~12h
+## 🟡 PHASE 2.7 — GUI-REFACTORING & AUDIT (v0.25 Post-Release) ⏱️ ~16h
 
-> **Ziel:** Monolith-Split, Polling→SSE, String-Keys eliminieren, Komplett-Audit
-> **Zeitraum:** 2026-07-04–05 | **Nachfolge:** v0.26-Phase-4-Transition
+> **Ziel:** Monolith-Split, Polling→SSE, String-Keys eliminieren, Komplett-Audit, Map-Routing, Redundanz-Eliminierung
+> **Zeitraum:** 2026-07-04–05 | **VISION-Sync:** [VISION.md](VISION.md) — RimWorld CP-5 heute fällig, Kenshi v0.31+ (15. Juli), Workshop-Pipeline ab August
+> **Nachfolge:** v0.26-Phase-4-Transition
 
 ### GUI-REFACTOR-001: gui-handlers.js Elimination ⏱️ 2h ✅ 2026-07-05
 - gui-handlers.js (670 LOC) komplett gelöscht. Alle 25+ Event-Handler von `server.emit('name')` → direkte Funktionsaufrufe.
@@ -381,6 +382,34 @@ Standalone Batch-Test (`core/scripts/quality_benchmark.js`): 12 Testfälle × 6 
 
 ### SYNTAX-CHECK: Projektweit ⏱️ 0.5h ✅ 2026-07-05
 - 133/133 Dateien syntaxfehlerfrei (core/GUI 35, core/DB 11, core/Translation 56, core/commit-layer 11, core/scripts 20).
+
+### GUI-REFACTOR-005: Map-basiertes Routing ⏱️ 2h ✅ 2026-07-05
+- if/else-Kette (21 Sektionen, ~255 LOC) → EXACT Map (34 Einträge, O(1)) + PREFIX Array (3 Einträge)
+- `parseJsonBody` Bugfix: `resolve({})` → `reject(e)` bei JSON-Parse-Fehlern (4 POST-Routen bekamen vorher nie 400)
+- Helper-Factories: `getRoute()`, `getRouteSimple()`, `postRoute()`, `postRouteValidated()`
+- Response-Helper: `json200()`, `json400()`, `json500()`
+- Code-Review: 1 Regression gefixt (`/api/mods` Timeout 504→200)
+- Betroffen: `core/GUI/server-routes.js`
+
+### GUI-REFACTOR-006: Super-Quick-Wins ⏱️ 1h ✅ 2026-07-05
+- 4 manuelle Body-Parser → `parseJsonBody().then().catch()` (~35 LOC)
+- HTML-Escaping: `ui-sse.js` + `ui-data.js` + `RimWorldPlugin.js` → shared `escHtml()`/`escXml()` (~25 LOC)
+- Tote Inline-Skripte gelöscht: `inline_1.js` (62 LOC) + `inline_3.js` (14 LOC)
+- Code-Review: `escapeHtmlAttr` `&#39;`-Regression gefixt
+- Betroffen: `core/GUI/server-routes.js`, `core/GUI/public/modules/ui-sse.js`, `core/GUI/public/modules/ui-data.js`, `core/Translation/plugins/RimWorldPlugin.js`
+
+### GUI-REFACTOR-007: core/utils/ Fundament ⏱️ 0.5h ✅ 2026-07-05
+- `core/utils/fs-utils.js`: `readFileIfExists()`, `safeJsonParse()`, `safeCall()` — ersetzt 100× existsSync+readFileSync + 104+ leere Catch-Blöcke
+- `core/utils/string-utils.js`: `escHtml()`, `escXml()` (Alias), `normalizePath()` — ersetzt 4× HTML-Escaping + 10× path.relative().replace()
+- Betroffen: `core/utils/fs-utils.js` (NEU), `core/utils/string-utils.js` (NEU)
+
+### AUDIT-003: db_repair.js Merge + Canvas-Helper ⏱️ 1.5h ✅ 2026-07-05
+- `db_repair.js` → `admin-db.js` gemerged: CLI `main()` integriert, `preflight.js` nutzt jetzt `createAdminDb(dbManager)` direkt
+- `db_repair.js` gelöscht, Fehlermeldung in preflight.js auf neuen Pfad aktualisiert
+- Canvas-Helper: `roundRect()` + `hexToRgba()` → `core/GUI/public/modules/ui-utils.js` (NEU), Duplikate aus `pipeline.js` + `minigame.js` entfernt
+- `index.html`: `<script src="/public/modules/ui-utils.js" defer>` vor allen Modulen
+- Code-Review: 2 Issues gefixt (stale preflight-Pfad, dead `_q1` Variable)
+- Betroffen: `core/DB/admin-db.js`, `core/DB/preflight.js`, `core/GUI/public/modules/ui-utils.js` (NEU), `core/GUI/public/modules/pipeline.js`, `core/GUI/GAME/minigame.js`, `core/GUI/public/index.html`
 
 ---
 
@@ -441,6 +470,14 @@ RW-17..RW-19 — Plugin-Boundary, E2E-Test, Dokumentation
 | AUDIT-001 | Komplett-Audit 2 Pässe (11 Agents): ~2.700 LOC Redundanz + 7.289 LOC Freeze-Kandidaten | 2026-07-05 |
 | AUDIT-002 | 4 Modularisierungspläne (~1.970 LOC Reduktion, cross-cutting utils/) | 2026-07-05 |
 | SYNTAX-133 | 133/133 Dateien projektweit syntaxfehlerfrei | 2026-07-05 |
+
+### Quick-Wins + Map-Routing + Utils (2026-07-05)
+| ID | Beschreibung | Erledigt |
+|----|--------------|---------|
+| GUI-REFACTOR-005 | Map-basiertes Routing: if/else-Kette→EXACT Map O(1) + PREFIX Array (34 Routen, parseJsonBody fix) | 2026-07-05 |
+| GUI-REFACTOR-006 | Super-Quick-Wins: 4 Body-Parser→parseJsonBody, HTML-Escaping→escHtml(), inline_1/3 gelöscht | 2026-07-05 |
+| GUI-REFACTOR-007 | core/utils/ Fundament: fs-utils.js (readFileIfExists/safeJsonParse/safeCall) + string-utils.js (escHtml/escXml/normalizePath) | 2026-07-05 |
+| AUDIT-003 | db_repair.js→admin-db.js Merge + Canvas-Helper (roundRect/hexToRgba)→ui-utils.js | 2026-07-05 |
 
 ### Frühere Tasks
 | ID | Beschreibung | Erledigt |
@@ -520,8 +557,27 @@ RW-17..RW-19 — Plugin-Boundary, E2E-Test, Dokumentation
 | PERFORMANCE (OPT-1–5) | 5 | 4 | 1 | 🔵 OPT-1 analysiert, Implementation Q3/Q4 → [VISION.md](VISION.md) |
 | RIMWORLD | 19 | 16 | 3 | 🟢 Phase 1+2 fertig, Phase 3 offen |
 | GUI-POLISH | 5 | 5 | 0 | 🟢 v0.25 |
-| PROMPT-KONSOLIDIERUNG | 7 | 7 | 0 | 🟢 7/7 (~100%) |
+| PROMPT-KONSOLIDIERUNG | 7 | 7 | 0 | 🟢 7/7 (100%) |
 | **v0.25-Kern-Subtotal** | **48** | **44** | **4** | **~92%** |
+| GUI-REFACTORING (Phase 2.7) | 7 | 7 | 0 | 🟢 7/7 (100%) |
+
+---
+
+## 🔭 VISION-SYNC — Nächste Meilensteine (aus VISION.md)
+
+> **Regel:** VISION.md = Langzeit-Horizont (Datum-Ranges, Owner, DoD). PLAN.md = aktive Phasen.
+> **Sync-Datum:** 2026-07-05 | **Nächster Checkpoint:** RimWorld CP-5 **HEUTE fällig**
+
+| VISION-Milestone | Deadline | PLAN-Phase | Status |
+|:---|:---|:---|:---|
+| **RimWorld v0.30a** | 2026-07-05 (CP-5) | Phase 3.3 | 🟡 16/19 Tasks, RW-17..19 offen (Integration/Tests, ~4h) |
+| **Kenshi v0.31+** | 2026-07-15 | Noch keine Phase | ⚪ Plugin-Design + Format-Hooks (Lua/JSON-Hybrid) |
+| **Stardew Valley v0.32+** | 2026-07-25 | Noch keine Phase | ⚪ JSON-Fokus, geringere Komplexität |
+| **Workshop-Pipeline** | 2026-08-05–20 | Noch keine Phase | ⚪ 4 Phasen: Builder→Validation→Metadata→One-Click-Publish |
+| **Community-Glossare** | 2026-10-15–11-20 | Noch keine Phase | ⚪ Shared-Cache→Lore-Drift→User-Contribution |
+| **Cloud/Multi-Instance** | 2027-02-01–04-01 | Noch keine Phase | ⚪ Docker→Instance-Locking→Cloud-Worker |
+
+> **⚠️ Aktion nötig:** RimWorld CP-5 ist HEUTE. RW-17..19 (Integration & Tests, ~4h) müssen abgeschlossen werden um den Meilenstein zu halten. Siehe VISION.md Action-Checkliste #1.
 
 ---
 
@@ -624,10 +680,12 @@ RW-17..RW-19 — Plugin-Boundary, E2E-Test, Dokumentation
 | SOS-POLISH | 4 | 4 | 0 | 🟢 v0.25 |
 | RIMWORLD | 19 | 16 | 3 | 🟢 Phase 1+2 ✅, Phase 3 offen |
 | GUI-POLISH | 5 | 5 | 0 | 🟢 v0.25 |
+| GUI-REFACTORING (Phase 2.7) | 7 | 7 | 0 | 🟢 7/7 (100%) |
 | PERFORMANCE (OPT-1–5) | 5 | 4 | 1 | 🔵 OPT-1 analysiert, Implementation Q3/Q4 |
 | CODE-QUALITÄT (CI-1–CI-7) | 7 | 5 | 2 | 🟢 CI-3/CI-4 offen |
 | PROMPT-ENGINEERING | 1 | 1 | 0 | 🟢 v0.25 |
-| **TOTAL** | **49** | **45** | **4** | **~92%** |
+| PROMPT-KONSOLIDIERUNG | 7 | 7 | 0 | 🟢 7/7 (100%) |
+| **TOTAL** | **56** | **52** | **4** | **~93%** |
 
 ---
 

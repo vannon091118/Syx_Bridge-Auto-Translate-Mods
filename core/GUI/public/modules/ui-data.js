@@ -601,15 +601,10 @@ function createBackup(modId, btn) {
 }
 window.createBackup = createBackup;
 
-// Helper: escape a value so it's safe to embed inside an HTML attribute delimited by single quotes.
-// Prevents XSS / broken HTML when mod.id contains ', ", <, >, or &.
+// Uses window.escHtml from ui-sse.js. Then manually escapes quotes
+// with numeric entities (&#39;) for single-quote-delimited HTML attributes.
 function escapeHtmlAttr(value) {
-  return String(value == null ? '' : value)
-    .replace(/&/g, '&amp;')
-    .replace(/'/g, '&#39;')
-    .replace(/"/g, '&quot;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;');
+  return escHtml(value).replace(/'/g, '&#39;').replace(/"/g, '&quot;');
 }
 
 // ===========================================================================

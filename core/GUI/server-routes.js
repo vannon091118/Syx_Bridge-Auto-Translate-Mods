@@ -1,5 +1,5 @@
 // =============================================================================
-// server-routes.js — HTTP route definitions for the GUI server.
+// server-routes.js — Map-basiertes HTTP-Routing (exact-match Map + prefix array)
 // Business logic → server-handlers.js | Broadcasts → server-broadcasts.js
 //
 // Exports: registerRoutes(server, ctx) → returns handleRequest(req, res)
@@ -9,6 +9,8 @@ const fs = require('fs');
 const path = require('path');
 const { createHandlers } = require('./server-handlers');
 const { setupBroadcasts } = require('./server-broadcasts');
+
+// ── JSON Body Parser (Bugfix: reject bei Parse-Fehlern statt resolve({})) ──
 
 function parseJsonBody(req) {
   return new Promise((resolve, reject) => {
@@ -24,7 +26,7 @@ function parseJsonBody(req) {
       done = true;
       clearTimeout(timer);
       try { resolve(JSON.parse(body || '{}')); }
-      catch (e) { console.warn('[GUI] JSON parse error:', e.message); resolve({}); }
+      catch (e) { reject(e); }
     });
     req.on('error', err => {
       if (done) return;
@@ -41,6 +43,71 @@ function parseJsonBody(req) {
   });
 }
 
+// ── Response Helpers ────────────────────────────────────────────────────────
+
+const json200 = (res, data) => {
+  res.writeHead(200, { 'Content-Type': 'application/json' });
+  res.end(JSON.stringify(data));
+};
+
+const json400 = (res, msg = 'Bad request') => {
+  res.writeHead(400); res.end(msg);
+};
+
+const json500 = (res, error) => {
+  res.writeHead(500, { 'Content-Type': 'application/json' });
+  res.end(JSON.stringify(error));
+};
+
+// ── Route Factory Helpers ───────────────────────────────────────────────────
+
+/** GET route with handled-guard + optional timeout (ms). Prevents double callback. */
+function getRoute(handlerFn, timeoutMs = 0) {
+  return (req, res) => {
+    let handled = false;
+    let timer;
+    if (timeoutMs) {
+      timer = setTimeout(() => {
+        if (!handled) { handled = true; res.writeHead(504); res.end(JSON.stringify({ error: 'Timeout' })); }
+      }, timeoutMs);
+    }
+    handlerFn((result) => {
+      if (handled) return;
+      handled = true;
+      if (timer) clearTimeout(timer);
+      json200(res, result);
+    });
+  };
+}
+
+/** GET route without handled guard — fires callback + responds immediately. */
+function getRouteSimple(handlerFn) {
+  return (req, res) => {
+    handlerFn((result) => { json200(res, result); });
+  };
+}
+
+/** POST route: parseJsonBody → handler(data, res). Catches parse errors → 400. */
+function postRoute(handlerFn) {
+  return (req, res) => {
+    parseJsonBody(req).then(data => handlerFn(data, res)).catch(() => json400(res, 'Invalid JSON'));
+  };
+}
+
+/** POST route with pre-validation. Validator receives parsed data, returns falsy to reject. */
+function postRouteValidated(handlerFn, validate, errMsg = 'Invalid request') {
+  return (req, res) => {
+    parseJsonBody(req).then(data => {
+      if (validate && !validate(data)) { json400(res, errMsg); return; }
+      handlerFn(data, res);
+    }).catch(() => json400(res, 'Invalid JSON'));
+  };
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// REGISTER ROUTES
+// ═══════════════════════════════════════════════════════════════════════════
+
 /**
  * Registers all route handlers + infrastructure on the GuiServer instance.
  *
@@ -51,7 +118,7 @@ function parseJsonBody(req) {
 function registerRoutes(server, ctx) {
   // ── Admin DB ─────────────────────────────────────────────────────────
   const adminDb = global._adminDb || require('../DB/admin-db').createAdminDb(ctx.dbManager);
-  ctx._adminDb = adminDb; // share with createHandlers to avoid double creation
+  ctx._adminDb = adminDb;
 
   // ── Infrastructure: idle handler, stats broadcast, SSE data push ────
   setupBroadcasts(server, ctx, adminDb);
@@ -60,21 +127,368 @@ function registerRoutes(server, ctx) {
   const handlers = createHandlers(ctx, server);
 
   // ═══════════════════════════════════════════════════════════════════
-  // ROUTE HANDLER
+  // ROUTE DEFINITIONS — EXACT (Map) + PREFIX (Array)
+  // ═══════════════════════════════════════════════════════════════════
+
+  const EXACT = new Map();
+  const PREFIX = [];
+
+  const get  = (p, h) => EXACT.set(`GET ${p}`, h);
+  const post = (p, h) => EXACT.set(`POST ${p}`, h);
+  const prefix = (method, p, h) => PREFIX.push({ method, prefix: p, handler: h });
+
+  // ── 0. Init Status ──────────────────────────────────────────────────
+  get('/api/init-status', (req, res) => {
+    json200(res, { complete: !!global.isInitComplete });
+  });
+
+  // ── 2. Sessions ─────────────────────────────────────────────────────
+  post('/api/session', postRoute((data, res) => {
+    if (data.sessionId) server.touchSession(data.sessionId);
+    json200(res, { ok: true, sessions: server.sessions.size });
+  }));
+
+  post('/api/session/close', postRoute((data, res) => {
+    if (data.sessionId) server.closeSession(data.sessionId);
+    json200(res, { ok: true });
+  }));
+
+  // ── 3. Config (GET + POST) ──────────────────────────────────────────
+  get('/api/config', (req, res) => {
+    json200(res, server.config);
+  });
+
+  post('/api/config', postRoute(async (data, res) => {
+    try {
+      Object.assign(server.config, data);
+      const { persistConfigToEnv } = require('../Translation/config/config-runtime');
+      await persistConfigToEnv(server.config);
+      json200(res, { ok: true });
+    } catch (e) {
+      console.error('[GUI] Config persist error:', e.message);
+      json500(res, { ok: false, error: e.message });
+    }
+  }));
+
+  // ── 4. System Health ────────────────────────────────────────────────
+  get('/api/system-health', getRoute(handlers.handleGetHealth, 10000));
+
+  // ── 5. Models ───────────────────────────────────────────────────────
+  get('/api/models/status',           getRoute(handlers.handleGetModelsStatus, 15000));
+  get('/api/models/argos/languages',  getRoute(handlers.handleGetArgosLanguages));
+  get('/api/models/ollama/pulls',     getRouteSimple(handlers.handleGetActivePulls));
+
+  post('/api/models/install', postRoute((data, res) => {
+    handlers.handleInstallModel(data, (result) => {
+      res.writeHead(result.ok ? 200 : 500, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify(result));
+    });
+  }));
+
+  post('/api/models/ollama/pull', postRoute((data, res) => {
+    handlers.handlePullOllamaModel(data, (result) => {
+      res.writeHead(result.ok ? 200 : 500, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify(result));
+    });
+  }));
+
+  // ── 6. Provider Status ──────────────────────────────────────────────
+  get('/api/provider-status', getRoute(handlers.handleGetProviderStatus));
+
+  // ── 7. Backups ──────────────────────────────────────────────────────
+  get('/api/backups', getRoute(handlers.handleGetBackups));
+
+  post('/api/backups/restore', postRouteValidated(
+    (data, res) => {
+      handlers.handleRestoreBackup(data.modId, (success, message) => {
+        res.writeHead(success ? 200 : 500, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ success, message }));
+      });
+    },
+    data => data && data.modId, 'Invalid request: modId required'
+  ));
+
+  post('/api/backups/create', postRouteValidated(
+    (data, res) => {
+      handlers.handleCreateBackup(data.modId, (success, message) => {
+        res.writeHead(success ? 200 : 500, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ success, message }));
+      });
+    },
+    data => data && data.modId, 'Invalid request: modId required'
+  ));
+
+  // ── 8. DB Endpoints ─────────────────────────────────────────────────
+  get('/api/db/search', (req, res, url) => {
+    const query = url.searchParams.get('q') || '';
+    const limit = Math.min(parseInt(url.searchParams.get('limit') || '50', 10) || 50, 500);
+    let handled = false;
+    handlers.handleDbSearch(query, (results) => {
+      if (Array.isArray(results) && results.length > limit) results.length = limit;
+      if (handled) return;
+      handled = true;
+      json200(res, results);
+    });
+  });
+
+  post('/api/db/update', postRouteValidated(
+    (data, res) => {
+      handlers.handleDbUpdate(data, (success) => {
+        res.writeHead(success ? 200 : 500);
+        res.end(JSON.stringify({ success }));
+      });
+    },
+    data => data && data.source_text && data.target_lang,
+    'Invalid request: source_text and target_lang required'
+  ));
+
+  get('/api/db/stats', (req, res, url) => {
+    const mode = url.searchParams.get('mode') || 'live';
+    let handled = false;
+    handlers.handleDbStats(mode, (stats) => {
+      if (handled) return;
+      handled = true;
+      json200(res, stats);
+    });
+  });
+
+  // ── 9. Glossary ─────────────────────────────────────────────────────
+  get('/api/glossary/guarded', getRouteSimple(handlers.handleGetGuardedTerms));
+
+  post('/api/glossary/guard', postRouteValidated(
+    (data, res) => {
+      handlers.handleGuardTerm(data);
+      json200(res, { ok: true });
+    },
+    data => data && data.source && data.target,
+    'Invalid request: source and target required'
+  ));
+
+  // ── 11. Preflight / DB Repair ───────────────────────────────────────
+  get('/api/preflight-status', getRoute(handlers.handleGetPreflightStatus));
+
+  post('/api/db-repair', (req, res) => {
+    let handled = false;
+    handlers.handleRunDbRepair((result) => {
+      if (handled) return;
+      handled = true;
+      res.writeHead(result.ok ? 200 : 500, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify(result));
+    });
+  });
+
+  // ── 12. Leaderboard (GET + POST) ────────────────────────────────────
+  const leaderboardPath = path.join(__dirname, '..', 'data', 'leaderboard.json');
+
+  get('/api/leaderboard', (req, res) => {
+    try {
+      if (fs.existsSync(leaderboardPath)) {
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(fs.readFileSync(leaderboardPath, 'utf-8'));
+      } else {
+        json200(res, { entries: [] });
+      }
+    } catch (e) {
+      json500(res, { error: e.message });
+    }
+  });
+
+  post('/api/leaderboard', postRoute((data, res) => {
+    try {
+      let entries = [];
+      if (fs.existsSync(leaderboardPath)) {
+        entries = JSON.parse(fs.readFileSync(leaderboardPath, 'utf-8')).entries || [];
+      }
+      const safeEntry = {
+        score: Math.max(0, Math.min(999999, data.score || 0)),
+        hits: data.hits || 0, misses: data.misses || 0,
+        maxCombo: data.maxCombo || 0, totalNotes: data.totalNotes || 0,
+        accuracy: data.accuracy || 0, durationMs: data.durationMs || 0,
+        timestamp: data.timestamp || new Date().toISOString(),
+        providerMix: data.providerMix || {}, version: data.version || ''
+      };
+      entries.push(safeEntry);
+      entries.sort((a, b) => (b.score || 0) - (a.score || 0));
+      entries = entries.slice(0, 50);
+      const lbDir = path.dirname(leaderboardPath);
+      if (!fs.existsSync(lbDir)) fs.mkdirSync(lbDir, { recursive: true });
+      fs.writeFileSync(leaderboardPath, JSON.stringify({ entries }, null, 2), 'utf-8');
+      json200(res, { ok: true, entries: entries.slice(0, 10) });
+    } catch (e) {
+      json500(res, { ok: false, error: e.message });
+    }
+  }));
+
+  // ── 13. Runtime Score ───────────────────────────────────────────────
+  get('/api/runtime-score', (req, res) => {
+    const scorePath = path.join(__dirname, '..', 'data', 'current_score.json');
+    try {
+      if (fs.existsSync(scorePath)) {
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(fs.readFileSync(scorePath, 'utf-8'));
+      } else {
+        res.writeHead(404, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ error: 'No runtime score data yet.' }));
+      }
+    } catch (e) {
+      res.writeHead(500);
+      res.end(JSON.stringify({ error: e.message }));
+    }
+  });
+
+  // ── 14. Run Evaluation ──────────────────────────────────────────────
+  get('/api/run-evaluation', (req, res) => {
+    const evaluation = global._lastRunEvaluation;
+    if (evaluation) {
+      json200(res, evaluation);
+    } else {
+      res.writeHead(404, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ error: 'No run data yet. Start a sync first.', empty: true }));
+    }
+  });
+
+  // ── 15. Key Check ───────────────────────────────────────────────────
+  post('/api/key-check', postRoute((data, res) => {
+    handlers.handleCheckApiKey(data, (result) => { json200(res, result); });
+  }));
+
+  // ── 16. Revisions ───────────────────────────────────────────────────
+  post('/api/revisions', postRoute((data, res) => {
+    handlers.handleGetRevisions(data, (results) => { json200(res, results); });
+  }));
+
+  post('/api/revisions/restore', postRoute((data, res) => {
+    handlers.handleRestoreRevision(data, (result) => {
+      res.writeHead(result.success ? 200 : 500, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify(result));
+    });
+  }));
+
+  // ── 18. Mod Manager ─────────────────────────────────────────────────
+  get('/api/mods', (req, res) => {
+    let handled = false;
+    handlers.handleGetMods((mods) => {
+      if (handled) return;
+      handled = true;
+      json200(res, mods || []);
+    });
+    setTimeout(() => {
+      if (!handled) { handled = true; json200(res, []); }
+    }, 5000);
+  });
+
+  post('/api/mods/enable', postRoute((data, res) => {
+    handlers.handleUpdateModEnabled(data, (result) => {
+      json200(res, result || { success: false });
+    });
+  }));
+
+  post('/api/mods/loadorder', postRoute((data, res) => {
+    handlers.handleUpdateModLoadorder(data, (result) => {
+      json200(res, result || { success: false });
+    });
+  }));
+
+  // ── 19. Game Selector (GET + POST) ──────────────────────────────────
+  get('/api/game', (req, res) => {
+    const { PLUGIN_REGISTRY, DEFAULT_GAME } = require('../Translation/plugin-registry');
+    const currentGame = server.config.GAME || DEFAULT_GAME;
+    const availableGames = Object.keys(PLUGIN_REGISTRY).map(k => ({
+      id: k, label: k === 'songs_of_syx' ? 'Songs of Syx' : k === 'rimworld' ? 'RimWorld' : k
+    }));
+    json200(res, { game: currentGame, available: availableGames, restartRequired: false });
+  });
+
+  post('/api/game', postRoute((data, res) => {
+    const newGame = data.game || '';
+    if (!newGame || !require('../Translation/plugin-registry').PLUGIN_REGISTRY[newGame]) {
+      res.writeHead(400, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ ok: false, error: 'Unknown game: ' + newGame }));
+      return;
+    }
+    server.config.GAME = newGame;
+    try {
+      const { createPlugin } = require('../Translation/plugin-registry');
+      server.config.MOD_ROOT = createPlugin(newGame).getWorkshopContentPath();
+    } catch (_) { /* ignore */ }
+    handlers.handleUpdateConfig({ GAME: newGame, MOD_ROOT: server.config.MOD_ROOT });
+    json200(res, { ok: true, game: newGame, restartRequired: false });
+  }));
+
+  // ── 20. Game Strings (Minigame) ─────────────────────────────────────
+  get('/api/game/strings', (req, res, url) => {
+    const limit = Math.min(parseInt(url.searchParams.get('limit') || '200', 10) || 200, 500);
+    let handled = false;
+    handlers.handleDbSearch('', (results) => {
+      if (handled) return;
+      handled = true;
+      const pool = (Array.isArray(results) ? results : [])
+        .filter(r => r.source_text && r.translation)
+        .sort(() => Math.random() - 0.5)
+        .slice(0, limit)
+        .map(r => ({ source: r.source_text || '', target: r.translation || '', provider: r.provider || '' }));
+      json200(res, { strings: pool });
+    });
+    setTimeout(() => {
+      if (!handled) { handled = true; json200(res, { strings: [] }); }
+    }, 3000);
+  });
+
+  // ── PREFIX: Models by provider ──────────────────────────────────────
+  prefix('GET', '/api/models/', (req, res, url) => {
+    const provider = url.pathname.split('/').pop();
+    let handled = false;
+    handlers.handleGetModels(provider, (models) => {
+      if (handled) return;
+      handled = true;
+      json200(res, models);
+    });
+  });
+
+  // ── PREFIX: Actions ─────────────────────────────────────────────────
+  prefix('POST', '/api/action/', (req, res, url) => {
+    const action = url.pathname.split('/').pop().replace(/-/g, '_');
+    handlers.handleAction(action);
+    json200(res, { ok: true, action });
+  });
+
+  // ── PREFIX: Static Audio ────────────────────────────────────────────
+  prefix('GET', '/audio/', (req, res, url) => {
+    const rawName = url.pathname.slice('/audio/'.length);
+    let filename;
+    try { filename = decodeURIComponent(rawName); }
+    catch (e) { res.writeHead(400); res.end('Malformed audio path'); return; }
+    if (!filename || filename.indexOf('..') !== -1 || filename.indexOf('/') !== -1 || filename.indexOf('\\') !== -1 || filename.endsWith('/')) {
+      res.writeHead(400); res.end('Bad audio path'); return;
+    }
+    const audioRoots = [path.join(__dirname, '..', '..', 'Audio'), path.join(__dirname, '..', 'Audio')];
+    let fullPath = null;
+    for (const candidate of audioRoots) {
+      const tryPath = path.join(candidate, filename);
+      if (!path.relative(candidate, tryPath).startsWith('..') && fs.existsSync(tryPath)) { fullPath = tryPath; break; }
+    }
+    if (!fullPath || !fs.existsSync(fullPath)) { res.writeHead(404); res.end('Audio not found'); return; }
+    const ext = path.extname(fullPath).toLowerCase();
+    const contentType = { '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg', '.m4a': 'audio/mp4' }[ext] || 'application/octet-stream';
+    res.writeHead(200, {
+      'Content-Type': contentType, 'Content-Length': fs.statSync(fullPath).size,
+      'Cache-Control': 'public, max-age=3600', 'Accept-Ranges': 'bytes'
+    });
+    const stream = fs.createReadStream(fullPath);
+    stream.pipe(res);
+    req.on('close', () => { try { stream.destroy(); } catch (e) {} });
+    stream.on('error', () => { try { res.destroy(); } catch (e) {} });
+  });
+
+  // ═══════════════════════════════════════════════════════════════════
+  // MAIN DISPATCH: Map → Prefix → Static → SSE → 404
   // ═══════════════════════════════════════════════════════════════════
 
   return function handleRequest(req, res) {
     try {
       const url = new URL(req.url, `http://localhost:${server.port}`);
 
-      // ── 0. Init Status ────────────────────────────────────────────────
-      if (url.pathname === '/api/init-status' && req.method === 'GET') {
-        res.writeHead(200, { 'Content-Type': 'application/json' });
-        res.end(JSON.stringify({ complete: !!global.isInitComplete }));
-        return;
-      }
-
-      // ── 1. Static Files ──────────────────────────────────────────────
+      // ── 1. Static Files (/, /public/*, /GAME/*) ──────────────────────
       if (req.method === 'GET' && (url.pathname === '/' || url.pathname.startsWith('/public/') || url.pathname.startsWith('/GAME/'))) {
         let filePath;
         if (url.pathname === '/') {
@@ -115,380 +529,19 @@ function registerRoutes(server, ctx) {
         }
       }
 
-      // ── 2. Sessions ──────────────────────────────────────────────────
-      if (url.pathname === '/api/session' && req.method === 'POST') {
-        parseJsonBody(req).then(data => {
-          if (data.sessionId) server.touchSession(data.sessionId);
-          res.writeHead(200, { 'Content-Type': 'application/json' });
-          res.end(JSON.stringify({ ok: true, sessions: server.sessions.size }));
-        });
-        return;
-      }
-      if (url.pathname === '/api/session/close' && req.method === 'POST') {
-        parseJsonBody(req).then(data => {
-          if (data.sessionId) server.closeSession(data.sessionId);
-          res.writeHead(200, { 'Content-Type': 'application/json' });
-          res.end(JSON.stringify({ ok: true }));
-        });
-        return;
-      }
+      // ── 2. Exact Match (Map O(1)) ───────────────────────────────────
+      const key = `${req.method} ${url.pathname}`;
+      const exactHandler = EXACT.get(key);
+      if (exactHandler) { exactHandler(req, res, url); return; }
 
-      // ── 3. Config ────────────────────────────────────────────────────
-      if (url.pathname === '/api/config') {
-        if (req.method === 'GET') {
-          res.writeHead(200, { 'Content-Type': 'application/json' });
-          res.end(JSON.stringify(server.config));
-          return;
-        }
-        if (req.method === 'POST') {
-          parseJsonBody(req).then(async (newConfig) => {
-            try {
-              Object.assign(server.config, newConfig);
-              const { persistConfigToEnv } = require('../Translation/config/config-runtime');
-              await persistConfigToEnv(server.config);
-              res.writeHead(200, { 'Content-Type': 'application/json' });
-              res.end(JSON.stringify({ ok: true }));
-            } catch (e) {
-              console.error('[GUI] Config persist error:', e.message);
-              res.writeHead(500, { 'Content-Type': 'application/json' });
-              res.end(JSON.stringify({ ok: false, error: e.message }));
-            }
-          }).catch(() => { res.writeHead(400); res.end('Bad request'); });
-          return;
+      // ── 3. Prefix Match (Array O(3)) ────────────────────────────────
+      for (const p of PREFIX) {
+        if (req.method === p.method && url.pathname.startsWith(p.prefix)) {
+          p.handler(req, res, url); return;
         }
       }
 
-      // ── 4. System Health ─────────────────────────────────────────────
-      if (url.pathname === '/api/system-health' && req.method === 'GET') {
-        let handled = false;
-        const timeout = setTimeout(() => {
-          if (!handled) { handled = true; res.writeHead(504); res.end(JSON.stringify({ error: 'Health check timeout' })); }
-        }, 10000);
-        handlers.handleGetHealth((health) => {
-          if (handled) return;
-          handled = true; clearTimeout(timeout);
-          res.writeHead(200, { 'Content-Type': 'application/json' });
-          res.end(JSON.stringify(health));
-        });
-        return;
-      }
-
-      // ── 5. Models ────────────────────────────────────────────────────
-      if (url.pathname === '/api/models/status' && req.method === 'GET') {
-        let handled = false;
-        const timeout = setTimeout(() => {
-          if (handled) return;
-          handled = true; res.writeHead(504); res.end(JSON.stringify({ error: 'Status timeout' }));
-        }, 15000);
-        handlers.handleGetModelsStatus((status) => {
-          if (handled) return;
-          handled = true; clearTimeout(timeout);
-          res.writeHead(200, { 'Content-Type': 'application/json' });
-          res.end(JSON.stringify(status));
-        });
-        return;
-      }
-      if (url.pathname === '/api/models/argos/languages' && req.method === 'GET') {
-        let handled = false;
-        handlers.handleGetArgosLanguages((languages) => {
-          if (handled) return;
-          handled = true;
-          res.writeHead(200, { 'Content-Type': 'application/json' });
-          res.end(JSON.stringify(languages));
-        });
-        return;
-      }
-      if (url.pathname === '/api/models/install' && req.method === 'POST') {
-        parseJsonBody(req).then(data => {
-          handlers.handleInstallModel(data, (result) => {
-            res.writeHead(result.ok ? 200 : 500, { 'Content-Type': 'application/json' });
-            res.end(JSON.stringify(result));
-          });
-        });
-        return;
-      }
-      if (url.pathname === '/api/models/ollama/pull' && req.method === 'POST') {
-        parseJsonBody(req).then(data => {
-          handlers.handlePullOllamaModel(data, (result) => {
-            res.writeHead(result.ok ? 200 : 500, { 'Content-Type': 'application/json' });
-            res.end(JSON.stringify(result));
-          });
-        });
-        return;
-      }
-      if (url.pathname === '/api/models/ollama/pulls' && req.method === 'GET') {
-        handlers.handleGetActivePulls((pulls) => {
-          res.writeHead(200, { 'Content-Type': 'application/json' });
-          res.end(JSON.stringify(pulls));
-        });
-        return;
-      }
-      if (url.pathname.startsWith('/api/models/')) {
-        const provider = url.pathname.split('/').pop();
-        let handled = false;
-        handlers.handleGetModels(provider, (models) => {
-          if (handled) return;
-          handled = true;
-          res.writeHead(200, { 'Content-Type': 'application/json' });
-          res.end(JSON.stringify(models));
-        });
-        return;
-      }
-
-      // ── 6. Provider Status ───────────────────────────────────────────
-      if (url.pathname === '/api/provider-status' && req.method === 'GET') {
-        let handled = false;
-        handlers.handleGetProviderStatus((status) => {
-          if (handled) return;
-          handled = true;
-          res.writeHead(200, { 'Content-Type': 'application/json' });
-          res.end(JSON.stringify(status));
-        });
-        return;
-      }
-
-      // ── 7. Backups ───────────────────────────────────────────────────
-      if (url.pathname === '/api/backups' && req.method === 'GET') {
-        let handled = false;
-        handlers.handleGetBackups((backups) => {
-          if (handled) return;
-          handled = true;
-          res.writeHead(200, { 'Content-Type': 'application/json' });
-          res.end(JSON.stringify(backups));
-        });
-        return;
-      }
-      if (url.pathname === '/api/backups/restore' && req.method === 'POST') {
-        let body = '';
-        req.on('data', chunk => body += chunk);
-        req.on('end', () => {
-          try {
-            const data = JSON.parse(body);
-            handlers.handleRestoreBackup(data.modId, (success, message) => {
-              res.writeHead(success ? 200 : 500, { 'Content-Type': 'application/json' });
-              res.end(JSON.stringify({ success, message }));
-            });
-          } catch (e) { res.writeHead(400); res.end('Invalid JSON'); }
-        });
-        return;
-      }
-      if (url.pathname === '/api/backups/create' && req.method === 'POST') {
-        let body = '';
-        req.on('data', chunk => body += chunk);
-        req.on('end', () => {
-          try {
-            const data = JSON.parse(body);
-            handlers.handleCreateBackup(data.modId, (success, message) => {
-              res.writeHead(success ? 200 : 500, { 'Content-Type': 'application/json' });
-              res.end(JSON.stringify({ success, message }));
-            });
-          } catch (e) { res.writeHead(400); res.end('Invalid JSON'); }
-        });
-        return;
-      }
-
-      // ── 8. DB Endpoints ──────────────────────────────────────────────
-      if (url.pathname === '/api/db/search' && req.method === 'GET') {
-        const query = url.searchParams.get('q') || '';
-        const limit = Math.min(parseInt(url.searchParams.get('limit') || '50', 10) || 50, 500);
-        let handled = false;
-        handlers.handleDbSearch(query, (results) => {
-          if (Array.isArray(results) && results.length > limit) results.length = limit;
-          if (handled) return;
-          handled = true;
-          res.writeHead(200, { 'Content-Type': 'application/json' });
-          res.end(JSON.stringify(results));
-        });
-        return;
-      }
-      if (url.pathname === '/api/db/update' && req.method === 'POST') {
-        let body = '';
-        req.on('data', chunk => { body += chunk; });
-        req.on('end', () => {
-          try {
-            handlers.handleDbUpdate(JSON.parse(body), (success) => {
-              res.writeHead(success ? 200 : 500);
-              res.end(JSON.stringify({ success }));
-            });
-          } catch (e) { res.writeHead(400); res.end(); }
-        });
-        return;
-      }
-      if (url.pathname === '/api/db/stats' && req.method === 'GET') {
-        const mode = url.searchParams.get('mode') || 'live';
-        let handled = false;
-        handlers.handleDbStats(mode, (stats) => {
-          if (handled) return;
-          handled = true;
-          res.writeHead(200, { 'Content-Type': 'application/json' });
-          res.end(JSON.stringify(stats));
-        });
-        return;
-      }
-
-      // ── 9. Glossary ──────────────────────────────────────────────────
-      if (url.pathname === '/api/glossary/guarded' && req.method === 'GET') {
-        handlers.handleGetGuardedTerms((terms) => {
-          res.writeHead(200, { 'Content-Type': 'application/json' });
-          res.end(JSON.stringify(terms));
-        });
-        return;
-      }
-      if (url.pathname === '/api/glossary/guard' && req.method === 'POST') {
-        let body = '';
-        req.on('data', chunk => body += chunk);
-        req.on('end', () => {
-          try {
-            handlers.handleGuardTerm(JSON.parse(body));
-            res.writeHead(200, { 'Content-Type': 'application/json' });
-            res.end(JSON.stringify({ ok: true }));
-          } catch (e) { res.writeHead(400); res.end('Invalid JSON'); }
-        });
-        return;
-      }
-
-      // ── 10. Actions ──────────────────────────────────────────────────
-      if (url.pathname.startsWith('/api/action/')) {
-        const action = url.pathname.split('/').pop().replace(/-/g, '_');
-        handlers.handleAction(action);
-        res.writeHead(200, { 'Content-Type': 'application/json' });
-        res.end(JSON.stringify({ ok: true, action }));
-        return;
-      }
-
-      // ── 11. Preflight / DB Repair ────────────────────────────────────
-      if (url.pathname === '/api/preflight-status' && req.method === 'GET') {
-        let handled = false;
-        handlers.handleGetPreflightStatus((status) => {
-          if (handled) return;
-          handled = true;
-          res.writeHead(200, { 'Content-Type': 'application/json' });
-          res.end(JSON.stringify(status));
-        });
-        return;
-      }
-      if (url.pathname === '/api/db-repair' && req.method === 'POST') {
-        let handled = false;
-        handlers.handleRunDbRepair((result) => {
-          if (handled) return;
-          handled = true;
-          res.writeHead(result.ok ? 200 : 500, { 'Content-Type': 'application/json' });
-          res.end(JSON.stringify(result));
-        });
-        return;
-      }
-
-      // ── 12. Leaderboard ──────────────────────────────────────────────
-      const leaderboardPath = path.join(__dirname, '..', 'data', 'leaderboard.json');
-      if (url.pathname === '/api/leaderboard' && req.method === 'GET') {
-        try {
-          if (fs.existsSync(leaderboardPath)) {
-            res.writeHead(200, { 'Content-Type': 'application/json' });
-            res.end(fs.readFileSync(leaderboardPath, 'utf-8'));
-          } else {
-            res.writeHead(200, { 'Content-Type': 'application/json' });
-            res.end(JSON.stringify({ entries: [] }));
-          }
-        } catch (e) {
-          res.writeHead(500, { 'Content-Type': 'application/json' });
-          res.end(JSON.stringify({ error: e.message }));
-        }
-        return;
-      }
-      if (url.pathname === '/api/leaderboard' && req.method === 'POST') {
-        parseJsonBody(req).then(data => {
-          try {
-            let entries = [];
-            if (fs.existsSync(leaderboardPath)) {
-              entries = JSON.parse(fs.readFileSync(leaderboardPath, 'utf-8')).entries || [];
-            }
-            const safeEntry = {
-              score: Math.max(0, Math.min(999999, data.score || 0)),
-              hits: data.hits || 0, misses: data.misses || 0,
-              maxCombo: data.maxCombo || 0, totalNotes: data.totalNotes || 0,
-              accuracy: data.accuracy || 0, durationMs: data.durationMs || 0,
-              timestamp: data.timestamp || new Date().toISOString(),
-              providerMix: data.providerMix || {}, version: data.version || ''
-            };
-            entries.push(safeEntry);
-            entries.sort((a, b) => (b.score || 0) - (a.score || 0));
-            entries = entries.slice(0, 50);
-            const lbDir = path.dirname(leaderboardPath);
-            if (!fs.existsSync(lbDir)) fs.mkdirSync(lbDir, { recursive: true });
-            fs.writeFileSync(leaderboardPath, JSON.stringify({ entries }, null, 2), 'utf-8');
-            res.writeHead(200, { 'Content-Type': 'application/json' });
-            res.end(JSON.stringify({ ok: true, entries: entries.slice(0, 10) }));
-          } catch (e) {
-            res.writeHead(500, { 'Content-Type': 'application/json' });
-            res.end(JSON.stringify({ ok: false, error: e.message }));
-          }
-        });
-        return;
-      }
-
-      // ── 13. Runtime Score ────────────────────────────────────────────
-      if (url.pathname === '/api/runtime-score' && req.method === 'GET') {
-        const scorePath = path.join(__dirname, '..', 'data', 'current_score.json');
-        try {
-          if (fs.existsSync(scorePath)) {
-            res.writeHead(200, { 'Content-Type': 'application/json' });
-            res.end(fs.readFileSync(scorePath, 'utf-8'));
-          } else {
-            res.writeHead(404, { 'Content-Type': 'application/json' });
-            res.end(JSON.stringify({ error: 'No runtime score data yet.' }));
-          }
-        } catch (e) {
-          res.writeHead(500);
-          res.end(JSON.stringify({ error: e.message }));
-        }
-        return;
-      }
-
-      // ── 14. Run Evaluation ───────────────────────────────────────────
-      if (url.pathname === '/api/run-evaluation' && req.method === 'GET') {
-        const evaluation = global._lastRunEvaluation;
-        if (evaluation) {
-          res.writeHead(200, { 'Content-Type': 'application/json' });
-          res.end(JSON.stringify(evaluation));
-        } else {
-          res.writeHead(404, { 'Content-Type': 'application/json' });
-          res.end(JSON.stringify({ error: 'No run data yet. Start a sync first.', empty: true }));
-        }
-        return;
-      }
-
-      // ── 15. Key Check ────────────────────────────────────────────────
-      if (url.pathname === '/api/key-check' && req.method === 'POST') {
-        parseJsonBody(req).then(data => {
-          handlers.handleCheckApiKey(data, (result) => {
-            res.writeHead(200, { 'Content-Type': 'application/json' });
-            res.end(JSON.stringify(result));
-          });
-        });
-        return;
-      }
-
-      // ── 16. Revisions ────────────────────────────────────────────────
-      if (url.pathname === '/api/revisions' && req.method === 'POST') {
-        parseJsonBody(req).then(data => {
-          handlers.handleGetRevisions(data, (results) => {
-            res.writeHead(200, { 'Content-Type': 'application/json' });
-            res.end(JSON.stringify(results));
-          });
-        });
-        return;
-      }
-      if (url.pathname === '/api/revisions/restore' && req.method === 'POST') {
-        parseJsonBody(req).then(data => {
-          handlers.handleRestoreRevision(data, (result) => {
-            res.writeHead(result.success ? 200 : 500, { 'Content-Type': 'application/json' });
-            res.end(JSON.stringify(result));
-          });
-        });
-        return;
-      }
-
-      // ── 17. SSE: Logs ────────────────────────────────────────────────
+      // ── 4. SSE: Logs ────────────────────────────────────────────────
       if (url.pathname === '/api/logs') {
         res.writeHead(200, {
           'Content-Type': 'text/event-stream',
@@ -526,128 +579,13 @@ function registerRoutes(server, ctx) {
         return;
       }
 
-      // ── 18. Mod Manager ──────────────────────────────────────────────
-      if (url.pathname === '/api/mods' && req.method === 'GET') {
-        let handled = false;
-        handlers.handleGetMods((mods) => {
-          if (handled) return;
-          handled = true;
-          res.writeHead(200, { 'Content-Type': 'application/json' });
-          res.end(JSON.stringify(mods || []));
-        });
-        setTimeout(() => {
-          if (!handled) { handled = true; res.writeHead(200, { 'Content-Type': 'application/json' }); res.end('[]'); }
-        }, 5000);
-        return;
-      }
-      if (url.pathname === '/api/mods/enable' && req.method === 'POST') {
-        parseJsonBody(req).then(data => {
-          handlers.handleUpdateModEnabled(data, (result) => {
-            res.writeHead(200, { 'Content-Type': 'application/json' });
-            res.end(JSON.stringify(result || { success: false }));
-          });
-        });
-        return;
-      }
-      if (url.pathname === '/api/mods/loadorder' && req.method === 'POST') {
-        parseJsonBody(req).then(data => {
-          handlers.handleUpdateModLoadorder(data, (result) => {
-            res.writeHead(200, { 'Content-Type': 'application/json' });
-            res.end(JSON.stringify(result || { success: false }));
-          });
-        });
-        return;
-      }
-
-      // ── 19. Game Selector ────────────────────────────────────────────
-      if (url.pathname === '/api/game' && req.method === 'GET') {
-        const { PLUGIN_REGISTRY, DEFAULT_GAME } = require('../Translation/plugin-registry');
-        const currentGame = server.config.GAME || DEFAULT_GAME;
-        const availableGames = Object.keys(PLUGIN_REGISTRY).map(k => ({
-          id: k, label: k === 'songs_of_syx' ? 'Songs of Syx' : k === 'rimworld' ? 'RimWorld' : k
-        }));
-        res.writeHead(200, { 'Content-Type': 'application/json' });
-        res.end(JSON.stringify({ game: currentGame, available: availableGames, restartRequired: false }));
-        return;
-      }
-      if (url.pathname === '/api/game' && req.method === 'POST') {
-        parseJsonBody(req).then(data => {
-          const newGame = data.game || '';
-          if (!newGame || !require('../Translation/plugin-registry').PLUGIN_REGISTRY[newGame]) {
-            res.writeHead(400, { 'Content-Type': 'application/json' });
-            res.end(JSON.stringify({ ok: false, error: 'Unknown game: ' + newGame }));
-            return;
-          }
-          server.config.GAME = newGame;
-          try {
-            const { createPlugin } = require('../Translation/plugin-registry');
-            server.config.MOD_ROOT = createPlugin(newGame).getWorkshopContentPath();
-          } catch (_) {}
-          handlers.handleUpdateConfig({ GAME: newGame, MOD_ROOT: server.config.MOD_ROOT });
-          res.writeHead(200, { 'Content-Type': 'application/json' });
-          res.end(JSON.stringify({ ok: true, game: newGame, restartRequired: false }));
-        });
-        return;
-      }
-
-      // ── 20. Game Strings (Minigame) ──────────────────────────────────
-      if (url.pathname === '/api/game/strings' && req.method === 'GET') {
-        const limit = Math.min(parseInt(url.searchParams.get('limit') || '200', 10) || 200, 500);
-        let handled = false;
-        handlers.handleDbSearch('', (results) => {
-          if (handled) return;
-          handled = true;
-          const pool = (Array.isArray(results) ? results : [])
-            .filter(r => r.source_text && r.translation)
-            .sort(() => Math.random() - 0.5)
-            .slice(0, limit)
-            .map(r => ({ source: r.source_text || '', target: r.translation || '', provider: r.provider || '' }));
-          res.writeHead(200, { 'Content-Type': 'application/json' });
-          res.end(JSON.stringify({ strings: pool }));
-        });
-        setTimeout(() => {
-          if (!handled) { handled = true; res.writeHead(200, { 'Content-Type': 'application/json' }); res.end(JSON.stringify({ strings: [] })); }
-        }, 3000);
-        return;
-      }
-
-      // ── 21. Static Audio ─────────────────────────────────────────────
-      if (req.method === 'GET' && url.pathname.startsWith('/audio/')) {
-        const rawName = url.pathname.slice('/audio/'.length);
-        let filename;
-        try { filename = decodeURIComponent(rawName); }
-        catch (e) { res.writeHead(400); res.end('Malformed audio path'); return; }
-        if (!filename || filename.indexOf('..') !== -1 || filename.indexOf('/') !== -1 || filename.indexOf('\\') !== -1 || filename.endsWith('/')) {
-          res.writeHead(400); res.end('Bad audio path'); return;
-        }
-        const audioRoots = [path.join(__dirname, '..', '..', 'Audio'), path.join(__dirname, '..', 'Audio')];
-        let fullPath = null;
-        for (const candidate of audioRoots) {
-          const tryPath = path.join(candidate, filename);
-          if (!path.relative(candidate, tryPath).startsWith('..') && fs.existsSync(tryPath)) { fullPath = tryPath; break; }
-        }
-        if (!fullPath || !fs.existsSync(fullPath)) { res.writeHead(404); res.end('Audio not found'); return; }
-        const ext = path.extname(fullPath).toLowerCase();
-        const contentType = { '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg', '.m4a': 'audio/mp4' }[ext] || 'application/octet-stream';
-        res.writeHead(200, {
-          'Content-Type': contentType, 'Content-Length': fs.statSync(fullPath).size,
-          'Cache-Control': 'public, max-age=3600', 'Accept-Ranges': 'bytes'
-        });
-        const stream = fs.createReadStream(fullPath);
-        stream.pipe(res);
-        req.on('close', () => { try { stream.destroy(); } catch (e) {} });
-        stream.on('error', () => { try { res.destroy(); } catch (e) {} });
-        return;
-      }
-
-      // ── 404 ──────────────────────────────────────────────────────────
+      // ── 404 ─────────────────────────────────────────────────────────
       res.writeHead(404);
       res.end('Not Found');
     } catch (err) {
       console.error('[ROUTE ERROR]', req.url, err);
       if (!res.headersSent) {
-        res.writeHead(500, { 'Content-Type': 'application/json' });
-        res.end(JSON.stringify({ error: 'Internal server error' }));
+        json500(res, { error: 'Internal server error' });
       }
     }
   };

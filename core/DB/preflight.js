@@ -15,7 +15,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const dbRepair = require('./db_repair');
+const { createAdminDb } = require('./admin-db');
 
 function createPreflight(dbManager) {
   // ── Direct Promise wrappers via dbManager (better-sqlite3) ─────────
@@ -48,7 +48,7 @@ function createPreflight(dbManager) {
         report.warnings.push(`DB INTEGRITY FAILED: ${integrity.integrity_check}`);
         writeReport(report);
         console.error('[PREFLIGHT] 🚨 CRITICAL: DB integrity check failed.');
-        console.error('[PREFLIGHT]    → Run "node scripts/db_repair.js --execute" manually.');
+        console.error('[PREFLIGHT]    → Run "node core/DB/admin-db.js --execute" manually.');
         console.error('[PREFLIGHT]    → See core/archive/docs/PREFLIGHT_LATEST.md');
         return { ok: false, report };
       }
@@ -236,18 +236,19 @@ function createPreflight(dbManager) {
   }
 
   // ═════════════════════════════════════════════════════════════════════
-  // REPAIR EXECUTION — delegates to db_repair.js (single source of truth)
+  // REPAIR EXECUTION — delegates to admin-db.js (single source of truth)
   // ═════════════════════════════════════════════════════════════════════
   async function runRepairs(issues) {
     const results = {};
+    const repairDb = createAdminDb(dbManager);
 
     // NATIVE_STALE wird NICHT mehr repariert — das sind Proper Nouns/Eigennamen,
     // erwartetes Verhalten, keine Fehler. Siehe RELABELING in §3.
-    if (issues.unflaggedStale > 0)    results.unflaggedStale = await dbRepair.repairUnflaggedStale(run);
-    if (issues.shieldLeaks > 0)       results.shieldLeaks = await dbRepair.repairShieldLeaks(run);
-    if (issues.lowScore > 0)          results.lowScore = await dbRepair.repairLowScore(run);
-    if (issues.javaNoise > 0)         results.javaNoise = await dbRepair.repairJavaNoise(run);
-    if (issues.orphanedRevisions > 0) results.orphanedRevisions = await dbRepair.repairOrphanedRevisions(run);
+    if (issues.unflaggedStale > 0)    results.unflaggedStale = await repairDb.repairUnflaggedStale();
+    if (issues.shieldLeaks > 0)       results.shieldLeaks = await repairDb.repairShieldLeaks();
+    if (issues.lowScore > 0)          results.lowScore = await repairDb.repairLowScore();
+    if (issues.javaNoise > 0)         results.javaNoise = await repairDb.repairJavaNoise();
+    if (issues.orphanedRevisions > 0) results.orphanedRevisions = await repairDb.repairOrphanedRevisions();
     return results;
   }
 

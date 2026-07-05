@@ -18,6 +18,7 @@ const fs = require('fs');
 const fsp = require('fs').promises;
 const path = require('path');
 const os = require('os');
+const { escXml } = require('../../utils/string-utils');
 
 class RimWorldPlugin extends GamePlugin {
 
@@ -28,13 +29,7 @@ class RimWorldPlugin extends GamePlugin {
    * RimWorld: XML-escaped text node value.
    */
   serializeTranslation(translated, entry) {
-    // XML entity escaping
-    const escaped = String(translated || '')
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;')
-      .replace(/'/g, '&apos;');
+    const escaped = escXml(translated || '');
     if (entry && entry.key) {
       return `<${entry.key}>${escaped}</${entry.key}>`;
     }
@@ -210,17 +205,14 @@ class RimWorldPlugin extends GamePlugin {
   // ═══ RW-3: formatMetadata — Objekt → About.xml ══════════════════════
 
   formatMetadata(infoObj) {
-    const esc = (s) => String(s || '')
-      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;').replace(/'/g, '&apos;');
     const v = { name: '', author: '', packageId: '', supportedVersions: [], description: '', ...infoObj };
-    const versionsXml = (v.supportedVersions || []).map(ver => '      <li>' + esc(ver) + '</li>').join('\n');
+    const versionsXml = (v.supportedVersions || []).map(ver => '      <li>' + escXml(ver) + '</li>').join('\n');
     let xml = '<?xml version="1.0" encoding="utf-8"?>\n<ModMetaData>\n' +
-      '  <name>' + esc(v.name) + '</name>\n' +
-      '  <author>' + esc(v.author) + '</author>\n' +
-      '  <packageId>' + esc(v.packageId) + '</packageId>\n' +
+      '  <name>' + escXml(v.name) + '</name>\n' +
+      '  <author>' + escXml(v.author) + '</author>\n' +
+      '  <packageId>' + escXml(v.packageId) + '</packageId>\n' +
       '  <supportedVersions>\n' + versionsXml + '\n  </supportedVersions>\n' +
-      '  <description>' + esc(v.description) + '</description>\n';
+      '  <description>' + escXml(v.description) + '</description>\n';
     if (v._syxBridgeCredit) {
       // XML-Kommentare brauchen kein Entity-Escaping — raw einfügen
       xml += '  <!-- ' + v._syxBridgeCredit + ' -->\n';

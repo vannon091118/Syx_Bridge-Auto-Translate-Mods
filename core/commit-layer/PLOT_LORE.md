@@ -2504,3 +2504,22 @@ PLAN.md um eine neue Phase 2.7 GUI-Refactoring & Audit erweitert, weil die vier 
 INDEX.md auf Ist-Stand aktualisiert: LOC-Zahlen aller Domains korrigiert (Translation 14.500, GUI 13.500, Scripts 5.500), neue Sub-Domains fuer GUI/Server (routes/handlers/broadcasts), GUI/Frontend, GUI/i18n und Audit-Reports hinzugefuegt. Dateizahl von 101 auf 133+ korrigiert, Syntax-Status 133/133 vermerkt.
 
 Betroffen sind PLAN.md und INDEX.md, beide im Root (SSOT gemaess RULES.md §4).
+
+### [2026-07-05 17:38:01] [p261] [NARRATOR:Vannon] [COMPOSITE:c256j14n4a2p19]
+**Erzähler:** Vannon | **Stimme:** kurz, direktiv, entscheidungsorientiert. Spricht in Imperativen. Kein Bläh-Text. Sagt was gemacht werden soll und warum es richtig ist. Hat immer recht.
+**Perspektive:** Monolog — nur Vannons Stimme.
+Phase 2.7 GUI-Refactoring & Audit komplett: 7/7 Tasks abgeschlossen.
+
+Map-basiertes Routing: server-routes.js if/else-Kette (21 Sektionen) → EXACT Map (34 Einträge, O(1)) + PREFIX Array (3). parseJsonBody Bugfix: reject(e) statt resolve({}) bei JSON-Parse-Fehlern. Helper-Factories: getRoute, postRoute, postRouteValidated, json200/400/500.
+
+Super-Quick-Wins: 4 manuelle Body-Parser → parseJsonBody, HTML-Escaping in ui-sse/ui-data/RimWorldPlugin → shared escHtml/escXml, inline_1.js + inline_3.js gelöscht (dead code).
+
+core/utils/ Fundament: fs-utils.js (readFileIfExists, safeJsonParse, safeCall) + string-utils.js (escHtml, escXml, normalizePath).
+
+db_repair.js → admin-db.js gemerged: CLI main() integriert, preflight.js nutzt createAdminDb direkt. Canvas-Helper (roundRect, hexToRgba) → ui-utils.js, Duplikate aus pipeline.js/minigame.js entfernt.
+
+PLAN.md: VISION-Sync Sektion mit 6 Meilensteinen (RimWorld CP-5 heute → Cloud Q1 2027), Phase 2.7 vervollständigt, DONE-INDEX um 4 neue Tasks erweitert, Fortschritt 93%.
+
+VISION.md Action-Checkliste: KenshiPlugin.js, workshop-builder.js, community_glossar — alle 3 MISSING (Phase 0), erwartbar vor RimWorld CP-5.
+
+Deshalb diese umfangreiche Refactoring-Welle — alle Redundanzen beseitigt bevor Multi-Game-Expansion startet.

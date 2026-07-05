@@ -4,7 +4,30 @@
 // =============================================================================
  
 /* global evtSource:writable, providerStats:writable, liveStats:writable, logContainer:writable, dbSamplesContainer:writable, termReq:writable, reqProvider:writable, termRes:writable, resTime:writable, setBackgroundState:writable, updatePipeline:writable */
-/* exported connectLogs, syxhl */
+/* exported connectLogs, syxhl, escHtml */
+
+// =============================================================================
+// SHARED UTILITY — HTML escaping (used by ui-sse, ui-data, and others)
+// =============================================================================
+
+/**
+ * Escapes HTML special characters. Used by syxhl(), _renderJsonTree, and ui-data.js.
+ * @param {*} val - Value to escape
+ * @param {boolean} [quotes=false] - Also escape " and '
+ * @returns {string}
+ */
+function escHtml(val, quotes) {
+  if (val == null) return '';
+  var s = String(val)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+  if (quotes) {
+    s = s.replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+  }
+  return s;
+}
+window.escHtml = escHtml;
 
 // =============================================================================
 // SYNTAX HIGHLIGHTING — syxhl(text, mode)
@@ -13,10 +36,7 @@
 
 function syxhl(text, mode) {
   if (text == null) return '';
-  var safe = String(text)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;');
+  var safe = escHtml(text);
   if (safe === '') return '';
   if (mode === 'sos') {
     return safe.replace(
@@ -292,7 +312,7 @@ function _syntaxHighlightJson(obj) {
   if (!obj && obj !== 0 && obj !== false) return '';
   var json = typeof obj === 'string' ? obj : JSON.stringify(obj, null, 2);
   if (typeof json !== 'string') return String(json);
-  json = json.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  json = escHtml(json);
   return        json.replace(/("(\u[a-zA-Z0-9]{4}|\[^u]|[^\\"])*"(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d*)?(?:[eE][+-]?\d+)?)/g, function (match) {
     var cls = 'hl-val';
     if (/^"/.test(match)) {
@@ -321,7 +341,7 @@ function _renderJsonTree(obj, collapsedDepth) {
   var uid = '_jt_' + (++_jtUid);
   var nodeCounter = 0; // safe counter-based IDs (avoids querySelector issues with special chars)
 
-  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function esc(s) { return escHtml(s, true); }
 
   function renderVal(val, key, depth) {
     if (val === null) {
