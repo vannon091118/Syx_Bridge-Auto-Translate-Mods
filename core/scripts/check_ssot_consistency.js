@@ -183,9 +183,11 @@ function checkStaleRefs() {
         const skipPatterns = [
           'gelöscht', 'geloescht', 'entfernt', 'eliminiert',
           'ehem.', 'extrahiert aus', 'Extrahiert aus', 'merged aus',
+          'Merge', 'gemerged', '→admin-db',
           'wurde 2026', 'NEU:', 'archiviert', 'RESOLVED',
           'Extraction', 'Importiert von', 'via require',
           'Letztes Update', 'GUI-Refactoring', 'Monolith',
+          'AUDIT-003', 'eliminiert', 'Elimination',
         ];
         if (skipPatterns.some(p => line.includes(p))) continue;
 
@@ -264,8 +266,8 @@ function checkSyntaxBadges() {
     const fullPath = path.join(ROOT, docFile);
     if (!fs.existsSync(fullPath)) continue;
     const content = fs.readFileSync(fullPath, 'utf8');
-    // Match "NNN/NNN PASS" oder "NNN/NNN Syntax-Checks" oder "NNN/NNN syntax"
-    const badgeRegex = /(\d+)\/\1 (?:PASS|Syntax-Checks|syntax).*/gi;
+    // Match "NNN/NNN Syntax-Checks" oder "NNN/NNN syntax" — NICHT "NNN/NNN PASS" (Test-Ergebnisse)
+    const badgeRegex = /(\d+)\/\1 (?:Syntax-Checks?|syntax).*/gi;
     let match;
     while ((match = badgeRegex.exec(content)) !== null) {
       const found = parseInt(match[1], 10);

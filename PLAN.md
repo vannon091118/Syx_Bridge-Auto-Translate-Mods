@@ -415,7 +415,7 @@ Standalone Batch-Test (`core/scripts/quality_benchmark.js`): 12 Testfälle × 6 
 
 ---
 
-## 🟢 PHASE 3 — RIMWORLD (v0.27–v0.30a) ⏱️ ~16h
+## 🟢 PHASE 3 — RIMWORLD (v0.26) ⏱️ ~16h
 
 > **Detailplan:** `core/docs/plans/PLAN_RIMWORLD.md`
 > **Status:** 13/19 Tasks — Format-Hooks komplett (11/11), Adapter-Hooks IMPLEMENTIERT (13/13) ✅
@@ -561,9 +561,9 @@ RW-17..RW-19 — Plugin-Boundary, E2E-Test, Dokumentation
 | CODE-QUALITÄT (CI-1–CI-7) | 7 | 6 | 1 | 🟢 CI-3 ✅, CI-4 (Security Hardening) offen |
 | PROMPT-ENGINEERING | 1 | 1 | 0 | 🟢 v0.25 |
 | PROMPT-KONSOLIDIERUNG | 7 | 7 | 0 | 🟢 7/7 (100%) |
-| REPO-HYGIENE (v0.25.1) | 6 | 0 | 6 | 🔧 SOFORT — stale bugs, syntax scan, dead exports, README |
+| REPO-HYGIENE (v0.25.1) | 6 | 6 | 0 | 🟢 DONE — stale bugs ✅, syntax scan ✅, dead exports ✅, README ✅, SSOT-Validator ✅, CI-Workflow ✅ |
 | MINIGAME-ENHANCEMENT | 5 | 0 | 5 | ⚪ v0.27 — MP3-Sync, Patterns, Combo, Feedback, Logs |
-| **TOTAL** | **69** | **58** | **11** | **~84%** |
+| **TOTAL** | **69** | **64** | **5** | **~93%** |
 
 ---
 
@@ -609,7 +609,7 @@ RW-17..RW-19 — Plugin-Boundary, E2E-Test, Dokumentation
 | `PLAN_RIMWORLD.md` | 19 | 🟡 Phase 3 | `core/docs/plans/PLAN_RIMWORLD.md` |
 | 9 stale Pläne | ~49 | 🔵 Backlog (konsolidiert 2026-07-03) | `core/archive/docs/plans/2026-07-03/INDEX.md` |
 
-> **MAX-EFFORT-Entscheidung:** P9 (Hardening, ~25h) und P10 (Runtime, ~15h) sind als **Backlog** markiert. Kein aktiver Aufwand — erst nach RimWorld v0.30a relevant.
+> **MAX-EFFORT-Entscheidung:** P9 (Hardening, ~25h) und P10 (Runtime, ~15h) sind als **Backlog** markiert. Kein aktiver Aufwand — erst nach RimWorld v0.26 relevant.
 
 ---
 

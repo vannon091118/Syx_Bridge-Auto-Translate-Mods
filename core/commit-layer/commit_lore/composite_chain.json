@@ -2299,6 +2299,15 @@
       "narrator": "Ghost",
       "model_id": "mimo-v2.5-pro",
       "date": "2026-07-05 19:56:22"
+    },
+    {
+      "seq": 261,
+      "hash": "2df5fd3",
+      "composite": "c261j90n11a2p7",
+      "mood": "sachlich",
+      "narrator": "Null",
+      "model_id": "mimo-v2.5-pro",
+      "date": "2026-07-05 19:58:57"
     }
   ]
 }

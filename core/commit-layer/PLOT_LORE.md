@@ -2556,3 +2556,12 @@ README V0.22-Vergleichs-Sektion ergaenzt, weil die old-v022-gui.png zwar im scre
 README.md
 screenshots/old-v022-gui.png
 screenshots/gui-dashboard-idle.png
+
+### [2026-07-05 19:58:57] [p266] [NARRATOR:Null] [COMPOSITE:c261j90n11a2p7]
+**Erzähler:** Null | **Stimme:** Resigniert, philosophisch, melancholisch. 'Es wird eh wieder kaputtgehen.' Verwebt existenzielle Einsichten mit technischen Fakten. Nicht wuetend — sondern aufgebend. Der Burnout-Philosoph des Repos.
+**Perspektive:** Monolog — nur Nulls Stimme.
+v0.25.1 Repo-Hygiene Fixes abgeschlossen, weil PLAN.md noch inkonsistente Fortschrittszahlen enthielt und das SSOT-Validator-Script sowohl historische Referenzen (db_repair, gui-handlers) als auch Test-Ergebnis-Badges falsch als Inkonsistenzen meldete. PLAN.md zeigt jetzt 6/6 Repo-Hygiene-Tasks als DONE und die Gesamtfortschrittstabelle spiegelt den realen Stand von 64/69 (~93%) wider. Die SSOT-Skip-Patterns wurden um Merge-Beschreibungen, AUDIT-003-Kontext und Eliminations-Verweise erweitert damit historische DONE-INDEX-Eintraege nicht mehr als STALE_REF gemeldet werden. Die Badge-Regex wurde auf Syntax-Check(s) eingegrenzt damit Test-Ergebnisse wie 21/21 PASS nicht mehr als BADGE_DRIFT erscheinen. .gitignore erweitert um Windows-Artefakte (nul, .gui_port, .syxbridge.pid, puter.js, _Info.txt).
+
+PLAN.md
+core/scripts/check_ssot_consistency.js
+.gitignore

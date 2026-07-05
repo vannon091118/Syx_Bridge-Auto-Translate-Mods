@@ -17,6 +17,7 @@ core/patches/
 core/DB/translations.db*
 debug_payloads.txt
 server_output.txt
+_Info.txt
 # Personal test scripts (Vannon)
 **/*_test_run.js
 **/*vannon*
@@ -52,6 +53,7 @@ V71/assets/**/*.txt
 
 # Windows reserved device name
 nul
+core/nul
 
 # Generated/Runtime files (never commit)
 core/logs/
@@ -89,3 +91,10 @@ core/archive/dbold_archive_*.tar.gz
 
 # core/.envf moved to core/.env (Secret-Protection-Compliant)
 core/.envf
+
+# Runtime artifacts (GUI server)
+core/.gui_port
+core/.syxbridge.pid
+
+# Standalone test scripts moved to archive
+core/puter.js
