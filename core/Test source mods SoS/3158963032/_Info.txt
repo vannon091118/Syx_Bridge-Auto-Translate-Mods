@@ -1,7 +1,0 @@
-VERSION: "1.0",
-GAME_VERSION_MAJOR: 65,
-GAME_VERSION_MINOR: 65,
-NAME: "Real Maps - Europe",
-DESC: "Countries of Europe",
-AUTHOR: "Ekke",
-INFO: "", 

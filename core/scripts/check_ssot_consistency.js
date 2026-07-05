@@ -244,12 +244,13 @@ function checkSyntaxBadges() {
   log('INFO', '--- Syntax-Check Badge Konsistenz ---');
 
   // MUSS mit check_syntax.js domainDirs+scripts übereinstimmen.
-  // check_syntax.js scannt: DB, Translation, GUI, commit-layer (domainDirs) + scripts + core/index.js
-  // NICHT: core/utils/, core/tests/, core/data/
+  // check_syntax.js scannt: DB, Translation, GUI (domainDirs) + scripts + core/index.js
+  // NICHT: core/utils/, core/tests/, core/data/, core/commit-layer/
   // Änderungen NUR in beiden Dateien gleichzeitig vornehmen.
+  // MUSS mit check_syntax.js domainDirs übereinstimmen (DB, Translation, GUI + scripts + index.js)
   const scannedDirs = [
     'core/DB', 'core/Translation', 'core/GUI',
-    'core/commit-layer', 'core/scripts',
+    'core/scripts',
   ];
   let totalJs = 0;
   for (const dir of scannedDirs) {

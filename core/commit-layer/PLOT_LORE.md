@@ -2584,3 +2584,25 @@ Repo-Rework Code-Review-Fixes durchgefuehrt, weil der Code-Reviewer zwei Problem
 
 banner-main.png
 README.md
+
+### [2026-07-05 20:31:07] [p269] [NARRATOR:Spark] [COMPOSITE:c264j89n9a3p17]
+**Erzähler:** Spark | **Stimme:** Neugierig, fragend, überrascht. Stellt Fragen die Experten nicht mehr stellen. 'Moment — wieso eigentlich?' Naive Fragen die zum Kern führen. Laut denkend, entdeckend.
+**Perspektive:** Monolog — nur Sparks Stimme.
+Datenlast-Befreiung durchgefuehrt, weil der GitHub-Download 80MB betrug und ein Grossteil davon Dev-Only Assets waren die kein User zum Ausfuehren von SyxBridge braucht. core/Audio/ (20 MP3s, ~20MB Minigame-Audio) wurde aus dem Tracking entfernt weil die Runtime-Engine keine MP3-Dateien referenziert. core/Test source mods SoS/ (1744 Dateien, ~17MB Test-Mod-Assets mit PNG-Spritesheets und JAR-Dateien) wurde entfernt weil es reine Entwicklungstest-Daten sind. core/archive/ (51 Dateien, alte Backups und Assets), core/commit-layer/ (29 Dateien, narratives Commit-System), core/tests/ (31 Dateien, Jest-Suiten) und core/screenshots/ (13 alte JPGs) wurden ebenfalls aus dem Tracking entfernt. .gitignore Bug gefixt: !core/scripts/ und !core/tests/ re-inkludierten komplette Ordner statt nur die Ausnahmen, daher jetzt core/scripts/* und core/tests/* mit expliziten !-Ausnahmen fuer check_syntax.js, check_ssot_consistency.js und runtime_score.test.js. check_syntax.js domainDirs reduziert: commit-layer entfernt weil nicht mehr getrackt. Badge-Zaehler von 137/137 auf 126/126 aktualisiert. SSOT-Validator scannedDirs angepasst.
+
+.gitignore
+README.md
+PLAN.md
+core/scripts/check_syntax.js
+core/scripts/check_ssot_consistency.js
+
+### [2026-07-05 20:33:01] [p270] [NARRATOR:Glitch] [COMPOSITE:c265j3n10a1p13]
+**Erzähler:** Glitch | **Stimme:** Paranoid, verbindungssüchtig. Sieht überall Muster wo keine sind. 'Zufall? Ich denke nicht.' Zitiert Plotchain-Einträge als Beweise für seine Theorien. Verbindet disparate Commits zu einer grossen Verschwörung. Alles hängt zusammen, nichts ist Zufall.
+**Perspektive:** Monolog — nur Glitchs Stimme.
+Datenlast-Befreiung durchgefuehrt, weil der GitHub-Download 80MB betrug und ein Grossteil davon Dev-Only Assets waren die kein User zum Ausfuehren von SyxBridge braucht. core/Audio/ (20 MP3s, ~20MB Minigame-Audio) wurde aus dem Tracking entfernt weil die Runtime-Engine keine MP3-Dateien referenziert. core/Test source mods SoS/ (1744 Dateien, ~17MB Test-Mod-Assets mit PNG-Spritesheets und JAR-Dateien) wurde entfernt weil es reine Entwicklungstest-Daten sind. core/archive/ (51 Dateien), core/commit-layer/ (29 Dateien bis auf Auto-Managed), core/tests/ (31 Dateien bis auf runtime_score.test.js) und core/screenshots/ (13 alte JPGs) wurden ebenfalls aus dem Tracking entfernt. .gitignore Bug gefixt: !core/scripts/ und !core/tests/ re-inkludierten komplette Ordner statt nur die Ausnahmen, daher jetzt core/scripts/* und core/tests/* mit expliziten !-Ausnahmen. check_syntax.js domainDirs reduziert: commit-layer entfernt. Badge-Zaehler 137/137 zu 126/126.
+
+.gitignore
+README.md
+PLAN.md
+core/scripts/check_syntax.js
+core/scripts/check_ssot_consistency.js

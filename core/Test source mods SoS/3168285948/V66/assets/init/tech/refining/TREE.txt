@@ -1,7 +1,0 @@
-TREE: {
-	0: [BREW0,BAKE3,BAKE0,CHAR0,SMEL0,_____,WEAV0,],
-	1: [BREW3,BAKE2,BAKE1,CHAR1,SMEL1,_____,WEAV1,],
-	2: [BREW1,_____,_____,CHAR2,SMEL2,SMEL4,WEAV2,],
-	3: [BREW2,_____,_____,CHAR3,SMEL3,_____,WEAV3,],
-	4: [_____,BREW4,_____,_____,_____,_____,_____,],
-},

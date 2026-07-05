@@ -636,5 +636,137 @@
     "composite": "c232j98n8a2p3",
     "ref_to": "plot-2026-07-04T06:14:13",
     "prev_narrator": "Argos"
+  },
+  {
+    "p_id": "p238",
+    "id": "plot-2026-07-04T07:31:33",
+    "timestamp": "2026-07-04 07:31:33",
+    "summary": "v0.25.0 final release: public release notes, global version bump, README banner, GitHub surface sync",
+    "narrator": "Vannon",
+    "model_id": "gpt-5.4",
+    "composite": "c233j1n4a4p16",
+    "ref_to": "plot-2026-07-04T07:30:46",
+    "prev_narrator": "Ghost"
+  },
+  {
+    "p_id": "p239",
+    "id": "plot-2026-07-04T08:06:55",
+    "timestamp": "2026-07-04 08:06:55",
+    "summary": "v0.25 Post-Release Drift-Bereinigung + v0.25.1-Hotfix-Backlog",
+    "narrator": "Argos",
+    "model_id": "minimax-m3",
+    "composite": "c234j80n7a3p17",
+    "ref_to": "plot-2026-07-04T07:31:33",
+    "prev_narrator": "Vannon"
+  },
+  {
+    "p_id": "p240",
+    "id": "plot-2026-07-04T08:30:19",
+    "timestamp": "2026-07-04 08:30:19",
+    "summary": "v0.26 Phase 4: RimWorld Hierarchical XML Walker + DefType-Aware Prompts",
+    "narrator": "Spark",
+    "model_id": "minimax-m3",
+    "composite": "c235j84n9a1p20",
+    "ref_to": "plot-2026-07-04T08:06:55",
+    "prev_narrator": "Argos"
+  },
+  {
+    "p_id": "p241",
+    "id": "plot-2026-07-04T08:30:44",
+    "timestamp": "2026-07-04 08:30:44",
+    "summary": "v0.26 Phase 4: RimWorld Hierarchical XML Walker + DefType-Aware Prompts",
+    "narrator": "Echo",
+    "model_id": "minimax-m3",
+    "composite": "c236j50n12a3p13",
+    "ref_to": "plot-2026-07-04T08:30:19",
+    "prev_narrator": "Spark"
+  },
+  {
+    "p_id": "p242",
+    "id": "plot-2026-07-04T08:38:14",
+    "timestamp": "2026-07-04 08:38:14",
+    "summary": "v0.26 Phase 4 L2b-Stub-Doku-Sync: SongsOfSyxPlugin INDEX.md",
+    "narrator": "Sage",
+    "model_id": "minimax-m3",
+    "composite": "c237j15n14a5p6",
+    "ref_to": "plot-2026-07-04T08:30:44",
+    "prev_narrator": "Echo"
+  },
+  {
+    "p_id": "p243",
+    "id": "plot-2026-07-04T08:48:50",
+    "timestamp": "2026-07-04 08:48:50",
+    "summary": "v0.26 Phase 4: RimWorld DefType-Aware Prompts — Production-Wiring",
+    "narrator": "Argos",
+    "model_id": "minimax-m3",
+    "composite": "c238j30n7a2p14",
+    "ref_to": "plot-2026-07-04T08:38:14",
+    "prev_narrator": "Sage"
+  },
+  {
+    "p_id": "p244",
+    "id": "plot-2026-07-04T08:52:16",
+    "timestamp": "2026-07-04 08:52:16",
+    "summary": "v0.26 Phase 4: SongsOfSyxPlugin INDEX.md Tabelle vollstaendiger Sync auf 38 reale Methoden",
+    "narrator": "Argos",
+    "model_id": "minimax-m3",
+    "composite": "c239j27n7a4p1",
+    "ref_to": "plot-2026-07-04T08:48:50",
+    "prev_narrator": "Sage"
+  },
+  {
+    "p_id": "p245",
+    "id": "plot-2026-07-04T08:58:02",
+    "timestamp": "2026-07-04 08:58:02",
+    "summary": "Repo-Konsolidierungs-Pass: PLAN+ROADMAP Doku-Sync auf aktive Follow-up-Arbeit",
+    "narrator": "Sage",
+    "model_id": "minimax-m3",
+    "composite": "c240j25n14a5p15",
+    "ref_to": "plot-2026-07-04T08:52:16",
+    "prev_narrator": "Argos"
+  },
+  {
+    "p_id": "p246",
+    "id": "plot-2026-07-04T09:01:35",
+    "timestamp": "2026-07-04 09:01:35",
+    "summary": "Init-Junk-Cleanup-Pass: .gitignore-Haertung + frozen_plotchain-Progression uebernehmen",
+    "narrator": "Devin",
+    "model_id": "minimax-m3",
+    "composite": "c241j54n6a1p11",
+    "ref_to": "plot-2026-07-04T08:58:02",
+    "prev_narrator": "Sage"
+  },
+  {
+    "p_id": "p247",
+    "id": "plot-2026-07-04T09:06:17",
+    "timestamp": "2026-07-04 09:06:17",
+    "summary": "Gitignore-Redundancy-Cleanup: e2e-live-backup-Zeile entfernen",
+    "narrator": "Ghost",
+    "model_id": "minimax-m3",
+    "composite": "c242j32n8a3p5",
+    "ref_to": "plot-2026-07-04T09:01:35",
+    "prev_narrator": "Devin"
+  },
+  {
+    "p_id": "p248",
+    "id": "plot-2026-07-04T09:09:48",
+    "timestamp": "2026-07-04 09:09:48",
+    "summary": "Plotchain-Schema-Doku: frozen-vs-live-Form-Differenz in commit-layer INDEX.md dokumentieren",
+    "narrator": "Basher",
+    "model_id": "minimax-m3",
+    "composite": "c243j54n2a1p14",
+    "ref_to": "plot-2026-07-04T09:06:17",
+    "prev_narrator": "Ghost"
+  },
+  {
+    "p_id": "p249",
+    "id": "plot-2026-07-04T09:14:21",
+    "timestamp": "2026-07-04 09:14:21",
+    "summary": "Auto-Managed-Aufnahme: arcs/frozen_plotchain.json explizit in AGENTS.md Regel 5 aufnehmen",
+    "narrator": "Null",
+    "model_id": "minimax-m3",
+    "composite": "c244j83n11a2p3",
+    "ref_to": "plot-2026-07-04T09:09:48",
+    "prev_narrator": "Basher"
   }
 ]

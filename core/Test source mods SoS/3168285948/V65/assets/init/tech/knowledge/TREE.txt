@@ -1,5 +1,0 @@
-TREE: {
-	0: [RESE0,_____,EDUC0,PAPE0,],
-	1: [RESE1,RESE2,EDUC1,PAPE1,],
-	2: [_____,RESE3,_____,_____,],
-},

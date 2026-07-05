@@ -9,7 +9,7 @@ const path = require('path');
  * @returns {{ pass: boolean, fileCount: number, failures: number, failedFiles: string[] }}
  *
  * WICHTIG: scannedDirs hier MUSS mit check_ssot_consistency.js scannedDirs übereinstimmen.
- * Aktuell: DB, Translation, GUI, commit-layer (domainDirs) + scripts + core/index.js.
+ * Aktuell: DB, Translation, GUI (domainDirs) + scripts + core/index.js.
  * NICHT: core/utils/, core/tests/, core/data/.
  */
 function checkSyntax(coreDir) {
@@ -30,7 +30,7 @@ function checkSyntax(coreDir) {
     return results;
   }
 
-  const domainDirs = ['DB', 'Translation', 'GUI', 'commit-layer'];
+  const domainDirs = ['DB', 'Translation', 'GUI'];
   const domainFiles = domainDirs.flatMap(d => {
     const p = path.join(coreDir, d);
     return fs.existsSync(p) ? getFiles(p) : [];

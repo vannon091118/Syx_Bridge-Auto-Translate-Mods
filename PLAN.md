@@ -710,7 +710,7 @@ RW-17..RW-19 — Plugin-Boundary, E2E-Test, Dokumentation
 
 ## 🔍 Verifikation
 
-- [x] `node core/scripts/check_syntax.js` — **137/137 PASS** (2026-07-05)
+- [x] `node core/scripts/check_syntax.js` — **126/126 PASS** (2026-07-05)
 - [x] `npx jest` — **5 Suites, 140 Tests PASS, 0 failed** (2026-07-04)
 - [x] `npm run test:smoke` + `npm run test:e2e` — führen die 7 smoke-Style-Scripts separat aus (migration zu .test.js offen, dokumentiert in CHANGELOG)
 - [x] `npx eslint .` — **0 errors, 0 warnings** (2026-07-04, ESLint komplett sauber)

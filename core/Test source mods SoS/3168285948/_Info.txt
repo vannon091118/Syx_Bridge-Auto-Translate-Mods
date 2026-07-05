@@ -1,7 +1,0 @@
-VERSION: "1.45",
-GAME_VERSION_MAJOR: 70,
-GAME_VERSION_MINOR: 65,
-NAME: "Easy Mod",
-DESC: "Makes the game easier, it's as simple as that.",
-AUTHOR: "Ekke",
-INFO: "", 

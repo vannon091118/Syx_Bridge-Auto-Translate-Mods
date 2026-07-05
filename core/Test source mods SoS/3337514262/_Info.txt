@@ -1,5 +1,0 @@
-VERSION: "1.0.66",
-NAME: "Increased Population Limit",
-DESC: "Increases population limit to stabilize hygiene.",
-AUTHOR: "Milori",
-INFO: "https://steamcommunity.com/id/rustalker33/",

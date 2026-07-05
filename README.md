@@ -231,7 +231,7 @@ No black box. The dashboard shows live which string is running, which provider i
 
 | Metrik | Wert | Status |
 |:---|:---:|:---:|
-| Syntax-Check | **137/137 PASS** | 🟢 |
+| Syntax-Check | **126/126 PASS** | 🟢 |
 | Test-Suite (Jest) | **140 PASS · 0 FAIL · 5 Suites** | 🟢 |
 | ESLint | **0 errors · 0 warnings** | 🟢 |
 | Provider | **10 aktiv** | 🟢 |
@@ -253,7 +253,7 @@ No black box. The dashboard shows live which string is running, which provider i
 
 | Metric | Value | Status |
 |:---|:---:|:---:|
-| Syntax-Check | **137/137 PASS** | 🟢 |
+| Syntax-Check | **126/126 PASS** | 🟢 |
 | Test Suite (Jest) | **140 PASS · 0 FAIL · 5 Suites** | 🟢 |
 | ESLint | **0 errors · 0 warnings** | 🟢 |
 | Providers | **10 active** | 🟢 |

@@ -1,5 +1,13 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-05 20:33:01] Datenlast-Befreiung: 1868 Dateien aus Tracking entfernt
+**Narrator:** Glitch | **Model:** mimo-v2.5-pro | **Composite:** `c265j3n10a1p13`
+- 1891 Datei(en) geändert.
+
+### [2026-07-05 20:31:07] Datenlast-Befreiung: 1868 Dateien aus Tracking entfernt
+**Narrator:** Spark | **Model:** mimo-v2.5-pro | **Composite:** `c264j89n9a3p17`
+- 1912 Datei(en) geändert.
+
 ### [2026-07-05 20:12:58] Repo-Rework Code-Review-Fixes
 **Narrator:** Echo | **Model:** mimo-v2.5-pro | **Composite:** `c263j51n12a5p15`
 - 2 Datei(en) geändert.

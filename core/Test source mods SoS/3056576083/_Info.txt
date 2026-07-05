@@ -1,7 +1,0 @@
-VERSION: "1.1.0",
-GAME_VERSION_MAJOR: 70,
-GAME_VERSION_MINOR: 24,
-NAME: "Big World",
-DESC: "Doubles the size of the generated world.",
-AUTHOR: "4rg0n",
-INFO: "World generation can take longer ;D",

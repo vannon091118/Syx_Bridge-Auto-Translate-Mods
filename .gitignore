@@ -32,19 +32,23 @@ core/Translation/.env.backup
 # e2e-Phase-Backups (faengt .env.e2e-live-backup, .env.e2e-p5-backup, weitere Phasen-Backups)
 core/.env.*-backup
 
-# Dev-Tools (internal only, removed from GitHub)
-core/scripts/
-core/tests/
+# Dev-Tools (internal only, not in user download)
+core/scripts/*
+core/tests/*
 core/release/
-core/archive/dbold/
-core/archive/backups/
-# Calibration-Tooling Artefakte (Phase-2 Foreign-Machine-Score Calibration)
-!core/scripts/
-!core/scripts/calibrate_*.js
-# Runtime-Score-Tooling Tests (Phase-2 Global-Score Aggregator)
-!core/tests/
-!core/tests/runtime_score*.test.js
-# core/archive/assets/ — NICHT ignoriert: Banner.png + Screenshots für README
+core/archive/
+core/commit-layer/*
+# Auto-managed by author_system.js (must stay tracked)
+!core/commit-layer/commit_lore/
+!core/commit-layer/PLOT_LORE.md
+!core/commit-layer/INDEX.md
+core/Audio/
+core/screenshots/
+# CI-needed scripts (tracked exceptions — must use /* not / for exceptions to work)
+!core/scripts/check_syntax.js
+!core/scripts/check_ssot_consistency.js
+# Runtime-Score-Test (tracked exception)
+!core/tests/runtime_score.test.js
 core/archive/plans/
 # V70/ + V71/ — Mod-Asset-Verzeichnisse (release.js, vendor-sync.js, check_vendor_drift.js)
 # Ordnerstruktur wird getrackt (.gitkeep), generierte Runtime-Textdateien NICHT.
