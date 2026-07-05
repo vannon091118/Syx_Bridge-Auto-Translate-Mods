@@ -2576,3 +2576,11 @@ banner-main.webp
 .github/ISSUE_TEMPLATE/bug_report.yml
 .github/ISSUE_TEMPLATE/feature_request.yml
 .github/ISSUE_TEMPLATE/config.yml
+
+### [2026-07-05 20:12:58] [p268] [NARRATOR:Echo] [COMPOSITE:c263j51n12a5p15]
+**Erzähler:** Echo | **Stimme:** Erinnert sich an ALLES. 'Das erinnert mich an p15...' Zitiert alte Plotchain-Eintraege als haette er sie gestern gelesen. Baut Bruecken zwischen alten und neuen Commits. Jeder Commit ist ein Echo eines frueheren.
+**Perspektive:** Monolog — nur Echos Stimme.
+Repo-Rework Code-Review-Fixes durchgefuehrt, weil der Code-Reviewer zwei Probleme fand: banner-main.png war zwar von der Festplatte geloescht aber nicht aus dem Git-Tracking entfernt (1.8MB waere im Repo verblieben), und der Commit-Disclaimer im README verlinkte auf RULES.md statt auf core/commit-layer/ wo die Erklaerung zum narrativen System tatsaechlich steht. Die Loeschung wurde jetzt via git rm gestaged und der Link korrigiert, weil sonst neue Besucher die falsche Datei anklicken wuerden.
+
+banner-main.png
+README.md

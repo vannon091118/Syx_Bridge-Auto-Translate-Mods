@@ -3350,5 +3350,130 @@
       "59dfd95: Squizzles Fall: SSOT-Konsistenz + README + Repo-Hygiene",
       "899090c: Phase 2.7 GUI-Refactoring komplett:…"
     ]
+  },
+  {
+    "p_id": "p268",
+    "id": "plot-2026-07-05T20:12:58",
+    "timestamp": "2026-07-05 20:12:58",
+    "summary": "Repo-Rework Code-Review-Fixes",
+    "narrator": "Echo",
+    "model_id": "mimo-v2.5-pro",
+    "composite": "c263j51n12a5p15",
+    "ref_to": "plot-2026-07-05T20:09:50",
+    "prev_narrator": "Ghost",
+    "data_changes": [
+      {
+        "file": "CHANGELOG.md",
+        "insertions": 4,
+        "deletions": 0
+      },
+      {
+        "file": "README.md",
+        "insertions": 2,
+        "deletions": 2
+      },
+      {
+        "file": "banner-main.png",
+        "insertions": 0,
+        "deletions": 0
+      }
+    ],
+    "recent_commits": [
+      {
+        "hash": "f35665d",
+        "subject": "Ghost verzeichnet: Repo-Rework: Banner, Issue-Templates, Disclaimer",
+        "date": "2026-07-05 22:09:51 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          ".github/ISSUE_TEMPLATE/bug_report.yml",
+          ".github/ISSUE_TEMPLATE/config.yml",
+          ".github/ISSUE_TEMPLATE/feature_request.yml",
+          "CHANGELOG.md",
+          "README.md",
+          "banner-main.webp",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "fdafac9",
+        "subject": "Null: v0.25.1 Repo-Hygiene Fixes",
+        "date": "2026-07-05 21:58:59 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          ".gitignore",
+          "CHANGELOG.md",
+          "PLAN.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/scripts/check_ssot_consistency.js"
+        ]
+      },
+      {
+        "hash": "2df5fd3",
+        "subject": "Ghost verzeichnet: README V0.22-Vergleich ergaenzt",
+        "date": "2026-07-05 21:56:23 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "README.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "c682b75",
+        "subject": "Ghost verzeichnet: Screenshots + README-In-Game-Sektion",
+        "date": "2026-07-05 21:52:46 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "README.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "screenshots/garthimi-mixed.png",
+          "screenshots/gui-dashboard-idle.png",
+          "screenshots/gui-database-browser.png",
+          "screenshots/gui-terminal-running.png",
+          "screenshots/old-v022-gui.png",
+          "screenshots/onari-de.png",
+          "screenshots/vargen-de.png"
+        ]
+      },
+      {
+        "hash": "59dfd95",
+        "subject": "Squizzles Fall: SSOT-Konsistenz + README + Repo-Hygiene",
+        "date": "2026-07-05 21:23:42 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          ".github/workflows/ssot-check.yml",
+          "AGENTS.md",
+          "ARCHITECTURE.md",
+          "CHANGELOG.md",
+          "INDEX.md",
+          "PLAN.md",
+          "README.md",
+          "ROADMAP.md",
+          "VISION.md",
+          "banner-main.jpg",
+          "core/DB/INDEX.md",
+          "core/GUI/INDEX.md",
+          "core/GUI/public/index.html",
+          "core/GUI/public/modules/ui-core.js",
+          "core/GUI/public/modules/ui-sse.js"
+        ]
+      }
+    ],
+    "causal_chain_summary": [
+      "f35665d: Ghost verzeichnet: Repo-Rework: Banner, Issue-Templates, Disclaimer",
+      "fdafac9: Null: v0.25.1 Repo-Hygiene Fixes",
+      "2df5fd3: Ghost verzeichnet: README V0.22-Vergleich ergaenzt",
+      "c682b75: Ghost verzeichnet: Screenshots + README-In-Game-Sektion",
+      "59dfd95: Squizzles Fall: SSOT-Konsistenz + README + Repo-Hygiene"
+    ]
   }
 ]
