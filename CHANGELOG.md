@@ -1,5 +1,9 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-05 16:36:45] handlers-Objekt String-Keys durch benannte Funktionen ersetzt (handleGetHealth statt handlers['get-health'])
+**Narrator:** Null | **Model:** deepseek-v4-pro | **Composite:** `c254j99n11a3p2`
+- 3 Datei(en) geändert.
+
 ### [2026-07-05 16:29:14] gui-handlers.js Eliminierung + Monolith-Split server-routes.js + SSE-Polling-Migration
 **Narrator:** Devin | **Model:** deepseek-v4-pro | **Composite:** `c253j43n6a2p4`
 - 16 Datei(en) geändert.

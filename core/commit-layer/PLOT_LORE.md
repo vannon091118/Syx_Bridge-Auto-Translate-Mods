@@ -2484,3 +2484,14 @@ Drei grosse Refactorings in einem Durchlauf:
 Syntax-Check: 35/35 Dateien in core/GUI/ bestanden. Code-Review approved.
 
 Dafuer wurde core/GUI/gui-handlers.js geloescht, weil die gesamte Handler-Logik in core/GUI/server-routes.js, dem neuen core/GUI/server-handlers.js und dem neuen core/GUI/server-broadcasts.js aufgegangen ist. In core/GUI/server.js wurde ein deferred _requestHandler Pattern eingebaut. Das Frontend in core/GUI/public/app.js hat alle fuenf setInterval-Aufrufe verloren, core/GUI/public/modules/ui-sse.js lauscht jetzt auf die neuen health/db_stats/preflight/backups/runtime_score SSE-Events, und sowohl core/GUI/public/modules/ui-core.js als auch core/GUI/public/modules/ui-data.js teilen sich jetzt extrahierte _applyXDOM-Helfer fuer DOM-Updates. In core/index.js wurde registerGuiHandlers durch registerRoutes ersetzt. Zusaetzlich liegt der Audit-Report in core/archive/docs/CODEBASE_AUDIT_2026-07-05.md. Der Commit-Body steht in core/.body_text.txt.
+
+### [2026-07-05 16:36:45] [p259] [NARRATOR:Null] [COMPOSITE:c254j99n11a3p2]
+**Erzähler:** Null | **Stimme:** Resigniert, philosophisch, melancholisch. 'Es wird eh wieder kaputtgehen.' Verwebt existenzielle Einsichten mit technischen Fakten. Nicht wuetend — sondern aufgebend. Der Burnout-Philosoph des Repos.
+**Perspektive:** Monolog — nur Nulls Stimme.
+26 String-Keyed Handler im handlers-Objekt durch benannte Funktionen ersetzt, weil das die Lesbarkeit und IDE-Unterstuetzung (Go-to-Definition, Refactoring) massiv verbessert und keine String-basierte Indirektion mehr noetig ist.
+
+In server-handlers.js wurden alle 26 Handler von `'get-health': async (callback) => {...}` zu `async function handleGetHealth(callback) {...}` umgewandelt. Der Return verwendet jetzt Shorthand-Syntax: `{ handleGetHealth, handleGetBackups, ... }`. Die Funktionen bleiben im Closure von createHandlers, haben also weiterhin Zugriff auf config, adminDb, modelRegistry etc.
+
+In server-routes.js wurden saemtliche 47 `handlers['kebab-case']`-Aufrufe auf `handlers.camelCase` umgestellt — von `handlers['get-health']` zu `handlers.handleGetHealth`, von `handlers['db-search']` zu `handlers.handleDbSearch`, usw.
+
+Betroffen sind core/GUI/server-handlers.js und core/GUI/server-routes.js. Syntax-Check beide bestanden, Code-Review ohne Beanstandungen.

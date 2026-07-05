@@ -164,7 +164,7 @@ function registerRoutes(server, ctx) {
         const timeout = setTimeout(() => {
           if (!handled) { handled = true; res.writeHead(504); res.end(JSON.stringify({ error: 'Health check timeout' })); }
         }, 10000);
-        handlers['get-health']((health) => {
+        handlers.handleGetHealth((health) => {
           if (handled) return;
           handled = true; clearTimeout(timeout);
           res.writeHead(200, { 'Content-Type': 'application/json' });
@@ -180,7 +180,7 @@ function registerRoutes(server, ctx) {
           if (handled) return;
           handled = true; res.writeHead(504); res.end(JSON.stringify({ error: 'Status timeout' }));
         }, 15000);
-        handlers['get-models-status']((status) => {
+        handlers.handleGetModelsStatus((status) => {
           if (handled) return;
           handled = true; clearTimeout(timeout);
           res.writeHead(200, { 'Content-Type': 'application/json' });
@@ -190,7 +190,7 @@ function registerRoutes(server, ctx) {
       }
       if (url.pathname === '/api/models/argos/languages' && req.method === 'GET') {
         let handled = false;
-        handlers['get-argos-languages']((languages) => {
+        handlers.handleGetArgosLanguages((languages) => {
           if (handled) return;
           handled = true;
           res.writeHead(200, { 'Content-Type': 'application/json' });
@@ -200,7 +200,7 @@ function registerRoutes(server, ctx) {
       }
       if (url.pathname === '/api/models/install' && req.method === 'POST') {
         parseJsonBody(req).then(data => {
-          handlers['install-model'](data, (result) => {
+          handlers.handleInstallModel(data, (result) => {
             res.writeHead(result.ok ? 200 : 500, { 'Content-Type': 'application/json' });
             res.end(JSON.stringify(result));
           });
@@ -209,7 +209,7 @@ function registerRoutes(server, ctx) {
       }
       if (url.pathname === '/api/models/ollama/pull' && req.method === 'POST') {
         parseJsonBody(req).then(data => {
-          handlers['pull-ollama-model'](data, (result) => {
+          handlers.handlePullOllamaModel(data, (result) => {
             res.writeHead(result.ok ? 200 : 500, { 'Content-Type': 'application/json' });
             res.end(JSON.stringify(result));
           });
@@ -217,7 +217,7 @@ function registerRoutes(server, ctx) {
         return;
       }
       if (url.pathname === '/api/models/ollama/pulls' && req.method === 'GET') {
-        handlers['get-active-pulls']((pulls) => {
+        handlers.handleGetActivePulls((pulls) => {
           res.writeHead(200, { 'Content-Type': 'application/json' });
           res.end(JSON.stringify(pulls));
         });
@@ -226,7 +226,7 @@ function registerRoutes(server, ctx) {
       if (url.pathname.startsWith('/api/models/')) {
         const provider = url.pathname.split('/').pop();
         let handled = false;
-        handlers['get-models'](provider, (models) => {
+        handlers.handleGetModels(provider, (models) => {
           if (handled) return;
           handled = true;
           res.writeHead(200, { 'Content-Type': 'application/json' });
@@ -238,7 +238,7 @@ function registerRoutes(server, ctx) {
       // ── 6. Provider Status ───────────────────────────────────────────
       if (url.pathname === '/api/provider-status' && req.method === 'GET') {
         let handled = false;
-        handlers['get-provider-status']((status) => {
+        handlers.handleGetProviderStatus((status) => {
           if (handled) return;
           handled = true;
           res.writeHead(200, { 'Content-Type': 'application/json' });
@@ -250,7 +250,7 @@ function registerRoutes(server, ctx) {
       // ── 7. Backups ───────────────────────────────────────────────────
       if (url.pathname === '/api/backups' && req.method === 'GET') {
         let handled = false;
-        handlers['get-backups']((backups) => {
+        handlers.handleGetBackups((backups) => {
           if (handled) return;
           handled = true;
           res.writeHead(200, { 'Content-Type': 'application/json' });
@@ -264,7 +264,7 @@ function registerRoutes(server, ctx) {
         req.on('end', () => {
           try {
             const data = JSON.parse(body);
-            handlers['restore-backup'](data.modId, (success, message) => {
+            handlers.handleRestoreBackup(data.modId, (success, message) => {
               res.writeHead(success ? 200 : 500, { 'Content-Type': 'application/json' });
               res.end(JSON.stringify({ success, message }));
             });
@@ -278,7 +278,7 @@ function registerRoutes(server, ctx) {
         req.on('end', () => {
           try {
             const data = JSON.parse(body);
-            handlers['create-backup'](data.modId, (success, message) => {
+            handlers.handleCreateBackup(data.modId, (success, message) => {
               res.writeHead(success ? 200 : 500, { 'Content-Type': 'application/json' });
               res.end(JSON.stringify({ success, message }));
             });
@@ -292,7 +292,7 @@ function registerRoutes(server, ctx) {
         const query = url.searchParams.get('q') || '';
         const limit = Math.min(parseInt(url.searchParams.get('limit') || '50', 10) || 50, 500);
         let handled = false;
-        handlers['db-search'](query, (results) => {
+        handlers.handleDbSearch(query, (results) => {
           if (Array.isArray(results) && results.length > limit) results.length = limit;
           if (handled) return;
           handled = true;
@@ -306,7 +306,7 @@ function registerRoutes(server, ctx) {
         req.on('data', chunk => { body += chunk; });
         req.on('end', () => {
           try {
-            handlers['db-update'](JSON.parse(body), (success) => {
+            handlers.handleDbUpdate(JSON.parse(body), (success) => {
               res.writeHead(success ? 200 : 500);
               res.end(JSON.stringify({ success }));
             });
@@ -317,7 +317,7 @@ function registerRoutes(server, ctx) {
       if (url.pathname === '/api/db/stats' && req.method === 'GET') {
         const mode = url.searchParams.get('mode') || 'live';
         let handled = false;
-        handlers['db-stats'](mode, (stats) => {
+        handlers.handleDbStats(mode, (stats) => {
           if (handled) return;
           handled = true;
           res.writeHead(200, { 'Content-Type': 'application/json' });
@@ -328,7 +328,7 @@ function registerRoutes(server, ctx) {
 
       // ── 9. Glossary ──────────────────────────────────────────────────
       if (url.pathname === '/api/glossary/guarded' && req.method === 'GET') {
-        handlers['get-guarded-terms']((terms) => {
+        handlers.handleGetGuardedTerms((terms) => {
           res.writeHead(200, { 'Content-Type': 'application/json' });
           res.end(JSON.stringify(terms));
         });
@@ -339,7 +339,7 @@ function registerRoutes(server, ctx) {
         req.on('data', chunk => body += chunk);
         req.on('end', () => {
           try {
-            handlers['guard-term'](JSON.parse(body));
+            handlers.handleGuardTerm(JSON.parse(body));
             res.writeHead(200, { 'Content-Type': 'application/json' });
             res.end(JSON.stringify({ ok: true }));
           } catch (e) { res.writeHead(400); res.end('Invalid JSON'); }
@@ -350,7 +350,7 @@ function registerRoutes(server, ctx) {
       // ── 10. Actions ──────────────────────────────────────────────────
       if (url.pathname.startsWith('/api/action/')) {
         const action = url.pathname.split('/').pop().replace(/-/g, '_');
-        handlers['action'](action);
+        handlers.handleAction(action);
         res.writeHead(200, { 'Content-Type': 'application/json' });
         res.end(JSON.stringify({ ok: true, action }));
         return;
@@ -359,7 +359,7 @@ function registerRoutes(server, ctx) {
       // ── 11. Preflight / DB Repair ────────────────────────────────────
       if (url.pathname === '/api/preflight-status' && req.method === 'GET') {
         let handled = false;
-        handlers['get-preflight-status']((status) => {
+        handlers.handleGetPreflightStatus((status) => {
           if (handled) return;
           handled = true;
           res.writeHead(200, { 'Content-Type': 'application/json' });
@@ -369,7 +369,7 @@ function registerRoutes(server, ctx) {
       }
       if (url.pathname === '/api/db-repair' && req.method === 'POST') {
         let handled = false;
-        handlers['run-db-repair']((result) => {
+        handlers.handleRunDbRepair((result) => {
           if (handled) return;
           handled = true;
           res.writeHead(result.ok ? 200 : 500, { 'Content-Type': 'application/json' });
@@ -460,7 +460,7 @@ function registerRoutes(server, ctx) {
       // ── 15. Key Check ────────────────────────────────────────────────
       if (url.pathname === '/api/key-check' && req.method === 'POST') {
         parseJsonBody(req).then(data => {
-          handlers['check-api-key'](data, (result) => {
+          handlers.handleCheckApiKey(data, (result) => {
             res.writeHead(200, { 'Content-Type': 'application/json' });
             res.end(JSON.stringify(result));
           });
@@ -471,7 +471,7 @@ function registerRoutes(server, ctx) {
       // ── 16. Revisions ────────────────────────────────────────────────
       if (url.pathname === '/api/revisions' && req.method === 'POST') {
         parseJsonBody(req).then(data => {
-          handlers['get-revisions'](data, (results) => {
+          handlers.handleGetRevisions(data, (results) => {
             res.writeHead(200, { 'Content-Type': 'application/json' });
             res.end(JSON.stringify(results));
           });
@@ -480,7 +480,7 @@ function registerRoutes(server, ctx) {
       }
       if (url.pathname === '/api/revisions/restore' && req.method === 'POST') {
         parseJsonBody(req).then(data => {
-          handlers['restore-revision'](data, (result) => {
+          handlers.handleRestoreRevision(data, (result) => {
             res.writeHead(result.success ? 200 : 500, { 'Content-Type': 'application/json' });
             res.end(JSON.stringify(result));
           });
@@ -529,7 +529,7 @@ function registerRoutes(server, ctx) {
       // ── 18. Mod Manager ──────────────────────────────────────────────
       if (url.pathname === '/api/mods' && req.method === 'GET') {
         let handled = false;
-        handlers['get-mods']((mods) => {
+        handlers.handleGetMods((mods) => {
           if (handled) return;
           handled = true;
           res.writeHead(200, { 'Content-Type': 'application/json' });
@@ -542,7 +542,7 @@ function registerRoutes(server, ctx) {
       }
       if (url.pathname === '/api/mods/enable' && req.method === 'POST') {
         parseJsonBody(req).then(data => {
-          handlers['update-mod-enabled'](data, (result) => {
+          handlers.handleUpdateModEnabled(data, (result) => {
             res.writeHead(200, { 'Content-Type': 'application/json' });
             res.end(JSON.stringify(result || { success: false }));
           });
@@ -551,7 +551,7 @@ function registerRoutes(server, ctx) {
       }
       if (url.pathname === '/api/mods/loadorder' && req.method === 'POST') {
         parseJsonBody(req).then(data => {
-          handlers['update-mod-loadorder'](data, (result) => {
+          handlers.handleUpdateModLoadorder(data, (result) => {
             res.writeHead(200, { 'Content-Type': 'application/json' });
             res.end(JSON.stringify(result || { success: false }));
           });
@@ -583,7 +583,7 @@ function registerRoutes(server, ctx) {
             const { createPlugin } = require('../Translation/plugin-registry');
             server.config.MOD_ROOT = createPlugin(newGame).getWorkshopContentPath();
           } catch (_) {}
-          handlers['update-config']({ GAME: newGame, MOD_ROOT: server.config.MOD_ROOT });
+          handlers.handleUpdateConfig({ GAME: newGame, MOD_ROOT: server.config.MOD_ROOT });
           res.writeHead(200, { 'Content-Type': 'application/json' });
           res.end(JSON.stringify({ ok: true, game: newGame, restartRequired: false }));
         });
@@ -594,7 +594,7 @@ function registerRoutes(server, ctx) {
       if (url.pathname === '/api/game/strings' && req.method === 'GET') {
         const limit = Math.min(parseInt(url.searchParams.get('limit') || '200', 10) || 200, 500);
         let handled = false;
-        handlers['db-search']('', (results) => {
+        handlers.handleDbSearch('', (results) => {
           if (handled) return;
           handled = true;
           const pool = (Array.isArray(results) ? results : [])

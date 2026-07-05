@@ -2926,5 +2926,129 @@
       "b802c89: Flux — also — Session-Handoff-Marker 2026-07-04: PLAN.md K-6…",
       "4626984: Null: Auto-Managed-Aufnahme: arcs/frozen_plotc…"
     ]
+  },
+  {
+    "p_id": "p259",
+    "id": "plot-2026-07-05T16:36:45",
+    "timestamp": "2026-07-05 16:36:45",
+    "summary": "handlers-Objekt String-Keys durch benannte Funktionen ersetzt (handleGetHealth statt handlers['get-health'])",
+    "narrator": "Null",
+    "model_id": "deepseek-v4-pro",
+    "composite": "c254j99n11a3p2",
+    "ref_to": "plot-2026-07-05T16:29:14",
+    "prev_narrator": "Devin",
+    "data_changes": [
+      {
+        "file": "CHANGELOG.md",
+        "insertions": 4,
+        "deletions": 0
+      },
+      {
+        "file": "core/.body_text.txt",
+        "insertions": 4,
+        "deletions": 8
+      },
+      {
+        "file": "core/GUI/server-handlers.js",
+        "insertions": 436,
+        "deletions": 392
+      },
+      {
+        "file": "core/GUI/server-routes.js",
+        "insertions": 27,
+        "deletions": 27
+      }
+    ],
+    "recent_commits": [
+      {
+        "hash": "a9ef338",
+        "subject": "Devin sagt: gui-handlers.js Eliminierung + Monolith-Split…",
+        "date": "2026-07-05 18:29:16 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/GUI/gui-handlers.js",
+          "core/GUI/public/app.js",
+          "core/GUI/public/modules/ui-core.js",
+          "core/GUI/public/modules/ui-data.js",
+          "core/GUI/public/modules/ui-sse.js",
+          "core/GUI/server-broadcasts.js",
+          "core/GUI/server-handlers.js",
+          "core/GUI/server-routes.js",
+          "core/GUI/server.js",
+          "core/archive/docs/CODEBASE_AUDIT_2026-07-05.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "d39cff2",
+        "subject": "Echo erinnert: Datenstrom-Cleanup: parseJsonBody Fix, apiClient…",
+        "date": "2026-07-05 17:51:30 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/GUI/public/app.js",
+          "core/GUI/public/index.html",
+          "core/GUI/public/modules/bootscreen.js",
+          "core/GUI/public/modules/state.js",
+          "core/GUI/server-routes.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "inline_2.js"
+        ]
+      },
+      {
+        "hash": "388812d",
+        "subject": "Flux — also — K-6 Marker-Bump vor v0.25.0-final Tag-Lock:…",
+        "date": "2026-07-04 11:41:58 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "PLAN.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "496f31f",
+        "subject": "Glitch ermittelt: Routine-Baseline-Checker + v0.25.0-final…",
+        "date": "2026-07-04 11:41:01 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/scripts/INDEX.md",
+          "core/scripts/check_plan_baseline.js",
+          "core/tests/check_plan_baseline_smoke.js"
+        ]
+      },
+      {
+        "hash": "b802c89",
+        "subject": "Flux — also — Session-Handoff-Marker 2026-07-04: PLAN.md K-6…",
+        "date": "2026-07-04 11:17:43 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "PLAN.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      }
+    ],
+    "causal_chain_summary": [
+      "a9ef338: Devin sagt: gui-handlers.js Eliminierung + Monolith-Split…",
+      "d39cff2: Echo erinnert: Datenstrom-Cleanup: parseJsonBody Fix, apiClient…",
+      "388812d: Flux — also — K-6 Marker-Bump vor v0.25.0-final Tag-Lock:…",
+      "496f31f: Glitch ermittelt: Routine-Baseline-Checker + v0.25.0-final…",
+      "b802c89: Flux — also — Session-Handoff-Marker 2026-07-04: PLAN.md K-6…"
+    ]
   }
 ]
