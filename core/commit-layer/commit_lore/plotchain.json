@@ -22147,5 +22147,123 @@
       "92829c1: Ghost verzeichnet: Code-Review-Fix: commit-layer Scripts restored",
       "6e7297d: Glitch ermittelt: Datenlast-Befreiung: 1868 Dateien aus Tracking entfernt"
     ]
+  },
+  {
+    "p_id": "p277",
+    "id": "plot-2026-07-05T21:33:16",
+    "timestamp": "2026-07-05 21:33:16",
+    "summary": "Doku-Drift-Drilling: 3 INDEX.md Korrekturen",
+    "narrator": "Vannon",
+    "model_id": "mimo-v2.5-pro",
+    "composite": "c272j93n4a5p18",
+    "ref_to": "plot-2026-07-05T21:29:51",
+    "prev_narrator": "Echo",
+    "data_changes": [
+      {
+        "file": "ARCHITECTURE.md",
+        "insertions": 4,
+        "deletions": 4
+      },
+      {
+        "file": "CHANGELOG.md",
+        "insertions": 4,
+        "deletions": 0
+      },
+      {
+        "file": "core/Translation/adapters/INDEX.md",
+        "insertions": 8,
+        "deletions": 5
+      },
+      {
+        "file": "core/Translation/providers/INDEX.md",
+        "insertions": 18,
+        "deletions": 4
+      }
+    ],
+    "recent_commits": [
+      {
+        "hash": "7de8585",
+        "subject": "Echo erinnert: RimWorld Phase 3.3 Integration: RW-17..RW-19…",
+        "date": "2026-07-05 23:29:52 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "ARCHITECTURE.md",
+          "CHANGELOG.md",
+          "PLAN.md",
+          "core/Translation/plugins/RimWorldPlugin.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/tests/rimworld-plugin.test.js"
+        ]
+      },
+      {
+        "hash": "c6d7671",
+        "subject": "Flux — also — Code-Review-Fix: .env.example optional keys ergaenzt",
+        "date": "2026-07-05 23:08:23 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.env.example",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "91ab0a8",
+        "subject": "Echo erinnert: Startup-Crash Fix: Runtime-Scripts ins Repo…",
+        "date": "2026-07-05 23:07:19 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          ".gitignore",
+          "CHANGELOG.md",
+          "core/.env.example",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/scripts/check_argos.js",
+          "core/scripts/cleanup_zombies.js",
+          "core/scripts/start_ollama.js"
+        ]
+      },
+      {
+        "hash": "9b4f555",
+        "subject": "Flux — also — Test-Suite Reparatur: 4 Bugs in…",
+        "date": "2026-07-05 22:54:58 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/Translation/plugins/RimWorldPlugin.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/tests/parser-xml.test.js",
+          "core/tests/v025_gui_polish.test.js"
+        ]
+      },
+      {
+        "hash": "92829c1",
+        "subject": "Ghost verzeichnet: Code-Review-Fix: commit-layer Scripts restored",
+        "date": "2026-07-05 22:37:04 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          ".gitignore",
+          "CHANGELOG.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/author_system.js",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/commit-layer/verify_commit_msg.js"
+        ]
+      }
+    ],
+    "causal_chain_summary": [
+      "7de8585: Echo erinnert: RimWorld Phase 3.3 Integration: RW-17..RW-19…",
+      "c6d7671: Flux — also — Code-Review-Fix: .env.example optional keys ergaenzt",
+      "91ab0a8: Echo erinnert: Startup-Crash Fix: Runtime-Scripts ins Repo…",
+      "9b4f555: Flux — also — Test-Suite Reparatur: 4 Bugs in…",
+      "92829c1: Ghost verzeichnet: Code-Review-Fix: commit-layer Scripts restored"
+    ]
   }
 ]

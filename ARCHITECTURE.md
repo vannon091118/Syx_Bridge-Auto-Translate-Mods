@@ -8,10 +8,10 @@
 
 ### Ebene 1 — `GameAdapter.js`
 Abstraktes Base-Interface. 18 Methoden für Datei-/Verzeichnisoperationen:
-`getLauncherSettingsPath`, `parseMetadata`, `formatMetadata`, `getCoreModFolderName`,
+`getMetadataFileName`, `parseMetadata`, `formatMetadata`, `getCoreModFolderName`,
 `getCoreModMetadata`, `applyPatchModifications`, `getBackupDirectoryName`, `isBackupDirectory`,
-`isVersionDirectory`, `getOverrideHeader`, `formatPatchNotice`, `getParserFormat`,
-`classifyFile`, `isTranslatableFile`, `scanMod`, `getDefaultModRoot`, `getWorkshopContentPath`.
+`isVersionDirectory`, `getOverrideHeader`, `formatPatchNotice`, `getLauncherSettingsPath`,
+`getParserFormat`, `classifyFile`, `isTranslatableFile`, `scanMod`, `getDefaultModRoot`, `getWorkshopContentPath`.
 
 ### Ebene 2 — `GamePlugin.js extends GameAdapter`
 Erweitert Adapter um Format-spezifische Hooks. 13 Methoden:
@@ -24,7 +24,7 @@ Jede Methode hat sinnvolle Defaults — konkrete Plugins überschreiben nur was 
 ### Ebene 3 — Konkrete Implementierungen
 - `SongsOfSyxPlugin.js` (~573 LOC, 36 Contract-Methoden) — Vollständig. SoS-Format (KEY:"value"),
   Backslash-Escaping, V71-Dateien, _Info.txt-Metadaten, BridgeCore-Generierung, Proper-Noun-Denylist.
-- `RimWorldPlugin.js` (~420 LOC, 36 Methoden) — **✅ KOMPLETT.** Format-Hooks (11/11), Adapter-Hooks (13/13, RW-1..RW-13), Scanner/Parser (RW-14..RW-16), v0.26 Phase-4 Hierarchical Hooks (getDefTypeContext, isTranslatableEntry, Per-DefType-Hints), Integration-Tests (RW-17..RW-19, 54 Jest-Tests).
+- `RimWorldPlugin.js` (~577 LOC, 36 Methoden) — **✅ KOMPLETT.** Format-Hooks (11/11), Adapter-Hooks (13/13, RW-1..RW-13), Scanner/Parser (RW-14..RW-16), v0.26 Phase-4 Hierarchical Hooks (getDefTypeContext, isTranslatableEntry, Per-DefType-Hints), Integration-Tests (RW-17..RW-19, 54 Jest-Tests).
 
 ### Factory — `plugin-registry.js`
 `createPlugin(gameName)` → instanziiert das richtige Plugin.

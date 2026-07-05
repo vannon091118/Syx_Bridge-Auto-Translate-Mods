@@ -1,6 +1,6 @@
-# 📖 INDEX — core/Translation/providers/ (4 Dateien, ~690 LOC)
+# 📖 INDEX — core/Translation/providers/ (5 Dateien, ~1.100 LOC)
 
-> **Generiert:** 2026-06-19 | **Aktualisiert:** 2026-07-01 | **Version:** v0.25.0
+> **Generiert:** 2026-06-19 | **Aktualisiert:** 2026-07-05 | **Version:** v0.25.0
 > **Zweck:** Referenzbuch für die Provider-Schicht (zentrale callProvider-Dispatch)
 > **CL-Refs:** Kanonische Quelle ist `../INDEX.md`. Lokale CL-Refs sind Kurzform. Bei Konflikt gilt `../INDEX.md`.
 
@@ -55,7 +55,7 @@
 
 ---
 
-## gemini-utils.js (~19 LOC)
+## gemini-utils.js (~41 LOC)
 *Extrahiert aus client-factory.js (v0.23) — Gemini Schema + Request Builder*
 
 | Zeile | Funktion | Beschreibung |
@@ -65,5 +65,19 @@
 
 ---
 
-*📖 Provider-INDEX v0.25.0 — 4 Dateien, ~690 LOC, 15 Funktionen*
+## provider-registry.js (~189 LOC)
+*Zentrale Provider-Registry: Free-Model-Listen, Provider-Health-Tracking, Model-Ranking*
+
+| Zeile | Funktion | Beschreibung |
+|-------|----------|--------------|
+| 1 | `PROVIDER_REGISTRY` | Konstante: Alle Provider-Definitionen (costClass, families, defaultModel) |
+| 60 | `isFreeModel(provider, model)` | Prüft ob Modell kostenlos ist |
+| 70 | `setOpenRouterFreeModels(models)` | Setzt OpenRouter Free-Modell-Liste dynamisch |
+| 76 | `setNvidiaFreeModels(models)` | Setzt Nvidia Free-Modell-Liste dynamisch |
+| 82 | `translateHttpError(error, provider)` | HTTP-Fehler in lesbare Provider-Fehler übersetzen |
+| 130 | `getDynamicScore(model, provider, taskType, metricsSnapshot)` | Dynamischer Routing-Score aus DB-Metriken |
+
+---
+
+*📖 Provider-INDEX v0.25.0 — 5 Dateien, ~1.100 LOC, 16 Funktionen*
 

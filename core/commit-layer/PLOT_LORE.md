@@ -2673,3 +2673,18 @@ core/tests/rimworld-plugin.test.js
 core/Translation/plugins/RimWorldPlugin.js
 ARCHITECTURE.md
 PLAN.md
+
+### [2026-07-05 21:33:16] [p277] [NARRATOR:Vannon] [COMPOSITE:c272j93n4a5p18]
+**Erzähler:** Vannon | **Stimme:** kurz, direktiv, entscheidungsorientiert. Spricht in Imperativen. Kein Bläh-Text. Sagt was gemacht werden soll und warum es richtig ist. Hat immer recht.
+**Perspektive:** Monolog — nur Vannons Stimme.
+Drei Dokumentations-Drifts behoben die durch inkrementelle Code-Aenderungen entstanden sind.
+
+Fund 1: core/Translation/providers/INDEX.md behauptete 4 Dateien und ~690 LOC, obwohl provider-registry.js (189 LOC, 6 Funktionen) komplett fehlte. Auf 5 Dateien, ~1100 LOC korrigiert und provider-registry.js mit Funktionstabelle hinzugefuegt.
+
+Fund 2: core/Translation/adapters/INDEX.md behauptete 124 LOC und 16 abstrakte Methoden fuer GameAdapter.js. Tatsaechlich 141 LOC und 18 Methoden. Drei Methoden fehlten in der Dokumentation: getLauncherSettingsPath, getDefaultModRoot, getWorkshopContentPath (Game-specific Defaults mit JSDoc). ARCHITECTURE.md listete 17 von 18 Methoden und vergass getMetadataFileName.
+
+Fund 3: ARCHITECTURE.md datierte RimWorldPlugin.js auf ~420 LOC, tatsaechlich 577 LOC nach Phase-4-Erweiterungen (Per-DefType-Hints, Struktur-Filter, Self-Balance-Check). Die Methodenliste war korrekt (36/36), nur die LOC-Zahl war veraltet.
+
+core/Translation/providers/INDEX.md
+core/Translation/adapters/INDEX.md
+ARCHITECTURE.md
