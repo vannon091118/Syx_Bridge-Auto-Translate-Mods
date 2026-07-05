@@ -1,1218 +1,5 @@
 [
   {
-    "p_id": "p232",
-    "id": "plot-2026-07-04T02:28:40",
-    "timestamp": "2026-07-04 02:28:40",
-    "summary": "Server-Stabilitaet: Port-Management, Error-Handling, Null-Safety",
-    "narrator": "Vannon",
-    "model_id": "mimo-v2.5-pro",
-    "composite": "c227j58n4a4p14",
-    "ref_to": "plot-2026-07-04T02:21:08",
-    "prev_narrator": "Sage",
-    "data_changes": [
-      {
-        "file": "CHANGELOG.md",
-        "insertions": 4,
-        "deletions": 0
-      },
-      {
-        "file": "core/GUI/public/modules/ui-sse.js",
-        "insertions": 6,
-        "deletions": 6
-      },
-      {
-        "file": "core/GUI/server-routes.js",
-        "insertions": 11,
-        "deletions": 10
-      },
-      {
-        "file": "core/GUI/server.js",
-        "insertions": 30,
-        "deletions": 0
-      },
-      {
-        "file": "start.js",
-        "insertions": 60,
-        "deletions": 25
-      }
-    ],
-    "recent_commits": [
-      {
-        "hash": "bfc664f",
-        "subject": "Sage lehrt: i18n Cross-Language-Contamination bereinigt: 14…",
-        "date": "2026-07-04 04:21:13 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/GUI/public/modules/lang/de.js",
-          "core/GUI/public/modules/lang/es.js",
-          "core/GUI/public/modules/lang/fr.js",
-          "core/GUI/public/modules/lang/it.js",
-          "core/GUI/public/modules/lang/ja.js",
-          "core/GUI/public/modules/lang/ko.js",
-          "core/GUI/public/modules/lang/nl.js",
-          "core/GUI/public/modules/lang/pl.js",
-          "core/GUI/public/modules/lang/pt.js",
-          "core/GUI/public/modules/lang/ru.js",
-          "core/GUI/public/modules/lang/sv.js",
-          "core/GUI/public/modules/lang/tr.js",
-          "core/GUI/public/modules/lang/uk.js",
-          "core/GUI/public/modules/lang/zh.js"
-        ]
-      },
-      {
-        "hash": "8ef663a",
-        "subject": "Echo erinnert: inventory-audio.js schreibt INDEX.md direkt auf Disk",
-        "date": "2026-07-04 02:39:38 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/Audio/INDEX.md",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json",
-          "core/tests/inventory-audio.js"
-        ]
-      },
-      {
-        "hash": "28977dc",
-        "subject": "Argos: 4 Dateien — Audio-Playlist-Konsistenz: 18 …",
-        "date": "2026-07-04 02:36:33 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/Audio/Beneath_the_Iron_Crown.mp3",
-          "core/Audio/IdleoundMusic.mp3",
-          "core/GUI/public/modules/audio-engine.js",
-          "core/GUI/public/modules/ui-sse.js",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json"
-        ]
-      },
-      {
-        "hash": "cfc5ba1",
-        "subject": "Spark entdeckt: Boot-Musik: Quest_Complete statt IdleoundMusic,…",
-        "date": "2026-07-04 02:31:57 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/GUI/public/modules/bootscreen.js",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json",
-          "core/tests/inventory-audio.js"
-        ]
-      },
-      {
-        "hash": "61505f8",
-        "subject": "Squizzles Fall: 3 Bugfixes: Metadaten-Leck, Encoding-Mojibake, UI…",
-        "date": "2026-07-04 02:21:05 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/GUI/public/modules/ui-core.js",
-          "core/GUI/public/modules/ui-sse.js",
-          "core/Translation/extractor.js",
-          "core/Translation/file-ops.js",
-          "core/Translation/plugins/SongsOfSyxPlugin.js",
-          "core/Translation/runtime-ops.js",
-          "core/Translation/text-core.js",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json"
-        ]
-      }
-    ],
-    "causal_chain_summary": [
-      "bfc664f: Sage lehrt: i18n Cross-Language-Contamination bereinigt: 14…",
-      "8ef663a: Echo erinnert: inventory-audio.js schreibt INDEX.md direkt auf Disk",
-      "28977dc: Argos: 4 Dateien — Audio-Playlist-Konsistenz: 18 …",
-      "cfc5ba1: Spark entdeckt: Boot-Musik: Quest_Complete statt IdleoundMusic,…",
-      "61505f8: Squizzles Fall: 3 Bugfixes: Metadaten-Leck, Encoding-Mojibake, UI…"
-    ]
-  },
-  {
-    "p_id": "p233",
-    "id": "plot-2026-07-04T02:29:50",
-    "timestamp": "2026-07-04 02:29:50",
-    "summary": "Server-Stabilitaet: Port-Management, Error-Handling, Null-Safety",
-    "narrator": "Buffy",
-    "model_id": "mimo-v2.5-pro",
-    "composite": "c228j28n1a1p24",
-    "ref_to": "plot-2026-07-04T02:28:40",
-    "prev_narrator": "Vannon",
-    "data_changes": [
-      {
-        "file": "CHANGELOG.md",
-        "insertions": 8,
-        "deletions": 0
-      },
-      {
-        "file": "core/GUI/public/modules/ui-sse.js",
-        "insertions": 6,
-        "deletions": 6
-      },
-      {
-        "file": "core/GUI/server-routes.js",
-        "insertions": 11,
-        "deletions": 10
-      },
-      {
-        "file": "core/GUI/server.js",
-        "insertions": 30,
-        "deletions": 0
-      },
-      {
-        "file": "core/commit-layer/PLOT_LORE.md",
-        "insertions": 33,
-        "deletions": 0
-      },
-      {
-        "file": "core/commit-layer/commit_lore/composite_chain.json",
-        "insertions": 9,
-        "deletions": 0
-      },
-      {
-        "file": "core/commit-layer/commit_lore/plotchain.json",
-        "insertions": 133,
-        "deletions": 0
-      },
-      {
-        "file": "start.js",
-        "insertions": 60,
-        "deletions": 25
-      }
-    ],
-    "recent_commits": [
-      {
-        "hash": "bfc664f",
-        "subject": "Sage lehrt: i18n Cross-Language-Contamination bereinigt: 14…",
-        "date": "2026-07-04 04:21:13 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/GUI/public/modules/lang/de.js",
-          "core/GUI/public/modules/lang/es.js",
-          "core/GUI/public/modules/lang/fr.js",
-          "core/GUI/public/modules/lang/it.js",
-          "core/GUI/public/modules/lang/ja.js",
-          "core/GUI/public/modules/lang/ko.js",
-          "core/GUI/public/modules/lang/nl.js",
-          "core/GUI/public/modules/lang/pl.js",
-          "core/GUI/public/modules/lang/pt.js",
-          "core/GUI/public/modules/lang/ru.js",
-          "core/GUI/public/modules/lang/sv.js",
-          "core/GUI/public/modules/lang/tr.js",
-          "core/GUI/public/modules/lang/uk.js",
-          "core/GUI/public/modules/lang/zh.js"
-        ]
-      },
-      {
-        "hash": "8ef663a",
-        "subject": "Echo erinnert: inventory-audio.js schreibt INDEX.md direkt auf Disk",
-        "date": "2026-07-04 02:39:38 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/Audio/INDEX.md",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json",
-          "core/tests/inventory-audio.js"
-        ]
-      },
-      {
-        "hash": "28977dc",
-        "subject": "Argos: 4 Dateien — Audio-Playlist-Konsistenz: 18 …",
-        "date": "2026-07-04 02:36:33 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/Audio/Beneath_the_Iron_Crown.mp3",
-          "core/Audio/IdleoundMusic.mp3",
-          "core/GUI/public/modules/audio-engine.js",
-          "core/GUI/public/modules/ui-sse.js",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json"
-        ]
-      },
-      {
-        "hash": "cfc5ba1",
-        "subject": "Spark entdeckt: Boot-Musik: Quest_Complete statt IdleoundMusic,…",
-        "date": "2026-07-04 02:31:57 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/GUI/public/modules/bootscreen.js",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json",
-          "core/tests/inventory-audio.js"
-        ]
-      },
-      {
-        "hash": "61505f8",
-        "subject": "Squizzles Fall: 3 Bugfixes: Metadaten-Leck, Encoding-Mojibake, UI…",
-        "date": "2026-07-04 02:21:05 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/GUI/public/modules/ui-core.js",
-          "core/GUI/public/modules/ui-sse.js",
-          "core/Translation/extractor.js",
-          "core/Translation/file-ops.js",
-          "core/Translation/plugins/SongsOfSyxPlugin.js",
-          "core/Translation/runtime-ops.js",
-          "core/Translation/text-core.js",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json"
-        ]
-      }
-    ],
-    "causal_chain_summary": [
-      "bfc664f: Sage lehrt: i18n Cross-Language-Contamination bereinigt: 14…",
-      "8ef663a: Echo erinnert: inventory-audio.js schreibt INDEX.md direkt auf Disk",
-      "28977dc: Argos: 4 Dateien — Audio-Playlist-Konsistenz: 18 …",
-      "cfc5ba1: Spark entdeckt: Boot-Musik: Quest_Complete statt IdleoundMusic,…",
-      "61505f8: Squizzles Fall: 3 Bugfixes: Metadaten-Leck, Encoding-Mojibake, UI…"
-    ]
-  },
-  {
-    "p_id": "p234",
-    "id": "plot-2026-07-04T02:40:24",
-    "timestamp": "2026-07-04 02:40:24",
-    "summary": "CI-3 sync-controller.js extrahiert: synchronize und managePatches aus index.js",
-    "narrator": "Vannon",
-    "model_id": "mimo-v2.5-pro",
-    "composite": "c229j16n4a4p5",
-    "ref_to": "plot-2026-07-04T02:29:50",
-    "prev_narrator": "Buffy",
-    "data_changes": [
-      {
-        "file": "CHANGELOG.md",
-        "insertions": 4,
-        "deletions": 0
-      },
-      {
-        "file": "core/Translation/sync-controller.js",
-        "insertions": 158,
-        "deletions": 0
-      },
-      {
-        "file": "core/index.js",
-        "insertions": 10,
-        "deletions": 115
-      }
-    ],
-    "recent_commits": [
-      {
-        "hash": "e2a89ac",
-        "subject": "[Buffy] Server-Stabilitaet: Port-Management,…",
-        "date": "2026-07-04 04:29:53 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/GUI/public/modules/ui-sse.js",
-          "core/GUI/server-routes.js",
-          "core/GUI/server.js",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json",
-          "start.js"
-        ]
-      },
-      {
-        "hash": "bfc664f",
-        "subject": "Sage lehrt: i18n Cross-Language-Contamination bereinigt: 14…",
-        "date": "2026-07-04 04:21:13 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/GUI/public/modules/lang/de.js",
-          "core/GUI/public/modules/lang/es.js",
-          "core/GUI/public/modules/lang/fr.js",
-          "core/GUI/public/modules/lang/it.js",
-          "core/GUI/public/modules/lang/ja.js",
-          "core/GUI/public/modules/lang/ko.js",
-          "core/GUI/public/modules/lang/nl.js",
-          "core/GUI/public/modules/lang/pl.js",
-          "core/GUI/public/modules/lang/pt.js",
-          "core/GUI/public/modules/lang/ru.js",
-          "core/GUI/public/modules/lang/sv.js",
-          "core/GUI/public/modules/lang/tr.js",
-          "core/GUI/public/modules/lang/uk.js",
-          "core/GUI/public/modules/lang/zh.js"
-        ]
-      },
-      {
-        "hash": "8ef663a",
-        "subject": "Echo erinnert: inventory-audio.js schreibt INDEX.md direkt auf Disk",
-        "date": "2026-07-04 02:39:38 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/Audio/INDEX.md",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json",
-          "core/tests/inventory-audio.js"
-        ]
-      },
-      {
-        "hash": "28977dc",
-        "subject": "Argos: 4 Dateien — Audio-Playlist-Konsistenz: 18 …",
-        "date": "2026-07-04 02:36:33 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/Audio/Beneath_the_Iron_Crown.mp3",
-          "core/Audio/IdleoundMusic.mp3",
-          "core/GUI/public/modules/audio-engine.js",
-          "core/GUI/public/modules/ui-sse.js",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json"
-        ]
-      },
-      {
-        "hash": "cfc5ba1",
-        "subject": "Spark entdeckt: Boot-Musik: Quest_Complete statt IdleoundMusic,…",
-        "date": "2026-07-04 02:31:57 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/GUI/public/modules/bootscreen.js",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json",
-          "core/tests/inventory-audio.js"
-        ]
-      }
-    ],
-    "causal_chain_summary": [
-      "e2a89ac: [Buffy] Server-Stabilitaet: Port-Management,…",
-      "bfc664f: Sage lehrt: i18n Cross-Language-Contamination bereinigt: 14…",
-      "8ef663a: Echo erinnert: inventory-audio.js schreibt INDEX.md direkt auf Disk",
-      "28977dc: Argos: 4 Dateien — Audio-Playlist-Konsistenz: 18 …",
-      "cfc5ba1: Spark entdeckt: Boot-Musik: Quest_Complete statt IdleoundMusic,…"
-    ]
-  },
-  {
-    "p_id": "p235",
-    "id": "plot-2026-07-04T02:50:40",
-    "timestamp": "2026-07-04 02:50:40",
-    "summary": "Mod Manager: Workshop-Ordner direkt scannen statt nur DB",
-    "narrator": "Spark",
-    "model_id": "mimo-v2.5-pro",
-    "composite": "c230j98n9a2p6",
-    "ref_to": "plot-2026-07-04T02:40:24",
-    "prev_narrator": "Vannon",
-    "data_changes": [
-      {
-        "file": "CHANGELOG.md",
-        "insertions": 4,
-        "deletions": 0
-      },
-      {
-        "file": "core/GUI/gui-handlers.js",
-        "insertions": 45,
-        "deletions": 2
-      }
-    ],
-    "recent_commits": [
-      {
-        "hash": "c4c411c",
-        "subject": "CI-3 sync-controller.js extrahiert: synchronize…",
-        "date": "2026-07-04 04:40:32 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/Translation/sync-controller.js",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json",
-          "core/index.js"
-        ]
-      },
-      {
-        "hash": "e2a89ac",
-        "subject": "[Buffy] Server-Stabilitaet: Port-Management,…",
-        "date": "2026-07-04 04:29:53 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/GUI/public/modules/ui-sse.js",
-          "core/GUI/server-routes.js",
-          "core/GUI/server.js",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json",
-          "start.js"
-        ]
-      },
-      {
-        "hash": "bfc664f",
-        "subject": "Sage lehrt: i18n Cross-Language-Contamination bereinigt: 14…",
-        "date": "2026-07-04 04:21:13 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/GUI/public/modules/lang/de.js",
-          "core/GUI/public/modules/lang/es.js",
-          "core/GUI/public/modules/lang/fr.js",
-          "core/GUI/public/modules/lang/it.js",
-          "core/GUI/public/modules/lang/ja.js",
-          "core/GUI/public/modules/lang/ko.js",
-          "core/GUI/public/modules/lang/nl.js",
-          "core/GUI/public/modules/lang/pl.js",
-          "core/GUI/public/modules/lang/pt.js",
-          "core/GUI/public/modules/lang/ru.js",
-          "core/GUI/public/modules/lang/sv.js",
-          "core/GUI/public/modules/lang/tr.js",
-          "core/GUI/public/modules/lang/uk.js",
-          "core/GUI/public/modules/lang/zh.js"
-        ]
-      },
-      {
-        "hash": "8ef663a",
-        "subject": "Echo erinnert: inventory-audio.js schreibt INDEX.md direkt auf Disk",
-        "date": "2026-07-04 02:39:38 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/Audio/INDEX.md",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json",
-          "core/tests/inventory-audio.js"
-        ]
-      },
-      {
-        "hash": "28977dc",
-        "subject": "Argos: 4 Dateien — Audio-Playlist-Konsistenz: 18 …",
-        "date": "2026-07-04 02:36:33 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/Audio/Beneath_the_Iron_Crown.mp3",
-          "core/Audio/IdleoundMusic.mp3",
-          "core/GUI/public/modules/audio-engine.js",
-          "core/GUI/public/modules/ui-sse.js",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json"
-        ]
-      }
-    ],
-    "causal_chain_summary": [
-      "c4c411c: CI-3 sync-controller.js extrahiert: synchronize…",
-      "e2a89ac: [Buffy] Server-Stabilitaet: Port-Management,…",
-      "bfc664f: Sage lehrt: i18n Cross-Language-Contamination bereinigt: 14…",
-      "8ef663a: Echo erinnert: inventory-audio.js schreibt INDEX.md direkt auf Disk",
-      "28977dc: Argos: 4 Dateien — Audio-Playlist-Konsistenz: 18 …"
-    ]
-  },
-  {
-    "p_id": "p236",
-    "id": "plot-2026-07-04T06:14:13",
-    "timestamp": "2026-07-04 06:14:13",
-    "summary": "v0.25.0-alpha release-prep: ESLint 2,281→0, Doku-Drift-Korrektur auf echte 0/0, Audio fade-out Fix",
-    "narrator": "Argos",
-    "model_id": "mimo-v2.5-pro",
-    "composite": "c231j69n7a5p17",
-    "ref_to": "plot-2026-07-04T02:50:40",
-    "prev_narrator": "Spark",
-    "data_changes": [
-      {
-        "file": "AGENTS.md",
-        "insertions": 1,
-        "deletions": 1
-      },
-      {
-        "file": "CHANGELOG.md",
-        "insertions": 19,
-        "deletions": 2
-      },
-      {
-        "file": "INDEX.md",
-        "insertions": 2,
-        "deletions": 2
-      },
-      {
-        "file": "PLAN.md",
-        "insertions": 19,
-        "deletions": 9
-      },
-      {
-        "file": "README.md",
-        "insertions": 26,
-        "deletions": 9
-      },
-      {
-        "file": "ROADMAP.md",
-        "insertions": 3,
-        "deletions": 3
-      },
-      {
-        "file": "VISION.md",
-        "insertions": 1,
-        "deletions": 1
-      },
-      {
-        "file": "core/GUI/gui-handlers.js",
-        "insertions": 5,
-        "deletions": 2
-      },
-      {
-        "file": "core/GUI/public/modules/audio-engine.js",
-        "insertions": 22,
-        "deletions": 6
-      },
-      {
-        "file": "core/GUI/public/modules/lang/de.js",
-        "insertions": 45,
-        "deletions": 45
-      },
-      {
-        "file": "core/GUI/public/modules/lang/en.js",
-        "insertions": 45,
-        "deletions": 45
-      },
-      {
-        "file": "core/GUI/public/modules/lang/es.js",
-        "insertions": 45,
-        "deletions": 45
-      },
-      {
-        "file": "core/GUI/public/modules/lang/fr.js",
-        "insertions": 45,
-        "deletions": 45
-      },
-      {
-        "file": "core/GUI/public/modules/lang/it.js",
-        "insertions": 45,
-        "deletions": 45
-      },
-      {
-        "file": "core/GUI/public/modules/lang/ja.js",
-        "insertions": 45,
-        "deletions": 45
-      },
-      {
-        "file": "core/GUI/public/modules/lang/ko.js",
-        "insertions": 45,
-        "deletions": 45
-      },
-      {
-        "file": "core/GUI/public/modules/lang/nl.js",
-        "insertions": 45,
-        "deletions": 45
-      },
-      {
-        "file": "core/GUI/public/modules/lang/pl.js",
-        "insertions": 45,
-        "deletions": 45
-      },
-      {
-        "file": "core/GUI/public/modules/lang/pt.js",
-        "insertions": 45,
-        "deletions": 45
-      },
-      {
-        "file": "core/GUI/public/modules/lang/ru.js",
-        "insertions": 45,
-        "deletions": 45
-      },
-      {
-        "file": "core/GUI/public/modules/lang/sv.js",
-        "insertions": 45,
-        "deletions": 45
-      },
-      {
-        "file": "core/GUI/public/modules/lang/tr.js",
-        "insertions": 45,
-        "deletions": 45
-      },
-      {
-        "file": "core/GUI/public/modules/lang/uk.js",
-        "insertions": 45,
-        "deletions": 45
-      },
-      {
-        "file": "core/GUI/public/modules/lang/zh.js",
-        "insertions": 45,
-        "deletions": 45
-      },
-      {
-        "file": "core/GUI/public/modules/ui-core.js",
-        "insertions": 1,
-        "deletions": 1
-      },
-      {
-        "file": "core/GUI/public/modules/ui-data.js",
-        "insertions": 37,
-        "deletions": 37
-      },
-      {
-        "file": "core/GUI/public/modules/ui-pages.js",
-        "insertions": 176,
-        "deletions": 176
-      },
-      {
-        "file": "core/GUI/public/modules/ui-sse.js",
-        "insertions": 166,
-        "deletions": 166
-      },
-      {
-        "file": "core/GUI/server-routes.js",
-        "insertions": 577,
-        "deletions": 577
-      },
-      {
-        "file": "core/Translation/parser.js",
-        "insertions": 1,
-        "deletions": 1
-      },
-      {
-        "file": "core/Translation/providers/client-factory.js",
-        "insertions": 1,
-        "deletions": 1
-      },
-      {
-        "file": "core/Translation/router.js",
-        "insertions": 0,
-        "deletions": 1
-      },
-      {
-        "file": "core/Translation/runtime-ops.js",
-        "insertions": 2,
-        "deletions": 2
-      },
-      {
-        "file": "core/Translation/text-prompts.js",
-        "insertions": 2,
-        "deletions": 2
-      },
-      {
-        "file": "core/commit-layer/author_system.js",
-        "insertions": 25,
-        "deletions": 22
-      },
-      {
-        "file": "core/commit-layer/commit_lore/freeze_plotchain.js",
-        "insertions": 1,
-        "deletions": 2
-      },
-      {
-        "file": "core/commit-layer/commit_lore/migrate_to_arcs.js",
-        "insertions": 19,
-        "deletions": 19
-      },
-      {
-        "file": "core/commit-layer/commit_lore/template_engine.js",
-        "insertions": 19,
-        "deletions": 21
-      },
-      {
-        "file": "core/commit-layer/verify_commit_msg.js",
-        "insertions": 35,
-        "deletions": 35
-      },
-      {
-        "file": "core/index.js",
-        "insertions": 3,
-        "deletions": 5
-      },
-      {
-        "file": "core/jest.config.js",
-        "insertions": 11,
-        "deletions": 10
-      },
-      {
-        "file": "core/puter.js",
-        "insertions": 4,
-        "deletions": 4
-      },
-      {
-        "file": "core/scripts/check_syntax.js",
-        "insertions": 1,
-        "deletions": 1
-      },
-      {
-        "file": "core/scripts/diagnose_db_mods.js",
-        "insertions": 3,
-        "deletions": 3
-      },
-      {
-        "file": "core/scripts/fix_i18n_duplicates.js",
-        "insertions": 244,
-        "deletions": 244
-      },
-      {
-        "file": "core/scripts/quality_benchmark.js",
-        "insertions": 11,
-        "deletions": 4
-      },
-      {
-        "file": "core/tests/fulltest_run.js",
-        "insertions": 9,
-        "deletions": 10
-      },
-      {
-        "file": "core/tests/inventory-audio.js",
-        "insertions": 24,
-        "deletions": 24
-      },
-      {
-        "file": "core/tests/translation-runtime.test.js",
-        "insertions": 2,
-        "deletions": 2
-      },
-      {
-        "file": "core/tests/v025_gui_polish.test.js",
-        "insertions": 2,
-        "deletions": 2
-      },
-      {
-        "file": "core/tests/v21_p0_live_verify.js",
-        "insertions": 3,
-        "deletions": 5
-      }
-    ],
-    "recent_commits": [
-      {
-        "hash": "7a47f27",
-        "subject": "v0.25.0-alpha RELEASE — Das Command Center: Dashboard-Rebuild, Prompt-Konsolidierung, Multi-Game Mod-Scanner",
-        "date": "2026-07-04 06:38:00 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "PLAN.md",
-          "README.md",
-          "ROADMAP.md",
-          "RULES.md",
-          "core/GUI/gui-handlers.js",
-          "core/GUI/public/app.js",
-          "core/GUI/public/index.html",
-          "core/GUI/public/modules/audio-engine.js",
-          "core/GUI/public/modules/ui-core.js",
-          "core/GUI/public/modules/ui-data.js",
-          "core/GUI/server-routes.js",
-          "core/Translation/plugins/RimWorldPlugin.js",
-          "core/Translation/plugins/SongsOfSyxPlugin.js",
-          "core/Translation/providers/client-factory.js"
-        ]
-      },
-      {
-        "hash": "a8abd1b",
-        "subject": "Spark entdeckt: Mod Manager: Workshop-Ordner direkt scannen statt…",
-        "date": "2026-07-04 04:50:45 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/GUI/gui-handlers.js",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json"
-        ]
-      },
-      {
-        "hash": "c4c411c",
-        "subject": "CI-3 sync-controller.js extrahiert: synchronize…",
-        "date": "2026-07-04 04:40:32 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/Translation/sync-controller.js",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json",
-          "core/index.js"
-        ]
-      },
-      {
-        "hash": "e2a89ac",
-        "subject": "[Buffy] Server-Stabilitaet: Port-Management,…",
-        "date": "2026-07-04 04:29:53 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/GUI/public/modules/ui-sse.js",
-          "core/GUI/server-routes.js",
-          "core/GUI/server.js",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json",
-          "start.js"
-        ]
-      },
-      {
-        "hash": "bfc664f",
-        "subject": "Sage lehrt: i18n Cross-Language-Contamination bereinigt: 14…",
-        "date": "2026-07-04 04:21:13 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/GUI/public/modules/lang/de.js",
-          "core/GUI/public/modules/lang/es.js",
-          "core/GUI/public/modules/lang/fr.js",
-          "core/GUI/public/modules/lang/it.js",
-          "core/GUI/public/modules/lang/ja.js",
-          "core/GUI/public/modules/lang/ko.js",
-          "core/GUI/public/modules/lang/nl.js",
-          "core/GUI/public/modules/lang/pl.js",
-          "core/GUI/public/modules/lang/pt.js",
-          "core/GUI/public/modules/lang/ru.js",
-          "core/GUI/public/modules/lang/sv.js",
-          "core/GUI/public/modules/lang/tr.js",
-          "core/GUI/public/modules/lang/uk.js",
-          "core/GUI/public/modules/lang/zh.js"
-        ]
-      }
-    ],
-    "causal_chain_summary": [
-      "7a47f27: v0.25.0-alpha RELEASE — Das Command Center: Dashboard-Rebuild, Prompt-Konsolidierung, Multi-Game Mod-Scanner",
-      "a8abd1b: Spark entdeckt: Mod Manager: Workshop-Ordner direkt scannen statt…",
-      "c4c411c: CI-3 sync-controller.js extrahiert: synchronize…",
-      "e2a89ac: [Buffy] Server-Stabilitaet: Port-Management,…",
-      "bfc664f: Sage lehrt: i18n Cross-Language-Contamination bereinigt: 14…"
-    ]
-  },
-  {
-    "p_id": "p237",
-    "id": "plot-2026-07-04T07:30:46",
-    "timestamp": "2026-07-04 07:30:46",
-    "summary": "v0.25.0 final release: public release notes, global version bump, README banner, GitHub surface sync",
-    "narrator": "Ghost",
-    "model_id": "gpt-5.4",
-    "composite": "c232j98n8a2p3",
-    "ref_to": "plot-2026-07-04T06:14:13",
-    "prev_narrator": "Argos",
-    "data_changes": [
-      {
-        "file": "AGENTS.md",
-        "insertions": 2,
-        "deletions": 1
-      },
-      {
-        "file": "ARCHITECTURE.md",
-        "insertions": 3,
-        "deletions": 2
-      },
-      {
-        "file": "CHANGELOG.md",
-        "insertions": 155,
-        "deletions": 4
-      },
-      {
-        "file": "INDEX.md",
-        "insertions": 3,
-        "deletions": 3
-      },
-      {
-        "file": "PLAN.md",
-        "insertions": 4,
-        "deletions": 3
-      },
-      {
-        "file": "README.md",
-        "insertions": 62,
-        "deletions": 16
-      },
-      {
-        "file": "ROADMAP.md",
-        "insertions": 8,
-        "deletions": 7
-      },
-      {
-        "file": "SECURITY.md",
-        "insertions": 2,
-        "deletions": 1
-      },
-      {
-        "file": "TUTORIAL.txt",
-        "insertions": 3,
-        "deletions": 2
-      },
-      {
-        "file": "VISION.md",
-        "insertions": 2,
-        "deletions": 1
-      },
-      {
-        "file": "WORKFLOWS.md",
-        "insertions": 2,
-        "deletions": 1
-      },
-      {
-        "file": "banner-main.png",
-        "insertions": 0,
-        "deletions": 0
-      },
-      {
-        "file": "core/DB/INDEX.md",
-        "insertions": 2,
-        "deletions": 2
-      },
-      {
-        "file": "core/GUI/INDEX.md",
-        "insertions": 4,
-        "deletions": 3
-      },
-      {
-        "file": "core/GUI/public/app.js",
-        "insertions": 4,
-        "deletions": 3
-      },
-      {
-        "file": "core/GUI/public/index.html",
-        "insertions": 9,
-        "deletions": 8
-      },
-      {
-        "file": "core/GUI/public/modules/lang/de.js",
-        "insertions": 3,
-        "deletions": 2
-      },
-      {
-        "file": "core/GUI/public/modules/lang/en.js",
-        "insertions": 3,
-        "deletions": 2
-      },
-      {
-        "file": "core/GUI/public/modules/lang/es.js",
-        "insertions": 3,
-        "deletions": 2
-      },
-      {
-        "file": "core/GUI/public/modules/lang/fr.js",
-        "insertions": 3,
-        "deletions": 2
-      },
-      {
-        "file": "core/GUI/public/modules/lang/it.js",
-        "insertions": 3,
-        "deletions": 2
-      },
-      {
-        "file": "core/GUI/public/modules/lang/ja.js",
-        "insertions": 3,
-        "deletions": 2
-      },
-      {
-        "file": "core/GUI/public/modules/lang/ko.js",
-        "insertions": 3,
-        "deletions": 2
-      },
-      {
-        "file": "core/GUI/public/modules/lang/nl.js",
-        "insertions": 3,
-        "deletions": 2
-      },
-      {
-        "file": "core/GUI/public/modules/lang/pl.js",
-        "insertions": 3,
-        "deletions": 2
-      },
-      {
-        "file": "core/GUI/public/modules/lang/pt.js",
-        "insertions": 3,
-        "deletions": 2
-      },
-      {
-        "file": "core/GUI/public/modules/lang/ru.js",
-        "insertions": 3,
-        "deletions": 2
-      },
-      {
-        "file": "core/GUI/public/modules/lang/sv.js",
-        "insertions": 3,
-        "deletions": 2
-      },
-      {
-        "file": "core/GUI/public/modules/lang/tr.js",
-        "insertions": 3,
-        "deletions": 2
-      },
-      {
-        "file": "core/GUI/public/modules/lang/uk.js",
-        "insertions": 3,
-        "deletions": 2
-      },
-      {
-        "file": "core/GUI/public/modules/lang/zh.js",
-        "insertions": 3,
-        "deletions": 2
-      },
-      {
-        "file": "core/GUI/public/modules/leaderboard.js",
-        "insertions": 2,
-        "deletions": 1
-      },
-      {
-        "file": "core/Translation/INDEX.md",
-        "insertions": 6,
-        "deletions": 5
-      },
-      {
-        "file": "core/Translation/adapters/INDEX.md",
-        "insertions": 3,
-        "deletions": 2
-      },
-      {
-        "file": "core/Translation/plugins/INDEX.md",
-        "insertions": 3,
-        "deletions": 2
-      },
-      {
-        "file": "core/Translation/providers/INDEX.md",
-        "insertions": 5,
-        "deletions": 4
-      },
-      {
-        "file": "core/archive/releases/v0.25/RELEASE_NOTES.md",
-        "insertions": 71,
-        "deletions": 115
-      },
-      {
-        "file": "core/commit-layer/INDEX.md",
-        "insertions": 3,
-        "deletions": 2
-      },
-      {
-        "file": "core/commit-layer/author_system.js",
-        "insertions": 2,
-        "deletions": 1
-      },
-      {
-        "file": "core/data/INDEX.md",
-        "insertions": 3,
-        "deletions": 2
-      },
-      {
-        "file": "core/package.json",
-        "insertions": 3,
-        "deletions": 2
-      },
-      {
-        "file": "core/scripts/INDEX.md",
-        "insertions": 3,
-        "deletions": 2
-      },
-      {
-        "file": "core/scripts/check_syntax.js",
-        "insertions": 2,
-        "deletions": 1
-      },
-      {
-        "file": "core/tests/INDEX.md",
-        "insertions": 5,
-        "deletions": 4
-      }
-    ],
-    "recent_commits": [
-      {
-        "hash": "7a64c7c",
-        "subject": "Argos: 51 Dateien — v0.25.0-alpha release-prep: ES…",
-        "date": "2026-07-04 08:14:15 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "AGENTS.md",
-          "CHANGELOG.md",
-          "INDEX.md",
-          "PLAN.md",
-          "README.md",
-          "ROADMAP.md",
-          "VISION.md",
-          "core/GUI/gui-handlers.js",
-          "core/GUI/public/modules/audio-engine.js",
-          "core/GUI/public/modules/lang/de.js",
-          "core/GUI/public/modules/lang/en.js",
-          "core/GUI/public/modules/lang/es.js",
-          "core/GUI/public/modules/lang/fr.js",
-          "core/GUI/public/modules/lang/it.js",
-          "core/GUI/public/modules/lang/ja.js"
-        ]
-      },
-      {
-        "hash": "7a47f27",
-        "subject": "v0.25.0-alpha RELEASE — Das Command Center: Dashboard-Rebuild, Prompt-Konsolidierung, Multi-Game Mod-Scanner",
-        "date": "2026-07-04 06:38:00 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "PLAN.md",
-          "README.md",
-          "ROADMAP.md",
-          "RULES.md",
-          "core/GUI/gui-handlers.js",
-          "core/GUI/public/app.js",
-          "core/GUI/public/index.html",
-          "core/GUI/public/modules/audio-engine.js",
-          "core/GUI/public/modules/ui-core.js",
-          "core/GUI/public/modules/ui-data.js",
-          "core/GUI/server-routes.js",
-          "core/Translation/plugins/RimWorldPlugin.js",
-          "core/Translation/plugins/SongsOfSyxPlugin.js",
-          "core/Translation/providers/client-factory.js"
-        ]
-      },
-      {
-        "hash": "a8abd1b",
-        "subject": "Spark entdeckt: Mod Manager: Workshop-Ordner direkt scannen statt…",
-        "date": "2026-07-04 04:50:45 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/GUI/gui-handlers.js",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json"
-        ]
-      },
-      {
-        "hash": "c4c411c",
-        "subject": "CI-3 sync-controller.js extrahiert: synchronize…",
-        "date": "2026-07-04 04:40:32 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/Translation/sync-controller.js",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json",
-          "core/index.js"
-        ]
-      },
-      {
-        "hash": "e2a89ac",
-        "subject": "[Buffy] Server-Stabilitaet: Port-Management,…",
-        "date": "2026-07-04 04:29:53 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/GUI/public/modules/ui-sse.js",
-          "core/GUI/server-routes.js",
-          "core/GUI/server.js",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json",
-          "start.js"
-        ]
-      }
-    ],
-    "causal_chain_summary": [
-      "7a64c7c: Argos: 51 Dateien — v0.25.0-alpha release-prep: ES…",
-      "7a47f27: v0.25.0-alpha RELEASE — Das Command Center: Dashboard-Rebuild, Prompt-Konsolidierung, Multi-Game Mod-Scanner",
-      "a8abd1b: Spark entdeckt: Mod Manager: Workshop-Ordner direkt scannen statt…",
-      "c4c411c: CI-3 sync-controller.js extrahiert: synchronize…",
-      "e2a89ac: [Buffy] Server-Stabilitaet: Port-Management,…"
-    ]
-  },
-  {
     "p_id": "p238",
     "id": "plot-2026-07-04T07:31:33",
     "timestamp": "2026-07-04 07:31:33",
@@ -3631,6 +2418,513 @@
       "b802c89: Flux — also — Session-Handoff-Marker 2026-07-04: PLAN.md K-6…",
       "4626984: Null: Auto-Managed-Aufnahme: arcs/frozen_plotc…",
       "810f6f9: Basher (1 files): Plotchain-Schema-Doku: frozen-vs-live-Form-Differe…"
+    ]
+  },
+  {
+    "p_id": "p256",
+    "id": "plot-2026-07-05T16:28:04",
+    "timestamp": "2026-07-05 16:28:04",
+    "summary": "gui-handlers.js Eliminierung + Monolith-Split server-routes.js + SSE-Polling-Migration",
+    "narrator": "Echo",
+    "model_id": "deepseek-v4-pro",
+    "composite": "c251j25n12a3p18",
+    "ref_to": "plot-2026-07-05T15:51:29",
+    "prev_narrator": "Flux",
+    "data_changes": [
+      {
+        "file": "CHANGELOG.md",
+        "insertions": 4,
+        "deletions": 0
+      },
+      {
+        "file": "core/.body_text.txt",
+        "insertions": 9,
+        "deletions": 0
+      },
+      {
+        "file": "core/GUI/gui-handlers.js",
+        "insertions": 0,
+        "deletions": 672
+      },
+      {
+        "file": "core/GUI/public/app.js",
+        "insertions": 5,
+        "deletions": 15
+      },
+      {
+        "file": "core/GUI/public/modules/ui-core.js",
+        "insertions": 62,
+        "deletions": 43
+      },
+      {
+        "file": "core/GUI/public/modules/ui-data.js",
+        "insertions": 57,
+        "deletions": 27
+      },
+      {
+        "file": "core/GUI/public/modules/ui-sse.js",
+        "insertions": 22,
+        "deletions": 1
+      },
+      {
+        "file": "core/GUI/server-broadcasts.js",
+        "insertions": 205,
+        "deletions": 0
+      },
+      {
+        "file": "core/GUI/server-handlers.js",
+        "insertions": 440,
+        "deletions": 0
+      },
+      {
+        "file": "core/GUI/server-routes.js",
+        "insertions": 110,
+        "deletions": 165
+      },
+      {
+        "file": "core/GUI/server.js",
+        "insertions": 15,
+        "deletions": 5
+      },
+      {
+        "file": "core/archive/docs/CODEBASE_AUDIT_2026-07-05.md",
+        "insertions": 324,
+        "deletions": 0
+      },
+      {
+        "file": "core/index.js",
+        "insertions": 15,
+        "deletions": 5
+      }
+    ],
+    "recent_commits": [
+      {
+        "hash": "d39cff2",
+        "subject": "Echo erinnert: Datenstrom-Cleanup: parseJsonBody Fix, apiClient…",
+        "date": "2026-07-05 17:51:30 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/GUI/public/app.js",
+          "core/GUI/public/index.html",
+          "core/GUI/public/modules/bootscreen.js",
+          "core/GUI/public/modules/state.js",
+          "core/GUI/server-routes.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "inline_2.js"
+        ]
+      },
+      {
+        "hash": "388812d",
+        "subject": "Flux — also — K-6 Marker-Bump vor v0.25.0-final Tag-Lock:…",
+        "date": "2026-07-04 11:41:58 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "PLAN.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "496f31f",
+        "subject": "Glitch ermittelt: Routine-Baseline-Checker + v0.25.0-final…",
+        "date": "2026-07-04 11:41:01 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/scripts/INDEX.md",
+          "core/scripts/check_plan_baseline.js",
+          "core/tests/check_plan_baseline_smoke.js"
+        ]
+      },
+      {
+        "hash": "b802c89",
+        "subject": "Flux — also — Session-Handoff-Marker 2026-07-04: PLAN.md K-6…",
+        "date": "2026-07-04 11:17:43 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "PLAN.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "4626984",
+        "subject": "Null: Auto-Managed-Aufnahme: arcs/frozen_plotc…",
+        "date": "2026-07-04 11:14:22 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "AGENTS.md",
+          "CHANGELOG.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      }
+    ],
+    "causal_chain_summary": [
+      "d39cff2: Echo erinnert: Datenstrom-Cleanup: parseJsonBody Fix, apiClient…",
+      "388812d: Flux — also — K-6 Marker-Bump vor v0.25.0-final Tag-Lock:…",
+      "496f31f: Glitch ermittelt: Routine-Baseline-Checker + v0.25.0-final…",
+      "b802c89: Flux — also — Session-Handoff-Marker 2026-07-04: PLAN.md K-6…",
+      "4626984: Null: Auto-Managed-Aufnahme: arcs/frozen_plotc…"
+    ]
+  },
+  {
+    "p_id": "p257",
+    "id": "plot-2026-07-05T16:28:42",
+    "timestamp": "2026-07-05 16:28:42",
+    "summary": "gui-handlers.js Eliminierung + Monolith-Split server-routes.js + SSE-Polling-Migration",
+    "narrator": "Echo",
+    "model_id": "deepseek-v4-pro",
+    "composite": "c252j66n12a1p24",
+    "ref_to": "plot-2026-07-05T16:28:04",
+    "prev_narrator": "Flux",
+    "data_changes": [
+      {
+        "file": "CHANGELOG.md",
+        "insertions": 8,
+        "deletions": 0
+      },
+      {
+        "file": "core/.body_text.txt",
+        "insertions": 23,
+        "deletions": 0
+      },
+      {
+        "file": "core/GUI/gui-handlers.js",
+        "insertions": 0,
+        "deletions": 672
+      },
+      {
+        "file": "core/GUI/public/app.js",
+        "insertions": 5,
+        "deletions": 15
+      },
+      {
+        "file": "core/GUI/public/modules/ui-core.js",
+        "insertions": 62,
+        "deletions": 43
+      },
+      {
+        "file": "core/GUI/public/modules/ui-data.js",
+        "insertions": 57,
+        "deletions": 27
+      },
+      {
+        "file": "core/GUI/public/modules/ui-sse.js",
+        "insertions": 22,
+        "deletions": 1
+      },
+      {
+        "file": "core/GUI/server-broadcasts.js",
+        "insertions": 205,
+        "deletions": 0
+      },
+      {
+        "file": "core/GUI/server-handlers.js",
+        "insertions": 440,
+        "deletions": 0
+      },
+      {
+        "file": "core/GUI/server-routes.js",
+        "insertions": 110,
+        "deletions": 165
+      },
+      {
+        "file": "core/GUI/server.js",
+        "insertions": 15,
+        "deletions": 5
+      },
+      {
+        "file": "core/archive/docs/CODEBASE_AUDIT_2026-07-05.md",
+        "insertions": 324,
+        "deletions": 0
+      },
+      {
+        "file": "core/commit-layer/PLOT_LORE.md",
+        "insertions": 13,
+        "deletions": 0
+      },
+      {
+        "file": "core/commit-layer/commit_lore/composite_chain.json",
+        "insertions": 9,
+        "deletions": 0
+      },
+      {
+        "file": "core/commit-layer/commit_lore/plotchain.json",
+        "insertions": 159,
+        "deletions": 0
+      },
+      {
+        "file": "core/index.js",
+        "insertions": 15,
+        "deletions": 5
+      }
+    ],
+    "recent_commits": [
+      {
+        "hash": "d39cff2",
+        "subject": "Echo erinnert: Datenstrom-Cleanup: parseJsonBody Fix, apiClient…",
+        "date": "2026-07-05 17:51:30 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/GUI/public/app.js",
+          "core/GUI/public/index.html",
+          "core/GUI/public/modules/bootscreen.js",
+          "core/GUI/public/modules/state.js",
+          "core/GUI/server-routes.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "inline_2.js"
+        ]
+      },
+      {
+        "hash": "388812d",
+        "subject": "Flux — also — K-6 Marker-Bump vor v0.25.0-final Tag-Lock:…",
+        "date": "2026-07-04 11:41:58 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "PLAN.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "496f31f",
+        "subject": "Glitch ermittelt: Routine-Baseline-Checker + v0.25.0-final…",
+        "date": "2026-07-04 11:41:01 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/scripts/INDEX.md",
+          "core/scripts/check_plan_baseline.js",
+          "core/tests/check_plan_baseline_smoke.js"
+        ]
+      },
+      {
+        "hash": "b802c89",
+        "subject": "Flux — also — Session-Handoff-Marker 2026-07-04: PLAN.md K-6…",
+        "date": "2026-07-04 11:17:43 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "PLAN.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "4626984",
+        "subject": "Null: Auto-Managed-Aufnahme: arcs/frozen_plotc…",
+        "date": "2026-07-04 11:14:22 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "AGENTS.md",
+          "CHANGELOG.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      }
+    ],
+    "causal_chain_summary": [
+      "d39cff2: Echo erinnert: Datenstrom-Cleanup: parseJsonBody Fix, apiClient…",
+      "388812d: Flux — also — K-6 Marker-Bump vor v0.25.0-final Tag-Lock:…",
+      "496f31f: Glitch ermittelt: Routine-Baseline-Checker + v0.25.0-final…",
+      "b802c89: Flux — also — Session-Handoff-Marker 2026-07-04: PLAN.md K-6…",
+      "4626984: Null: Auto-Managed-Aufnahme: arcs/frozen_plotc…"
+    ]
+  },
+  {
+    "p_id": "p258",
+    "id": "plot-2026-07-05T16:29:14",
+    "timestamp": "2026-07-05 16:29:14",
+    "summary": "gui-handlers.js Eliminierung + Monolith-Split server-routes.js + SSE-Polling-Migration",
+    "narrator": "Devin",
+    "model_id": "deepseek-v4-pro",
+    "composite": "c253j43n6a2p4",
+    "ref_to": "plot-2026-07-05T16:28:42",
+    "prev_narrator": "Echo",
+    "data_changes": [
+      {
+        "file": "CHANGELOG.md",
+        "insertions": 12,
+        "deletions": 0
+      },
+      {
+        "file": "core/.body_text.txt",
+        "insertions": 11,
+        "deletions": 0
+      },
+      {
+        "file": "core/GUI/gui-handlers.js",
+        "insertions": 0,
+        "deletions": 672
+      },
+      {
+        "file": "core/GUI/public/app.js",
+        "insertions": 5,
+        "deletions": 15
+      },
+      {
+        "file": "core/GUI/public/modules/ui-core.js",
+        "insertions": 62,
+        "deletions": 43
+      },
+      {
+        "file": "core/GUI/public/modules/ui-data.js",
+        "insertions": 57,
+        "deletions": 27
+      },
+      {
+        "file": "core/GUI/public/modules/ui-sse.js",
+        "insertions": 22,
+        "deletions": 1
+      },
+      {
+        "file": "core/GUI/server-broadcasts.js",
+        "insertions": 205,
+        "deletions": 0
+      },
+      {
+        "file": "core/GUI/server-handlers.js",
+        "insertions": 440,
+        "deletions": 0
+      },
+      {
+        "file": "core/GUI/server-routes.js",
+        "insertions": 110,
+        "deletions": 165
+      },
+      {
+        "file": "core/GUI/server.js",
+        "insertions": 15,
+        "deletions": 5
+      },
+      {
+        "file": "core/archive/docs/CODEBASE_AUDIT_2026-07-05.md",
+        "insertions": 324,
+        "deletions": 0
+      },
+      {
+        "file": "core/commit-layer/PLOT_LORE.md",
+        "insertions": 40,
+        "deletions": 0
+      },
+      {
+        "file": "core/commit-layer/commit_lore/composite_chain.json",
+        "insertions": 18,
+        "deletions": 0
+      },
+      {
+        "file": "core/commit-layer/commit_lore/plotchain.json",
+        "insertions": 432,
+        "deletions": 1312
+      },
+      {
+        "file": "core/index.js",
+        "insertions": 15,
+        "deletions": 5
+      }
+    ],
+    "recent_commits": [
+      {
+        "hash": "d39cff2",
+        "subject": "Echo erinnert: Datenstrom-Cleanup: parseJsonBody Fix, apiClient…",
+        "date": "2026-07-05 17:51:30 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/GUI/public/app.js",
+          "core/GUI/public/index.html",
+          "core/GUI/public/modules/bootscreen.js",
+          "core/GUI/public/modules/state.js",
+          "core/GUI/server-routes.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "inline_2.js"
+        ]
+      },
+      {
+        "hash": "388812d",
+        "subject": "Flux — also — K-6 Marker-Bump vor v0.25.0-final Tag-Lock:…",
+        "date": "2026-07-04 11:41:58 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "PLAN.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "496f31f",
+        "subject": "Glitch ermittelt: Routine-Baseline-Checker + v0.25.0-final…",
+        "date": "2026-07-04 11:41:01 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/scripts/INDEX.md",
+          "core/scripts/check_plan_baseline.js",
+          "core/tests/check_plan_baseline_smoke.js"
+        ]
+      },
+      {
+        "hash": "b802c89",
+        "subject": "Flux — also — Session-Handoff-Marker 2026-07-04: PLAN.md K-6…",
+        "date": "2026-07-04 11:17:43 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "PLAN.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "4626984",
+        "subject": "Null: Auto-Managed-Aufnahme: arcs/frozen_plotc…",
+        "date": "2026-07-04 11:14:22 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "AGENTS.md",
+          "CHANGELOG.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      }
+    ],
+    "causal_chain_summary": [
+      "d39cff2: Echo erinnert: Datenstrom-Cleanup: parseJsonBody Fix, apiClient…",
+      "388812d: Flux — also — K-6 Marker-Bump vor v0.25.0-final Tag-Lock:…",
+      "496f31f: Glitch ermittelt: Routine-Baseline-Checker + v0.25.0-final…",
+      "b802c89: Flux — also — Session-Handoff-Marker 2026-07-04: PLAN.md K-6…",
+      "4626984: Null: Auto-Managed-Aufnahme: arcs/frozen_plotc…"
     ]
   }
 ]

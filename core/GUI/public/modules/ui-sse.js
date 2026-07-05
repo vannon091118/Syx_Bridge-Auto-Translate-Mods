@@ -55,7 +55,7 @@ function connectLogs() {
   if (evtSource) {
     try { evtSource.close(); } catch (e) {}
   }
-  evtSource = new EventSource('/api/logs');
+  evtSource = new EventSource('/api/logs?session=' + encodeURIComponent(sessionId || ''));
 
   evtSource.onmessage = function(e) {
     var data;
@@ -171,6 +171,27 @@ function connectLogs() {
           });
         }
       }
+    }
+
+    // ── SSE Data Broadcasts (replaces frontend polling) ────────────
+    if (data.type === 'health') {
+      if (window._applyHealthSSE) window._applyHealthSSE(data);
+    }
+
+    if (data.type === 'db_stats') {
+      if (window._applyDbStatsSSE) window._applyDbStatsSSE(data.stats);
+    }
+
+    if (data.type === 'preflight') {
+      if (window._applyPreflightSSE) window._applyPreflightSSE(data.warning);
+    }
+
+    if (data.type === 'backups') {
+      if (window._applyBackupsSSE) window._applyBackupsSSE(data.mods);
+    }
+
+    if (data.type === 'runtime_score') {
+      if (window._applyRuntimeScoreSSE) window._applyRuntimeScoreSSE(data.data);
     }
 
     // ── Pipeline Events → Pipeline Engine + Minigame ──────────────

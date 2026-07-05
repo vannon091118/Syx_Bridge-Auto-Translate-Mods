@@ -520,60 +520,79 @@ function fetchHealth() {
   apiClient('/api/system-health')
     .then(function(health) {
       if (!health) return;
-      if (dotArgos) dotArgos.className = health.argos ? 'status-dot online' : 'status-dot';
-      if (dotOllama) dotOllama.className = health.ollama ? 'status-dot online' : 'status-dot';
-
-      var dotNv = document.getElementById('dot-nvidia');
-      if (dotNv) dotNv.className = (currentConfig.NVIDIA_KEYS && currentConfig.NVIDIA_KEYS.length > 0) ? 'status-dot online' : 'status-dot';
-
-      var dbTotalEl = document.getElementById('stat-db-total');
-      if (dbTotalEl) dbTotalEl.textContent = health.dbTotal || 0;
-
-      // ── Dashboard Health Mirror ────────────────────────────────────
-      var dashDotArgos = document.getElementById('dash-dot-argos');
-      if (dashDotArgos) dashDotArgos.className = health.argos ? 'status-dot online' : 'status-dot';
-      var dashDotOllama = document.getElementById('dash-dot-ollama');
-      if (dashDotOllama) dashDotOllama.className = health.ollama ? 'status-dot online' : 'status-dot';
-      var dashDotNv = document.getElementById('dash-dot-nvidia');
-      if (dashDotNv) dashDotNv.className = (currentConfig.NVIDIA_KEYS && currentConfig.NVIDIA_KEYS.length > 0) ? 'status-dot online' : 'status-dot';
+      _applyHealthDOM(health);
     });
 
   apiClient('/api/db/stats?mode=live')
     .then(function(stats) {
       if (!stats || stats.error || !stats.meta) return;
-      var flaggedEl = document.getElementById('stat-db-flagged');
-      var avgEl = document.getElementById('stat-db-avg-score');
-      var processedEl = document.getElementById('stat-db-processed');
-      var dbTotalEl = document.getElementById('stat-db-total');
-      if (dbTotalEl && stats.meta.total != null) { dbTotalEl.textContent = stats.meta.total; window._dbTotal = stats.meta.total; }
-      if (flaggedEl) flaggedEl.textContent = stats.meta.flagged != null ? stats.meta.flagged : '-';
-      if (avgEl) avgEl.textContent = stats.meta.avg_score != null ? stats.meta.avg_score : '-';
-      if (processedEl) processedEl.textContent = stats.processed_files != null ? stats.processed_files : '-';
-
-      // ── Dashboard DB Hero Mirror ───────────────────────────────────
-      var dashTotal = document.getElementById('dash-db-total');
-      if (dashTotal && stats.meta.total != null) dashTotal.textContent = stats.meta.total;
-      var dashFlagged = document.getElementById('dash-db-flagged');
-      if (dashFlagged) dashFlagged.textContent = stats.meta.flagged != null ? stats.meta.flagged : '0';
-      var dashAvg = document.getElementById('dash-db-avg');
-      if (dashAvg) dashAvg.textContent = stats.meta.avg_score != null ? Number(stats.meta.avg_score).toFixed(1) : '0.0';
-      var dashFiles = document.getElementById('dash-db-files');
-      if (dashFiles) dashFiles.textContent = stats.processed_files != null ? stats.processed_files : '0';
+      _applyDbStatsDOM(stats);
     });
 
   // ── Preflight Dashboard Mirror ─────────────────────────────────────
   apiClient('/api/preflight-status')
     .then(function(warning) {
-      var dashPreflight = document.getElementById('dash-preflight');
-      if (!dashPreflight) return;
-      if (!warning || !warning.blinkTier) {
-        dashPreflight.textContent = 'OK';
-        dashPreflight.className = 'status-val txt-mono txt-xs success';
-      } else {
-        dashPreflight.textContent = warning.criticalIssues + ' issues';
-        dashPreflight.className = 'status-val txt-mono txt-xs danger';
-      }
+      _applyPreflightDOM(warning);
     });
+}
+
+// ── SSE-driven DOM updates (called from ui-sse.js events) ────────────
+// These replace the polling intervals — DOM updates happen in real-time via SSE.
+
+window._applyHealthSSE = function(data) {
+  _applyHealthDOM(data);
+};
+
+window._applyDbStatsSSE = function(stats) {
+  _applyDbStatsDOM(stats);
+};
+
+// Internal DOM helpers (used by both fetchHealth and SSE events)
+function _applyHealthDOM(health) {
+  if (!health) return;
+  if (dotArgos) dotArgos.className = health.argos ? 'status-dot online' : 'status-dot';
+  if (dotOllama) dotOllama.className = health.ollama ? 'status-dot online' : 'status-dot';
+  var dotNv = document.getElementById('dot-nvidia');
+  if (dotNv) dotNv.className = (currentConfig.NVIDIA_KEYS && currentConfig.NVIDIA_KEYS.length > 0) ? 'status-dot online' : 'status-dot';
+  var dbTotalEl = document.getElementById('stat-db-total');
+  if (dbTotalEl) dbTotalEl.textContent = health.dbTotal || 0;
+  var dashDotArgos = document.getElementById('dash-dot-argos');
+  if (dashDotArgos) dashDotArgos.className = health.argos ? 'status-dot online' : 'status-dot';
+  var dashDotOllama = document.getElementById('dash-dot-ollama');
+  if (dashDotOllama) dashDotOllama.className = health.ollama ? 'status-dot online' : 'status-dot';
+  var dashDotNv = document.getElementById('dash-dot-nvidia');
+  if (dashDotNv) dashDotNv.className = (currentConfig.NVIDIA_KEYS && currentConfig.NVIDIA_KEYS.length > 0) ? 'status-dot online' : 'status-dot';
+}
+
+function _applyDbStatsDOM(stats) {
+  var flaggedEl = document.getElementById('stat-db-flagged');
+  var avgEl = document.getElementById('stat-db-avg-score');
+  var processedEl = document.getElementById('stat-db-processed');
+  var dbTotalEl = document.getElementById('stat-db-total');
+  if (dbTotalEl && stats.meta.total != null) { dbTotalEl.textContent = stats.meta.total; window._dbTotal = stats.meta.total; }
+  if (flaggedEl) flaggedEl.textContent = stats.meta.flagged != null ? stats.meta.flagged : '-';
+  if (avgEl) avgEl.textContent = stats.meta.avg_score != null ? stats.meta.avg_score : '-';
+  if (processedEl) processedEl.textContent = stats.processed_files != null ? stats.processed_files : '-';
+  var dashTotal = document.getElementById('dash-db-total');
+  if (dashTotal && stats.meta.total != null) dashTotal.textContent = stats.meta.total;
+  var dashFlagged = document.getElementById('dash-db-flagged');
+  if (dashFlagged) dashFlagged.textContent = stats.meta.flagged != null ? stats.meta.flagged : '0';
+  var dashAvg = document.getElementById('dash-db-avg');
+  if (dashAvg) dashAvg.textContent = stats.meta.avg_score != null ? Number(stats.meta.avg_score).toFixed(1) : '0.0';
+  var dashFiles = document.getElementById('dash-db-files');
+  if (dashFiles) dashFiles.textContent = stats.processed_files != null ? stats.processed_files : '0';
+}
+
+function _applyPreflightDOM(warning) {
+  var dashPreflight = document.getElementById('dash-preflight');
+  if (!dashPreflight) return;
+  if (!warning || !warning.blinkTier) {
+    dashPreflight.textContent = 'OK';
+    dashPreflight.className = 'status-val txt-mono txt-xs success';
+  } else {
+    dashPreflight.textContent = warning.criticalIssues + ' issues';
+    dashPreflight.className = 'status-val txt-mono txt-xs danger';
+  }
 }
 
 // ── Stream View Toggle ────────────────────────────────────────────────

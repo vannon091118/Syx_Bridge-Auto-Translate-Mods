@@ -2,7 +2,6 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const { EventEmitter } = require('events');
-const { registerRoutes } = require('./server-routes');
 
 /**
  * GuiServer — HTTP server for the SyxBridge web dashboard.
@@ -31,8 +30,16 @@ class GuiServer extends EventEmitter {
 
   // ── Lifecycle ──────────────────────────────────────────────────────
   start() {
-    const handleRequest = registerRoutes(this);
-    this.server = http.createServer(handleRequest);
+    // Create server with a deferred handler — the real handler is set later
+    // via setRequestHandler() after all services are initialized.
+    this.server = http.createServer((req, res) => {
+      if (this._requestHandler) {
+        this._requestHandler(req, res);
+      } else {
+        res.writeHead(503, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ error: 'Server initializing...' }));
+      }
+    });
 
     this.server.on('error', (e) => {
       if (e.code === 'EADDRINUSE') {
@@ -109,7 +116,10 @@ class GuiServer extends EventEmitter {
     });
   }
 
-  // ── Log Watcher ────────────────────────────────────────────────────
+  // ── Handler setter (for deferred route registration) ──────────────
+  setRequestHandler(handler) {
+    this._requestHandler = handler;
+  }
   setupLogWatcher() {
     if (this.logWatcherInterval) { clearInterval(this.logWatcherInterval); this.logWatcherInterval = null; }
     if (this.logWatcher) { try { this.logWatcher.close(); } catch (e) {}; this.logWatcher = null; }
@@ -200,7 +210,7 @@ class GuiServer extends EventEmitter {
   scheduleShutdown() {
     this.clearShutdownTimer();
     this.shutdownTimer = setTimeout(() => {
-      if (this.sessions.size === 0) { this.emit('idle'); }
+      if (this.sessions.size === 0 && typeof this._onIdle === 'function') { this._onIdle(); }
     }, 1500);
     if (typeof this.shutdownTimer.unref === 'function') { this.shutdownTimer.unref(); }
   }

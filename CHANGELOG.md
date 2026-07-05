@@ -1,5 +1,17 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-05 16:29:14] gui-handlers.js Eliminierung + Monolith-Split server-routes.js + SSE-Polling-Migration
+**Narrator:** Devin | **Model:** deepseek-v4-pro | **Composite:** `c253j43n6a2p4`
+- 16 Datei(en) geändert.
+
+### [2026-07-05 16:28:42] gui-handlers.js Eliminierung + Monolith-Split server-routes.js + SSE-Polling-Migration
+**Narrator:** Echo | **Model:** deepseek-v4-pro | **Composite:** `c252j66n12a1p24`
+- 16 Datei(en) geändert.
+
+### [2026-07-05 16:28:04] gui-handlers.js Eliminierung + Monolith-Split server-routes.js + SSE-Polling-Migration
+**Narrator:** Echo | **Model:** deepseek-v4-pro | **Composite:** `c251j25n12a3p18`
+- 12 Datei(en) geändert.
+
 ### [2026-07-05 15:51:29] Datenstrom-Cleanup: parseJsonBody Fix, apiClient Sichtbarkeit, Config Fire-and-Forget, Bootscreen 2200ms, defer Scripts, inline_2.js geloescht
 **Narrator:** Echo | **Model:** deepseek-v4 | **Composite:** `c250j89n12a3p9`
 - 6 Datei(en) geändert.

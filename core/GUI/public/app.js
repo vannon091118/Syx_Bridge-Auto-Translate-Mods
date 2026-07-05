@@ -33,24 +33,14 @@
 })();
 
 // ── Lifecycle: Always Active ──────────────────────────────────────────
-setInterval(fetchHealth, 5000);
-
-// Preflight DB Warning: check every 30s
-setInterval(fetchPreflightStatus, 30000);
+// Polling-Intervalle entfernt (v0.26): Health, DB-Stats, Preflight,
+// Backups und Runtime-Score werden jetzt per SSE-Broadcast vom Backend
+// gepusht (server-routes.js). Session-Keepalive läuft über den
+// SSE-Stream selbst (query param session=ID + server.touchSession).
+// Initiale Laden erfolgt in _initApp() via fetchHealth/loadBackups etc.
 
 // Start main render loop
 requestAnimationFrame(tick);
-
-// Keep session alive
-setInterval(function() {
-  apiClient('/api/session', { body: { sessionId: sessionId } });
-}, 30000);
-
-// ── Backups: periodic refresh (initial load deferred to _initApp) ──
-setInterval(loadBackups, 15000);
-
-// ── Runtime Score: periodic refresh (initial load deferred to _initApp) ──
-setInterval(fetchRuntimeScore, 120000);
 
 // ── Run Evaluation removed — score now in Insight Panel (📈 toggle)
 

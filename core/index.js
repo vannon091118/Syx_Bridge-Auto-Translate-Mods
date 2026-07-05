@@ -70,7 +70,7 @@ const {
 } = require('./Translation/sos-runtime');
 
 const GuiServer = require('./GUI/server');
-const { registerGuiHandlers } = require('./GUI/gui-handlers');
+const { registerRoutes } = require('./GUI/server-routes');
 // createPreflight usage moved → Translation/sync-controller.js (CI-3)
 
 const { isArgosInstalled, ensureArgos } = require('./scripts/check_argos');
@@ -329,11 +329,11 @@ async function main() {
 
   _broadcastInit('Übersetzungs-Engine bereit. Dashboard wird konfiguriert…', 'gui', 85);
 
-  // 2. GUI Mode Setup
+  // 2. GUI Mode Setup — register routes with full handler context (no gui-handlers.js indirection)
   let guiIdlePromise = null;
   if (isGui) {
-    const result = registerGuiHandlers({
-      guiServer: global.guiServer, config: CONFIG, configRuntime, planner,
+    const ctx = {
+      config: CONFIG, configRuntime, planner,
       dbManager, dbGet, dbAll, dbAllReadOnly, dbRun,
       filterLLMs,
       parseSoSConfig, stringifySoSConfig, SETTINGS_PATH,
@@ -345,8 +345,18 @@ async function main() {
       fullReset: resetOps.fullReset, stopOllama, cleanupZombies, persistConfig, applyEnvToConfig,
       getIsAborting: () => isAborting,
       setIsAborting: (v) => { isAborting = v; }
+    };
+    const handleRequest = registerRoutes(global.guiServer, ctx);
+    global.guiServer.setRequestHandler(handleRequest);
+
+    // guiIdlePromise keeps the process alive until idle shutdown
+    guiIdlePromise = new Promise((resolve) => {
+      const originalOnIdle = global.guiServer._onIdle;
+      global.guiServer._onIdle = async () => {
+        if (originalOnIdle) await originalOnIdle();
+        resolve();
+      };
     });
-    guiIdlePromise = result.guiIdlePromise;
   }
 
   // Progressive Loading: Signal completion

@@ -171,8 +171,17 @@ function fetchPreflightStatus() {
     .then(function(warning) {
       _preflightWarning = warning;
       updateDbRepairButton();
+      // Also update the dashboard preflight indicator
+      if (window._applyPreflightDOM) window._applyPreflightDOM(warning);
     });
 }
+
+// SSE-driven preflight update (replaces polling)
+window._applyPreflightSSE = function(warning) {
+  _preflightWarning = warning;
+  updateDbRepairButton();
+  if (window._applyPreflightDOM) window._applyPreflightDOM(warning);
+};
 
 function updateDbRepairButton() {
   var btn = document.getElementById('db-repair-btn');
@@ -482,22 +491,31 @@ window.pullOllamaModel = _pullOllamaModel;
 function fetchRuntimeScore() {
   apiClient('/api/runtime-score')
     .then(function(data) {
-      var el = document.getElementById('insight-runtime-score');
-      var dashEl = document.getElementById('dash-runtime-score');
-      if (!el && !dashEl) return;
-      var score = (data && !data.error) ? (data.globalScore || 0) : null;
-      var color = score != null ? (score >= 85 ? 'success' : (score >= 70 ? 'accent' : 'danger')) : '';
-      if (score != null) {
-        if (el) { el.textContent = score.toFixed(1) + '%'; el.className = 'status-val txt-mono ' + color; }
-        if (dashEl) { dashEl.textContent = score.toFixed(1) + '%'; dashEl.className = color; }
-      } else {
-        if (el) { el.textContent = '—'; el.className = 'status-val txt-mono'; }
-        if (dashEl) { dashEl.textContent = '—'; dashEl.className = ''; }
-      }
-      var titleText = 'Coverage: ' + (data ? data.coverage || '?' : '?') + ' | ' + ((data && data.formula) || 'weighted');
-      if (el) el.title = titleText;
-      if (dashEl) dashEl.title = titleText;
+      _applyRuntimeScoreDOM(data);
     });
+}
+
+// SSE-driven runtime score update (replaces polling)
+window._applyRuntimeScoreSSE = function(data) {
+  _applyRuntimeScoreDOM(data);
+};
+
+function _applyRuntimeScoreDOM(data) {
+  var el = document.getElementById('insight-runtime-score');
+  var dashEl = document.getElementById('dash-runtime-score');
+  if (!el && !dashEl) return;
+  var score = (data && !data.error) ? (data.globalScore || 0) : null;
+  var color = score != null ? (score >= 85 ? 'success' : (score >= 70 ? 'accent' : 'danger')) : '';
+  if (score != null) {
+    if (el) { el.textContent = score.toFixed(1) + '%'; el.className = 'status-val txt-mono ' + color; }
+    if (dashEl) { dashEl.textContent = score.toFixed(1) + '%'; dashEl.className = color; }
+  } else {
+    if (el) { el.textContent = '—'; el.className = 'status-val txt-mono'; }
+    if (dashEl) { dashEl.textContent = '—'; dashEl.className = ''; }
+  }
+  var titleText = 'Coverage: ' + (data ? data.coverage || '?' : '?') + ' | ' + ((data && data.formula) || 'weighted');
+  if (el) el.title = titleText;
+  if (dashEl) dashEl.title = titleText;
 }
 
 // ===========================================================================
@@ -509,19 +527,31 @@ function loadBackups() {
   var tk = window.t || function(k) { return k; };
   apiClient('/api/backups')
     .then(function(mods) {
-      if (!mods) { container.innerHTML = '<div style="color: var(--danger); text-align: center; padding: 10px;">' + tk('stats.loadingError') + '</div>'; return; }
-      if (mods.length === 0) { container.innerHTML = '<div style="color: var(--muted); text-align: center; padding: 10px;">' + tk('stats.noModsFound') + '</div>'; return; }
-      container.innerHTML = mods.map(function(mod) {
-        return '<div style="display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.02); padding: 6px 8px; border-radius: 4px; border: 1px solid var(--border);">' +
-          '<div style="flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-right: 10px;">' +
-            '<span style="font-weight: 500; color: var(--text);" title="' + mod.displayName + '">' + mod.displayName + '</span>' +
-            '<div style="font-size: 0.65rem; color: var(--muted);">ID: ' + mod.id + '</div></div>' +
-          '<div style="display:flex; gap:4px;">' + (mod.backupExists
-          ? '<button onclick="window.restoreBackup(\'' + escapeHtmlAttr(mod.id) + '\')" style="background: rgba(100, 213, 196, 0.15); color: var(--success); border: 1px solid rgba(100, 213, 196, 0.3); font-size: 0.65rem; padding: 3px 8px; width: auto;">' + tk('revisionModal.restoreBtn') + '</button>'
-          : '<button onclick="window.createBackup(\'' + escapeHtmlAttr(mod.id) + '\', this)" style="background: rgba(216, 151, 60, 0.12); color: var(--accent); border: 1px solid rgba(216, 151, 60, 0.4); font-size: 0.65rem; padding: 3px 8px; width: auto;">' + tk('backups.createBtn') + '</button>') +
-          '</div></div>';
-      }).join('');
+      _renderBackupsDOM(mods, container, tk);
     });
+}
+
+// SSE-driven backups update (replaces polling)
+window._applyBackupsSSE = function(mods) {
+  var container = document.getElementById('backup-list');
+  if (!container) return;
+  var tk = window.t || function(k) { return k; };
+  _renderBackupsDOM(mods, container, tk);
+};
+
+function _renderBackupsDOM(mods, container, tk) {
+  if (!mods) { container.innerHTML = '<div style="color: var(--danger); text-align: center; padding: 10px;">' + tk('stats.loadingError') + '</div>'; return; }
+  if (mods.length === 0) { container.innerHTML = '<div style="color: var(--muted); text-align: center; padding: 10px;">' + tk('stats.noModsFound') + '</div>'; return; }
+  container.innerHTML = mods.map(function(mod) {
+    return '<div style="display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.02); padding: 6px 8px; border-radius: 4px; border: 1px solid var(--border);">' +
+      '<div style="flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-right: 10px;">' +
+        '<span style="font-weight: 500; color: var(--text);" title="' + mod.displayName + '">' + mod.displayName + '</span>' +
+        '<div style="font-size: 0.65rem; color: var(--muted);">ID: ' + mod.id + '</div></div>' +
+      '<div style="display:flex; gap:4px;">' + (mod.backupExists
+      ? '<button onclick="window.restoreBackup(\'' + escapeHtmlAttr(mod.id) + '\')" style="background: rgba(100, 213, 196, 0.15); color: var(--success); border: 1px solid rgba(100, 213, 196, 0.3); font-size: 0.65rem; padding: 3px 8px; width: auto;">' + tk('revisionModal.restoreBtn') + '</button>'
+      : '<button onclick="window.createBackup(\'' + escapeHtmlAttr(mod.id) + '\', this)" style="background: rgba(216, 151, 60, 0.12); color: var(--accent); border: 1px solid rgba(216, 151, 60, 0.4); font-size: 0.65rem; padding: 3px 8px; width: auto;">' + tk('backups.createBtn') + '</button>') +
+      '</div></div>';
+  }).join('');
 }
 
 function restoreBackup(modId) {

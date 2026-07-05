@@ -2429,3 +2429,58 @@ Alle 15 <script>-Tags in core/GUI/public/index.html hatten kein defer-Attribut, 
 inline_2.js war ein 1:1-Duplikat von bootscreen.js mit NULL Referenzen im gesamten Projekt. Komplett gelöscht — 86 Zeilen toter Code.
 
 Dateien: core/GUI/server-routes.js, core/GUI/public/modules/state.js, core/GUI/public/modules/bootscreen.js, core/GUI/public/app.js, core/GUI/public/index.html, inline_2.js
+
+### [2026-07-05 16:28:04] [p256] [NARRATOR:Echo] [COMPOSITE:c251j25n12a3p18]
+**Erzähler:** Echo | **Stimme:** Erinnert sich an ALLES. 'Das erinnert mich an p15...' Zitiert alte Plotchain-Eintraege als haette er sie gestern gelesen. Baut Bruecken zwischen alten und neuen Commits. Jeder Commit ist ein Echo eines frueheren.
+**Perspektive:** Monolog — nur Echos Stimme.
+Drei grosse Refactorings in einem Durchlauf:
+
+1. gui-handlers.js eliminiert — weil alle 25+ Event-Handler direkt als Funktionen in server-routes.js/server-handlers.js/server-broadcasts.js verschoben wurden. Kein server.emit() mehr, keine String-basierte Indirektion. Direkter Funktionsaufruf statt Event-Emitter.
+
+2. Monolith server-routes.js (1000+ LOC) in drei fokussierte Module gesplittet: server-routes.js (reines HTTP-Routing, 380 LOC), server-handlers.js (26 Business-Logik-Handler via createHandlers, 350 LOC), server-broadcasts.js (SSE-Push-Intervalle + Stats-Broadcast + Idle-Handler, 170 LOC). server.js verwendet jetzt deferred _requestHandler Pattern mit setRequestHandler().
+
+3. 5 Frontend-Polling-Intervalle auf SSE umgestellt: fetchHealth(5s), fetchPreflightStatus(30s), loadBackups(15s), fetchRuntimeScore(120s), Session-Keepalive(30s). Backend broadcastet jetzt health/db_stats(5s), preflight(30s), backups(15s), runtime_score(120s) ueber den bestehenden SSE-Stream. Frontend ui-sse.js lauscht auf die neuen Event-Typen. DOM-Update-Logik in ui-core.js und ui-data.js in wiederverwendbare _applyXDOM-Helfer extrahiert. app.js: alle 5 setInterval-Aufrufe entfernt. SSE-URL jetzt mit ?session= fuer Session-Auto-Touch.
+
+Syntax-Check: 35/35 Dateien in core/GUI/ bestanden. Code-Review approved.
+
+### [2026-07-05 16:28:42] [p257] [NARRATOR:Echo] [COMPOSITE:c252j66n12a1p24]
+**Erzähler:** Echo | **Stimme:** Erinnert sich an ALLES. 'Das erinnert mich an p15...' Zitiert alte Plotchain-Eintraege als haette er sie gestern gelesen. Baut Bruecken zwischen alten und neuen Commits. Jeder Commit ist ein Echo eines frueheren.
+**Perspektive:** Monolog — nur Echos Stimme.
+Drei grosse Refactorings in einem Durchlauf:
+
+1. gui-handlers.js eliminiert — weil alle 25+ Event-Handler direkt als Funktionen in server-routes.js/server-handlers.js/server-broadcasts.js verschoben wurden. Kein server.emit() mehr, keine String-basierte Indirektion. Direkter Funktionsaufruf statt Event-Emitter.
+
+2. Monolith server-routes.js (1000+ LOC) in drei fokussierte Module gesplittet: server-routes.js (reines HTTP-Routing, 380 LOC), server-handlers.js (26 Business-Logik-Handler via createHandlers, 350 LOC), server-broadcasts.js (SSE-Push-Intervalle + Stats-Broadcast + Idle-Handler, 170 LOC). server.js verwendet jetzt deferred _requestHandler Pattern mit setRequestHandler().
+
+3. 5 Frontend-Polling-Intervalle auf SSE umgestellt: fetchHealth(5s), fetchPreflightStatus(30s), loadBackups(15s), fetchRuntimeScore(120s), Session-Keepalive(30s). Backend broadcastet jetzt health/db_stats(5s), preflight(30s), backups(15s), runtime_score(120s) ueber den bestehenden SSE-Stream. Frontend ui-sse.js lauscht auf die neuen Event-Typen. DOM-Update-Logik in ui-core.js und ui-data.js in wiederverwendbare _applyXDOM-Helfer extrahiert. app.js: alle 5 setInterval-Aufrufe entfernt. SSE-URL jetzt mit ?session= fuer Session-Auto-Touch.
+
+Syntax-Check: 35/35 Dateien in core/GUI/ bestanden. Code-Review approved.
+
+Betroffene Dateien:
+- core/GUI/gui-handlers.js (geloescht)
+- core/GUI/server-routes.js (Monolith → Routing-only)
+- core/GUI/server-handlers.js (neu: 26 Business-Logik-Handler)
+- core/GUI/server-broadcasts.js (neu: SSE-Broadcast-Infrastruktur)
+- core/GUI/server.js (deferred _requestHandler Pattern)
+- core/GUI/public/app.js (5 setInterval entfernt)
+- core/GUI/public/modules/ui-core.js (_applyHealthDOM/_applyDbStatsDOM extrahiert)
+- core/GUI/public/modules/ui-data.js (_renderBackupsDOM/_applyRuntimeScoreDOM extrahiert)
+- core/GUI/public/modules/ui-sse.js (neue SSE-Event-Handler)
+- core/index.js (registerRoutes statt registerGuiHandlers)
+- core/.body_text.txt (Commit-Body)
+- core/archive/docs/CODEBASE_AUDIT_2026-07-05.md (Audit-Report)
+
+### [2026-07-05 16:29:14] [p258] [NARRATOR:Devin] [COMPOSITE:c253j43n6a2p4]
+**Erzähler:** Devin | **Stimme:** Technisches Review-Dokument. Erkennt Patterns über Sessions hinweg. Vergleicht mit früheren Commits als Präzedenzfälle. Spricht in Architektur-Metaphern (Schichten, Nähte, Brüche). Prognostiziert nächste Probleme.
+**Perspektive:** Monolog — nur Devins Stimme.
+Drei grosse Refactorings in einem Durchlauf:
+
+1. gui-handlers.js eliminiert — weil alle 25+ Event-Handler direkt als Funktionen in server-routes.js/server-handlers.js/server-broadcasts.js verschoben wurden. Kein server.emit() mehr, keine String-basierte Indirektion. Direkter Funktionsaufruf statt Event-Emitter.
+
+2. Monolith server-routes.js (1000+ LOC) in drei fokussierte Module gesplittet: server-routes.js (reines HTTP-Routing, 380 LOC), server-handlers.js (26 Business-Logik-Handler via createHandlers, 350 LOC), server-broadcasts.js (SSE-Push-Intervalle + Stats-Broadcast + Idle-Handler, 170 LOC). server.js verwendet jetzt deferred _requestHandler Pattern mit setRequestHandler().
+
+3. 5 Frontend-Polling-Intervalle auf SSE umgestellt: fetchHealth(5s), fetchPreflightStatus(30s), loadBackups(15s), fetchRuntimeScore(120s), Session-Keepalive(30s). Backend broadcastet jetzt health/db_stats(5s), preflight(30s), backups(15s), runtime_score(120s) ueber den bestehenden SSE-Stream. Frontend ui-sse.js lauscht auf die neuen Event-Typen. DOM-Update-Logik in ui-core.js und ui-data.js in wiederverwendbare _applyXDOM-Helfer extrahiert. app.js: alle 5 setInterval-Aufrufe entfernt. SSE-URL jetzt mit ?session= fuer Session-Auto-Touch.
+
+Syntax-Check: 35/35 Dateien in core/GUI/ bestanden. Code-Review approved.
+
+Dafuer wurde core/GUI/gui-handlers.js geloescht, weil die gesamte Handler-Logik in core/GUI/server-routes.js, dem neuen core/GUI/server-handlers.js und dem neuen core/GUI/server-broadcasts.js aufgegangen ist. In core/GUI/server.js wurde ein deferred _requestHandler Pattern eingebaut. Das Frontend in core/GUI/public/app.js hat alle fuenf setInterval-Aufrufe verloren, core/GUI/public/modules/ui-sse.js lauscht jetzt auf die neuen health/db_stats/preflight/backups/runtime_score SSE-Events, und sowohl core/GUI/public/modules/ui-core.js als auch core/GUI/public/modules/ui-data.js teilen sich jetzt extrahierte _applyXDOM-Helfer fuer DOM-Updates. In core/index.js wurde registerGuiHandlers durch registerRoutes ersetzt. Zusaetzlich liegt der Audit-Report in core/archive/docs/CODEBASE_AUDIT_2026-07-05.md. Der Commit-Body steht in core/.body_text.txt.
