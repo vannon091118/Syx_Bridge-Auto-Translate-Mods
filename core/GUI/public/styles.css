@@ -955,6 +955,28 @@
         }
         #db-count { font-weight: 700; color: var(--accent); font-family: var(--mono); }
 
+        /* Flag-Badge in DB-Tabelle Source-Spalte (Patch B v0.30)
+           Zeigt ⚠-Icon bei flagged=1, Tooltip mit flag_reason */
+        .flag-badge {
+            display: inline-block;
+            background: var(--danger-dim);
+            color: var(--danger);
+            border: 1px solid var(--danger);
+            border-radius: 3px;
+            padding: 0 5px;
+            font-size: 0.58rem;
+            font-weight: 700;
+            vertical-align: middle;
+            margin-left: 4px;
+            cursor: help;
+            white-space: nowrap;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .flag-badge:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 8px var(--danger);
+        }
+
         /* ═══════════════════════════════════════════════════════════
            FOOTER STATUS BAR
         ═══════════════════════════════════════════════════════════ */

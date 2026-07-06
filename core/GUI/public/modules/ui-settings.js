@@ -397,13 +397,16 @@ function startSettingsPolling() {
   if (_modelStatusInterval) return;
   fetchModelStatus();
   fetchProviderStatus();
+  fetchProviderMetricsDashboard();
   _modelStatusInterval = setInterval(fetchModelStatus, 10000);
   _providerStatusInterval = setInterval(fetchProviderStatus, 3000);
+  _providerMetricsInterval = setInterval(fetchProviderMetricsDashboard, 30000);
 }
 window.startSettingsPolling = startSettingsPolling;
 
 function stopSettingsPolling() {
   if (_modelStatusInterval) { clearInterval(_modelStatusInterval); _modelStatusInterval = null; }
   if (_providerStatusInterval) { clearInterval(_providerStatusInterval); _providerStatusInterval = null; }
+  if (_providerMetricsInterval) { clearInterval(_providerMetricsInterval); _providerMetricsInterval = null; }
 }
 window.stopSettingsPolling = stopSettingsPolling;

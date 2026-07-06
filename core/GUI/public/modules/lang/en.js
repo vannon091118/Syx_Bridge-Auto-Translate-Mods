@@ -82,7 +82,8 @@
       'finalScore': 'FINAL SCORE',
       'hits': 'hits',
       'misses': 'misses',
-      'emptyAccuracy': '—'
+      'emptyAccuracy': '—',
+      'scaleHint': 'Difficulty scales automatically during sync runs.'
     },
     'leaderboard': {
       'networkError': 'Network error',

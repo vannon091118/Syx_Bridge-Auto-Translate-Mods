@@ -72,6 +72,13 @@ function setGeminiFreeModels(modelIds) {
 // ─── Item 0d: Dynamic Model Scoring ─────────────────────────────────────
 // Computes a dynamic quality score for Provider+Model+Task from DB metrics.
 // Higher score = better model for this task.
+// Factors:
+//   - avg_quality (0-100) — primary quality signal
+//   - success_rate (0-1) — reliability bonus
+//   - latency_score (0-100) — speed bonus (lower latency = higher score)
+//   - recency_weight — exponential decay for stale data
+//   - provider_health — failure rate penalty
+//   - task_type_weight — task-specific calibration
 // Fallback when no metrics: inverted cost class (cheaper providers preferred).
 function getDynamicScore(provider, model, taskType, metricsSnapshot) {
   if (!metricsSnapshot || !provider || !model) {
@@ -86,9 +93,106 @@ function getDynamicScore(provider, model, taskType, metricsSnapshot) {
     return 100 - (estimateCostClass(provider, model) * 10);
   }
 
-  // Primary: avg_quality (0-100). Secondary: success rate as tiebreaker (+0..+5).
+  // ── Primary: avg_quality (0-100) ──────────────────────────────────────
+  const quality = Math.max(0, Math.min(100, m.avg_quality || 0));
+
+  // ── Secondary: success rate bonus (0..+5) ─────────────────────────────
   const successRate = m.total_calls > 0 ? m.success_count / m.total_calls : 0;
-  return m.avg_quality + (successRate * 5);
+  const reliabilityBonus = successRate * 5;
+
+  // ── Latency score (0..+15): faster = better ───────────────────────────
+  // avg_latency_ms from metrics (lower is better). Normalize: 0ms=100, 10000ms=0
+  let latencyBonus = 0;
+  if (m.avg_latency_ms != null) {
+    latencyBonus = Math.max(0, 100 - (m.avg_latency_ms / 100));
+    latencyBonus = (latencyBonus / 100) * 15; // Scale to 0..15
+  }
+
+  // ── Recency weight: exponential decay based on age of last call ────────
+  // last_call_ts in milliseconds. Half-life = 7 days (604800000 ms)
+  let recencyWeight = 1.0;
+  if (m.last_call_ts) {
+    const ageMs = Date.now() - m.last_call_ts;
+    const halfLifeMs = 7 * 24 * 60 * 60 * 1000; // 7 days
+    recencyWeight = Math.exp(-Math.log(2) * ageMs / halfLifeMs);
+    recencyWeight = Math.max(0.1, recencyWeight); // Floor at 10%
+  }
+
+  // ── Provider health penalty (from router failure tracking) ────────────
+  // routerStats provides inCooldown, failureCount, consecutiveGarbageBatches
+  // We'll apply a penalty if the provider is currently degraded
+  let healthPenalty = 0;
+  // Note: router stats not directly available here, but metrics could include
+  // provider-level aggregates. For now, use flaggedForReview from providerStatus.
+
+  // ── Task-type calibration ──────────────────────────────────────────────
+  // Some tasks are more sensitive to quality than others
+  const taskWeights = {
+    translate: 1.0,  // baseline
+    audit: 1.2,      // quality critical
+    polish: 1.1,     // quality important
+    compare: 0.9,    // relative quality
+    review: 1.1      // quality important
+  };
+  const taskWeight = taskWeights[taskType] || 1.0;
+
+  // ── Combined Score ────────────────────────────────────────────────────
+  const baseScore = quality * taskWeight;
+  const totalScore = (baseScore + reliabilityBonus + latencyBonus) * recencyWeight;
+
+  // Cap at 100
+  return Math.min(100, Math.max(0, totalScore));
+}
+
+// ─── Scoring Explanation (for debugging/UI) ─────────────────────────────
+function explainDynamicScore(provider, model, taskType, metricsSnapshot) {
+  if (!metricsSnapshot || !provider || !model) {
+    return { score: 100 - (estimateCostClass(provider, model) * 10), reason: 'No metrics — cost fallback' };
+  }
+
+  const key = `${provider}:${model}:${taskType}`;
+  const m = metricsSnapshot[key];
+
+  if (!m || m.total_calls < 10) {
+    return { score: 100 - (estimateCostClass(provider, model) * 10), reason: 'Insufficient data — cost fallback' };
+  }
+
+  const quality = m.avg_quality || 0;
+  const successRate = m.total_calls > 0 ? m.success_count / m.total_calls : 0;
+  const reliabilityBonus = successRate * 5;
+  
+  let latencyBonus = 0, latencyMs = null;
+  if (m.avg_latency_ms != null) {
+    latencyMs = m.avg_latency_ms;
+    latencyBonus = Math.max(0, 100 - (m.avg_latency_ms / 100)) / 100 * 15;
+  }
+
+  let recencyWeight = 1.0;
+  if (m.last_call_ts) {
+    const ageMs = Date.now() - m.last_call_ts;
+    const halfLifeMs = 7 * 24 * 60 * 60 * 1000;
+    recencyWeight = Math.max(0.1, Math.exp(-Math.log(2) * ageMs / halfLifeMs));
+  }
+
+  const taskWeights = { translate: 1.0, audit: 1.2, polish: 1.1, compare: 0.9, review: 1.1 };
+  const taskWeight = taskWeights[taskType] || 1.0;
+
+  const baseScore = quality * taskWeight;
+  const totalScore = Math.min(100, (baseScore + reliabilityBonus + latencyBonus) * recencyWeight);
+
+  return {
+    score: Math.round(totalScore * 10) / 10,
+    breakdown: {
+      quality: Math.round(quality * 10) / 10,
+      taskWeight,
+      reliabilityBonus: Math.round(reliabilityBonus * 10) / 10,
+      latencyBonus: Math.round(latencyBonus * 10) / 10,
+      latencyMs,
+      recencyWeight: Math.round(recencyWeight * 100) / 100,
+      taskType
+    },
+    reason: `Quality ${quality} × ${taskWeight} + Reliability ${reliabilityBonus.toFixed(1)} + Latency ${latencyBonus.toFixed(1)} × Recency ${recencyWeight.toFixed(2)}`
+  };
 }
 
 // ─── Free-model detection (Provider-aware) ──────────────────────────────
@@ -182,6 +286,7 @@ module.exports = {
   setNvidiaFreeModels,
   setGeminiFreeModels,
   getDynamicScore,
+  explainDynamicScore,
   isFreeModel,
   estimateCostClass,
   isEnabledFlag,

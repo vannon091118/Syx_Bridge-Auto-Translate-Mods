@@ -85,6 +85,76 @@ function createHandlers(ctx, server) {
     callback(configRuntime.getProviderStatus());
   }
 
+  // ── Provider Metrics (with Scoring) ────────────────────────────────
+
+  async function handleGetProviderMetrics(callback) {
+    try {
+      const { getMetricsSnapshot } = require('../DB/run-metrics-db');
+      const metricsSnapshot = getMetricsSnapshot();
+      const providerStatus = configRuntime.getProviderStatus();
+      const router = configRuntime.router;
+      
+      // Get dynamic scores for all provider+model combinations
+      const dynamicScores = {};
+      if (router && router._metricsSnapshot) {
+        const { getDynamicScore } = require('../Translation/providers/provider-registry');
+        const providers = Object.keys(providerStatus);
+        for (const provider of providers) {
+          const models = Object.keys(metricsSnapshot).filter(k => k.startsWith(provider + ':')).map(k => k.split(':')[1]);
+          if (models.length === 0) {
+            // Fallback: use configured default model
+            const defaultModel = configRuntime.config[`${provider.toUpperCase()}_MODEL`] || 'auto';
+            models.push(defaultModel);
+          }
+          for (const model of models) {
+            const key = `${provider}:${model}:translate`;
+            const score = getDynamicScore(provider, model, 'translate', router._metricsSnapshot);
+            if (!dynamicScores[provider]) dynamicScores[provider] = {};
+            dynamicScores[provider][model] = score;
+          }
+        }
+      }
+
+      // Build enriched provider metrics
+      const enriched = {};
+      for (const [provider, status] of Object.entries(providerStatus)) {
+        const metrics = metricsSnapshot[provider] || {};
+        const models = Object.keys(metrics).filter(k => k.startsWith(provider + ':')).map(k => k.split(':')[1]);
+        
+        let bestModel = null, bestScore = -1;
+        for (const model of models) {
+          const score = dynamicScores[provider]?.[model];
+           if (score > bestScore) { bestScore = score; bestModel = model; }
+        }
+
+        enriched[provider] = {
+          ...status,
+          metrics: {
+            totalCalls: Object.values(metrics).reduce((sum, m) => sum + (m.total_calls || 0), 0),
+            avgQuality: Object.values(metrics).length > 0 
+              ? Object.values(metrics).reduce((sum, m) => sum + (m.avg_quality || 0), 0) / Object.values(metrics).length
+              : null,
+            bestModel: bestModel,
+            bestScore: bestScore > 0 ? bestScore : null,
+            models: models.map(m => ({
+              name: m,
+              avgQuality: metrics[`${provider}:${m}:translate`]?.avg_quality || null,
+              totalCalls: metrics[`${provider}:${m}:translate`]?.total_calls || 0,
+              successRate: metrics[`${provider}:${m}:translate`]?.total_calls > 0
+                ? metrics[`${provider}:${m}:translate`].success_count / metrics[`${provider}:${m}:translate`].total_calls
+                : null,
+              dynamicScore: dynamicScores[provider]?.[m] || null
+            }))
+          }
+        };
+      }
+      callback(enriched);
+    } catch (e) {
+      console.error('[Handler] handleGetProviderMetrics error:', e);
+      callback({});
+    }
+  }
+
   // ── DB Search ───────────────────────────────────────────────────────
 
   async function handleDbSearch(query, callback) {
@@ -457,6 +527,7 @@ function createHandlers(ctx, server) {
     handleRestoreBackup,
     handleCreateBackup,
     handleGetProviderStatus,
+    handleGetProviderMetrics,
     handleDbSearch,
     handleDbStats,
     handleGetRevisions,

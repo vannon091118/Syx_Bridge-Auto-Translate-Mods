@@ -1,5 +1,17 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-06 04:31:21] Provider Uplink Dashboard + Scoring-System Overhaul
+**Narrator:** Buffy | **Model:** nemotron-3-ultra-free | **Composite:** `c289j99n1a1p17`
+- 19 Datei(en) geändert.
+
+### [2026-07-06 04:29:08] Provider Uplink Dashboard + Scoring-System Overhaul
+**Narrator:** Null | **Model:** nemotron-3-ultra-free | **Composite:** `c288j1n11a6p21`
+- 19 Datei(en) geändert.
+
+### [2026-07-06 04:27:43] Provider Uplink Dashboard + Scoring-System Overhaul
+**Narrator:** Buffy | **Model:** nemotron-3-ultra-free | **Composite:** `c287j35n1a3p15`
+- 15 Datei(en) geändert.
+
 ### [2026-07-06 03:28:49] RULES.md REGEL 15 hinzugefuegt: Phase-5-Reihenfolge F2-F4-F1-F3 ist verbindlich nach v0.30-Polish-Pass
 **Narrator:** Buffy | **Model:** minimax-m3 | **Composite:** `c286j63n1a2p11`
 - 2 Datei(en) geändert.

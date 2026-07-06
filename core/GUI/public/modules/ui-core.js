@@ -3,8 +3,8 @@
 // Depends on: state.js
 // =============================================================================
  
-/* global frameCount:writable, lastFrameTime:writable, _fps:writable, uiPhase:writable, liveStats:writable, uiModName:writable, statScanned:writable, statCached:writable, statTranslated:writable, statFailed:writable, uiProgress:writable, displayPercent:writable, lastTickTarget:writable, dbSamplesContainer:writable, lastSampleRotation:writable, lastRunningState:writable, statusTimeout:writable, providerStats:writable, apiProviderStatus:writable, currentConfig:writable, stages:writable, connectors:writable, dotArgos:writable, dotOllama:writable, logContainer:writable, _streamViewIsLLM:writable, tickDomCache:writable */
-/* exported tick, setBackgroundState, updatePipeline, renderProviderStats, fetchProviderStatus, triggerAction, fetchHealth, toggleStreamView, updateSyncButtonLabel */
+/* global frameCount:writable, lastFrameTime:writable, _fps:writable, uiPhase:writable, liveStats:writable, uiModName:writable, statScanned:writable, statCached:writable, statTranslated:writable, statFailed:writable, uiProgress:writable, displayPercent:writable, lastTickTarget:writable, dbSamplesContainer:writable, lastSampleRotation:writable, lastRunningState:writable, statusTimeout:writable, providerStats:writable, apiProviderStatus:writable, currentConfig:writable, stages:writable, connectors:writable, dotArgos:writable, dotOllama:writable, logContainer:writable, _streamViewIsLLM:writable, tickDomCache:writable, _providerMetricsCache:writable, _providerMetricsInterval:writable */
+/* exported tick, setBackgroundState, updatePipeline, renderProviderStats, fetchProviderStatus, triggerAction, fetchHealth, toggleStreamView, updateSyncButtonLabel, fetchProviderMetricsDashboard */
 
 // Status-owner persist window — #bridge-status-badge owns success/error display (GUI Phase 0.3)
 var _badgePersistState = null;
@@ -445,6 +445,16 @@ function fetchProviderStatus() {
     .then(function(data) { if (data) apiProviderStatus = data; });
 }
 
+// ── Provider Metrics Fetch (Scoring) ──────────────────────────────────
+var _providerMetricsCache = {};
+function fetchProviderMetricsDashboard() {
+  apiClient('/api/provider-metrics')
+    .then(function(data) {
+      if (data) _providerMetricsCache = data;
+      renderDashboardProviders(); // Re-render with scoring data
+    });
+}
+
 // ── Dashboard Provider Render ───────────────────────────────────────
 // Renders provider stats into #dash-provider-container with compact cards.
 function renderDashboardProviders() {
@@ -474,6 +484,7 @@ function renderDashboardProviders() {
     // typeTag fuer Cloud/Lokal-Trennung im Dashboard-Render.
     var rate = total > 0 ? Math.round((reqs.pass / total) * 100) : null;
     var api = apiProviderStatus[p] || {};
+    var metrics = _providerMetricsCache[p] || {};
     var barWidth = rate !== null ? rate : 0;
     var barColor = rate === null ? 'var(--muted)' : (rate > 90 ? 'var(--success)' : (rate > 60 ? 'var(--accent)' : 'var(--danger)'));
     var rateLabel = rate !== null ? rate + '%' : '—';
@@ -484,9 +495,16 @@ function renderDashboardProviders() {
     if (api.availability_pct != null && api.availability_pct < 100) {
       availStr = ' <span style="color:var(--muted);font-size:0.55rem;">\u2191' + api.availability_pct + '%</span>';
     }
-    html += '<div style="margin-bottom:8px;cursor:pointer;transition:border-color 0.15s ease;" onclick="openSettingsForProvider(\'' + p + '\')" onmouseover="this.style.borderLeft=\'2px solid var(--accent)\'" onmouseout="this.style.borderLeft=\'\'" title="Klicke um ' + p.toUpperCase() + ' in Settings zu konfigurieren">' +
+    // Scoring indicator from metrics cache
+    var scoreStr = '';
+    var bestScore = metrics.metrics?.bestScore;
+    if (bestScore != null) {
+      var scoreColor = bestScore >= 80 ? 'var(--success)' : (bestScore >= 60 ? 'var(--accent)' : 'var(--danger)');
+      scoreStr = ' <span style="color:' + scoreColor + ';font-weight:700;font-family:var(--mono);font-size:0.6rem;">●' + bestScore.toFixed(0) + '</span>';
+    }
+    html += '<div style="margin-bottom:8px;cursor:pointer;transition:border-color 0.15s ease;" onclick="openProviderMetricsModal(\'' + p + '\')" onmouseover="this.style.borderLeft=\'2px solid var(--accent)\'" onmouseout="this.style.borderLeft=\'\'" title="Klick für Metrics & Scoring: ' + p.toUpperCase() + '">' +
       '<div style="display:flex;justify-content:space-between;font-size:0.62rem;margin-bottom:3px;">' +
-        '<span style="font-weight:700;color:var(--text);">' + p.toUpperCase() + availStr + typeTag + '</span>' +
+        '<span style="font-weight:700;color:var(--text);">' + p.toUpperCase() + availStr + typeTag + scoreStr + '</span>' +
         '<span style="color:' + barColor + ';font-family:var(--mono);">' + rateLabel + '</span>' +
       '</div>' +
       '<div class="progress-bar" style="height:3px;">' +
@@ -499,6 +517,118 @@ function renderDashboardProviders() {
     '</div>';
   });
   container.innerHTML = html || '<div class="txt-muted txt-xs" style="text-align:center;padding:8px 0;">Keine Provider-Daten.</div>';
+}
+
+// ── Provider Metrics Modal (Scoring + Details) ──────────────────────────
+function openProviderMetricsModal(provider) {
+  var modal = document.getElementById('provider-metrics-modal');
+  if (!modal) {
+    modal = createProviderMetricsModal();
+    document.body.appendChild(modal);
+  }
+  var titleEl = document.getElementById('pm-title');
+  var contentEl = document.getElementById('pm-content');
+  if (titleEl) titleEl.textContent = '📡 ' + provider.toUpperCase() + ' — Metrics & Scoring';
+  if (contentEl) contentEl.innerHTML = '<div style="text-align:center;color:var(--muted);padding:20px;">Lade Metriken...</div>';
+  modal.style.display = 'flex';
+  fetchProviderMetrics(provider);
+}
+window.openProviderMetricsModal = openProviderMetricsModal;
+
+function closeProviderMetricsModal() {
+  var modal = document.getElementById('provider-metrics-modal');
+  if (modal) modal.style.display = 'none';
+}
+window.closeProviderMetricsModal = closeProviderMetricsModal;
+
+function createProviderMetricsModal() {
+  var modal = document.createElement('div');
+  modal.id = 'provider-metrics-modal';
+  modal.className = 'modal-overlay';
+  modal.style.display = 'none';
+  modal.innerHTML = '<div class="modal-content" style="width:520px;max-width:90vw;max-height:80vh;overflow-y:auto;">' +
+    '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">' +
+    '  <h3 id="pm-title" style="margin:0;color:var(--accent);">Provider Metrics</h3>' +
+    '  <button onclick="closeProviderMetricsModal()" class="micro-btn" style="padding:4px 10px;">✕</button>' +
+    '</div>' +
+    '<div id="pm-content" style="font-size:0.72rem;"></div>' +
+    '</div>';
+  modal.onclick = function(e) { if (e.target === modal) closeProviderMetricsModal(); };
+  return modal;
+}
+
+async function fetchProviderMetrics(provider) {
+  try {
+    var res = await apiClient('/api/provider-metrics');
+    if (!res) return;
+    var data = res[provider] || {};
+    var contentEl = document.getElementById('pm-content');
+    if (!contentEl) return;
+    var tk = window.t || function(k) { return k; };
+    var metrics = data.metrics || {};
+    var models = data.models || [];
+    var scores = data.scores || {};
+    var status = data.status || {};
+    var routerStats = data.routerStats || {};
+    var html = '';
+    // Summary
+    html += '<div style="background:rgba(255,255,255,0.02);border:1px solid var(--border);border-radius:6px;padding:12px;margin-bottom:12px;">';
+    html += '<div style="font-weight:700;margin-bottom:8px;color:var(--accent);">' + provider.toUpperCase() + ' Summary</div>';
+    html += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:0.65rem;">';
+    html += '<div><span style="color:var(--muted);">Status:</span> <span style="color:' + (status.rateLimited ? 'var(--danger)' : (status.valid > 0 ? 'var(--success)' : 'var(--warning)')) + ';">' + (status.rateLimited ? '🔴 Rate Limited (429)' : (status.valid > 0 ? '🟢 Active' : '🟡 No Valid Keys')) + '</span></div>';
+    html += '<div><span style="color:var(--muted);">Keys:</span> <span>' + (status.valid || 0) + '/' + (status.total || 0) + ' valid</span></div>';
+    html += '<div><span style="color:var(--muted);">Requests:</span> <span>' + (metrics.pass || 0) + ' OK / ' + (metrics.fail || 0) + ' ERR</span></div>';
+    html += '<div><span style="color:var(--muted);">Success Rate:</span> <span style="color:' + ((metrics.pass + metrics.fail) > 0 ? (metrics.pass / (metrics.pass + metrics.fail) > 0.8 ? 'var(--success)' : (metrics.pass / (metrics.pass + metrics.fail) > 0.5 ? 'var(--accent)' : 'var(--danger)')) : 'var(--muted)') + ';">' + ((metrics.pass + metrics.fail) > 0 ? Math.round((metrics.pass / (metrics.pass + metrics.fail)) * 100) + '%' : '—') + '</span></div>';
+    if (status.availability_pct != null) {
+      html += '<div><span style="color:var(--muted);">Availability:</span> <span style="color:' + (status.availability_pct >= 90 ? 'var(--success)' : (status.availability_pct >= 70 ? 'var(--accent)' : 'var(--danger)')) + ';">' + status.availability_pct + '%</span></div>';
+    }
+    if (status.last429) {
+      html += '<div><span style="color:var(--muted);">Last 429:</span> <span style="color:var(--danger);">' + new Date(status.last429).toLocaleString() + '</span></div>';
+    }
+    html += '</div>';
+    // Models & Scoring
+    if (models.length > 0 || Object.keys(scores).length > 0) {
+      html += '<div style="margin-bottom:8px;"><span style="font-weight:700;color:var(--text);">Models & Dynamic Scoring</span> <span style="color:var(--muted);font-size:0.6rem;">(Higher = Better for Translation)</span></div>';
+      var allModels = new Set([...models, ...Object.keys(scores[provider] || {})]);
+      html += '<div style="display:flex;flex-direction:column;gap:6px;">';
+      for (var model of allModels) {
+        var score = scores[provider]?.[model] || null;
+        var mMetrics = metrics[model] || { avg_quality: 0, total_calls: 0, success_count: 0, fail_count: 0 };
+        var scoreColor = score != null ? (score >= 80 ? 'var(--success)' : (score >= 60 ? 'var(--accent)' : 'var(--danger)')) : 'var(--muted)';
+        var quality = mMetrics.avg_quality || 0;
+        var totalCalls = mMetrics.total_calls || 0;
+        var successRate = totalCalls > 0 ? Math.round((mMetrics.success_count / totalCalls) * 100) : null;
+        html += '<div style="background:rgba(255,255,255,0.02);border:1px solid var(--border);border-radius:4px;padding:8px;">';
+        html += '  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">';
+        html += '    <span style="font-weight:600;font-family:var(--mono);font-size:0.65rem;">' + model + '</span>';
+        html += '    <span style="color:' + scoreColor + ';font-weight:700;font-family:var(--mono);font-size:0.75rem;">' + (score != null ? score.toFixed(1) : '—') + '</span>';
+        html += '  </div>';
+        html += '  <div style="font-size:0.6rem;color:var(--muted);display:flex;gap:12px;">';
+        html += '    <span>Avg Quality: <span style="color:' + (quality >= 70 ? 'var(--success)' : (quality >= 40 ? 'var(--accent)' : 'var(--danger)')) + ';">' + quality.toFixed(1) + '</span></span>';
+        html += '    <span>Calls: ' + totalCalls + '</span>';
+        html += '    <span>Success: ' + (successRate != null ? successRate + '%' : '—') + '</span>';
+        html += '  </div>';
+        html += '</div>';
+      }
+      html += '</div>';
+    }
+    // Router stats
+    if (routerStats && routerStats.inCooldown !== undefined) {
+      html += '<div style="margin-top:12px;padding:8px;background:rgba(255,255,255,0.02);border:1px solid var(--border);border-radius:4px;">';
+      html += '  <div style="font-weight:700;color:var(--accent);margin-bottom:6px;">Router State</div>';
+      html += '  <div style="font-size:0.65rem;color:var(--muted);display:flex;gap:16px;">';
+      html += '    <span>Cooldown: ' + (routerStats.inCooldown ? '<span style="color:var(--danger);">YES</span>' : '<span style="color:var(--success);">NO</span>') + '</span>';
+      html += '    <span>Failures: ' + (routerStats.failureCount || 0) + '</span>';
+      html += '    <span>Last Error: ' + (routerStats.lastErrorStatus || '—') + ' (' + (routerStats.lastErrorMeaning || '—') + ')</span>';
+      html += '  </div>';
+      html += '</div>';
+    }
+    contentEl.innerHTML = html;
+  } catch (e) {
+    console.error('Failed to fetch provider metrics:', e);
+    var contentEl = document.getElementById('pm-content');
+    if (contentEl) contentEl.innerHTML = '<div style="color:var(--danger);text-align:center;padding:20px;">Fehler beim Laden der Metriken: ' + e.message + '</div>';
+  }
 }
 
 // ── Actions ───────────────────────────────────────────────────────────

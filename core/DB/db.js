@@ -381,6 +381,9 @@ async function init() {
   await addColumnIfMissing('model_task_metrics', 'last_success_at', 'TEXT');
   await addColumnIfMissing('model_task_metrics', 'last_failure_at', 'TEXT');
   await addColumnIfMissing('model_task_metrics', 'availability_pct', 'REAL NOT NULL DEFAULT 100');
+  // v0.30: Latency + recency tracking for enhanced scoring
+  await addColumnIfMissing('model_task_metrics', 'avg_latency_ms', 'REAL NOT NULL DEFAULT 0');
+  await addColumnIfMissing('model_task_metrics', 'last_call_ts', 'TEXT');
 
   // --- Shield-Leak Cleanup (historical migration) ---
   try {

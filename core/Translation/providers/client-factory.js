@@ -192,6 +192,7 @@ function createProviderClients(ctx) {
   // aus callChatCompletions() und executeStageRequest().
   // Beide rufen diese Funktion für den eigentlichen API-Call.
   // Gemini und Ollama haben separate Implementierungen (nicht OpenAI-kompatibel).
+  // Returns: { response, latencyMs }
   async function _callProviderApi(provider, payload, attemptCount = 0) {
     const pc = PROVIDER_CHAT_CONFIG[provider];
     if (!pc) throw new Error(`Nicht unterstuetzter Provider: ${provider}`);
@@ -208,16 +209,18 @@ function createProviderClients(ctx) {
     const url = pc.getUrl();
 
     try {
+      const startMs = Date.now();
       const response = await withRetry(`${provider} API`, () => axios.post(url, payload, {
         headers,
         timeout: pc.timeout,
         signal: getAbortSignal()
       }));
+      const latencyMs = Date.now() - startMs;
 
       if (pc.handleRateLimits) handleRateLimits(provider, response.headers);
       if (pc.markKeyStatus && configRuntime) configRuntime.markKeyStatus(provider, true, (config.KEY_INDICES && config.KEY_INDICES[provider]) || 0);
 
-      return response;
+      return { response, latencyMs };
     } catch (e) {
       const status = e.response ? e.response.status : 0;
 
@@ -228,7 +231,7 @@ function createProviderClients(ctx) {
         batchMultipliers[provider] = Math.max(0.25, (batchMultipliers[provider] || 1.0) * 0.5);
         if (pc.handleRateLimits && configRuntime) configRuntime.updateProviderRateLimit(provider, true);
         const ci = (config.KEY_INDICES && config.KEY_INDICES[provider]) || 0;
-        if (pc.markKeyStatus && configRuntime && configRuntime.markKeyCooldown) {
+        if (pc.handleRateLimits && configRuntime && configRuntime.markKeyCooldown) {
           configRuntime.markKeyCooldown(provider, ci, RUN_PERMANENT_COOLDOWN);
         }
       }
@@ -263,7 +266,7 @@ function createProviderClients(ctx) {
 
     logPayload(provider, 'REQUEST', payload);
 
-    const response = await _callProviderApi(provider, payload, attemptCount);
+    const { response, latencyMs } = await _callProviderApi(provider, payload, attemptCount);
 
     const raw = response.data.choices?.[0]?.message?.content ?? null;
     if (!raw) throw new Error(`${provider} returned no message content.`);
@@ -283,7 +286,7 @@ function createProviderClients(ctx) {
         temperature: 0.1
       };
       try {
-        const retryResp = await _callProviderApi(provider, strictPayload, 0);
+        const { response: retryResp, latencyMs: retryLatencyMs } = await _callProviderApi(provider, strictPayload, 0);
         const retryRaw = retryResp.data.choices?.[0]?.message?.content ?? null;
         if (retryRaw) {
           logPayload(provider, 'RESPONSE (Retry)', retryRaw);
@@ -295,7 +298,7 @@ function createProviderClients(ctx) {
       }
     }
 
-    return parsed;
+    return { parsed, latencyMs };
     // Note: _callProviderApi handles key rotation internally.
     // If we reach here, all keys were exhausted or error is non-retryable.
   }
@@ -402,13 +405,15 @@ function createProviderClients(ctx) {
     logPayload('ollama', 'REQUEST', payload);
 
     try {
+      const startMs = Date.now();
       const response = await axios.post(`${config.OLLAMA_URL}/api/chat`, payload, { headers, timeout: 45000, signal: getAbortSignal() });
+      const latencyMs = Date.now() - startMs;
       // P1-7: Konsistenz mit executeStageRequest — handleRateLimits auch in callOllamaBatch.
       // Ollama hat keine Rate-Limit-Header, aber Recovery (+0.05 pro Erfolg) ist aktiv.
       handleRateLimits('ollama', response.headers);
       const raw = response.data.message.content;
       logPayload('ollama', 'RESPONSE', raw);
-      return parseBatchResponse(raw, { expectedCount: items.length, shieldMaps });
+      return { parsed: parseBatchResponse(raw, { expectedCount: items.length, shieldMaps }), latencyMs };
     } catch (e) {
       const status = e.response ? e.response.status : 0;
       // P1-7: 503 = Ollama Queue voll → Batch halbieren, Key rotieren.

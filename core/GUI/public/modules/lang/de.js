@@ -82,7 +82,8 @@
       'finalScore': 'ERGEBNIS',
       'hits': 'Treffer',
       'misses': 'Fehler',
-      'emptyAccuracy': '—'
+      'emptyAccuracy': '—',
+      'scaleHint': 'Schwierigkeit skaliert automatisch während Sync-Runs.'
     },
     'leaderboard': {
       'networkError': 'Netzwerkfehler',

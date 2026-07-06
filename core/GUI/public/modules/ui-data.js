@@ -35,8 +35,9 @@ function renderDbTable() {
     var escapedTrans = row.translation.replace(/"/g, '&quot;');
     var isDup = dupMap[row.source_text] > 1;
     var dupBadge = isDup ? ' <span class="dup-badge" title="Dieser Text erscheint ' + dupMap[row.source_text] + 'x in der DB — mögliches Duplikat" style="display:inline-block;background:var(--warning-dim);color:var(--warning);border:1px solid var(--warning);border-radius:3px;padding:0 4px;font-size:0.52rem;font-weight:700;vertical-align:middle;margin-left:4px;white-space:nowrap;">' + dupMap[row.source_text] + 'x</span>' : '';
+    var flagBadge = row.flagged ? ' <span class="flag-badge" title="' + escHtml(row.flag_reason || 'Geflaggt') + '" style="display:inline-block;background:var(--danger-dim);color:var(--danger);border:1px solid var(--danger);border-radius:3px;padding:0 5px;font-size:0.58rem;font-weight:700;vertical-align:middle;margin-left:4px;cursor:help;white-space:nowrap;">⚠</span>' : '';
     return '<tr>' +
-      '<td title="' + row.source_text + '">' + row.source_text.substring(0, 100) + (row.source_text.length > 100 ? '...' : '') + dupBadge + '</td>' +
+      '<td title="' + escHtml(row.source_text) + '">' + row.source_text.substring(0, 100) + (row.source_text.length > 100 ? '...' : '') + dupBadge + flagBadge + '</td>' +
       '<td><textarea class="db-edit-textarea" id="db-edit-' + idx + '" title="' + escapedTrans + '" oninput="this.style.height=\'auto\'; this.style.height=Math.min(this.scrollHeight, 300)+\'px\'" onchange="saveDbEntry(' + idx + ')" rows="1">' + escapedTrans + '</textarea></td>' +
       '<td>' + row.target_lang + '</td>' +
       '<td>' +

@@ -12636,5 +12636,578 @@
       "1d8add4: Basher (6 files): Chronologischer Batch 1 von 4: tests/INDEX.md…",
       "993b44c: v0.26 Release-Prep Konsolidierungs-Bump…"
     ]
+  },
+  {
+    "p_id": "p292",
+    "id": "plot-2026-07-06T04:27:43",
+    "timestamp": "2026-07-06 04:27:43",
+    "summary": "Provider Uplink Dashboard + Scoring-System Overhaul",
+    "narrator": "Buffy",
+    "model_id": "nemotron-3-ultra-free",
+    "composite": "c287j35n1a3p15",
+    "ref_to": "plot-2026-07-06T03:28:49",
+    "prev_narrator": "Vannon",
+    "data_changes": [
+      {
+        "file": "CHANGELOG.md",
+        "insertions": 4,
+        "deletions": 0
+      },
+      {
+        "file": "core/DB/db.js",
+        "insertions": 3,
+        "deletions": 0
+      },
+      {
+        "file": "core/GUI/public/index.html",
+        "insertions": 4,
+        "deletions": 5
+      },
+      {
+        "file": "core/GUI/public/modules/lang/de.js",
+        "insertions": 2,
+        "deletions": 1
+      },
+      {
+        "file": "core/GUI/public/modules/lang/en.js",
+        "insertions": 2,
+        "deletions": 1
+      },
+      {
+        "file": "core/GUI/public/modules/state.js",
+        "insertions": 1,
+        "deletions": 1
+      },
+      {
+        "file": "core/GUI/public/modules/ui-core.js",
+        "insertions": 134,
+        "deletions": 4
+      },
+      {
+        "file": "core/GUI/public/modules/ui-data.js",
+        "insertions": 2,
+        "deletions": 1
+      },
+      {
+        "file": "core/GUI/public/modules/ui-settings.js",
+        "insertions": 3,
+        "deletions": 0
+      },
+      {
+        "file": "core/GUI/public/styles.css",
+        "insertions": 22,
+        "deletions": 0
+      },
+      {
+        "file": "core/GUI/server-handlers.js",
+        "insertions": 71,
+        "deletions": 0
+      },
+      {
+        "file": "core/GUI/server-routes.js",
+        "insertions": 1,
+        "deletions": 0
+      },
+      {
+        "file": "core/Translation/providers/client-factory.js",
+        "insertions": 11,
+        "deletions": 6
+      },
+      {
+        "file": "core/Translation/providers/provider-registry.js",
+        "insertions": 107,
+        "deletions": 2
+      },
+      {
+        "file": "core/Translation/translation-db.js",
+        "insertions": 14,
+        "deletions": 6
+      },
+      {
+        "file": "core/commit-layer/commit_lore/arcs/a5/frozen_plotchain.json",
+        "insertions": 66,
+        "deletions": 0
+      }
+    ],
+    "recent_commits": [
+      {
+        "hash": "8abb4e6",
+        "subject": "[Buffy] RULES.md REGEL 15 hinzugefuegt:…",
+        "date": "2026-07-06 05:28:50 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "RULES.md",
+          "core/.body_text.txt",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "858cb62",
+        "subject": "Chronologischer Batch 4 von…",
+        "date": "2026-07-06 05:23:44 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.body_text_batch4.txt",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "logs/log.txt",
+          "logs/server_log.txt"
+        ]
+      },
+      {
+        "hash": "7ecc548",
+        "subject": "[Buffy] Chronologischer Batch 1 von 4: tests/INDEX.md…",
+        "date": "2026-07-06 05:18:13 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "logs/smoke_final.out",
+          "logs/smoke_raw_dump.txt"
+        ]
+      },
+      {
+        "hash": "d0e3987",
+        "subject": "[Buffy] Chronologischer Batch 3 von 4: plotchain-delta…",
+        "date": "2026-07-06 05:16:04 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "logs/_gen_plotchain_delta.mjs",
+          "logs/_gen_plotchain_delta_arcs.mjs",
+          "logs/_gen_progress_a5.mjs",
+          "logs/extract_log_themes.mjs",
+          "logs/extract_themes.mjs",
+          "logs/freebuff-today-2026-07-05.md",
+          "logs/grab_firstprompts.mjs",
+          "logs/plotchain-delta-2026-07-05.md",
+          "logs/plotchain-delta-arcs-2026-07-05.md",
+          "logs/plotchain-delta-full-2026-07-05.md"
+        ]
+      },
+      {
+        "hash": "1d8add4",
+        "subject": "Basher (6 files): Chronologischer Batch 1 von 4: tests/INDEX.md…",
+        "date": "2026-07-06 05:15:49 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "tests/INDEX.md"
+        ]
+      }
+    ],
+    "causal_chain_summary": [
+      "8abb4e6: [Buffy] RULES.md REGEL 15 hinzugefuegt:…",
+      "858cb62: Chronologischer Batch 4 von…",
+      "7ecc548: [Buffy] Chronologischer Batch 1 von 4: tests/INDEX.md…",
+      "d0e3987: [Buffy] Chronologischer Batch 3 von 4: plotchain-delta…",
+      "1d8add4: Basher (6 files): Chronologischer Batch 1 von 4: tests/INDEX.md…"
+    ]
+  },
+  {
+    "p_id": "p293",
+    "id": "plot-2026-07-06T04:29:08",
+    "timestamp": "2026-07-06 04:29:08",
+    "summary": "Provider Uplink Dashboard + Scoring-System Overhaul",
+    "narrator": "Null",
+    "model_id": "nemotron-3-ultra-free",
+    "composite": "c288j1n11a6p21",
+    "ref_to": "plot-2026-07-06T04:27:43",
+    "prev_narrator": "Buffy",
+    "data_changes": [
+      {
+        "file": "CHANGELOG.md",
+        "insertions": 8,
+        "deletions": 0
+      },
+      {
+        "file": "core/DB/db.js",
+        "insertions": 3,
+        "deletions": 0
+      },
+      {
+        "file": "core/GUI/public/index.html",
+        "insertions": 4,
+        "deletions": 5
+      },
+      {
+        "file": "core/GUI/public/modules/lang/de.js",
+        "insertions": 2,
+        "deletions": 1
+      },
+      {
+        "file": "core/GUI/public/modules/lang/en.js",
+        "insertions": 2,
+        "deletions": 1
+      },
+      {
+        "file": "core/GUI/public/modules/state.js",
+        "insertions": 1,
+        "deletions": 1
+      },
+      {
+        "file": "core/GUI/public/modules/ui-core.js",
+        "insertions": 134,
+        "deletions": 4
+      },
+      {
+        "file": "core/GUI/public/modules/ui-data.js",
+        "insertions": 2,
+        "deletions": 1
+      },
+      {
+        "file": "core/GUI/public/modules/ui-settings.js",
+        "insertions": 3,
+        "deletions": 0
+      },
+      {
+        "file": "core/GUI/public/styles.css",
+        "insertions": 22,
+        "deletions": 0
+      },
+      {
+        "file": "core/GUI/server-handlers.js",
+        "insertions": 71,
+        "deletions": 0
+      },
+      {
+        "file": "core/GUI/server-routes.js",
+        "insertions": 1,
+        "deletions": 0
+      },
+      {
+        "file": "core/Translation/providers/client-factory.js",
+        "insertions": 11,
+        "deletions": 6
+      },
+      {
+        "file": "core/Translation/providers/provider-registry.js",
+        "insertions": 107,
+        "deletions": 2
+      },
+      {
+        "file": "core/Translation/translation-db.js",
+        "insertions": 14,
+        "deletions": 6
+      },
+      {
+        "file": "core/commit-layer/PLOT_LORE.md",
+        "insertions": 5,
+        "deletions": 0
+      },
+      {
+        "file": "core/commit-layer/commit_lore/arcs/a5/frozen_plotchain.json",
+        "insertions": 66,
+        "deletions": 0
+      },
+      {
+        "file": "core/commit-layer/commit_lore/composite_chain.json",
+        "insertions": 9,
+        "deletions": 0
+      },
+      {
+        "file": "core/commit-layer/commit_lore/plotchain.json",
+        "insertions": 181,
+        "deletions": 0
+      }
+    ],
+    "recent_commits": [
+      {
+        "hash": "8abb4e6",
+        "subject": "[Buffy] RULES.md REGEL 15 hinzugefuegt:…",
+        "date": "2026-07-06 05:28:50 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "RULES.md",
+          "core/.body_text.txt",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "858cb62",
+        "subject": "Chronologischer Batch 4 von…",
+        "date": "2026-07-06 05:23:44 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.body_text_batch4.txt",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "logs/log.txt",
+          "logs/server_log.txt"
+        ]
+      },
+      {
+        "hash": "7ecc548",
+        "subject": "[Buffy] Chronologischer Batch 1 von 4: tests/INDEX.md…",
+        "date": "2026-07-06 05:18:13 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "logs/smoke_final.out",
+          "logs/smoke_raw_dump.txt"
+        ]
+      },
+      {
+        "hash": "d0e3987",
+        "subject": "[Buffy] Chronologischer Batch 3 von 4: plotchain-delta…",
+        "date": "2026-07-06 05:16:04 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "logs/_gen_plotchain_delta.mjs",
+          "logs/_gen_plotchain_delta_arcs.mjs",
+          "logs/_gen_progress_a5.mjs",
+          "logs/extract_log_themes.mjs",
+          "logs/extract_themes.mjs",
+          "logs/freebuff-today-2026-07-05.md",
+          "logs/grab_firstprompts.mjs",
+          "logs/plotchain-delta-2026-07-05.md",
+          "logs/plotchain-delta-arcs-2026-07-05.md",
+          "logs/plotchain-delta-full-2026-07-05.md"
+        ]
+      },
+      {
+        "hash": "1d8add4",
+        "subject": "Basher (6 files): Chronologischer Batch 1 von 4: tests/INDEX.md…",
+        "date": "2026-07-06 05:15:49 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "tests/INDEX.md"
+        ]
+      }
+    ],
+    "causal_chain_summary": [
+      "8abb4e6: [Buffy] RULES.md REGEL 15 hinzugefuegt:…",
+      "858cb62: Chronologischer Batch 4 von…",
+      "7ecc548: [Buffy] Chronologischer Batch 1 von 4: tests/INDEX.md…",
+      "d0e3987: [Buffy] Chronologischer Batch 3 von 4: plotchain-delta…",
+      "1d8add4: Basher (6 files): Chronologischer Batch 1 von 4: tests/INDEX.md…"
+    ]
+  },
+  {
+    "p_id": "p294",
+    "id": "plot-2026-07-06T04:31:21",
+    "timestamp": "2026-07-06 04:31:21",
+    "summary": "Provider Uplink Dashboard + Scoring-System Overhaul",
+    "narrator": "Buffy",
+    "model_id": "nemotron-3-ultra-free",
+    "composite": "c289j99n1a1p17",
+    "ref_to": "plot-2026-07-06T04:29:08",
+    "prev_narrator": "Null",
+    "data_changes": [
+      {
+        "file": "CHANGELOG.md",
+        "insertions": 12,
+        "deletions": 0
+      },
+      {
+        "file": "core/DB/db.js",
+        "insertions": 3,
+        "deletions": 0
+      },
+      {
+        "file": "core/GUI/public/index.html",
+        "insertions": 4,
+        "deletions": 5
+      },
+      {
+        "file": "core/GUI/public/modules/lang/de.js",
+        "insertions": 2,
+        "deletions": 1
+      },
+      {
+        "file": "core/GUI/public/modules/lang/en.js",
+        "insertions": 2,
+        "deletions": 1
+      },
+      {
+        "file": "core/GUI/public/modules/state.js",
+        "insertions": 1,
+        "deletions": 1
+      },
+      {
+        "file": "core/GUI/public/modules/ui-core.js",
+        "insertions": 134,
+        "deletions": 4
+      },
+      {
+        "file": "core/GUI/public/modules/ui-data.js",
+        "insertions": 2,
+        "deletions": 1
+      },
+      {
+        "file": "core/GUI/public/modules/ui-settings.js",
+        "insertions": 3,
+        "deletions": 0
+      },
+      {
+        "file": "core/GUI/public/styles.css",
+        "insertions": 22,
+        "deletions": 0
+      },
+      {
+        "file": "core/GUI/server-handlers.js",
+        "insertions": 71,
+        "deletions": 0
+      },
+      {
+        "file": "core/GUI/server-routes.js",
+        "insertions": 1,
+        "deletions": 0
+      },
+      {
+        "file": "core/Translation/providers/client-factory.js",
+        "insertions": 11,
+        "deletions": 6
+      },
+      {
+        "file": "core/Translation/providers/provider-registry.js",
+        "insertions": 107,
+        "deletions": 2
+      },
+      {
+        "file": "core/Translation/translation-db.js",
+        "insertions": 14,
+        "deletions": 6
+      },
+      {
+        "file": "core/commit-layer/PLOT_LORE.md",
+        "insertions": 10,
+        "deletions": 0
+      },
+      {
+        "file": "core/commit-layer/commit_lore/arcs/a5/frozen_plotchain.json",
+        "insertions": 66,
+        "deletions": 0
+      },
+      {
+        "file": "core/commit-layer/commit_lore/composite_chain.json",
+        "insertions": 18,
+        "deletions": 0
+      },
+      {
+        "file": "core/commit-layer/commit_lore/plotchain.json",
+        "insertions": 377,
+        "deletions": 0
+      }
+    ],
+    "recent_commits": [
+      {
+        "hash": "8abb4e6",
+        "subject": "[Buffy] RULES.md REGEL 15 hinzugefuegt:…",
+        "date": "2026-07-06 05:28:50 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "RULES.md",
+          "core/.body_text.txt",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "858cb62",
+        "subject": "Chronologischer Batch 4 von…",
+        "date": "2026-07-06 05:23:44 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.body_text_batch4.txt",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "logs/log.txt",
+          "logs/server_log.txt"
+        ]
+      },
+      {
+        "hash": "7ecc548",
+        "subject": "[Buffy] Chronologischer Batch 1 von 4: tests/INDEX.md…",
+        "date": "2026-07-06 05:18:13 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "logs/smoke_final.out",
+          "logs/smoke_raw_dump.txt"
+        ]
+      },
+      {
+        "hash": "d0e3987",
+        "subject": "[Buffy] Chronologischer Batch 3 von 4: plotchain-delta…",
+        "date": "2026-07-06 05:16:04 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "logs/_gen_plotchain_delta.mjs",
+          "logs/_gen_plotchain_delta_arcs.mjs",
+          "logs/_gen_progress_a5.mjs",
+          "logs/extract_log_themes.mjs",
+          "logs/extract_themes.mjs",
+          "logs/freebuff-today-2026-07-05.md",
+          "logs/grab_firstprompts.mjs",
+          "logs/plotchain-delta-2026-07-05.md",
+          "logs/plotchain-delta-arcs-2026-07-05.md",
+          "logs/plotchain-delta-full-2026-07-05.md"
+        ]
+      },
+      {
+        "hash": "1d8add4",
+        "subject": "Basher (6 files): Chronologischer Batch 1 von 4: tests/INDEX.md…",
+        "date": "2026-07-06 05:15:49 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "tests/INDEX.md"
+        ]
+      }
+    ],
+    "causal_chain_summary": [
+      "8abb4e6: [Buffy] RULES.md REGEL 15 hinzugefuegt:…",
+      "858cb62: Chronologischer Batch 4 von…",
+      "7ecc548: [Buffy] Chronologischer Batch 1 von 4: tests/INDEX.md…",
+      "d0e3987: [Buffy] Chronologischer Batch 3 von 4: plotchain-delta…",
+      "1d8add4: Basher (6 files): Chronologischer Batch 1 von 4: tests/INDEX.md…"
+    ]
   }
 ]

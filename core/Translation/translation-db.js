@@ -443,22 +443,26 @@ function createTranslationDb(options) {
    * success = quality_score >= 70, fail = quality_score < 70
    * Non-critical — Metrik-Verlust bei DB-Fehlern ist akzeptabel.
    */
-  async function recordModelTaskMetric(provider, model, taskType, qualityScore, targetLang) {
+  async function recordModelTaskMetric(provider, model, taskType, qualityScore, targetLang, latencyMs) {
     try {
       const existing = await dbGet(
-        'SELECT avg_quality, total_calls, success_count, fail_count FROM model_task_metrics WHERE model = ? AND provider = ? AND task_type = ? AND target_lang = ?',
+        'SELECT avg_quality, total_calls, success_count, fail_count, avg_latency_ms FROM model_task_metrics WHERE model = ? AND provider = ? AND task_type = ? AND target_lang = ?',
         [model, provider, taskType, targetLang]
       );
       const isSuccess = (qualityScore || 0) >= 70 ? 1 : 0;
       const isFail = (qualityScore || 0) < 70 ? 1 : 0;
       const timestamp = new Date().toISOString();
+      const nowMs = Date.now();
+      const lm = latencyMs != null ? latencyMs : 0;
 
       if (existing) {
         const oldCount = existing.total_calls || 0;
         const oldAvg = existing.avg_quality || 0;
         const oldSuccess = existing.success_count || 0;
+        const oldLatency = existing.avg_latency_ms || 0;
         const newCount = oldCount + 1;
         const newAvg = (oldAvg * oldCount + qualityScore) / newCount;
+        const newLatencyAvg = (oldLatency * oldCount + lm) / newCount;
         const newSuccessTotal = oldSuccess + isSuccess;
         const availabilityPct = Math.round((newSuccessTotal / newCount) * 100 * 10) / 10;
         await dbRun(
@@ -468,19 +472,23 @@ function createTranslationDb(options) {
              last_used_at = CURRENT_TIMESTAMP,
              last_success_at = CASE WHEN ? = 1 THEN ? ELSE last_success_at END,
              last_failure_at = CASE WHEN ? = 1 THEN ? ELSE last_failure_at END,
-             availability_pct = ?
+             availability_pct = ?,
+             avg_latency_ms = ?,
+             last_call_ts = ?
            WHERE model = ? AND provider = ? AND task_type = ? AND target_lang = ?`,
           [Math.round(newAvg), isSuccess, isFail,
             isSuccess, timestamp, isFail, timestamp, availabilityPct,
+            Math.round(newLatencyAvg), timestamp,
             model, provider, taskType, targetLang]
         );
       } else {
         const availabilityPct = isSuccess ? 100.0 : 0.0;
         await dbRun(
-          `INSERT INTO model_task_metrics (model, provider, task_type, target_lang, avg_quality, success_count, fail_count, total_calls, last_used_at, last_success_at, last_failure_at, availability_pct)
-           VALUES (?, ?, ?, ?, ?, ?, ?, 1, CURRENT_TIMESTAMP, ?, ?, ?)`,
+          `INSERT INTO model_task_metrics (model, provider, task_type, target_lang, avg_quality, success_count, fail_count, total_calls, last_used_at, last_success_at, last_failure_at, availability_pct, avg_latency_ms, last_call_ts)
+           VALUES (?, ?, ?, ?, ?, ?, ?, 1, CURRENT_TIMESTAMP, ?, ?, ?, ?, ?)`,
           [model, provider, taskType, targetLang, qualityScore, isSuccess, isFail,
-            isSuccess ? timestamp : null, isFail ? timestamp : null, availabilityPct]
+            isSuccess ? timestamp : null, isFail ? timestamp : null, availabilityPct,
+            lm, timestamp]
         );
       }
     } catch (e) {

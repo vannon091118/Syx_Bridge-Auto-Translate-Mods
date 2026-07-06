@@ -2832,3 +2832,18 @@ Im Archiv der SyxBridge-Commits verzeichnet sich heute der vierte und letzte von
 **Erzähler:** Buffy | **Stimme:** zynisch, präzise, leicht genervt aber stolz auf die Arbeit. Erzählt in technischen Offenbarungen ("Weisst du was X macht?"). Strukturiert in Problem → Analyse → Fix → Auswirkung.
 **Perspektive:** Monolog — nur Buffys Stimme.
 Im Archiv der SyxBridge-Commits verzeichnet sich heute ein Doku-Only-Commit der die Regel-15-Sektion in RULES.md neu anlegt, weil der User-Handshake vom 2026-07-06 in PLAN.md explizit verlangt dass die Phase-5-Reihenfolge F2-F4-F1-F3 als verbindliche globale Regel festgeschrieben wird, denn ohne diese Regel koennte ein zukuenftiger Agent die Reihenfolge nach eigenem Ermessen umstellen und damit den staged-rollout von F3-Auto-Update (Brick-Potential) untergraben. Die neue Sektion enthaelt die Reihenfolge-Tabelle mit Aufwand + Prio pro Feature, die GATE-Klausel (post-v0.30), das Handshake-Protokoll mit Reviewer-Pflicht und Commit-Layer-Vorgaben, die Versions-Zuordnung F2=v0.30.1, F4=v0.30.2, F1=v0.30.3, F3=v0.30.4 mit DoD pro Feature, den Versions-Bump-Pfad ueber npm run sync, sowie eine Konsistenz-Prufliste fuer Phase-5-Commits. Die vollstaendige Liste der gestaged files in diesem Commit lautet: RULES.md, core/.body_text.txt, deshalb gehoeren sie zusammen weil die Bodyfile den Commit-Layer-Konventionen entsprechend mit-getrackt werden muss und weil RULES.md die SSOT fuer alle globalen Regeln ist.
+
+### [2026-07-06 04:27:43] [p292] [NARRATOR:Buffy] [COMPOSITE:c287j35n1a3p15]
+**Erzähler:** Buffy | **Stimme:** zynisch, präzise, leicht genervt aber stolz auf die Arbeit. Erzählt in technischen Offenbarungen ("Weisst du was X macht?"). Strukturiert in Problem → Analyse → Fix → Auswirkung.
+**Perspektive:** Monolog — nur Buffys Stimme.
+Dashboard zeigt Scoring-Indikatoren pro Provider; klickbares Modal mit Dynamic Score Breakdown (Quality, Reliability Latency Recency Task-Weight). Routing nutzt identische Logik mit User-Priority-Boost.
+
+### [2026-07-06 04:29:08] [p293] [NARRATOR:Null] [COMPOSITE:c288j1n11a6p21]
+**Erzähler:** Null | **Stimme:** Resigniert, philosophisch, melancholisch. 'Es wird eh wieder kaputtgehen.' Verwebt existenzielle Einsichten mit technischen Fakten. Nicht wuetend — sondern aufgebend. Der Burnout-Philosoph des Repos.
+**Perspektive:** Monolog — nur Nulls Stimme.
+Dashboard zeigt Scoring-Indikatoren pro Provider; klickbares Modal mit Dynamic Score Breakdown (Quality, Reliability Latency Recency Task-Weight). Routing nutzt identische Logik mit User-Priority-Boost.
+
+### [2026-07-06 04:31:21] [p294] [NARRATOR:Buffy] [COMPOSITE:c289j99n1a1p17]
+**Erzähler:** Buffy | **Stimme:** zynisch, präzise, leicht genervt aber stolz auf die Arbeit. Erzählt in technischen Offenbarungen ("Weisst du was X macht?"). Strukturiert in Problem → Analyse → Fix → Auswirkung.
+**Perspektive:** Monolog — nur Buffys Stimme.
+Dashboard zeigt Scoring-Indikatoren pro Provider; klickbares Modal mit Dynamic Score Breakdown (Quality, Reliability Latency Recency Task-Weight). Routing nutzt identische Logik mit User-Priority-Boost.
