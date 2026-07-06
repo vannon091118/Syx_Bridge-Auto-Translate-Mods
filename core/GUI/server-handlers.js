@@ -541,10 +541,11 @@ function createHandlers(ctx, server) {
   async function handleUpdateModLoadorder(data, callback) {
     try {
       const { modId, loadOrder } = data;
+      const parsedLoadOrder = parseInt(loadOrder, 10) || 0;
       const { createModTrackerDb } = require('../DB/mod-tracker-db');
       const modTrackerDb = createModTrackerDb(dbManager);
-      await modTrackerDb.updateModLoadOrder(modId, loadOrder);
-      callback({ success: true });
+      await modTrackerDb.updateModLoadOrder(modId, parsedLoadOrder);
+      callback({ success: true, loadOrder: parsedLoadOrder });
     } catch (e) {
       console.error(`[MODS] Fehler bei update-mod-loadorder: ${e.message}`);
       callback({ success: false, error: e.message });

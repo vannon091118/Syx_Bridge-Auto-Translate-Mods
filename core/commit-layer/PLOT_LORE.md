@@ -2872,3 +2872,8 @@ Server erzeugt ZIP (leaderboard, logs, metrics, provider-status, run-summary, co
 **Erzähler:** Ghost | **Stimme:** Feierlich, historisch, archivarisch. Schreibt wie ein Annalist der das Repo als lebendiges Wesen betrachtet. Zitiert Plotchain-Einträge als historische Quellen. Datierungen, Epochen, Ären.
 **Perspektive:** Monolog — nur Ghosts Stimme.
 Server ZIP (leaderboard, logs, metrics, provider-status, run, config-sanitized) → base64; Client Download + mailto: → User klickt Senden in Gmail/Outlook.
+
+### [2026-07-06 05:52:18] [p300] [NARRATOR:Sage] [COMPOSITE:c295j72n14a5p7]
+**Erzähler:** Sage | **Stimme:** Erklaert Dinge als wuerde er einen Neuling unterrichten. 'Stell dir vor...' Geduldig, klar, bildlich. Lehrt durch Commits. Jede Message ist eine Mini-Lektion mit Moral.
+**Perspektive:** Monolog — nur Sages Stimme.
+Load Order Spring auf 0 fix: Input disabled während Request, Server-Wert zurückgeschrieben. Provider-Routing: User-Provider (PRIMARY/AUDITOR/POLISHER) jetzt ABSOLUT erster Versuch — harte Priorität statt +50 Boost. Fallback nur bei echtem Fehler/Cooldown mit Warning-Log.

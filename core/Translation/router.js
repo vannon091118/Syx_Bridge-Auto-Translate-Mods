@@ -416,18 +416,32 @@ class Router {
     // Vorher: isUserPriority als harte Bool-Variable → audit ging IMMER zum
     // konfigurierten Provider egal wie schlecht der Score war.
     const metrics = this._metricsSnapshot;
-    return plan.sort((a, b) => {
-      // 1. Verfügbarkeit ist absoluter König
-      if (a.isHealthy !== b.isHealthy) return a.isHealthy ? -1 : 1;
-      // 2. DB-Score + User-Preference-Boost
-      let scoreA = getDynamicScore(a.provider, a.model, role, metrics);
-      let scoreB = getDynamicScore(b.provider, b.model, role, metrics);
-      if (a.isUserPriority) scoreA += 50;
-      if (b.isUserPriority) scoreB += 50;
+    // First, separate userProvider from fallbacks to ensure it's always tried first
+    const userPlan = plan.find(p => p.isUserPriority);
+    const fallbackPlan = plan.filter(p => !p.isUserPriority);
+    
+    // Sort fallbacks by score/cost
+    fallbackPlan.sort((a, b) => {
+      const scoreA = getDynamicScore(a.provider, a.model, role, metrics);
+      const scoreB = getDynamicScore(b.provider, b.model, role, metrics);
       if (scoreA !== scoreB) return scoreB - scoreA;
-      // 3. Fallback: Cost-Klasse
       return a.costClass - b.costClass;
     });
+    
+    // Rebuild plan: userProvider FIRST (if it has access), then sorted fallbacks
+    const finalPlan = [];
+    if (userPlan) {
+      // Only add userProvider if it's actually available/healthy
+      if (userPlan.isHealthy && !userPlan.inCooldown) {
+        finalPlan.push(userPlan);
+      } else {
+        console.warn(`[ROUTER] User-konfigurierter Provider "${userPlan.provider}" nicht gesund/in Cooldown — Fallback wird genutzt.`);
+        // Put it in fallbacks for sorting
+        fallbackPlan.push(userPlan);
+      }
+    }
+    finalPlan.push(...fallbackPlan);
+    return finalPlan;
   }
 }
 

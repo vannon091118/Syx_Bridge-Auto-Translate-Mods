@@ -125,9 +125,21 @@ window.updateModEnabled = function(modId, enabled) {
 };
 
 window.updateModLoadOrder = function(modId, loadOrder) {
-  apiClient('/api/mods/loadorder', { body: { modId: modId, loadOrder: parseInt(loadOrder) || 0 } }).then(function(result) {
-    if (result && result.success) refreshMods();
-  }).catch(function() {});
+  var input = event?.target;
+  if (input) input.disabled = true;
+  apiClient('/api/mods/loadorder', { body: { modId: modId, loadOrder: parseInt(loadOrder, 10) || 0 } }).then(function(result) {
+    if (result && result.success) {
+      // Use returned loadOrder from server if available, otherwise refresh
+      if (result.loadOrder != null && input) {
+        input.value = result.loadOrder;
+      } else {
+        refreshMods();
+      }
+    }
+    if (input) input.disabled = false;
+  }).catch(function() {
+    if (input) input.disabled = false;
+  });
 };
 // Minigame helper functions
 function startGamePractice() {

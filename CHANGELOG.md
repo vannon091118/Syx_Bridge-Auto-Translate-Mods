@@ -1,5 +1,9 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-06 05:52:18] Bugfix: Mod Load Order + Provider User-Priority erzwungen
+**Narrator:** Sage | **Model:** nemotron-3-ultra-free | **Composite:** `c295j72n14a5p7`
+- 4 Datei(en) geändert.
+
 ### [2026-07-06 05:20:30] Highscores + Logs Export als ZIP + mailto
 **Narrator:** Ghost | **Model:** nemotron-3-ultra-free | **Composite:** `c294j64n8a4p21`
 - 13 Datei(en) geändert.
