@@ -22,6 +22,7 @@
 | Scripts | `core/scripts/` | 20 | ~5.500 | Release, Vendor, Quality, Operations, Dev-Tools *(gitignored: nur calibrate_*.js getrackt)* |
 | DB | `core/DB/` | 10 | ~3.060 | SQLite Connection, Init, Migration, Stats, Admin, Repair |
 | Commit-Layer | `core/commit-layer/` | 11 | ~2.880 | Narrative Commit System, Author, RNG, Verify, Lore |
+| Utils *(cross-cutting)* | `core/utils/` | 3 | ~150 | `fs-utils.js` (readFileIfExists, safeJsonParse, safeCall), `string-utils.js` (escHtml/escXml, normalizePath), `uid.js` (deterministic id) — *Importe sind bereits in den LOC-Summen der konsumierenden Domains (Translation/GUI/Commit-Layer) mit-gezaehlt*, hier separat fuer SSOT-Vollstaendigkeit gelistet. |
 | Root | `.` (Top-Level) | 2 | ~350 | start.js, start.bat |
 | Audit-Reports | `core/archive/docs/` | 4 | ~500 | CODEBASE_AUDIT, MEMORY_DUMP, MODULARISIERUNGSPLAN, VERDICHTET |
 | Data | `core/data/` | 5 | — | Runtime data, runs.jsonl, scores, debug payloads, INDEX.md |

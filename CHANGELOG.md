@@ -1,5 +1,9 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-06 00:29:53] Domain Isolation Safeguards Scanner programm plus INDEX utils row ergaenzt
+**Narrator:** Vannon | **Model:** mimo-v2.5-pro | **Composite:** `c274j65n4a4p18`
+- 4 Datei(en) geändert.
+
 ### [2026-07-06 00:28:58] HOTFIX 404 Bug beheben hyphen preserve plus gitignore tracked exceptions
 **Narrator:** Basher | **Model:** mimo-v2.5-pro | **Composite:** `c273j16n2a2p2`
 - 15 Datei(en) geändert.

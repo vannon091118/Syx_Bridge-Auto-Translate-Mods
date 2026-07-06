@@ -22105,5 +22105,136 @@
       "91ab0a8: Echo erinnert: Startup-Crash Fix: Runtime-Scripts ins Repo…",
       "9b4f555: Flux — also — Test-Suite Reparatur: 4 Bugs in…"
     ]
+  },
+  {
+    "p_id": "p279",
+    "id": "plot-2026-07-06T00:29:53",
+    "timestamp": "2026-07-06 00:29:53",
+    "summary": "Domain Isolation Safeguards Scanner programm plus INDEX utils row ergaenzt",
+    "narrator": "Vannon",
+    "model_id": "mimo-v2.5-pro",
+    "composite": "c274j65n4a4p18",
+    "ref_to": "plot-2026-07-06T00:28:58",
+    "prev_narrator": "Basher",
+    "data_changes": [
+      {
+        "file": "CHANGELOG.md",
+        "insertions": 4,
+        "deletions": 0
+      },
+      {
+        "file": "INDEX.md",
+        "insertions": 1,
+        "deletions": 0
+      },
+      {
+        "file": "core/.body_text.txt",
+        "insertions": 1,
+        "deletions": 1
+      },
+      {
+        "file": "core/scripts/check_domain_isolation.js",
+        "insertions": 188,
+        "deletions": 0
+      },
+      {
+        "file": "core/tests/domain_isolation.test.js",
+        "insertions": 133,
+        "deletions": 0
+      }
+    ],
+    "recent_commits": [
+      {
+        "hash": "a160b3e",
+        "subject": "Basher (15 files): HOTFIX 404 Bug beheben hyphen preserve plus…",
+        "date": "2026-07-06 02:29:00 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          ".gitignore",
+          "AGENTS.md",
+          "CHANGELOG.md",
+          "PLAN.md",
+          "README.md",
+          "ROADMAP.md",
+          "core/.body_text.txt",
+          "core/GUI/public/modules/ui-core.js",
+          "core/GUI/server-routes.js",
+          "core/Translation/cli-progress.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/arcs/a5/frozen_plotchain.json",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/lore_arcs.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "514a301",
+        "subject": "Doku-Drift-Drilling: 3 INDEX.md Korrekturen",
+        "date": "2026-07-05 23:33:18 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "ARCHITECTURE.md",
+          "CHANGELOG.md",
+          "core/Translation/adapters/INDEX.md",
+          "core/Translation/providers/INDEX.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "7de8585",
+        "subject": "Echo erinnert: RimWorld Phase 3.3 Integration: RW-17..RW-19…",
+        "date": "2026-07-05 23:29:52 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "ARCHITECTURE.md",
+          "CHANGELOG.md",
+          "PLAN.md",
+          "core/Translation/plugins/RimWorldPlugin.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/tests/rimworld-plugin.test.js"
+        ]
+      },
+      {
+        "hash": "c6d7671",
+        "subject": "Flux — also — Code-Review-Fix: .env.example optional keys ergaenzt",
+        "date": "2026-07-05 23:08:23 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.env.example",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "91ab0a8",
+        "subject": "Echo erinnert: Startup-Crash Fix: Runtime-Scripts ins Repo…",
+        "date": "2026-07-05 23:07:19 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          ".gitignore",
+          "CHANGELOG.md",
+          "core/.env.example",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/scripts/check_argos.js",
+          "core/scripts/cleanup_zombies.js",
+          "core/scripts/start_ollama.js"
+        ]
+      }
+    ],
+    "causal_chain_summary": [
+      "a160b3e: Basher (15 files): HOTFIX 404 Bug beheben hyphen preserve plus…",
+      "514a301: Doku-Drift-Drilling: 3 INDEX.md Korrekturen",
+      "7de8585: Echo erinnert: RimWorld Phase 3.3 Integration: RW-17..RW-19…",
+      "c6d7671: Flux — also — Code-Review-Fix: .env.example optional keys ergaenzt",
+      "91ab0a8: Echo erinnert: Startup-Crash Fix: Runtime-Scripts ins Repo…"
+    ]
   }
 ]
