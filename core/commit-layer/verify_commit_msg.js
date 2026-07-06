@@ -222,15 +222,21 @@ if (parsedComposite) {
       errors.push(`[NARRATOR] Token fehlt. Composite n=${nVal} → [NARRATOR:${expectedNarrator}]`);
     } else if (narratorMatch[1].toLowerCase() !== expectedNarrator.toLowerCase()) {
       errors.push(`[NARRATOR] Falsch. Composite n=${nVal} → ${expectedNarrator}, aber Commit hat [NARRATOR:${narratorMatch[1]}]`);
-    }
-
-    // Wortzahl-Grenzen — Kategorie-bewusst (writing_rules.json overrides character_sheets bei RESTRUCTURE/HOTFIX)
-    const narratorMin = narratorRules.min_words || 20;
-    const narratorMax = narratorRules.max_words || 500;
-    // Effektive Limits: Kategorie-Minimum wenn hoeher als Narrator-Minimum, sonst Narrator-Minimum
-    const cMin = Math.max(narratorMin, catMinWords);
-    // RESTRUCTURE: Kategorie-Cap (500) bricht Narrator-Max — Buffy darf nicht 1500 schreiben
-    const cMax = commitCategory === 'RESTRUCTURE' ? catMaxWords : narratorMax;
+    }    // Wortzahl-Grenzen — Kategorie-bewusst (writing_rules.json overrides character_sheets bei RESTRUCTURE/HOTFIX)
+      const narratorMin = narratorRules.min_words || 20;
+      const narratorMax = narratorRules.max_words || 500;
+      // Effektive Limits: STANDARD-Override (Overblocking-Fix 2026-07-06)
+      //   Begruendung: cMin = Math.max(narratorMin, catMinWords) liesz fuer STANDARD+Puffer-y-Narrator
+      //   den narratorMin gewinnen (Buffy n=1 mit narratorMin=136 blockierte ~120-Wort-Commits).
+      //   Wenn writing_rules.json commit_diary.min_words.STANDARD explizit setzt (jetzt 120),
+      //   gewinnt dieser Wert ueber narratorMin. Sanity-Floor 20 verhindert Over-Loosening.
+      //   Andere Kategorien unveraendert (Math.max bleibt).
+      const stdMinOverride = catRules.min_words?.STANDARD;
+      const cMin = (commitCategory === 'STANDARD' && stdMinOverride !== undefined && stdMinOverride >= 20)
+        ? stdMinOverride
+        : Math.max(narratorMin, catMinWords);
+      // RESTRUCTURE: Kategorie-Cap (500) bricht Narrator-Max — Buffy darf nicht 1500 schreiben
+      const cMax = commitCategory === 'RESTRUCTURE' ? catMaxWords : narratorMax;
     if (wordCount < cMin) errors.push(`[NARRATOR-WORTZAHL] ${wordCount}/${cMin} Wörter (${commitCategory}). ${expectedNarrator} braucht ≥${cMin}.`);
     if (wordCount > cMax) errors.push(`[NARRATOR-WORTZAHL] ${wordCount}/${cMax} Wörter (${commitCategory}). ${expectedNarrator} max ${cMax}.`);
 

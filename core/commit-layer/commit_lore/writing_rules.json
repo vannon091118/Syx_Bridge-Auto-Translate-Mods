@@ -13,13 +13,14 @@
       "description": "Zusammenfassung der an diesem Commit erledigten Arbeit. Was wurde geaendert, warum, welche Auswirkung hat es?",
       "required": true,
       "min_words": {
-        "STANDARD": 40,
+        "STANDARD": 120,
         "TEST-ASSET": 20,
         "TRIVIAL": 10,
         "LORE-ONLY": 20,
         "RESTRUCTURE": 100,
         "HOTFIX": 20
       },
+      "_cMin_override_2026_07_06_note": "Overblocking-Befund 2026-07-06: STANDARD-Commits mit Puffer-y-Narratoren (Buffy n=1, narratorMin=136) wurden bei 120-130 Woertern geblockt weil cMin = Math.max(narratorMin, catMinWords) = Math.max(136, 40) = 136 galt. Fix in verify_commit_msg.js: Cat-Config-Override fuer STANDARD — wenn commit_diary.min_words.STANDARD explizit gesetzt ist (jetzt 120), gewinnt dieser Wert ueber narratorMin. Sanity-Floor 20 verhindert Over-Loosening, ABER: Werte 0-19 fallen still auf die alte Math.max-Formel zurueck (Beispiel: STANDARD=15 -> cMin = Math.max(136, 15) = 136 statt 15) — Konfiguration MUSS >=20 sein damit Override wirkt, sonst ist der Overblocking-Bug ohne Warnung reaktiviert. Analoges Concept wie cMax-Override (RESTRUCTURE -> catMaxWords, ohne Sanity-Floor). Andere Kategorien unveraendert.",
       "max_words": {
         "STANDARD": 2000,
         "TEST-ASSET": 1000,

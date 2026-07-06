@@ -30,7 +30,22 @@ const KEEP_THRESHOLD = 20;   // Letzte N Nodes bleiben in plotchain.json
 const ARCHIVE_FIELDS = [     // Felder die im Archiv entfernt werden
   'recent_commits',
   'data_changes',
-  'causal_chain_summary'
+  'causal_chain_summary',
+  'data_changes_legacy'   // Vor-v0.22 Legacy-Feld, in aelteren Nodes noch vorhanden — defensiv strippen
+];
+
+// Kern-Felder die im Frozen erhaeltlich bleiben (Single-Source-of-Truth fuer Schema-Tests).
+// ARCHIVE_FIELDS ∩ CORE_FIELDS = Ø per Design.
+const CORE_FIELDS = [
+  'p_id',
+  'id',
+  'timestamp',
+  'summary',
+  'narrator',
+  'model_id',
+  'composite',
+  'ref_to',
+  'prev_narrator'
 ];
 
 /**
@@ -132,5 +147,5 @@ if (require.main === module) {
   freezePlotchain(keep, dryRun);
 }
 
-module.exports = { freezePlotchain, KEEP_THRESHOLD };
+module.exports = { freezePlotchain, KEEP_THRESHOLD, ARCHIVE_FIELDS, CORE_FIELDS, compressNode: _compressNode };
 
