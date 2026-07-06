@@ -187,9 +187,14 @@ function buildContextPacket(entry, glossaryTerms = []) {
   // append as `defType=` part. Skip silently when plugin is unset, when
   // parentPath is missing, or when the plugin returns null (graceful
   // degradation for non-XML formats and unknown Def types).
-  if (entry && entry.parentPath && buildContextPacket._plugin && typeof buildContextPacket._plugin.getDefTypeContext === 'function') {
-    const defCtx = buildContextPacket._plugin.getDefTypeContext(entry.parentPath);
-    if (defCtx) parts.push(`defType=${defCtx}`);
+  // v0.27 Hot-Swap: _plugin may be a getter function OR an instance — normalize.
+  if (entry && entry.parentPath) {
+    const _pluginSlot = buildContextPacket._plugin;
+    const plugin = typeof _pluginSlot === 'function' ? _pluginSlot() : _pluginSlot;
+    if (plugin && typeof plugin.getDefTypeContext === 'function') {
+      const defCtx = plugin.getDefTypeContext(entry.parentPath);
+      if (defCtx) parts.push(`defType=${defCtx}`);
+    }
   }
 
   if (glossaryTerms.length > 0) {

@@ -391,28 +391,54 @@ function registerRoutes(server, ctx) {
 
   // ── 19. Game Selector (GET + POST) ──────────────────────────────────
   get('/api/game', (req, res) => {
-    const { PLUGIN_REGISTRY, DEFAULT_GAME } = require('../Translation/plugin-registry');
-    const currentGame = server.config.GAME || DEFAULT_GAME;
-    const availableGames = Object.keys(PLUGIN_REGISTRY).map(k => ({
-      id: k, label: k === 'songs_of_syx' ? 'Songs of Syx' : k === 'rimworld' ? 'RimWorld' : k
-    }));
-    json200(res, { game: currentGame, available: availableGames, restartRequired: false });
+    const { DEFAULT_GAME, getAvailableGames } = require('../Translation/plugin-registry');
+    json200(res, {
+      game: server.config.GAME || DEFAULT_GAME,
+      available: getAvailableGames(),
+      // GET = current state, no pending switch → no restart needed
+      restartRequired: false
+    });
   });
 
   post('/api/game', postRoute((data, res) => {
+    const registry = require('../Translation/plugin-registry');
     const newGame = data.game || '';
-    if (!newGame || !require('../Translation/plugin-registry').PLUGIN_REGISTRY[newGame]) {
+    if (!newGame || !registry.PLUGIN_REGISTRY[newGame]) {
       res.writeHead(400, { 'Content-Type': 'application/json' });
       res.end(JSON.stringify({ ok: false, error: 'Unknown game: ' + newGame }));
       return;
     }
     server.config.GAME = newGame;
     try {
-      const { createPlugin } = require('../Translation/plugin-registry');
-      server.config.MOD_ROOT = createPlugin(newGame).getWorkshopContentPath();
+      server.config.MOD_ROOT = registry.createPlugin(newGame).getWorkshopContentPath();
     } catch (_) { /* ignore */ }
+
+    // SOFT hot-swap of the legacy module-load cache via plugin-registry
+    // (sos-runtime.js delegates read from this). This fixes the synchronizer
+    // chain (getActiveMods + syncLauncherSettings + mergePatchesToCore)
+    // immediately on the next sync — without requiring a server restart.
+    //
+    // KNOWN LIMITATION: core/index.js:53-63 still binds activePlugin,
+    // gameAdapter, buildBatchPrompt._plugin, buildContextPacket._plugin,
+    // validateFileSyntax._plugin, shieldPlaceholders._plugin at module
+    // load, and the Planner/RuntimeOps/TranslationRuntime instances are
+    // frozen to the boot-time game. These need a server restart for the
+    // LLM prompts / parser / file-ops to flip. restartRequired: true below
+    // is the HONEST signal to the frontend.
+    try {
+      registry.setActiveGame(newGame);
+    } catch (e) {
+      console.warn('[GUI] setActiveGame failed (continuing with hot-boot path):', e.message);
+    }
+
     handlers.handleUpdateConfig({ GAME: newGame, MOD_ROOT: server.config.MOD_ROOT });
-    json200(res, { ok: true, game: newGame, restartRequired: false });
+    json200(res, {
+      ok: true,
+      game: newGame,
+      // v0.26: HONEST — partial hot-swap, full engine needs a restart.
+      restartRequired: true,
+      restartHint: 'POST /api/action/kill-all (frontend should auto-trigger a clean restart cycle)'
+    });
   }));
 
   // ── 20. Game Strings (Minigame) ─────────────────────────────────────
@@ -496,19 +522,45 @@ function registerRoutes(server, ctx) {
       const url = new URL(req.url, `http://localhost:${server.port}`);
 
       // ── 1. Static Files (/, /public/*, /GAME/*) ──────────────────────
-      if (req.method === 'GET' && (url.pathname === '/' || url.pathname.startsWith('/public/') || url.pathname.startsWith('/GAME/'))) {
+      if (req.method === 'GET' && (url.pathname === '/' || url.pathname.startsWith('/public/') || url.pathname.startsWith('/GAME/') || url.pathname.startsWith('/utils/'))) {
         let filePath;
         if (url.pathname === '/') {
           filePath = 'index.html';
         } else if (url.pathname.startsWith('/GAME/')) {
           filePath = url.pathname;
+        } else if (url.pathname.startsWith('/utils/')) {
+          // Serve core/utils/* so the universal-export string-utils.js is
+          // loadable as a <script> in browser (sets window.escHtml + window.escXml
+          // + window.SYX_STRING_UTILS before downstream modules run).
+          filePath = url.pathname.replace('/utils/', '');
         } else {
           filePath = url.pathname.replace('/public/', '');
         }
-        const baseDir = url.pathname.startsWith('/GAME/') ? __dirname : path.join(__dirname, 'public');
-        const fullPath = url.pathname.startsWith('/GAME/') ? path.join(__dirname, filePath) : path.join(baseDir, filePath);
-        const publicRoot = path.join(__dirname, 'public');
-        const securityRoot = url.pathname.startsWith('/GAME/') ? __dirname : publicRoot;
+        const isGame = url.pathname.startsWith('/GAME/');
+        const isUtils = url.pathname.startsWith('/utils/');
+        const baseDir = isGame ? __dirname
+          : isUtils ? path.join(__dirname, '..', 'utils')
+          : path.join(__dirname, 'public');
+        const fullPath = path.join(baseDir, filePath);
+        const securityRoot = baseDir;
+        // Defensive: reject any '..' segment in the requested path BEFORE
+        // the path.join normalisation happens. Without this guard, an attacker
+        // could request /utils/string-utils.js/../DB/admin-db.js and the
+        // relative check below would silently resolve a sibling file because
+        // path.join treats '..' as a parent-directory directive. The check
+        // also covers percent-encoded variants (%2e%2e) via decodeURIComponent.
+        let decodedSegments;
+        try { decodedSegments = decodeURIComponent(filePath).split(/[\\/]/); }
+        catch (e) {
+          res.writeHead(400, { 'Content-Type': 'text/plain' });
+          res.end('Malformed path');
+          return;
+        }
+        if (decodedSegments.includes('..')) {
+          res.writeHead(400, { 'Content-Type': 'text/plain' });
+          res.end('Bad path');
+          return;
+        }
         const relative = path.relative(securityRoot, fullPath);
         if (relative.startsWith('..') || path.isAbsolute(relative)) {
           res.writeHead(403, { 'Content-Type': 'text/plain' });

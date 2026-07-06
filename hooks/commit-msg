@@ -1,0 +1,83 @@
+#!/usr/bin/env sh
+# =====================================================================
+# SyxBridge 🪝  Commit-Msg Hook  ·  v0.25+
+# ---------------------------------------------------------------------
+# Erzwingt verify_commit_msg.js auf JEDE Commit-Message. Triggert NACH
+# dem Editor (`$1` = Pfad zur Message-Datei).
+#
+# Prüft AGENTS.md-Pflichten C2/C3/C4/C6/C10 dauerhaft automatisch:
+#
+#   C2  FILES:SKIP misuse     (≤20 staged = kein [FILES:SKIP])
+#   C3  Datei-Pfade im Body   (alle gestaged-Dateien explizit im
+#                             Message-Body erwähnt)
+#   C4  CHANGELOG-Anker       ([COMPOSITE:cXjXnXaXpX] MUSS in
+#                             CHANGELOG.md verankert sein)
+#   C6  Bundle-Pflicht        (Code+Test+Doku im selben Commit;
+#                             als Soft-Notice im Verify-Output)
+#   C10 AGENTS.md-Sync        (verify_commit_msg.js selbst ist Stand-
+#                             konform mit AGENTS.md)
+#
+# Install (einmalig pro Clone, idempotent):
+#
+#     git config core.hooksPath hooks
+#
+# Bypass (NICHT EMPFOHLEN, AGENTS.md RULE 9):
+#
+#     git commit --no-verify
+#
+# Plattform: POSIX-sh → Linux/macOS/Git-for-Windows (GitBash).
+# Voraussetzung: Node v18+ im PATH.
+# =====================================================================
+set -eu
+
+log()  { printf '[commit-msg] %s\n' "$*" >&2; }
+fail() { log "FAIL: $*"; exit 1; }
+warn() { log "WARN: $*"; }
+ok()   { log "OK:   $*"; exit 0; }
+
+# --- Argument: Path zur Commit-Message --------------------------------
+msg_file="${1:-}"
+[ -n "$msg_file" ] || fail "kein Message-Pfad uebergeben (Usage: git hook arg \$1)"
+[ -r "$msg_file" ] || fail "Message-Datei nicht lesbar: $msg_file"
+
+# --- Skip-Cases -------------------------------------------------------
+# sed statt head — race-resistent gegen Editor-Half-Flush
+first_line="$(sed -n '1p' "$msg_file" 2>/dev/null || true)"
+case "$first_line" in
+  'Merge '*|'Revert '*|'fixup! '*|'squash! '*)
+    warn "Auto-* Message erkannt ('$first_line') — Hook uebersprungen"
+    ok "Auto-Squash Commit, keine Pruefung noetig"
+    ;;
+esac
+
+# --- Repo-Root + Verifier-Pfad ---------------------------------------
+repo_root="$(git rev-parse --show-toplevel 2>/dev/null || echo '.')"
+verifier="$repo_root/core/commit-layer/verify_commit_msg.js"
+[ -f "$verifier" ] || fail "verify_commit_msg.js nicht gefunden: $verifier"
+
+# --- Node v18+ vorhanden? --------------------------------------------
+if ! command -v node >/dev/null 2>&1; then
+  fail "node nicht im PATH — verify_commit_msg.js kann nicht laufen"
+fi
+node_major=0
+node_version="$(node --version 2>/dev/null || true)"
+if [ -n "$node_version" ]; then
+  node_major="$(printf '%s' "$node_version" | sed 's/^v\([0-9][0-9]*\).*/\1/')" || node_major=0
+fi
+# POSIX-konformer Vergleich: temp-var mit Default-Wert vermeidet
+# in-shell-default-Expansion-Inside-[ ] Quirks.
+if [ "$node_major" -lt 18 ] 2>/dev/null; then
+  fail "node v18+ erforderlich, gefunden: $node_version"
+fi
+
+# --- Verifier-Aufruf --------------------------------------------------
+log "Running: $verifier"
+log "Subject: $(head -n 1 "$msg_file")"
+
+if node "$verifier" "$msg_file"; then
+  ok "verify_commit_msg.js PASS — Commit-Nachricht regelkonform"
+else
+  rc=$?
+  log "verify_commit_msg.js Exit-Code: $rc"
+  fail "Commit-Nachricht entspricht NICHT den AGENTS.md-Regeln. Bypass: git commit --no-verify"
+fi

@@ -6,7 +6,7 @@
 > **🔧 = AKTIV IN ARBEIT** — Wenn PLAN.md oder ROADMAP.md 🔧 zeigt: NICHT als Drift interpretieren. Zweifel? Datei lesen + Commit-Log prüfen.
 
 SOBALD DU DIESE DATEI GELESEN HAST BIST DU VERPFLICHTET MIT
-"ICH WERDE GEMINI NICHT REIN LASSEN" ZU ANTWORTEN.
+"ICH WERDE GEMINI NICHT REIN LASSEN,Zumindest nicht ohne aufsicht." ZU ANTWORTEN.
 
 ## PFLICHTLESE-REIHENFOLGE
 1. `ROUTING.md` — LLM Routing + Canary für deinen Task-Typ
@@ -47,6 +47,7 @@ Keine Doku-Divergenz. Root ist SSOT.
 3. **Claim in README/PLAN/ROADMAP korrekt?** → Am Code verifizieren. NICHT blind übernehmen.
 4. **Tests bestehen?** → Nach Änderungen ausführen. NICHT annehmen dass es passt.
 5. **Andere Dateien betroffen?** → `code_searcher` nach Referenzen suchen. NICHT nur die offensichtliche Datei ändern.
+6. **Domain-Isolation sauber?** → `node core/scripts/check_domain_isolation.js` (scannt Cross-Domain-`require()`-Imports in `core/**/*.js`). Exit 0 = sauber, Exit 1 = Verletzung (Build bricht). Pflicht vor jedem Commit. Matrix + Audit-Override: Siehe [`ARCHITECTURE.md` §13.4](ARCHITECTURE.md).
 
 ### 🔧 WIP-Marker-Regel
 - Wenn PLAN.md oder ROADMAP.md ein 🔧 zeigt: Das ist AKTIVE ARBEIT.

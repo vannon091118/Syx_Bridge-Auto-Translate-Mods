@@ -1,5 +1,40 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-06 02:47:59] v0.26 Release-Prep Konsolidierungs-Bump Full-Audit AGENTS-Kriterien Safety-gitignore Workshop-Cache
+**Narrator:** Vannon | **Model:** minimax-m3 | **Composite:** `c278j40n4a1p4`
+- 32 Datei(en) geändert.
+
+### [2026-07-06 02:45:50] v0.26 Release-Prep Konsolidierungs-Bump Full-Audit AGENTS-Kriterien Safety-gitignore Workshop-Cache
+**Narrator:** Sage | **Model:** minimax-m3 | **Composite:** `c277j45n4a5p20`
+- 32 Datei(en) geändert.
+
+## 🟣 v0.26.0 — RELEASE (2026-07-05) + POST-RELEASE POLISH (2026-07-06)
+
+> **Codename:** "RimWorld E2E + GUI-Polish" | **Abdeckt:** Phase 2.7 GUI-Refactoring + Audit-Wellen + RimWorld Phase 3.3 + Post-Phase 4 + Hot-Swap + SSoT-Protektion.
+
+🏗️ BuildGUI-Refactoring Phase 2.7 (11/11) — gui-handlers.js eliminiert (670 LOC), server-routes.js Monolith-Split in routes/handlers/broadcasts, SSE-Migration (5 Polling-Intervalle → Broadcasts), Handler-CamelCase statt String-Keys, Map-basiertes Routing (34 EXACT + 3 PREFIX, O(1)), parseJsonBody-Bugfix (reject(e) statt silent-{}) bei 4 POST-Routen.
+🏗️ BuildRimWorld Phase 3.3 + Post-Phase 4 — Hierarchical XML-Walker mit parentPath/parentTagChain/defType, 7 DefType-Aware Prompts (ThingDef/BackstoryDef/PawnKindDef/IncidentDef/TraitDef/HediffDef/JobDef/ResearchProjectDef), Per-Tag-Balance in validateFileSyntax, Struktur-Filter (defName/MarketValue/PatchOperation*/li in supportedVersions), Context-Packet-Splice in Translation-Pipeline, ~+1028 LOC produktiv (3 Post-Release-Commits).
+🔬 Audit3-Pässe (11 Agents, AUDIT-001..003) — ~2700 LOC Redundanz aufgedeckt, 7289 LOC Freeze-Kandidaten markiert, 1970 LOC Modularisierungs-Reduktion konvergiert (4 unabhängige Agents), db_repair.js → admin-db.js gemerged, Canvas-Helper (roundRect/hexToRgba) → ui-utils.js extrahiert, core/utils/ Fundament (fs-utils.js + string-utils.js) ersetzt 100× existsSync+readFileSync + 104 leere Catch-Blöcke.
+🎨 PolishBootscreen 2200ms (vorher 6200ms) — Init-App-Reihenfolge korrigiert (IIFE→_initApp nach Bootscreen-Dismissal), 4 HTML-Escaping → shared escHtml/escXml, inline_2/inline_3.js gelöscht (dead code), apiClient in state.js zentralisiert, queryStringParser konsolidiert, Bootscreen IIFE entfernt.
+🎯 BuildPlugin-Registry SSOT + Hot-Swap-Refactor (v0.26-Round-2) — `_livePlugin = getActivePlugin` Getter-Pattern eliminiert Boot-Snapshot. Alle 4 `_plugin`-Consumer-Slots (extractor/validator/context-packets/text-prompts) + 3 Sub-Module-Factories (file-ops/runtime-ops/translation-runtime) accept Getter-Funktion ODER Instance-Snapshot über `typeof === 'function' ? call() : value` Compat-Shim. setActiveGame() wirkt jetzt LIVE durch alle Engine-Layer ohne Server-Restart. Bugfixes: undefined `textTranslations` → `rawTranslations` in translation-runtime.js, dispatcher-Closure liest via `plugin()` statt snapshot. 4 Consumer-Sites + 9 Modul-Updates.
+🌐 FeatureDomain-Isolation `--fixture=<path>` CI-Flavor (v0.26-Round-3) — Targeted-Scan für Pre-Commit-Hooks via `git diff --cached --name-only`, newline-delimited Path-Liste mit POSIX/gitignore-Kommentar-Stil (`#`-Prefix ignoriert, Leerzeilen ignoriert), CR/LF-tolerant, Exit-Code-Trio 0/1/2 (clean/violation/fixture-error). 15 neue Jest-Tests in domain_isolation.test.js (4× parseArgs, 4× loadFixtureFile, 7× scanFiles + 5× CLI subprocess smoke).
+🛡️ Securityscanner.js FAIL-CLOSE (v0.26-Round-2 SSoT-Protektion) — commit-layer Verzeichnis (core/commit-layer/, core/commit_lore/) und narrative SSoT-Files (CHANGELOG.md, PLOT_LORE.md, plotchain.json, composite_chain.json) werden Hard-Thrown wenn MOD_ROOT falsch konfiguriert ist (Hard-Error statt silent-skip), Throw mit AGENTS.md + verify_commit_msg.js:408-Reference in Error-Message. 18 Jest-Tests in scanner_protection.test.js.
+🛡️ Fix404-Bug hyphen-preserve bei path contains special chars (haveDoubleDash), Domain Isolation Safeguards Scanner programmatisch verifiziert + 5 Audit-Override-Scripts whitelistet, Commit-Layer Overblocking Fix plus Freeze Plotchain Archive Felder ergänzt (migrate_to_arcs.js), ARCHITECTURE.md §13.4 dokumentiert FORBIDDEN_EDGES-Matrix + Audit-Override-Pattern.
+📖 DokuPLAN.md + ROADMAP.md v0.25.1→v0.26 Timeline-Sync, PHASE 5 USER-FEATURE-PLAN mit 4 Post-v0.30-Features als Handshake committed (F1 Provider-Uplink GUI / F2 .env-Persistenz Bug-Fix / F3 GitHub-Release-Auto-Update / F4 1-Klick Email-Export mit Inline-Body-Lösung; Reihenfolge F2→F4→F1→F3 fix). Doku-Drift-Drilling in 3 INDEX.md-Dateien (provider-registry.js Eintrag, GameAdapter.js 18 statt 16 Methoden, RimWorldPlugin.js 577 statt 420 LOC), PLOT_LORE.md mit v0.26-Post-Phase-4-Sektion.
+🔬 QualityProject-wide Syntax-Check 133/133 PASS (core/GUI 35, DB 11, Translation 56, commit-layer 11, scripts 20). Jest-Test-Count 360 → 380 mit neuen Tests: scanner_protection.test.js (18), core_engine_hotswap.test.js (8), domain_isolation.test.js (Round-3 `–fixture` 15). ESLint 0 errors maintains consistency. CLI smoke für `--fixture`-Flag verifiziert: `--help` exit 0, default-scan exit 0, `--fixture=<missing>` exit 2 (Fixture-Fehler getrennt von Violation), `--fixture=<clean-real-repo>` exit 0.
+
+| Metric | v0.25.0 | v0.26.0 |
+|:---|:---:|:---:|
+| GUI-Module | 13 | **8** (3-Split: routes/handlers/broadcasts) |
+| Translation LOC | ~4400 | ~4500 (+DefType-Aware Prompts + Per-Tag-Balance) |
+| RimWorld Phase (RW-Tasks) | 13/19 | **19/19** + Post-Phase 4 (~+1028 LOC) |
+| Audit-Verfahren | Report-Pass | **3-Pass** (Deduplikation/Komplexität/Trimming, 11 Agents) |
+| Jest Suites/Tests | 18/360 | **19/380** (3 neue test-suites) |
+| Domain-Isolation CI | scripts/check_domain_isolation.js standalone | **`–fixture=<path>` Pre-Commit-Hook-Integration** |
+| Game-Switch | Mod-Root dynamisch | **Live plugin-registry + `_livePlugin`-Pattern, kein Restart** |
+| Production-Flow-SSoT-Excludes | n/a | **commit-layer + narrative SSoT-Files via scanner FAIL-CLOSE** |
+| Module-Compile (JS Syntax) | 134/134 | **133/133** (utils/ inkludiert) |
+
 ### [2026-07-06 00:30:04] ARCHITECTURE Doku Forbidden Edges Domain Isolation Matrix dokumentiert
 **Narrator:** Devin | **Model:** mimo-v2.5-pro | **Composite:** `c276j94n6a6p22`
 - 2 Datei(en) geändert.

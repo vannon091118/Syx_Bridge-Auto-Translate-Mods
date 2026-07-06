@@ -27,21 +27,30 @@ const path = require('path');
 const vm = require('vm');
 
 function loadSyxhl() {
+  // Post v0.26.0 SSOT fix: escHtml lives ONLY in core/utils/string-utils.js
+  // (canonical). ui-sse.js no longer carries the duplicate definition —
+  // syxhl() resolves escHtml through the global scope chain at runtime.
+  // We replicate that contract in the test by reading escHtml from the
+  // canonical string-utils.js source (the `function escHtml(` pattern still
+  // matches because the body is unchanged). syxhl itself stays in ui-sse.js.
+  const stringUtilsSrc = fs.readFileSync(
+    path.join(__dirname, '..', 'utils', 'string-utils.js'),
+    'utf-8'
+  );
+  const escHtmlSrc = extractFunctionWithBraceCounter(stringUtilsSrc, 'function escHtml(');
   const src = fs.readFileSync(
     path.join(__dirname, '..', 'GUI', 'public', 'modules', 'ui-sse.js'),
     'utf-8'
   );
-  // Extract escHtml first — syxhl() calls it internally.
-  // Without this, the VM sandbox has no escHtml and all 14 XSS tests fail.
-  const escHtmlSrc = extractFunctionWithBraceCounter(src, 'function escHtml(');
   // Reuse the shared `extractFunctionWithBraceCounter` helper below — it
   // correctly isolates syxhl() from later functions in the same file by
   // tracking depth while skipping content inside strings/comments/regexes.
   const fnSrc = extractFunctionWithBraceCounter(src, 'function syxhl(');
   // Wrap as IIFE so we can expose cleanly — escHtml must be in scope for syxhl.
   const wrapped = '(function(){' + escHtmlSrc + '\n' + fnSrc + '\nreturn syxhl;\n})()';
-  // Provide a minimal window object — escHtml does `window.escHtml = escHtml` at module scope.
-  const ctx = vm.createContext({ String, window: {} });
+  // Provide primitives used by escHtml (String() coercion + default param).
+  // window is intentionally NOT injected — the canonical escHtml is pure.
+  const ctx = vm.createContext({ String });
   return vm.runInContext(wrapped, ctx);
 }
 

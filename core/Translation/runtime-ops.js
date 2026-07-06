@@ -124,8 +124,14 @@ function createRuntimeOps(options) {
     getHasConfirmedNative,
     setHasConfirmedNative
     ,
-    gameAdapter
+    gameAdapter: _gameAdapterOrGetter
   } = options;
+
+  // v0.27 Hot-Swap: gameAdapter may be a getter-function (live lookup through
+  // plugin-registry) OR an instance snapshot (legacy). Normalize to a function
+  // returning the live instance. Call sites below become gameAdapter().X().
+  const gameAdapter = () =>
+    (typeof _gameAdapterOrGetter === 'function' ? _gameAdapterOrGetter() : _gameAdapterOrGetter);
 
   // Songs of Syx _Info.txt format: key-value pairs with quoted string values.
   // Required fields: NAME, VERSION, GAME_VERSION_MAJOR, GAME_VERSION_MINOR, AUTHOR
@@ -133,11 +139,11 @@ function createRuntimeOps(options) {
 
 
   async function ensureCoreMod() {
-    const coreModPath = path.join(config.GAME_MOD_ROOT, gameAdapter.getCoreModFolderName());
+    const coreModPath = path.join(config.GAME_MOD_ROOT, gameAdapter().getCoreModFolderName());
     const majorVersion = await getMajorVersion(config.MOD_ROOT);
-    const metadata = gameAdapter.getCoreModMetadata(majorVersion);
+    const metadata = gameAdapter().getCoreModMetadata(majorVersion);
     await fsp.mkdir(coreModPath, { recursive: true });
-    await fsp.writeFile(path.join(coreModPath, gameAdapter.getMetadataFileName()), metadata, 'utf-8');
+    await fsp.writeFile(path.join(coreModPath, gameAdapter().getMetadataFileName()), metadata, 'utf-8');
     return coreModPath;
   }
 
@@ -150,13 +156,13 @@ function createRuntimeOps(options) {
   async function translateMod(modDir, options = {}) {
     const dryRun = !!options.dryRun;
         
-    const infoPath = path.join(modDir, gameAdapter.getMetadataFileName());
+    const infoPath = path.join(modDir, gameAdapter().getMetadataFileName());
     if (!fs.existsSync(infoPath)) return null;
 
     const infoBuf = await fsp.readFile(infoPath);
     let infoContent = infoBuf.toString('utf-8');
     if (infoContent.includes('\uFFFD')) infoContent = infoBuf.toString('latin1');
-    const info = gameAdapter.parseMetadata(infoContent);
+    const info = gameAdapter().parseMetadata(infoContent);
     const modName = info.NAME || path.basename(modDir);
     console.log(`\n>>> Uebersetze: ${modName}${dryRun ? ' [DRY RUN]' : ''}`);
 
@@ -245,7 +251,7 @@ function createRuntimeOps(options) {
       });
     }
 
-    const sourceIsBackup = modDir.startsWith(config.BACKUP_ROOT) || path.basename(modDir).startsWith(gameAdapter.getBackupDirectoryName('').replace('_ORIGINAL', '').replace('.backup_', '.backup_'));
+    const sourceIsBackup = modDir.startsWith(config.BACKUP_ROOT) || path.basename(modDir).startsWith(gameAdapter().getBackupDirectoryName('').replace('_ORIGINAL', '').replace('.backup_', '.backup_'));
     if (!sourceIsBackup && !dryRun) {
       await fsp.mkdir(config.BACKUP_ROOT, { recursive: true });
       const backupId = path.basename(modDir).replace(/[^a-z0-9_.-]/gi, '_');
@@ -360,7 +366,7 @@ function createRuntimeOps(options) {
       // 3. INFO-Zeile: Credit setzen wenn leer
       // Regex-Ansatz vermeidet parseMetadata→formatMetadata Roundtrip
       // (formatMetadata escaped keine Werte → Bug bei " in DESC).
-      const translatedInfoPath = path.join(stagingPath, gameAdapter.getMetadataFileName());
+      const translatedInfoPath = path.join(stagingPath, gameAdapter().getMetadataFileName());
       if (fs.existsSync(translatedInfoPath)) {
         try {
           const translatedBuf = await fsp.readFile(translatedInfoPath);
@@ -391,8 +397,8 @@ function createRuntimeOps(options) {
           // Dedup-Guard: verhindert doppelten Credit bei Re-Runs.
           const infoMatch = translatedInfoContent.match(/^(\s*INFO:\s*)"(.*?)",?\s*$/m);
           if (infoMatch) {
-            const credit = gameAdapter.getTranslationCredit
-              ? gameAdapter.getTranslationCredit()
+            const credit = gameAdapter().getTranslationCredit
+              ? gameAdapter().getTranslationCredit()
               : 'Translation by Vannon with SyxBridge';
             const existingInfo = infoMatch[2].trim();
             const newInfo = existingInfo

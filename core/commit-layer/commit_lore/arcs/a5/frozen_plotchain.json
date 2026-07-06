@@ -834,5 +834,27 @@
     "composite": "c250j89n12a3p9",
     "ref_to": "plot-2026-07-04T09:41:56",
     "prev_narrator": "Flux"
+  },
+  {
+    "p_id": "p256",
+    "id": "plot-2026-07-05T16:28:04",
+    "timestamp": "2026-07-05 16:28:04",
+    "summary": "gui-handlers.js Eliminierung + Monolith-Split server-routes.js + SSE-Polling-Migration",
+    "narrator": "Echo",
+    "model_id": "deepseek-v4-pro",
+    "composite": "c251j25n12a3p18",
+    "ref_to": "plot-2026-07-05T15:51:29",
+    "prev_narrator": "Flux"
+  },
+  {
+    "p_id": "p257",
+    "id": "plot-2026-07-05T16:28:42",
+    "timestamp": "2026-07-05 16:28:42",
+    "summary": "gui-handlers.js Eliminierung + Monolith-Split server-routes.js + SSE-Polling-Migration",
+    "narrator": "Echo",
+    "model_id": "deepseek-v4-pro",
+    "composite": "c252j66n12a1p24",
+    "ref_to": "plot-2026-07-05T16:28:04",
+    "prev_narrator": "Flux"
   }
 ]

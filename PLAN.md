@@ -42,6 +42,10 @@
 | 18 | **OPT-1: Async-DB-Worker** | PERFORMANCE | 8h | 🔴 Schwache HW | P1 | 🔵 Q3/Q4 — Hybrider Ansatz implementiert + Code-Review, **ABER: db-worker.js nie persisted (Session-Verlust)**. Re-Implementierung nötig. Blocker: getMetricsSnapshot() sync in Hot-Path, db()-Accessor. |
 | ~~19~~ | ~~OPT-2: Argos-Warm-Server~~ | ~~PERFORMANCE~~ | ~~4h~~ | ~~🟡~~ | ~~P2~~ | ✅ Bereits erledigt als PERF-3 |
 | 20 | **Ollama Cloud Toggle (Rest)** | SOS-POLISH | ~2h | 🟡 | P1 | ✅ |
+| 21 | **F2 .env-Persistenz Bug-Fix** | USER-FEATURE-PLAN | 1.5h | 🔴 UX-Verlust | P0 | ⚪ geplant post-v0.30 |
+| 22 | **F4 Email-Export (Inline-Body)** | USER-FEATURE-PLAN | 2.5h | 🟢 Reporting | P2 | ⚪ geplant post-v0.30 |
+| 23 | **F1 Provider-Uplink GUI** | USER-FEATURE-PLAN | 4h | 🟡 Sichtbarkeit | P1 | ⚪ geplant post-v0.30 |
+| 24 | **F3 GitHub-Auto-Update** | USER-FEATURE-PLAN | 6h | 🟡 Verteilung | P1 | ⚪ geplant post-v0.30 |
 
 ---
 
@@ -567,7 +571,8 @@ RW-17..RW-19 — Plugin-Boundary, E2E-Test, Dokumentation
 | PROMPT-KONSOLIDIERUNG | 7 | 7 | 0 | 🟢 7/7 (100%) |
 | REPO-HYGIENE (v0.25.1) | 6 | 6 | 0 | 🟢 DONE — stale bugs ✅, syntax scan ✅, dead exports ✅, README ✅, SSOT-Validator ✅, CI-Workflow ✅ |
 | MINIGAME-ENHANCEMENT | 5 | 0 | 5 | ⚪ v0.27 — MP3-Sync, Patterns, Combo, Feedback, Logs |
-| **TOTAL** | **69** | **67** | **2** | **~97%** |
+| USER-FEATURE-PLAN | 4 | 0 | 4 | ⚪ Phase 5 (post-v0.30) — F1/F2/F3/F4 handshake 2026-07-06 |
+| **TOTAL** | **73** | **67** | **6** | **~92%** |
 
 ---
 
@@ -683,7 +688,110 @@ RW-17..RW-19 — Plugin-Boundary, E2E-Test, Dokumentation
 
 ---
 
-## 🎯 ZIELSTAND v0.30 — "Finish What Exists"
+## 🟣 PHASE 5 — USER-FEATURE-PLAN (geplant, GATE: post-v0.30) ⏱️ ~14h
+
+> **Handshake 2026-07-06:** User + AI-Orchestrator fixieren hiermit verbindlich die Implementierungs-Reihenfolge für 4 explizit angefragte Features. GATE: Keines wird vor v0.30-Polish-Pass angefasst (Regel: kein neues Feature vor v0.30 DONE). Jedes Feature beantwortet WHY/WHAT/USEFUL gem. ZIELSTAND §3.
+
+> **Implementierungs-Reihenfolge (verbindlich):** F2 → F4 → F1 → F3. Begründung: F2 ist kleinster Aufwand + P0 UX-Win (sofort spürbar), F4 ist reines Frontend, F1 hat Backend-Vorarbeit, F3 hat höchstes Risk (Versions-Drift, Brick-Potential) und kommt zuletzt mit staged-rollout.
+
+---
+
+### [ ] F2 — .env-Persistenz Bug-Fix ⏱️ 1.5h 🔴 P0 ⚪
+
+- **WHY:** User berichtet "meine Keys setze ich immer zurück" — Provider-Wechsel scheint Config mit leeren Strings zu überschreiben. Schwere UX-Reibung bei jedem Settings-Klick.
+- **WAS FEHLT:** Investigate wo `persistConfigToEnv(config)` mit leerem String aufgerufen wird. Fix: `PERSISTED_KEYS`-Set in `config-persist.js:21` erweitern um "filter-empty-strings"— leere Strings werden NICHT in `.env` geschrieben, vorhandene `.env`-Keys bleiben unangetastet.
+- **NÜTZLICH:** User behält API-Keys über Updates, Provider-Wechsel und Session-Restarts hinweg.
+- **Betroffen:** `core/Translation/config/config-persist.js`, `core/tests/env-protection-smoke.js`
+- **Tests:** 1 neuer Jest-Test "partial-config-merge-preserves-existing-env-keys": Setzt 3 Keys in `.env.backup`, ruft `persistConfigToEnv({KEY1:'val',KEY2:'',KEY3:undefined})`, erwartet Alle-3-erhalten.
+- **Risk:** 🟢 Niedrig. Smoke-Test deckt Regression.
+
+---
+
+### [ ] F4 — 1-Klick Email-Export (Inline-Body-Lösung) ⏱️ 2.5h 🟢 P2 ⚪
+
+- **User-Entscheidung:** "Inline: Logs in Body" (kein Zip). Grund: RFC 6068 `mailto:`-URIs unterstützen KEINE Attachments — User-Click auf `mailto:` öffnet Browser-Mail-Client mit Body, aber kann kein Zip mitsenden. Inline ist die einzige kettenreine Lösung ohne externe Share-Services oder SMTP-Credentials.
+- **WHY:** User will Run-Reports (Highscores + Logs + SOLL/IST-Vergleich) per Email teilen/archivieren ohne App-Screenshots.
+- **WAS FEHLT:**
+  - (a) Server: `POST /api/export/email` generiert Body-Inhalt: Markdown-formatiert mit SOLL (CONFIG.GAME/PROVIDER/MODEL aus `.env`) vs IST (tatsächlich genutzte Provider/Modelle aus `model_task_metrics` last_used_at).
+  - (b) SOLL/IST-Indikator: ✅ wenn matched, ⚠️ wenn nicht. Visuell als Tabelle (pipe-format für Markdown-Email-Clients).
+  - (c) Subject-Format: `SyxBridge Report — YYYY-MM-DD — <GAME> — <STATUS>` (Datums-Token wie User gefordert).
+  - (d) Browser-Frontend: Button "📧 Email-Report" → `window.location.href = 'mailto:' + encodeURI(...)`. Öffnet Default-Mail-Client (Gmail-Web, Outlook-Web, Thunderbird) — Finaler Sendebutton liegt dort beim User (Privacy-by-Design).
+  - (e) Inline-Logs: Body enthält Logs als Markdown-Code-Block (gekürzt auf letzte 50 Zeilen für Email-Größe-Limit).
+- **NÜTZLICH:** Ein-Klick-Reporting ohne Drittanbieter, keine SMTP-Credentials, Mail-Client des Users.
+- **Betroffen:** `core/GUI/server-routes.js` (Endpoint), `core/GUI/server-handlers.js` (Handler), `core/GUI/public/modules/ui-core.js` (Button), `core/Translation/report-generator.js` (NEU)
+- **Tests:** 3 Jest-Tests für SOLL/IST-Vergleich, Subject-Format-Pattern, Body-Markdown-Generation (10 Zeilen Inhalt).
+- **Risk:** 🟢 Niedrig. Kein externer Service, kein SMTP, mailto ist Standard-Browser-API.
+
+---
+
+### [ ] F1 — Provider Uplink GUI Enhancement ⏱️ 4h 🟡 P1 ⚪
+
+- **WHY:** Backend hat vollständige Provider-Score-Logik (`getDynamicScore()` in `provider-registry.js:76`, `model_task_metrics` Tabelle mit avg_quality/success_count/fail_count/availability_pct), aber **Frontend zeigt nichts davon**. User hat Black-Box über Provider-Qualität.
+- **WAS FEHLT:**
+  - (a) **Dashboard-Sektion "📡 Provider Uplink":** Kurzfassung pro Provider (Name + quality-Score-Bar + availability_pct + avg_success_rate). Backend (5 Zeilen JS via neuer `/api/providers/stats` Endpoint) ist trivial — `/api/providers/stats` aggregiert `SELECT provider, AVG(avg_quality), AVG(availability_pct), SUM(success_count)/(SUM(success_count)+SUM(fail_count)) FROM model_task_metrics GROUP BY provider`.
+  - (b) **Klickbar — Detail-Modal:** Bei Klick auf Provider-Zeile: Modal mit full-stats-Tabelle (success_count, fail_count, total_calls, last_success_at, last_failure_at, success_rate, quality-trend über letzte 24h).
+  - (c) **Score-Re-Audit + Optimization:** `getDynamicScore()` Algorithmus in `provider-registry.js:76` durchgehen. Heuristik-Faktoren validieren: costClass-weight (current: 30%), latency-weight (current: 20%), quality-weight (current: 50%). Tuning-Koeffizienten mit Benchmark-Output (`quality_benchmark.js`, Ground-Truth: Puter-Claude 95, Puter-Deepseek 95, Groq 85) korrelieren. Ziel: Score korreliert mit `quality_benchmark.js`-Ergebnis > 0.8.
+- **NÜTZLICH:** User sieht Provider-Rankings in Echtzeit, kann manuell auf besseren Provider switchen wenn Primary ausfällt.
+- **Betroffen:** `core/GUI/public/modules/ui-core.js` (neue Sektion + DOM-Updater), `core/GUI/public/modules/provider-uplink.js` (NEU), `core/GUI/public/index.html` (HTML), `core/GUI/server-routes.js` (`/api/providers/stats` Endpoint), `core/Translation/providers/provider-registry.js` (getDynamicScore Audit + ggf. Tuning)
+- **Tests:** 3 Jest-Tests: SQL-Aggregation-Query liefert korrekte Zahlen aus Test-Fixture, Score-Audit-Regression (vorher-bekannte Tuningkoeffizienten dürfen sich nicht ändern absent expliziten Audit-Commit), Modal-DOM-Update.
+- **Risk:** 🟢 Niedrig. Read-only UI auf existierender DB-Tabelle.
+
+---
+
+### [ ] F3 — Patchbare Schnittstelle + GitHub-Release-Auto-Update ⏱️ 6h 🟡 P1 ⚪
+
+- **WHY:** User muss neue Versionen manuell Download+Entpacken+Überschreiben. Auto-Update-Popup spart Reibung.
+- **WAS FEHLT (staged-rollout aus Risk-Gründen):**
+  - **Phase A — Read-only-Check:** `GET https://api.github.com/repos/<owner>/<repo>/releases/latest` → `tag_name` + `body` (Markdown-Changelog) + `assets[0].browser_download_url`. Bei `tag_name !== currentVersion`: GUI zeigt passives "New version v0.X available" Banner KEIN Auto-Download.
+  - **Phase B — Opt-in via Settings-Toggle:** User aktiviert Auto-Update in Settings. Banner wird zu "Update now?"-Button mit Modal-Changelog-Anzeige.
+  - **Phase C — Auto-Apply (nur nach explizitem User-Accept):** Asset-Download → tar.gz-Entpacken in `core/.updates/<version>/` → dry-run Diff-Anzeige → auf Confirm: `fs.cp` neuer Source-Tree + DB-Migration wenn vorhanden + Server-restart-Prompt.
+- **Sicherheits-Maßnahmen (verpflichtend vor Phase C):**
+  - Patch-Signatur: SHA256-Hash in `syxbridge-patch.json` neben `tar.gz`-Asset; gepinnt gegen Repo-Public-Key (manuell editiert — nicht im Bundle).
+  - Rollback: `core/.updates/<prevVersion>/` Snapshot vor Apply; `core/.updates/rollback.json` zeigt "letzter bekannter guter Stand".
+  - Versions-Pin: `semver`-Compare; nur Update wenn `latest.major === current.major` (kein Auto-Upgrade zwischen Major-Versionen — Risk-Reduktion).
+  - Dry-run-Diff: Vor Apply zeigt Modal Liste geänderter Files (read-only); User entscheidet per Checkbox-Liste welche Files überschrieben werden.
+- **NÜTZLICH:** User bleibt ohne manuellen Aufwand auf aktueller Version; Mehrstufiger Confirm verhindert versehentliches Brick bei Auto-Update.
+- **Betroffen:** `core/GUI/server-routes.js` (Endpoints), `core/GUI/server-handlers.js` (Handlers), `core/Translation/updater/version-checker.js` (NEU), `core/Translation/updater/patch-applier.js` (NEU), `core/Translation/updater/signature-verifier.js` (NEU), `core/GUI/public/index.html` (Banner + Modal), `core/GUI/public/modules/ui-settings.js` (Toggle), `package.json` (NEU: `semver`)
+- **Tests:** 3 Jest-Tests: Version-Compare (semver Delta korrekt), Patch-Diff (Mock-tarball entpackt + Diff-Liste generiert), Signature-Verify (SHA256-Hash-Check gültig + ungültig).
+- **Risk:** 🟡 HOCH. Versions-Drift, Inkompatibilität, Brick-Potential. Mitigation: 3-Phasen-Rollout (A→B→C) mit User-Opt-in zwischen jeder Stufe. Repository-Setup (Releases + Asset-Upload) muss parallel vorbereitet werden.
+
+---
+
+### 📊 PHASE 5 Statistik
+
+| Metrik | Wert |
+|---|---|
+| Features | 4 |
+| Gesamt-Aufwand | ~14h |
+| ✅ P0 | 1 (F2) |
+| 🟡 P1 | 2 (F1, F3) |
+| 🟢 P2 | 1 (F4) |
+| Neue Module | 3 (updater/, report-generator.js, provider-uplink.js) |
+| Neue npm-Dependencies | 1 (`semver` für F3 Versions-Compare) |
+| Jest-Tests (neu) | 10 (1+3+3+3) |
+| Commits geplant | 4 (eines pro Feature + docs-updates) |
+| Risk-Profile | F2/F4=🟢 · F1=🟢 · F3=🟡 (staged-rollout) |
+
+### 🔐 Handshake-Protokoll (verbindlich)
+
+1. **GATE:** Phase 5 wird NUR nach v0.30-Polish-Pass aktiviert (`ROADMAP.md` CP-5 = grün).
+2. **Reihenfolge:** F2 → F4 → F1 → F3 ist fix. Abweichung nur via User-Opt-in-Change-Request.
+3. **Staged-Rollout F3:** Phase A (read-only) → 2 Wochen Beobachtung → Phase B (opt-in) → 2 Wochen Beobachtung → Phase C (auto-apply).
+4. **Reviewer-Pflicht:** Jedes Phase-5-Feature MUSS vor Commit die Runde `code-reviewer-minimax-m3` durchlaufen (Defense-in-Depth gegen v0.23 Drama-Recurrence).
+5. **Commit-Layer:** 4 separate Commits via `author_system.js`, jeweils mit `--category=FEAT` und eigenem `[IMPULSE]`-String (per AGENTS.md §COMMIT-LAYER).
+6. **PLAN.md-Update nach jedem Feature:** Status ⚪ → 🔵 (in-progress) → ✅ bei Abschluss, mit Commit-Hash in DONE-INDEX.
+
+### 📍 Status-Sync mit anderen SSOT-Dateien
+
+| Datei | Was muss dort aktualisiert werden | Nach |
+|---|---|---|
+| ROADMAP.md | CP-5.x Checkpoints für F1/F2/F3/F4 hinzufügen | Nach v0.30 |
+| CHANGELOG.md | 4 Feature-Commits dokumentieren | Pro Feature |
+| VISION.md | "User-Platform-Initiative" Subsection für Auto-Update-Traction | Nach F3 Phase A |
+| RULES.md | Neue Regel: "Phase-5-Reihenfolge F2→F4→F1→F3 ist verbindlich" | Sofort (Doc-only) |
+
+---
+
 
 > **Regel ab sofort:** Vor JEDER Implementierung diese 3 Fragen beantworten:
 > 1. **WARUM?** — Welches konkrete Problem löst das für den User?

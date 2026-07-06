@@ -90,8 +90,10 @@ function classifyStructureIssues(source, target) {
 function validateFileSyntax(sourceContent, targetContent) {
   safeRecord('validator:validateFileSyntax', 'enter');
 
-  // R-VAL: Plugin-delegated format-specific validation
-  const plugin = validateFileSyntax._plugin;
+  // R-VAL: Plugin-delegated format-specific validation.
+  // v0.27 Hot-Swap: _plugin may be a getter function OR an instance — normalize.
+  const _pluginSlot = validateFileSyntax._plugin;
+  const plugin = typeof _pluginSlot === 'function' ? _pluginSlot() : _pluginSlot;
   if (plugin && typeof plugin.validateFileSyntax === 'function') {
     return plugin.validateFileSyntax(sourceContent, targetContent);
   }

@@ -137,7 +137,7 @@ Commit-Step versehentlich Pipeline-Refs in eine Commit-Message einschleusen.
 |-----------------------------------------------------|---------------------------------------------------|-------------------------------------------------------------------------|
 | **Scanner (CLI)**                                   | `core/scripts/check_domain_isolation.js`          | AST-light Regex-Walk über `core/**.js`. Klassifiziert via `findDomain()` (Cross-Platform-Split `/[\\/]+/`). Exit 0 = sauber, Exit 1 = Verletzung. |
 | **Regression-Test**                                 | `core/tests/domain_isolation.test.js` (15 Tests)  | Production-Invariante, 6× Policy-Direkt-Checks, 4× Domain-Classifier-Helpers (inkl. Cross-Platform). |
-| **Integration in CI**                               | (siehe AGENTS.md Pflicht-Checks)                  | SSOT-Validator-Ensemble ruft den Scanner mit. Aktuell 0 Verletzungen. |
+| **Integration in CI**                               | `node core/scripts/check_domain_isolation.js`     | SSOT-Validator-Ensemble ruft den Scanner mit. **Exit 0 = sauber · Exit 1 = Verletzung (Build bricht)**. Der Befehl lauft in < 1s und ist im Pre-Commit-Pflichtteil von `AGENTS.md` (Pflicht-Checks vor jeder Aktion) verankert. |
 
 ### Audit-Override (5 Files)
 
@@ -155,13 +155,22 @@ benennen Domain-Strings in JSDoc/Comments. **Der Scanner untersucht aber nur
 Modul-Boundaries. Daher bleiben diese Files erlaubt, weil ihre Cross-Domain-
 String-Erwähnungen KEINE echten Cross-Domain-`require()`-Imports sind.
 
-### Aktueller Status (Stand 2026-07-05)
+### Aktueller Status
 
-- Scanner-CLI: `node core/scripts/check_domain_isolation.js` → exit 0, 0 Verletzungen.
+- Scanner-CLI: `node core/scripts/check_domain_isolation.js` → ✓ Domain-Isolation: 0 Verletzungen.
 - Jest-Targeted: `npx jest tests/domain_isolation.test.js` → 15/15 PASS.
-- CI-SSOT-Ensemble: alle Validatoren grün.
+- CI-SSOT-Ensemble: alle Validatoren grün (siehe Pflicht-Checks in AGENTS.md).
 - Forewarned = forearmed. Die Regel existiert nicht weil der aktuelle Code sie
   verletzt — sie existiert damit eine zukünftige Regression sofort erkannt wird.
+- **Letzte Verifikation:** 2026-07-06 — alle drei Pflicht-Checks (CLI-Scanner + Jest-Tests + SSOT-Ensemble) bestätigen 0 Cross-Domain-`require()`-Imports.
+
+> **Quick-Reproduktion fuer Maintainer — MUST vor jedem Commit** (~3s):
+> ```bash
+> node core/scripts/check_domain_isolation.js && \
+> npx jest tests/domain_isolation.test.js --no-coverage
+> # Erwartet: '✓ Domain-Isolation: 0 Verletzungen'  UND  '15/15 PASS'
+> ```
+> Bei Abweichung **darf nicht committed werden** — siehe „Pflicht-Checks vor jeder Aktion" in [AGENTS.md](./AGENTS.md) (Punkt 6).
 
 > **Neues Domain-Paar einführen (3 Schritte):**
 > 1. In `core/scripts/check_domain_isolation.js` die `FORBIDDEN_EDGES`-Matrix erweitern

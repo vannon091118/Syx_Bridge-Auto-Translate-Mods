@@ -18,6 +18,9 @@ core/DB/translations.db*
 debug_payloads.txt
 server_output.txt
 _Info.txt
+# Steam-Workshop Test-Source-Mods — 17M Cache (lokal only, NIEMALS pushen)
+# Verhindert dass beim Stage/Push die kompletten Workshop-Assets nach origin wandern
+core/Test source mods SoS/
 # Personal test scripts (Vannon)
 **/*_test_run.js
 **/*vannon*
@@ -56,6 +59,7 @@ core/screenshots/
 !core/scripts/cleanup_zombies.js
 # Runtime-Score-Test (tracked exception)
 !core/tests/runtime_score.test.js
+!core/tests/string_utils_ssot.test.js
 # Regression-Tests + Domain-Isolation Safeguards (tracked exceptions — HOTFIX 404-Bug-Fix + Safeguards v0.26+)
 !core/tests/action_routes.test.js
 !core/tests/domain_isolation.test.js

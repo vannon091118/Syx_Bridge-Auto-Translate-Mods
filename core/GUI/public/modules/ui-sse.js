@@ -4,30 +4,14 @@
 // =============================================================================
  
 /* global evtSource:writable, providerStats:writable, liveStats:writable, logContainer:writable, dbSamplesContainer:writable, termReq:writable, reqProvider:writable, termRes:writable, resTime:writable, setBackgroundState:writable, updatePipeline:writable */
-/* exported connectLogs, syxhl, escHtml */
+/* exported connectLogs, syxhl */
 
 // =============================================================================
-// SHARED UTILITY — HTML escaping (used by ui-sse, ui-data, and others)
+// HTML/XML-ESCAPE — sourced from canonical `core/utils/string-utils.js`
+// (universal UMD export; window.escHtml is set as a side-effect of the
+// <script src="/utils/string-utils.js"> tag that loads BEFORE this module).
+// No local copy — see core/tests/string_utils_ssot.test.js SSOT assertions.
 // =============================================================================
-
-/**
- * Escapes HTML special characters. Used by syxhl(), _renderJsonTree, and ui-data.js.
- * @param {*} val - Value to escape
- * @param {boolean} [quotes=false] - Also escape " and '
- * @returns {string}
- */
-function escHtml(val, quotes) {
-  if (val == null) return '';
-  var s = String(val)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;');
-  if (quotes) {
-    s = s.replace(/"/g, '&quot;').replace(/'/g, '&apos;');
-  }
-  return s;
-}
-window.escHtml = escHtml;
 
 // =============================================================================
 // SYNTAX HIGHLIGHTING — syxhl(text, mode)

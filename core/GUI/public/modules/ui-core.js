@@ -399,10 +399,23 @@ window.renderProviderStatsSorted = function(sortKey, sortDir) {
     var reqs = providerStats[provider] || { pass: 0, fail: 0 };
     var api = apiProviderStatus[provider] || { valid: 0, total: 0, rateLimited: false, availability_pct: null };
     var total = reqs.pass + reqs.fail;
-    var successRate = total > 0 ? Math.round((reqs.pass / total) * 100) : 100;
+    // v0.26 UX-CLARITY (sub-fix a + c):
+    //   Erfolgsrate ist null wenn keine Requests. Sonst zeigt der Default 100%
+    //   fuer ungenutzte Provider ein misleading Ergebnis. Render: '—'.
+    var successRate = total > 0 ? Math.round((reqs.pass / total) * 100) : null;
+    // v0.26 UX-CLARITY (sub-fix b):
+    //   Color-coded Cloud-vs-Lokal-Trennung. typeBadge visuell distinkt — ein
+    //   Wolken-Look fuer Key-basierte Provider, neutraler Tag fuer lokale.
+    var typeBadge = api.total > 0
+      ? '<span style="background:var(--accent-dim); color:var(--accent); padding:0 4px; border-radius:3px; font-size:0.55rem; margin-right:4px;">Cloud</span>'
+      : '<span style="background:rgba(255,255,255,0.10); color:var(--muted); padding:0 4px; border-radius:3px; font-size:0.55rem; margin-right:4px;">Lokal</span>';
     var keyLabel = api.total > 0 ? api.valid + '/' + api.total + ' Keys' : '(Lokal/Kein Key)';
     var limitLabel = api.rateLimited ? '<span style="color:var(--danger)">[429 LIMIT]</span>' : '';
     var statusColor = api.rateLimited ? 'var(--danger)' : (api.total > 0 && api.valid === 0 ? 'var(--warning)' : 'var(--success)');
+    // Derived display-Strings (entkoppelt von der Raw-Number):
+    var rateLabel = successRate !== null ? successRate + '%' : '—';
+    var barWidth = successRate !== null ? successRate : 0;
+    var barColor = successRate === null ? 'var(--muted)' : (successRate > 80 ? 'var(--success)' : (successRate > 40 ? 'var(--warning)' : 'var(--danger)'));
 
     // Provider-Uptime aus DB model_task_metrics (availability_pct)
     var availLabel = '';
@@ -414,14 +427,14 @@ window.renderProviderStatsSorted = function(sortKey, sortDir) {
     html += '<div style="margin-bottom:10px; padding:6px; background: rgba(255,255,255,0.02); border-radius:4px;" title="' + (providerLabels[provider] || 'Provider: ' + provider + ' — ' + keyLabel) + '">' +
       '<div style="display:flex; justify-content:space-between; font-size:0.65rem; margin-bottom:4px;">' +
         '<span style="font-weight:bold;">' + provider.toUpperCase() + availLabel + '</span>' +
-        '<span>' + limitLabel + ' <span style="color:' + statusColor + '">' + keyLabel + '</span></span>' +
+        '<span>' + limitLabel + typeBadge + ' <span style="color:' + statusColor + '">' + keyLabel + '</span></span>' +
       '</div>' +
       '<div style="display:flex; justify-content:space-between; font-size:0.6rem; color:var(--muted);">' +
-        '<span>Erfolgsrate: ' + successRate + '%</span>' +
+        '<span>Erfolgsrate: ' + rateLabel + '</span>' +
         '<span>OK: ' + reqs.pass + ' | ERR: ' + reqs.fail + '</span>' +
       '</div>' +
       '<div class="progress-bar" style="height:2px; margin-top:4px;">' +
-        '<div class="progress-fill" style="width:' + successRate + '%; background:' + (successRate > 80 ? 'var(--success)' : (successRate > 40 ? 'var(--warning)' : 'var(--danger)')) + '"></div>' +
+        '<div class="progress-fill" style="width:' + barWidth + '%; background:' + barColor + '"></div>' +
       '</div></div>';
   });
   container.innerHTML = html || '<div class="stat-label">' + ((window.t || function(k){return k;})('providerStats.empty')) + '</div>';
@@ -456,20 +469,28 @@ function renderDashboardProviders() {
     if (p === 'google_free') return;
     var reqs = item.reqs;
     var total = reqs.pass + reqs.fail;
-    var rate = total > 0 ? Math.round((reqs.pass / total) * 100) : 100;
+    // v0.26 UX-CLARITY (sub-fix a + c + b): rate null-bei-leeren-Requests, dann
+    // '—' rendern. barWidth=0 damit die Progress-Bar leer aussieht statt bei 100%.
+    // typeTag fuer Cloud/Lokal-Trennung im Dashboard-Render.
+    var rate = total > 0 ? Math.round((reqs.pass / total) * 100) : null;
     var api = apiProviderStatus[p] || {};
-    var barColor = rate > 90 ? 'var(--success)' : (rate > 60 ? 'var(--accent)' : 'var(--danger)');
+    var barWidth = rate !== null ? rate : 0;
+    var barColor = rate === null ? 'var(--muted)' : (rate > 90 ? 'var(--success)' : (rate > 60 ? 'var(--accent)' : 'var(--danger)'));
+    var rateLabel = rate !== null ? rate + '%' : '—';
+    var typeTag = api.total > 0
+      ? ' <span style="background:var(--accent-dim); color:var(--accent); padding:0 4px; border-radius:3px; font-size:0.55rem; margin-left:4px;">Cloud</span>'
+      : ' <span style="background:rgba(255,255,255,0.10); color:var(--muted); padding:0 4px; border-radius:3px; font-size:0.55rem; margin-left:4px;">Lokal</span>';
     var availStr = '';
     if (api.availability_pct != null && api.availability_pct < 100) {
       availStr = ' <span style="color:var(--muted);font-size:0.55rem;">\u2191' + api.availability_pct + '%</span>';
     }
     html += '<div style="margin-bottom:8px;cursor:pointer;transition:border-color 0.15s ease;" onclick="openSettingsForProvider(\'' + p + '\')" onmouseover="this.style.borderLeft=\'2px solid var(--accent)\'" onmouseout="this.style.borderLeft=\'\'" title="Klicke um ' + p.toUpperCase() + ' in Settings zu konfigurieren">' +
       '<div style="display:flex;justify-content:space-between;font-size:0.62rem;margin-bottom:3px;">' +
-        '<span style="font-weight:700;color:var(--text);">' + p.toUpperCase() + availStr + '</span>' +
-        '<span style="color:' + barColor + ';font-family:var(--mono);">' + rate + '%</span>' +
+        '<span style="font-weight:700;color:var(--text);">' + p.toUpperCase() + availStr + typeTag + '</span>' +
+        '<span style="color:' + barColor + ';font-family:var(--mono);">' + rateLabel + '</span>' +
       '</div>' +
       '<div class="progress-bar" style="height:3px;">' +
-        '<div class="progress-fill" style="width:' + rate + '%;background:' + barColor + ';"></div>' +
+        '<div class="progress-fill" style="width:' + barWidth + '%;background:' + barColor + ';"></div>' +
       '</div>' +
       '<div style="font-size:0.56rem;color:var(--muted);margin-top:2px;display:flex;justify-content:space-between;">' +
         '<span>' + reqs.pass + ' OK / ' + reqs.fail + ' ERR</span>' +

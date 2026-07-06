@@ -105,7 +105,10 @@ function createFileOps(deps) {
     const outPath = path.join(modOutputPath, job.relativePath);
     if (await shouldSkipFile(job.filePath, outPath, options)) return { skipped: true };
     console.log(`[ECHO] Schreibe: ${job.relativePath}`);
-    const writeResult = await exporter.writeTranslatedFile(job.filePath, job.content, job.replacements, translations, outPath, plugin);
+    // v0.27 Hot-Swap: plugin may be a getter-function (live) OR instance (legacy).
+    // Normalize so exporter always receives a live plugin instance.
+    const livePlugin = typeof plugin === 'function' ? plugin() : plugin;
+    const writeResult = await exporter.writeTranslatedFile(job.filePath, job.content, job.replacements, translations, outPath, livePlugin);
     if (writeResult && writeResult.skipped) {
       console.warn(`[WARN] ${job.relativePath} nicht geschrieben (kritischer Syntax-Fehler).`);
       return { skipped: true, reason: writeResult.reason };

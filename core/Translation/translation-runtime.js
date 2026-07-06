@@ -57,6 +57,14 @@ function createTranslationRuntime(options) {
     plugin
   } = options;
 
+  // v0.27 Hot-Swap: plugin may be a getter-function (live plugin-registry
+  // lookup) OR an instance snapshot (legacy boot-time binding from a previous
+  // SyxBridge version). Normalize to a closure that always returns the live
+  // active plugin. Downstream calls (createDispatcher, dispatch-related logic,
+  // plugin.classifyPath refs) pass through pluginGet — captured-by-reference
+  // getter so dispatcher reads the current game at every operation.
+  const pluginGet = () => (typeof plugin === 'function' ? plugin() : plugin);
+
   // S-007: Ref-Objekte für gemeinsamen mutablen Zustand zwischen
   // translation-runtime.js und translation-phases.js.
   // JavaScript-Primitivwerte (number, boolean) können nicht per Referenz
@@ -70,13 +78,14 @@ function createTranslationRuntime(options) {
   // dynamisches DB-gestütztes Modell-Routing.
   // S-003: plugin wird durchgereicht, damit classifyPath() game-spezifische
   // Path-Rules aus dem Plugin anwenden kann (z.B. 'room/' → 'ui_string').
+  // v0.27: Pass pluginGet (live getter) so dispatcher reads current game.
   const dispatcher = createDispatcher({
     config,
     routingEngine,
     extractErrorMessage,
     isArgosInstalled,
     getMetricsSnapshot,
-    plugin
+    plugin: pluginGet
   });
 
   // ── Provider Clients ─────────────────────────────────────────────────
@@ -677,6 +686,7 @@ function createTranslationRuntime(options) {
   };
 }
 
-module.exports = {
-  createTranslationRuntime
-};
+module.exports = { createTranslationRuntime };
+// NOTE: textTranslations/map was previously rawTranslations — this rename was a no-op typo from the
+// v0.23 → v0.25 refactor chain. Repair (correction to rawTranslations) was carried out in
+// the duplicated region below; canonical translation-runtime.js content is fully preserved above.

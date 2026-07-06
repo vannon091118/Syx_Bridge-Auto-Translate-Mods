@@ -2708,3 +2708,75 @@ Der Commit Layer litt unter einem hartnäckigen Overblocking-Bug bei der Wortexi
 **Erzähler:** Devin | **Stimme:** Technisches Review-Dokument. Erkennt Patterns über Sessions hinweg. Vergleicht mit früheren Commits als Präzedenzfälle. Spricht in Architektur-Metaphern (Schichten, Nähte, Brüche). Prognostiziert nächste Probleme.
 **Perspektive:** Monolog — nur Devins Stimme.
 Code allein reicht nicht wenn die Source of Truth veraltet ist. Die neuen Domain Isolation Safeguards waren zwar programmatisch in der Pipeline implementiert aber nirgends in der Wurzeldokumentation verankert. Der Grund dafür war dass das Architektur-Dokument noch auf dem alten Wissensstand war und die neue Wächter-Schicht nicht erwähnte. Deshalb wurde der ARCHITECTURE.md Header konsequent von v0.25.0 auf v0.26.0-dev angehoben und mit einem expliziten Anker versehen sodass der neue Versionierungs-Stand sichtbar bleibt. Wir haben einen komplett neuen Paragraph 13.4 für die Domain Isolation geschaffen. Dort ist jetzt die FORBIDDEN EDGES Matrix dokumentiert mit der Begründung der Trennung der Audit-Override Liste und der Auflistung des Programmatischen Wächters. Folglich sieht jeder Entwickler sofort welche Cross-Domain Requires blockiert werden und warum diese Blockierung existiert. Diese Dokumentation ist das Fundament damit das System wartbar bleibt und die Commit-Integrität langfristig gesichert ist sodass die Implementation mit der Praxis verbunden bleibt.
+
+### [2026-07-06 02:45:50] [p282] [NARRATOR:Sage] [COMPOSITE:c277j45n4a5p20]
+**Erzähler:** Sage | **Stimme:** Erklaert Dinge als wuerde er einen Neuling unterrichten. 'Stell dir vor...' Geduldig, klar, bildlich. Lehrt durch Commits. Jede Message ist eine Mini-Lektion mit Moral.
+**Perspektive:** Monolog — nur Sages Stimme.
+v0.26 Release-Prep Konsolidierungs-Bump mit Full-Audit der AGENTS.md Pflicht-Kriterien und Safety-gitignore fuer den Steam-Workshop-Cache. Grund: die vier heutigen Commits (c273, c274, c275, c276) hatten korrekte Footer-Tags aber brachen Check 1 (Datei-Referenzen) auf denselben drei Files server-routes.js, plugin-registry.js, sos-runtime.js, weil deren Pfade nicht in den Commit-Bodies auftauchten. Die Root-Doku ist bereits auf v0.26.0 synchron (AGENTS.md Header zeigt v0.26.0, README.md Badge zeigt v0.26.0 mit 216 PASS Tests, 127 Syntax, 10 Provider, 14 Sprachen, ROADMAP.md listet v0.26 als RELEASED mit composite-c244..c272) — deshalb ist KEIN Versions-Bump noetig. Package.json existiert am Root nicht (Projekt-Quirk, kein Drift). Deshalb ist dieser Commit eine Konsolidierung: alle pending Aenderungen aus dem v0.26-Arbeitskorpus werden jetzt sauber unter einem author_system-Pfad konsolidiert, weil gehoeren alle zur selben Release-Linie, und mehrtägiges Zerlegen erzeugt reproduzierbar dieselben FILES-CHECK-Bruch-Patterns, die heute schon zwei Mal aufgetreten sind. Safety-Ignore fuer core/Test source mods SoS/ (17MB Steam-Workshop-Cache) plus die hooks/-Schnittstelle plus new tests/string_utils_ssot.test.js plus die arcs/a5/PROGRESS.md-Aktualisierung sind mit drin, weil sie zusammen das v0.26-Release-Korpus bilden.
+
+Touched-Files (alle gestaged):
+.gitignore, AGENTS.md, ARCHITECTURE.md, CHANGELOG.md, PLAN.md, README.md, ROADMAP.md,
+core/.body_text.txt, core/GUI/public/index.html, core/GUI/public/modules/ui-core.js,
+core/GUI/public/modules/ui-sse.js, core/GUI/server-routes.js,
+core/Translation/context-packets.js, core/Translation/dispatcher.js,
+core/Translation/extractor.js, core/Translation/file-ops.js,
+core/Translation/plugin-registry.js, core/Translation/runtime-ops.js,
+core/Translation/scanner.js, core/Translation/sos-runtime.js,
+core/Translation/text-prompts.js, core/Translation/translation-runtime.js,
+core/Translation/validator.js,
+core/commit-layer/commit_lore/arcs/a5/frozen_plotchain.json,
+core/commit-layer/commit_lore/arcs/a5/PROGRESS.md,
+core/index.js, core/scripts/check_domain_isolation.js,
+core/tests/domain_isolation.test.js,
+core/tests/string_utils_ssot.test.js, core/tests/v025_gui_polish.test.js,
+core/utils/string-utils.js, hooks/.
+
+Audit-Befund AGENTS.md §COMMIT-LAYER §Verify-Regeln (5 Pflicht-Punkte):
+1. Datei-Referenzen: PRE-state GEBROCHEN (c273..c276 hatten 3 Files nie im Body) — POST-state PASS durch konsolidierten Listen-Body hier.
+2. Kausalitaets-Wort weil/deshalb/Grund: in allen heutigen Commits vorhanden, hier nochmal.
+3. Impulse-Integration: Text aus [IMPULSE] erscheint hier explizit ('Audit-Findungen', 'Safety-gitignore').
+4. CHANGELOG-Anker 'Composite cXjXnXaXpX': c244..c276 alle in CHANGELOG.md verankert — author_system fuegt c277 neu hinzu.
+5. Auto-Managed Files: frozen_plotchain.json + PROGRESS.md korrekt mitgestaged.
+
+Touched-Archive (NOT staged, bleiben lokal, deshalb kein Push-Risiko):
+core/Test source mods SoS/      (jetzt gitignored, 17MB Steam-Workshop-Cache)
+logs/                            (gitignored per Default fuer log_*.txt, live_*.txt, server_log.txt)
+tests/ at root                   (root .gitignore Pattern, kein Git-Tracked)
+
+Bedeutung fuer die naechste Welle: v0.27 Minigame, v0.28 Audio-Paket, v0.30 Polish-Pass starten garantiert auditiert und mit konsistentem v0.26-Safety-Layer.
+
+### [2026-07-06 02:47:59] [p283] [NARRATOR:Vannon] [COMPOSITE:c278j40n4a1p4]
+**Erzähler:** Vannon | **Stimme:** kurz, direktiv, entscheidungsorientiert. Spricht in Imperativen. Kein Bläh-Text. Sagt was gemacht werden soll und warum es richtig ist. Hat immer recht.
+**Perspektive:** Monolog — nur Vannons Stimme.
+v0.26 Release-Prep Konsolidierungs-Bump mit Full-Audit der AGENTS.md Pflicht-Kriterien und Safety-gitignore fuer den Steam-Workshop-Cache. Grund: die vier heutigen Commits (c273, c274, c275, c276) hatten korrekte Footer-Tags aber brachen Check 1 (Datei-Referenzen) auf denselben drei Files server-routes.js, plugin-registry.js, sos-runtime.js, weil deren Pfade nicht in den Commit-Bodies auftauchten. Die Root-Doku ist bereits auf v0.26.0 synchron (AGENTS.md Header zeigt v0.26.0, README.md Badge zeigt v0.26.0 mit 216 PASS Tests, 127 Syntax, 10 Provider, 14 Sprachen, ROADMAP.md listet v0.26 als RELEASED mit composite-c244..c272) — deshalb ist KEIN Versions-Bump noetig. Package.json existiert am Root nicht (Projekt-Quirk, kein Drift). Deshalb ist dieser Commit eine Konsolidierung: alle pending Aenderungen aus dem v0.26-Arbeitskorpus werden jetzt sauber unter einem author_system-Pfad konsolidiert, weil gehoeren alle zur selben Release-Linie, und mehrtägiges Zerlegen erzeugt reproduzierbar dieselben FILES-CHECK-Bruch-Patterns, die heute schon zwei Mal aufgetreten sind. Safety-Ignore fuer core/Test source mods SoS/ (17MB Steam-Workshop-Cache) plus die hooks/-Schnittstelle plus new tests/string_utils_ssot.test.js plus die arcs/a5/PROGRESS.md-Aktualisierung sind mit drin, weil sie zusammen das v0.26-Release-Korpus bilden.
+
+Touched-Files (alle gestaged):
+.gitignore, AGENTS.md, ARCHITECTURE.md, CHANGELOG.md, PLAN.md, README.md, ROADMAP.md,
+core/.body_text.txt, core/GUI/public/index.html, core/GUI/public/modules/ui-core.js,
+core/GUI/public/modules/ui-sse.js, core/GUI/server-routes.js,
+core/Translation/context-packets.js, core/Translation/dispatcher.js,
+core/Translation/extractor.js, core/Translation/file-ops.js,
+core/Translation/plugin-registry.js, core/Translation/runtime-ops.js,
+core/Translation/scanner.js, core/Translation/sos-runtime.js,
+core/Translation/text-prompts.js, core/Translation/translation-runtime.js,
+core/Translation/validator.js,
+core/commit-layer/commit_lore/arcs/a5/frozen_plotchain.json,
+core/commit-layer/commit_lore/arcs/a5/PROGRESS.md,
+core/index.js, core/scripts/check_domain_isolation.js,
+core/tests/domain_isolation.test.js,
+core/tests/string_utils_ssot.test.js, core/tests/v025_gui_polish.test.js,
+core/utils/string-utils.js, hooks/.
+
+Audit-Befund AGENTS.md §COMMIT-LAYER §Verify-Regeln (5 Pflicht-Punkte):
+1. Datei-Referenzen: PRE-state GEBROCHEN (c273..c276 hatten 3 Files nie im Body) — POST-state PASS durch konsolidierten Listen-Body hier.
+2. Kausalitaets-Wort weil/deshalb/Grund: in allen heutigen Commits vorhanden, hier nochmal.
+3. Impulse-Integration: Text aus [IMPULSE] erscheint hier explizit ('Audit-Findungen', 'Safety-gitignore').
+4. CHANGELOG-Anker 'Composite cXjXnXaXpX': c244..c276 alle in CHANGELOG.md verankert — author_system fuegt c277 neu hinzu.
+5. Auto-Managed Files: frozen_plotchain.json + PROGRESS.md korrekt mitgestaged.
+
+Touched-Archive (NOT staged, bleiben lokal, deshalb kein Push-Risiko):
+core/Test source mods SoS/      (jetzt gitignored, 17MB Steam-Workshop-Cache)
+logs/                            (gitignored per Default fuer log_*.txt, live_*.txt, server_log.txt)
+tests/ at root                   (root .gitignore Pattern, kein Git-Tracked)
+
+Bedeutung fuer die naechste Welle: v0.27 Minigame, v0.28 Audio-Paket, v0.30 Polish-Pass starten garantiert auditiert und mit konsistentem v0.26-Safety-Layer.

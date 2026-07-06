@@ -195,8 +195,12 @@ function extractStrings(content) {
  */
 function shieldPlaceholders(text) {
   const map = new Map();
-  // R-SHIELD: Plugin-delegated placeholder regex
-  const plugin = shieldPlaceholders._plugin;
+  // R-SHIELD: Plugin-delegated placeholder regex.
+  // v0.27 Hot-Swap: shieldPlaceholders._plugin may be a getter function
+  // (live lookup through plugin-registry) OR an instance snapshot (legacy).
+  // Normalize the slot to always yield a plugin instance.
+  const _pluginSlot = shieldPlaceholders._plugin;
+  const plugin = typeof _pluginSlot === 'function' ? _pluginSlot() : _pluginSlot;
   const regex = (plugin && typeof plugin.getPlaceholderRegex === 'function')
     ? plugin.getPlaceholderRegex()
     : /<[^>]+>|__VAR\d+__|\{[^}]+\}|\$[A-Za-z0-9_]+|%[^%\s]+%/g;

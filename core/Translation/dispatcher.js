@@ -8,8 +8,15 @@ function createDispatcher(options) {
     routingEngine,
     extractErrorMessage,
     getMetricsSnapshot,
-    plugin
+    plugin: _pluginSlot
   } = options;
+
+  // v0.27 Hot-Swap: plugin slot may be a getter function (live plugin-registry
+  // lookup) OR an instance snapshot (legacy boot-binding from a missing
+  // runtime call). Wrap in a getter closure so classifyPath() reads the
+  // *current* active plugin every time — required for setActiveGame()
+  // to actually flip the dispatcher's behaviour mid-session.
+  const plugin = () => (typeof _pluginSlot === 'function' ? _pluginSlot() : _pluginSlot);
 
   function resolveProviderModel(stage) {
     const primaryProvider = config.PRIMARY_PROVIDER;
@@ -97,7 +104,7 @@ function createDispatcher(options) {
     if (metrics) routingEngine.setMetricsSnapshot(metrics);
 
     // ── Tier 1: UI-String optimization ──────────────────────────────────────
-    const uiStringCount = items.filter(item => classifyPath(item.relativePath, plugin) === 'ui_string').length;
+    const uiStringCount = items.filter(item => classifyPath(item.relativePath, plugin()) === 'ui_string').length;
     if (uiStringCount >= items.length * 0.8) {
       // Item 0d: Dynamische Pool-Auswahl statt hartcodierter if/else-Kette.
       // Pool = alle Free/Cheap-Provider, sortiert nach DB-Qualitäts-Metriken.

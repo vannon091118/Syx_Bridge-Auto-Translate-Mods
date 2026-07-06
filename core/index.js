@@ -8,7 +8,7 @@ require('dotenv').config({ path: path.join(__dirname, '.env'), quiet: true });
 // ── config-builder: CONFIG construction + env helpers (extracted CI-3) ───
 const {
   LANG_CODES, BATCH_SIZE, MAX_PARALLEL_FILES,
-  envFirst, buildConfig,
+  buildConfig,
   applyEnvToConfig: _applyEnvToConfig,
   getGrammarContext: _getGrammarContext,
   getGeminiModelName, extractErrorMessage,
@@ -31,7 +31,8 @@ const { createRuntimeOps } = require('./Translation/runtime-ops');
 // plugin-registry: Dynamic plugin loading via GAME config flag.
 // Replaces hardcoded `new SongsOfSyxPlugin()` with `createPlugin(CONFIG.GAME)`.
 // Default is 'songs_of_syx' — backward compatible. New games register in plugin-registry.js.
-const { createPlugin, DEFAULT_GAME } = require('./Translation/plugin-registry');
+// v0.27: only getActivePlugin is needed now (no boot-time snapshot createPlugin/default).
+const { getActivePlugin } = require('./Translation/plugin-registry');
 const { createTranslationRuntime } = require('./Translation/translation-runtime');
 const {
   ConfigRuntime,
@@ -88,15 +89,29 @@ let abortController = new AbortController();
 let hasConfirmedNative = false;
 let runtimeOps;
 let translationRuntime;
-let activePlugin = createPlugin(envFirst('GAME') || DEFAULT_GAME);
-let gameAdapter = activePlugin;
-buildBatchPrompt._plugin = activePlugin;
-buildContextPacket._plugin = activePlugin;
-validateFileSyntax._plugin = activePlugin;
-shieldPlaceholders._plugin = activePlugin;
+
+// ─── v0.27 Hot-Swap: Live plugin getter ─────────────────────────────────
+// Engine reads plugin per-call via _livePlugin(), so setActiveGame('rimworld')
+// takes effect WITHOUT a server restart. The getter is a function reference
+// captured at module-load; calling it delegates to plugin-registry's cache,
+// so the resolved plugin instance tracks _activeGameId live.
+//
+// Backward compat: consumer `_plugin` slots now accept either an instance
+// OR a (() => instance) function — handled via `typeof === 'function' ? call() : value`
+// at the consumer sites (extractor.js, validator.js, context-packets.js,
+// text-prompts.js). Sub-module factories (file-ops.js, runtime-ops.js,
+// translation-runtime.js) also normalize at top so legacy boot-time-snapshot
+// callers keep working.
+const _livePlugin = getActivePlugin;
+// Boot-time instance only needed for initial CONFIG construction.
+const _bootPlugin = _livePlugin();
+buildBatchPrompt._plugin = _livePlugin;
+buildContextPacket._plugin = _livePlugin;
+validateFileSyntax._plugin = _livePlugin;
+shieldPlaceholders._plugin = _livePlugin;
 
 // Configuration (built by config-builder.js)
-let CONFIG = buildConfig(activePlugin);
+let CONFIG = buildConfig(_bootPlugin);
 
 const configRuntime = new ConfigRuntime(CONFIG);
 const routingEngine = new Router(CONFIG, {
@@ -195,7 +210,7 @@ function ensureTranslations(texts, options = {}) {
   return translationRuntime.ensureTranslations(texts, options);
 }
 
-const createRuntimePlanner = () => new Planner(CONFIG, { translateMod: async (mod, options = {}) => runtimeOps.translateMod(mod.path, options) }, gameAdapter);
+const createRuntimePlanner = () => new Planner(CONFIG, { translateMod: async (mod, options = {}) => runtimeOps.translateMod(mod.path, options) }, _livePlugin());
 
 // synchronize + managePatches extracted → Translation/sync-controller.js (CI-3)
 
@@ -234,7 +249,10 @@ async function main() {
   _broadcastInit('Module werden geladen…', 'modules', 40);
 
   // S-010: Create extracted module instances
-  const fileOps = createFileOps({ config: CONFIG, dbGet, dbRun, exporter, plugin: activePlugin });
+  // v0.27: Pass plugin GETTER (not snapshot) so fileOps.writeTranslatedFile
+  // uses the live plugin at write time. file-ops.js normalizes via
+  // `typeof === 'function' ? call() : value`.
+  const fileOps = createFileOps({ config: CONFIG, dbGet, dbRun, exporter, plugin: _livePlugin });
   const resetOps = createResetOps({
     config: CONFIG, dbRun, dbAll, ensureTranslations, syncLauncherSettings,
     parseSoSConfig, stringifySoSConfig, SETTINGS_PATH, translationLooksSafe, UI
@@ -244,8 +262,9 @@ async function main() {
 
   // gameAdapter + activePlugin are initialized at module scope (safe — no DB/async deps)
 
-  // readFileJobWithAdapter: wraps readFileJob to inject the adapter
-  const readFileJobWithAdapter = (job) => fileOps.readFileJob({ ...job, adapter: gameAdapter });
+  // readFileJobWithAdapter: wraps readFileJob to inject the adapter.
+  // v0.27: Resolve adapter from live plugin per call (not boot-time snapshot).
+  const readFileJobWithAdapter = (job) => fileOps.readFileJob({ ...job, adapter: _livePlugin() });
 
   runtimeOps = createRuntimeOps({
     config: CONFIG, fs, fsp, path, prompts, exporter, ensureTranslations, mapLimit: fileOps.mapLimit, readFileJob: readFileJobWithAdapter, collectTextFiles: fileOps.collectTextFiles, writeTranslatedFile: fileOps.writeTranslatedFile,
@@ -260,7 +279,9 @@ async function main() {
     getHasConfirmedNative: () => hasConfirmedNative || isGui,
     setHasConfirmedNative: (v) => { hasConfirmedNative = !!v; }
     ,
-    gameAdapter
+    // v0.27: Pass plugin GETTER (not snapshot) so runtime-ops.translateMod
+    // uses the live plugin at translate time. runtime-ops.js normalizes at top.
+    gameAdapter: _livePlugin
   });
 
   // P4 MODULARISIERUNG (v0.24): isProperNoun wird mit Plugin gebunden,
@@ -275,7 +296,8 @@ async function main() {
     buildProofreadPrompt, 
     protectPlaceholders, 
     restorePlaceholders, 
-    isProperNoun: (text) => isProperNoun(text, activePlugin), 
+    // v0.27 Hot-Swap: isProperNoun closure resolves plugin live per call.
+    isProperNoun: (text) => isProperNoun(text, _livePlugin()), 
     classifyPath, 
     restoreAndValidateTranslation, 
     translationLooksSafe,
@@ -300,8 +322,8 @@ async function main() {
     isArgosInstalled: () => isArgosInstalled(),
     // Item 0d: DB-Metriken für dynamisches Modell-Routing
     getMetricsSnapshot: () => dbManager.getMetricsSnapshot(),
-    // S-003: Plugin für game-spezifische classifyPath-Rules
-    plugin: activePlugin
+    // S-003 + v0.27: Plugin GETTER — live lookup per call.
+    plugin: _livePlugin
   });
 
   const planner = createRuntimePlanner();

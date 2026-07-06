@@ -1,0 +1,131 @@
+#!/usr/bin/env sh
+# =====================================================================
+# SyxBridge 🪝  Pre-Commit Hook  ·  v0.26+
+# ---------------------------------------------------------------------
+# Validiert STAGED FILES UND den PRE-EDITOR Body-Buffer.
+#
+# Prüfungen:
+#   C2  FILES:SKIP misuse    ([FILES:SKIP] ist nur bei >20 gestaged
+#                            Dateien zulässig — sonst blockieren)
+#   C6  Bundle-Sanity        Mindestens eine Code-, Test- ODER Doku-
+#                            Änderung gestaged. Soft-Warning, kein
+#                            Hard-Fail.
+#   B0  Body-Pre-Validation   Wenn author_system.js `core/.body_text.txt`
+#                            gestaged hat: Body-ONLY-Subset-Check
+#                            (nicht-leer + Mindest-Länge + keine
+#                            {PLACEHOLDER}) VOR dem Editor-Open.
+#                            Defence-in-Depth-Erweiterung v0.26
+#                            (2026-07-06) — verhindert Editor-Wasted-Work.
+#
+# HINWEIS: Die eigentliche Regel-Validierung der Commit-Message läuft
+# weiterhin in hooks/commit-msg gegen verify_commit_msg.js — der B0-
+# Body-Check ist nur ein Pre-Editor-Guard.
+#
+# Install (einmalig pro Clone):
+#
+#     git config core.hooksPath hooks
+#
+# Bypass (NOT empfohlen, RULE 9):
+#
+#     git commit --no-verify
+#
+# Plattform: POSIX-sh → Linux/macOS/Git-for-Windows (GitBash). Node
+# nicht erforderlich.
+# =====================================================================
+set -eu
+
+# --- Utilities --------------------------------------------------------
+log()  { printf '[pre-commit] %s\n' "$*" >&2; }
+fail() { log "FAIL: $*"; exit 1; }
+warn() { log "WARN: $*"; }
+ok()   { log "OK:   $*"; exit 0; }
+
+# --- Sanity: running inside git repo ---------------------------------
+git rev-parse --git-dir >/dev/null 2>&1 || ok "kein Git-Repo, Hook uebersprungen"
+
+# --- C2: FILES:SKIP misuse --------------------------------------------
+staged_files="$(git diff --cached --name-only 2>/dev/null || true)"
+staged_count=0
+if [ -n "$staged_files" ]; then
+  staged_count=$(printf '%s\n' "$staged_files" | wc -l | awk '{print $1}')
+fi
+
+commit_editmsg="$(git rev-parse --git-dir)/COMMIT_EDITMSG"
+if [ "$staged_count" -le 20 ]; then
+  # Bei ≤20 gestaged-Dateien: FILES:SKIP ist verboten (AGENTS.md Häufiger Fehler).
+  if [ -f "$commit_editmsg" ] && grep -q '[FILES:SKIP]' "$commit_editmsg"; then
+    fail "FILES:SKIP ist nur bei >20 gestaged-Dateien erlaubt (C2)."
+  fi
+fi
+
+# --- C6: Bundle-Sanity (Soft-Warning) ---------------------------------
+if [ "$staged_count" -gt 0 ]; then
+  if ! printf '%s\n' "$staged_files" | grep -qE '(^|/)(core/src|core/GUI|core/Translation|core/DB|core/commit-layer|core/scripts)/|.test.|.spec.|README|INDEX|CHANGELOG|HANDSHAKE|KNOWN_BUGS_REPORT|docs/'; then
+    warn "C6 Bundle-Sanity: keine Code-, Test- oder Doku-Datei erkannt. Soft-Warning."
+  fi
+fi
+
+# --- B0: Body-Pre-Validation (Pre-Editor-Guard) -----------------------
+# v0.26-Erweiterung (2026-07-06): Wenn author_system.js den Body-Buffer
+# `core/.body_text.txt` gestaged hat, validieren wir den Body VOR dem
+# Editor-Open. So verhindern wir dass der User 5+ Minuten im Editor
+# sitzt fuer eine Message die verify_commit_msg.js spaeter sowieso
+# blockiert haette.
+#
+# Body-ONLY Subset-Check (NICHT vollstaendiger verify_run), weil der
+# Verifier Tokens + Composite-Anker + Narrator-Mapping braucht die der
+# Body-Buffer noch nicht enthaelt (die kommen erst durch author_system.js
+# beim finalen Commit). Hier pruefen wir:
+#   a) Body ist nicht leer nach `git stripspace`
+#   b) Body hat Mindest-Zeilen-Anzahl (~30) — Anti-Tiny-Body
+#   c) Keine unaufgeloesten Placeholder wie {TODO}, {NAME}
+#
+# POSIX-konformer Cleanup mit `trap` (auch bei STRG+C / SIGTERM sicher).
+body_buffer="core/.body_text.txt"
+staged_body_content="$(git show ":$body_buffer" 2>/dev/null || true)"
+
+if [ -n "$staged_body_content" ]; then
+  log "B0 Body-Pre-Validation: lese gestagten $body_buffer (Pre-Editor-Guard)..."
+
+  tmp_body="$(mktemp 2>/dev/null || mktemp -t syxbody)"
+  cleanup_tmp() { rm -f "$tmp_body" 2>/dev/null || true; }
+  trap 'cleanup_tmp' EXIT INT TERM HUP
+
+  # git stripspace: normalisiert wie der spaetere Editor.
+  printf '%s\n' "$staged_body_content" | git stripspace > "$tmp_body"
+
+  # a) Anti-Empty-Check
+  if [ ! -s "$tmp_body" ]; then
+    cleanup_tmp
+    trap - EXIT INT TERM HUP
+    fail "B0: $body_buffer ist nach stripspace leer. Pflege den Body und mache 'git add $body_buffer'."
+  fi
+
+  # b) Mindest-Länge Anti-Tiny-Body
+  body_lines="$(awk 'END{print NR}' "$tmp_body" 2>/dev/null || echo 0)"
+  if [ "${body_lines:-0}" -lt 30 ]; then
+    log "B0: Body zu kurz (${body_lines} Zeilen). Minimum 30 Zeilen erforderlich."
+    log "B0: Hinweis — der Body soll die Aenderung FLIESSEND erklaeren, nicht nur Stichpunkte listen."
+    cleanup_tmp
+    trap - EXIT INT TERM HUP
+    fail "B0 Body-Pre-Validation: Body zu kurz (${body_lines}/30 Zeilen). Pflege $body_buffer."
+  fi
+
+  # c) Placeholder-Check (analog zu verify_commit_msg.js CHECK 7)
+  if grep -qE '\{[A-Z][A-Z0-9_]+\}' "$tmp_body" 2>/dev/null; then
+    log "B0: Body enthaelt unaufgeloeste Placeholders:"
+    grep -nE '\{[A-Z][A-Z0-9_]+\}' "$tmp_body" | head -3 >&2
+    cleanup_tmp
+    trap - EXIT INT TERM HUP
+    fail "B0 Body-Pre-Validation: Placeholders im Body. Ersetze {TODO}, {NAME} etc."
+  fi
+
+  cleanup_tmp
+  trap - EXIT INT TERM HUP
+  log "OK:   B0 Body-Pre-Validation PASS (${body_lines} Zeilen, keine Placeholders)"
+fi
+
+# Wenn kein gestagter Body-Buffer vorhanden (manueller Commit ohne
+# author_system.js): ueberspringen — commit-msg Hook faengt das spaeter ab.
+
+ok "gestaged=$staged_count · C2 ok · B0 ok (oder kein Buffer) · Hook PASS"

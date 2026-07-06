@@ -165,9 +165,12 @@ function buildBatchPrompt(items, targetLang, grammarContext = '', strictTerms = 
 
   // Plugin-delegated prompt context: game name, style, rules.
   // Fallback: generische Defaults — kein Spielwissen im Core (v0.20 H3).
-  const ctx = (buildBatchPrompt._plugin?.getPromptContext?.())
+  // v0.27 Hot-Swap: _plugin may be a getter function OR an instance — normalize.
+  const _pluginSlot = buildBatchPrompt._plugin;
+  const _pluginInstance = typeof _pluginSlot === 'function' ? _pluginSlot() : _pluginSlot;
+  const ctx = _pluginInstance?.getPromptContext?.()
     ?? { gameName: 'Game', styleGuide: '', rules: [] };
-  if (!buildBatchPrompt._plugin) {
+  if (!_pluginInstance) {
     if (!buildBatchPrompt._warnedNoPlugin) {
       buildBatchPrompt._warnedNoPlugin = true;
       console.warn('[text-prompts] buildBatchPrompt: kein Plugin gesetzt — generischer Fallback aktiv.');
@@ -263,7 +266,10 @@ function buildProofreadPrompt(items, targetLang, grammarContext = '', strictTerm
   }).join('\n');
 
   // Plugin-delegated prompt context for proofread prompts (v0.20 H1).
-  const proofCtx = (buildProofreadPrompt._plugin?.getPromptContext?.())
+  // v0.27: _plugin may be a getter function OR an instance — normalize.
+  const _proofPluginSlot = buildProofreadPrompt._plugin;
+  const _proofPluginInstance = typeof _proofPluginSlot === 'function' ? _proofPluginSlot() : _proofPluginSlot;
+  const proofCtx = _proofPluginInstance?.getPromptContext?.()
     ?? { gameName: 'Game', styleGuide: '', rules: [] };
 
   // ── Language-specific prompt_proofread template ────────────────────

@@ -950,6 +950,11 @@
 
 
 <!-- Modules loaded in exact dependency order -->
+<!-- /utils/string-utils.js MUST come first: assigns the canonical escHtml /
+     escXml / SYX_STRING_UTILS to window so downstream modules can resolve
+     them through the global scope (replaces the previous duplicated
+     definition in ui-sse.js — see core/tests/string_utils_ssot.test.js). -->
+<script src="/utils/string-utils.js" defer></script>
 <script src="/public/modules/ui-utils.js" defer></script>
 <script src="/public/modules/state.js" defer></script>
 <script src="/public/modules/lang/en.js" defer></script>

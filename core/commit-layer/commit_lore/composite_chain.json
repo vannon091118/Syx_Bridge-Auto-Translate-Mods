@@ -2443,6 +2443,24 @@
       "narrator": "Devin",
       "model_id": "mimo-v2.5-pro",
       "date": "2026-07-06 00:30:04"
+    },
+    {
+      "seq": 277,
+      "hash": "364baa9",
+      "composite": "c277j45n4a5p20",
+      "mood": "neugierig",
+      "narrator": "Sage",
+      "model_id": "minimax-m3",
+      "date": "2026-07-06 02:45:50"
+    },
+    {
+      "seq": 278,
+      "hash": "364baa9",
+      "composite": "c278j40n4a1p4",
+      "mood": "sachlich",
+      "narrator": "Vannon",
+      "model_id": "minimax-m3",
+      "date": "2026-07-06 02:47:59"
     }
   ]
 }
