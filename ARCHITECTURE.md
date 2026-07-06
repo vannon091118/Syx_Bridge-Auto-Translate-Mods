@@ -1,6 +1,6 @@
 # ARCHITECTURE.md — Plugin / GUI / DB Architecture
 
-> **Version:** v0.25.0 | **Stand:** 2026-07-02 | **Aktualisiert:** 2026-07-05 | **RW-17..19:** 2026-07-05
+> **Version:** v0.25.0 → v0.26.0-dev | **Init:** 2026-07-02 | **Aktualisiert:** 2026-07-05 | **RW-17..19:** 2026-07-05 | **§13.4 angefügt:** 2026-07-05 (Domain Isolation Safeguard)
 
 ---
 
@@ -99,6 +99,74 @@ Hierarchischer XML-Walker, getDefTypeContext, isTranslatableEntry, Per-DefType-H
 - State-abhängige Hintergründe (running=Gelb, success=Grün, error=Rot-Blink)
 - Version-Highlights-Modal (v0.25.0, 10 Einträge)
 - Responsive: Ops Rail 280px | Center flex | Insight Panel 320px; Insight-Toggle in Header, localStorage-Persist, @media (max-width: 1280px) mit insight-collapsed
+
+---
+
+## 13.4 Domain Isolation (v0.26+) — Cross-Domain-Import-Wächter
+
+> **Regel:** Bestimmte Domain-Paare dürfen einander NICHT via `require()` /
+> `import` referenzieren. Der Wächter ist programmatisch — er scannt alle
+> `.js`-Dateien in `core/` und blockiert zur Build-Zeit.
+
+### FORBIDDEN_EDGES-Matrix
+
+| Source-Domain     | ❌ Verboten:        | ✅ Erlaubt:                                  |
+|-------------------|--------------------|----------------------------------------------|
+| `commit-layer`    | Translation, DB    | `core/utils/`, innerhalb commit-layer        |
+| `Translation`     | commit-layer       | DB, GUI, `core/utils/`, innerhalb Translation |
+| `DB`              | commit-layer       | Translation, GUI, `core/utils/`, innerhalb DB |
+| `GUI`             | — (keine Restriktionen) | alle Domains                              |
+| `core/utils/`     | — (cross-cutting helper) | überall — per Definition shared        |
+
+### Warum Domain-Isolation?
+
+`commit-layer/*` enthält das narrative Commit-System (deterministische RNG,
+Plotchain, Author-Narrator). Wenn eine Pipeline-Operation (z.B. Translation-Sync)
+ungewollt in den Commit-Layer hineingreift, kann das:
+
+1. Regex-Calls aus `verify_commit_msg.js` mit Pipeline-Daten mischen (false positives)
+2. Plotchain-Mutationen aus falschem Trigger-Kontext auslösen
+3. Author-Narrator-Drift verursachen (falscher Erzähler für falsche Operation)
+
+Umgekehrt: Wenn `commit-layer` plötzlich Translation-Module anzieht, könnte ein
+Commit-Step versehentlich Pipeline-Refs in eine Commit-Message einschleusen.
+
+### Programmatischer Wächter
+
+| Komponente                                          | Pfad                                              | Zweck                                                                 |
+|-----------------------------------------------------|---------------------------------------------------|-------------------------------------------------------------------------|
+| **Scanner (CLI)**                                   | `core/scripts/check_domain_isolation.js`          | AST-light Regex-Walk über `core/**.js`. Klassifiziert via `findDomain()` (Cross-Platform-Split `/[\\/]+/`). Exit 0 = sauber, Exit 1 = Verletzung. |
+| **Regression-Test**                                 | `core/tests/domain_isolation.test.js` (15 Tests)  | Production-Invariante, 6× Policy-Direkt-Checks, 4× Domain-Classifier-Helpers (inkl. Cross-Platform). |
+| **Integration in CI**                               | (siehe AGENTS.md Pflicht-Checks)                  | SSOT-Validator-Ensemble ruft den Scanner mit. Aktuell 0 Verletzungen. |
+
+### Audit-Override (5 Files)
+
+Diese Files sind explizit von der Regel ausgenommen — und das muss so sein:
+
+- `core/scripts/check_syntax.js` — Drift-Checker
+- `core/scripts/check_consistency.js` — Consistency-Checker
+- `core/scripts/check_ssot_consistency.js` — SSOT-Checker
+- `core/scripts/check_domain_isolation.js` — Self-Reference (der Wächter wacht über sich selbst)
+- `core/tests/domain_isolation.test.js` — Test des Wächters
+
+Begründung: Diese Files enthalten `findDomain()`-Lookup-Dispatch-Logik und
+benennen Domain-Strings in JSDoc/Comments. **Der Scanner untersucht aber nur
+`require()`-Calls** — also nicht die String-Literale, sondern die tatsächlichen
+Modul-Boundaries. Daher bleiben diese Files erlaubt, weil ihre Cross-Domain-
+String-Erwähnungen KEINE echten Cross-Domain-`require()`-Imports sind.
+
+### Aktueller Status (Stand 2026-07-05)
+
+- Scanner-CLI: `node core/scripts/check_domain_isolation.js` → exit 0, 0 Verletzungen.
+- Jest-Targeted: `npx jest tests/domain_isolation.test.js` → 15/15 PASS.
+- CI-SSOT-Ensemble: alle Validatoren grün.
+- Forewarned = forearmed. Die Regel existiert nicht weil der aktuelle Code sie
+  verletzt — sie existiert damit eine zukünftige Regression sofort erkannt wird.
+
+> **Neues Domain-Paar einführen (3 Schritte):**
+> 1. In `core/scripts/check_domain_isolation.js` die `FORBIDDEN_EDGES`-Matrix erweitern
+> 2. Wenn ein Audit-Override nötig ist: Liste `AUDIT_OVERRIDES` ergänzen + Begründung dokumentieren
+> 3. Neuen Test-Slot in `core/tests/domain_isolation.test.js` anlegen (Production-Scan findet 0 zusätzliche Verletzungen)
 
 ---
 

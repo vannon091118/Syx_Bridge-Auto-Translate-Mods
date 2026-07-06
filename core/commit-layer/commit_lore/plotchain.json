@@ -22366,5 +22366,128 @@
       "7de8585: Echo erinnert: RimWorld Phase 3.3 Integration: RW-17..RW-19…",
       "c6d7671: Flux — also — Code-Review-Fix: .env.example optional keys ergaenzt"
     ]
+  },
+  {
+    "p_id": "p281",
+    "id": "plot-2026-07-06T00:30:04",
+    "timestamp": "2026-07-06 00:30:04",
+    "summary": "ARCHITECTURE Doku Forbidden Edges Domain Isolation Matrix dokumentiert",
+    "narrator": "Devin",
+    "model_id": "mimo-v2.5-pro",
+    "composite": "c276j94n6a6p22",
+    "ref_to": "plot-2026-07-06T00:29:59",
+    "prev_narrator": "Spark",
+    "data_changes": [
+      {
+        "file": "ARCHITECTURE.md",
+        "insertions": 69,
+        "deletions": 1
+      },
+      {
+        "file": "CHANGELOG.md",
+        "insertions": 4,
+        "deletions": 0
+      },
+      {
+        "file": "core/.body_text.txt",
+        "insertions": 1,
+        "deletions": 1
+      }
+    ],
+    "recent_commits": [
+      {
+        "hash": "ba42047",
+        "subject": "Spark entdeckt: Commit Layer Overblocking Fix plus Freeze…",
+        "date": "2026-07-06 02:30:01 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/freeze_plotchain.js",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/commit-layer/commit_lore/writing_rules.json",
+          "core/commit-layer/verify_commit_msg.js"
+        ]
+      },
+      {
+        "hash": "690dae6",
+        "subject": "Domain Isolation Safeguards Scanner…",
+        "date": "2026-07-06 02:29:55 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "INDEX.md",
+          "core/.body_text.txt",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/scripts/check_domain_isolation.js",
+          "core/tests/domain_isolation.test.js"
+        ]
+      },
+      {
+        "hash": "a160b3e",
+        "subject": "Basher (15 files): HOTFIX 404 Bug beheben hyphen preserve plus…",
+        "date": "2026-07-06 02:29:00 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          ".gitignore",
+          "AGENTS.md",
+          "CHANGELOG.md",
+          "PLAN.md",
+          "README.md",
+          "ROADMAP.md",
+          "core/.body_text.txt",
+          "core/GUI/public/modules/ui-core.js",
+          "core/GUI/server-routes.js",
+          "core/Translation/cli-progress.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/arcs/a5/frozen_plotchain.json",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/lore_arcs.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "514a301",
+        "subject": "Doku-Drift-Drilling: 3 INDEX.md Korrekturen",
+        "date": "2026-07-05 23:33:18 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "ARCHITECTURE.md",
+          "CHANGELOG.md",
+          "core/Translation/adapters/INDEX.md",
+          "core/Translation/providers/INDEX.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "7de8585",
+        "subject": "Echo erinnert: RimWorld Phase 3.3 Integration: RW-17..RW-19…",
+        "date": "2026-07-05 23:29:52 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "ARCHITECTURE.md",
+          "CHANGELOG.md",
+          "PLAN.md",
+          "core/Translation/plugins/RimWorldPlugin.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/tests/rimworld-plugin.test.js"
+        ]
+      }
+    ],
+    "causal_chain_summary": [
+      "ba42047: Spark entdeckt: Commit Layer Overblocking Fix plus Freeze…",
+      "690dae6: Domain Isolation Safeguards Scanner…",
+      "a160b3e: Basher (15 files): HOTFIX 404 Bug beheben hyphen preserve plus…",
+      "514a301: Doku-Drift-Drilling: 3 INDEX.md Korrekturen",
+      "7de8585: Echo erinnert: RimWorld Phase 3.3 Integration: RW-17..RW-19…"
+    ]
   }
 ]
