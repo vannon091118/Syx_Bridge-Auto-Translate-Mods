@@ -337,6 +337,13 @@
       'footerAttribution': 'Vollständiges Changelog:',
       'footerBuilt': 'Aus Versehen gebaut. Mit Absicht am Laufen. 🎮',
       'highlightsTitle': '📌 Highlights dieser Version'
+    },
+    'updateModal': {
+      'title': 'Update verfügbar',
+      'body': 'Eine neue Version ist verfügbar!',
+      'changelog': 'Änderungen',
+      'btnUpdate': 'Release-Seite öffnen',
+      'btnLater': 'Später erinnern'
     }
   };
 

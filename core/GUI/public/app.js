@@ -274,7 +274,9 @@ window.toggleSettings = function() {
   }
   dropdown.classList.toggle('open');
   if (!isOpen && window.startSettingsPolling) window.startSettingsPolling();
+  if (!isOpen && window.startUpdateChecks) window.startUpdateChecks();
   if (isOpen && window.stopSettingsPolling) window.stopSettingsPolling();
+  if (isOpen && window.stopUpdateChecks) window.stopUpdateChecks();
 };
 
 window.triggerAction = triggerAction;

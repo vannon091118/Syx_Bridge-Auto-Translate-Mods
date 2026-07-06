@@ -812,3 +812,117 @@ if (typeof window !== 'undefined') {
     }
   });
 }
+
+// ── Auto-Update Check (GitHub Releases) ───────────────────────────────
+// Checks for new releases on GitHub and shows a popup with changelog if available.
+// Runs once on startup and then every 6 hours.
+var _updateCheckInterval = null;
+var _lastUpdateCheck = 0;
+
+async function checkForUpdates(showModalIfAvailable = true) {
+  if (!_updateCheckInterval) return;
+  try {
+    var res = await apiClient('/api/check-update');
+    if (!res) return;
+    if (res.updateAvailable && showModalIfAvailable) {
+      showUpdateModal(res);
+    }
+    return res;
+  } catch (e) {
+    console.warn('[Auto-Update] Check failed:', e.message);
+    return { error: e.message, updateAvailable: false };
+  }
+}
+
+function showUpdateModal(data) {
+  var modal = document.getElementById('update-modal');
+  if (!modal) {
+    modal = createUpdateModal();
+    document.body.appendChild(modal);
+  }
+  var titleEl = document.getElementById('um-title');
+  var bodyEl = document.getElementById('um-body');
+  var changelogEl = document.getElementById('um-changelog');
+  var btnUpdate = document.getElementById('um-btn-update');
+  var btnLater = document.getElementById('um-btn-later');
+  
+  var tk = window.t || function(k) { return k; };
+  if (titleEl) titleEl.textContent = tk('updateModal.title') || '🎉 Update verfügbar!';
+  
+  var currentV = data.currentVersion || '?';
+  var latestV = data.latestVersion || '?';
+  var releaseName = data.releaseName || 'v' + latestV;
+  var releaseUrl = data.releaseUrl || '#';
+  var publishedAt = data.publishedAt ? new Date(data.publishedAt).toLocaleDateString() : 'unbekannt';
+  
+  if (bodyEl) {
+    bodyEl.innerHTML = '<div style="margin-bottom:12px;">' +
+      '<strong>' + currentV + '</strong> → <strong style="color:var(--success);">' + latestV + '</strong>' +
+      ' (' + releaseName + ')' +
+      '<br><span style="font-size:0.7rem;color:var(--muted);">Veröffentlicht: ' + publishedAt + '</span>' +
+    '</div>';
+  }
+  
+  if (changelogEl && data.releaseNotes) {
+    var notes = data.releaseNotes.replace(/\n/g, '<br>');
+    changelogEl.innerHTML = '<div style="font-size:0.7rem;color:var(--muted);margin-bottom:8px;">' + tk('updateModal.changelog') + ':</div>' +
+      '<div style="background:rgba(255,255,255,0.02);border:1px solid var(--border);border-radius:4px;padding:10px;max-height:200px;overflow-y:auto;white-space:pre-wrap;font-family:var(--mono);font-size:0.65rem;">' + notes + '</div>';
+  }
+  
+  if (btnUpdate) {
+    btnUpdate.onclick = function() {
+      window.open(releaseUrl, '_blank');
+      closeUpdateModal();
+    };
+  }
+  if (btnLater) {
+    btnLater.onclick = closeUpdateModal;
+  }
+  
+  modal.style.display = 'flex';
+}
+window.showUpdateModal = showUpdateModal;
+
+function closeUpdateModal() {
+  var modal = document.getElementById('update-modal');
+  if (modal) modal.style.display = 'none';
+}
+window.closeUpdateModal = closeUpdateModal;
+
+function createUpdateModal() {
+  var modal = document.createElement('div');
+  modal.id = 'update-modal';
+  modal.className = 'modal-overlay';
+  modal.style.display = 'none';
+  modal.innerHTML = '<div class="modal-content" style="width:480px;max-width:90vw;max-height:80vh;overflow-y:auto;">' +
+    '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">' +
+    '  <h3 id="um-title" style="margin:0;color:var(--accent);">Update verfügbar</h3>' +
+    '  <button onclick="closeUpdateModal()" class="micro-btn" style="padding:4px 10px;">✕</button>' +
+    '</div>' +
+    '<div id="um-body" style="margin-bottom:12px;"></div>' +
+    '<div id="um-changelog" style="margin-bottom:16px;"></div>' +
+    '<div style="display:flex;gap:8px;justify-content:flex-end;">' +
+    '  <button id="um-btn-later" class="btn-secondary" style="width:auto;padding:6px 14px;">Später</button>' +
+    '  <button id="um-btn-update" class="btn-primary" style="width:auto;padding:6px 16px;">Zur Release-Seite</button>' +
+    '</div>' +
+    '</div>';
+  modal.onclick = function(e) { if (e.target === modal) closeUpdateModal(); };
+  return modal;
+}
+
+function startUpdateChecks() {
+  if (_updateCheckInterval) return;
+  // Check immediately on startup (with modal)
+  checkForUpdates(true);
+  // Then check every 6 hours (21600000 ms) without modal (silent)
+  _updateCheckInterval = setInterval(function() { checkForUpdates(false); }, 6 * 60 * 60 * 1000);
+}
+window.startUpdateChecks = startUpdateChecks;
+
+function stopUpdateChecks() {
+  if (_updateCheckInterval) {
+    clearInterval(_updateCheckInterval);
+    _updateCheckInterval = null;
+  }
+}
+window.stopUpdateChecks = stopUpdateChecks;

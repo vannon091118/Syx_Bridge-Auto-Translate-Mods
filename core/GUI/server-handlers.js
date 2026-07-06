@@ -155,6 +155,61 @@ function createHandlers(ctx, server) {
     }
   }
 
+  // ── Auto-Update Check (GitHub Releases) ──────────────────────────────
+
+  async function handleCheckUpdate(callback) {
+    try {
+      const https = require('https');
+      const repo = 'vannon091118/Syx_Bridge-Auto-Translate-Mods';
+      const url = `https://api.github.com/repos/${repo}/releases/latest`;
+      
+      https.get(url, { headers: { 'User-Agent': 'SyxBridge-Update-Check' } }, (res) => {
+        let data = '';
+        res.on('data', chunk => data += chunk);
+        res.on('end', () => {
+          try {
+            if (res.statusCode !== 200) {
+              return callback({ error: `GitHub API: ${res.statusCode}`, updateAvailable: false });
+            }
+            const release = JSON.parse(data);
+            const latestVersion = release.tag_name.replace(/^v/, '');
+            const currentVersion = (process.env.npm_package_version || '0.0.0');
+            
+            // Simple version comparison
+            const currentParts = currentVersion.split('.').map(Number);
+            const latestParts = latestVersion.split('.').map(Number);
+            let isNewer = false;
+            for (let i = 0; i < 3; i++) {
+              if (latestParts[i] > currentParts[i]) { isNewer = true; break; }
+              if (latestParts[i] < currentParts[i]) break;
+            }
+            
+            if (isNewer) {
+              callback({
+                updateAvailable: true,
+                currentVersion: currentVersion,
+                latestVersion: latestVersion,
+                releaseName: release.name || `v${latestVersion}`,
+                releaseNotes: release.body || 'Keine Release-Notizen verfügbar.',
+                releaseUrl: release.html_url,
+                publishedAt: release.published_at,
+                assets: release.assets.map(a => ({ name: a.name, size: a.size, url: a.browser_download_url }))
+              });
+            } else {
+              callback({ updateAvailable: false, currentVersion: currentVersion, latestVersion: latestVersion });
+            }
+          } catch (e) {
+            callback({ error: 'Parse error: ' + e.message, updateAvailable: false });
+          }
+        });
+      }).on('error', (e) => {
+        callback({ error: 'Network error: ' + e.message, updateAvailable: false });
+      });
+    } catch (e) {
+      callback({ error: e.message, updateAvailable: false });
+    }
+  }
+
   // ── DB Search ───────────────────────────────────────────────────────
 
   async function handleDbSearch(query, callback) {
@@ -528,6 +583,7 @@ function createHandlers(ctx, server) {
     handleCreateBackup,
     handleGetProviderStatus,
     handleGetProviderMetrics,
+    handleCheckUpdate,
     handleDbSearch,
     handleDbStats,
     handleGetRevisions,

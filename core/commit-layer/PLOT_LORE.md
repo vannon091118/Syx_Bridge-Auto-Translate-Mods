@@ -2847,3 +2847,8 @@ Dashboard zeigt Scoring-Indikatoren pro Provider; klickbares Modal mit Dynamic S
 **Erzähler:** Buffy | **Stimme:** zynisch, präzise, leicht genervt aber stolz auf die Arbeit. Erzählt in technischen Offenbarungen ("Weisst du was X macht?"). Strukturiert in Problem → Analyse → Fix → Auswirkung.
 **Perspektive:** Monolog — nur Buffys Stimme.
 Dashboard zeigt Scoring-Indikatoren pro Provider; klickbares Modal mit Dynamic Score Breakdown (Quality, Reliability Latency Recency Task-Weight). Routing nutzt identische Logik mit User-Priority-Boost.
+
+### [2026-07-06 04:41:36] [p295] [NARRATOR:Buffy] [COMPOSITE:c290j27n1a1p4]
+**Erzähler:** Buffy | **Stimme:** zynisch, präzise, leicht genervt aber stolz auf die Arbeit. Erzählt in technischen Offenbarungen ("Weisst du was X macht?"). Strukturiert in Problem → Analyse → Fix → Auswirkung.
+**Perspektive:** Monolog — nur Buffys Stimme.
+Server prüft releases/latest API gegen package.json Version; GUI pollt 6h, zeigt Modal mit Release-Body als Changelog + Button zur Release-Seite.

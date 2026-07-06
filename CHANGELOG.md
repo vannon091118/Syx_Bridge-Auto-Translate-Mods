@@ -1,5 +1,9 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-06 04:41:36] Auto-Update via GitHub Releases mit Changelog-Popup
+**Narrator:** Buffy | **Model:** nemotron-3-ultra-free | **Composite:** `c290j27n1a1p4`
+- 7 Datei(en) geändert.
+
 ### [2026-07-06 04:31:21] Provider Uplink Dashboard + Scoring-System Overhaul
 **Narrator:** Buffy | **Model:** nemotron-3-ultra-free | **Composite:** `c289j99n1a1p17`
 - 19 Datei(en) geändert.

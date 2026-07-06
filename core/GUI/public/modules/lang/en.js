@@ -337,6 +337,13 @@
       'footerAttribution': 'Full changelog:',
       'footerBuilt': 'Built accidentally. Runs intentionally. 🎮',
       'highlightsTitle': '📌 Highlights of this version'
+    },
+    'updateModal': {
+      'title': 'Update Available',
+      'body': 'A new version is available!',
+      'changelog': 'Changelog',
+      'btnUpdate': 'Open Release Page',
+      'btnLater': 'Remind Me Later'
     }
   };
 
