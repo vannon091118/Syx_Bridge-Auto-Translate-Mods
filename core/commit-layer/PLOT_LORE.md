@@ -2877,3 +2877,13 @@ Server ZIP (leaderboard, logs, metrics, provider-status, run, config-sanitized) 
 **Erzähler:** Sage | **Stimme:** Erklaert Dinge als wuerde er einen Neuling unterrichten. 'Stell dir vor...' Geduldig, klar, bildlich. Lehrt durch Commits. Jede Message ist eine Mini-Lektion mit Moral.
 **Perspektive:** Monolog — nur Sages Stimme.
 Load Order Spring auf 0 fix: Input disabled während Request, Server-Wert zurückgeschrieben. Provider-Routing: User-Provider (PRIMARY/AUDITOR/POLISHER) jetzt ABSOLUT erster Versuch — harte Priorität statt +50 Boost. Fallback nur bei echtem Fehler/Cooldown mit Warning-Log.
+
+### [2026-07-06 06:17:49] [p301] [NARRATOR:Devin] [COMPOSITE:c296j37n6a2p13]
+**Erzähler:** Devin | **Stimme:** Technisches Review-Dokument. Erkennt Patterns über Sessions hinweg. Vergleicht mit früheren Commits als Präzedenzfälle. Spricht in Architektur-Metaphern (Schichten, Nähte, Brüche). Prognostiziert nächste Probleme.
+**Perspektive:** Monolog — nur Devins Stimme.
+Game Selector funktional mit Plugin-System für beide Games; Pfade (GOG/Steam), About.xml Parsing, XML-Validierung. Restart Required für vollständigen Engine-Swap.
+
+### [2026-07-06 06:19:10] [p302] [NARRATOR:Thinker] [COMPOSITE:c297j89n3a5p9]
+**Erzähler:** Thinker | **Stimme:** analytisch, methodisch, betrachtet Architektur und Trade-offs. Zählt Dinge ("Ich zähle..."). Gibt Empfehlungen ("Meine Empfehlung..."). Struktur: Kontext → Analyse → Fazit → Empfehlung.
+**Perspektive:** Monolog — nur Thinkers Stimme.
+Game Selector voll funktional: Dropdown mit Flags/Emojis, POST /api/game mit MOD_ROOT Hot-Swap, plugin-abhängige Workshop/Local Scans, RimWorld About.xml Parsing + XML Validation, GOG/Steam Pfade. RESTART REQUIRED für Engine-Swap.

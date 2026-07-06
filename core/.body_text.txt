@@ -1,5 +1,14 @@
-Highscores + Logs Export als ZIP → mailto: (1-Klick Browser Mail). Der Server-Endpoint /api/export-bundle erzeugt ein In-Memory-ZIP via jszip mit leaderboard.json, logs.json, model-metrics.json, provider-status.json, latest-run.json und config.json (Keys redaktiert auf [REDACTED]) und liefert es als base64. Der Client in leaderboard.js lädt das Bundle, erzeugt einen Blob-Download und öffnet sofort mailto: mit Subject und Body — der User klickt nur noch "Senden" in Gmail oder Outlook, kein SMTP-Backend nötig. Sidebar-Button "📤 Highscores + Logs → E-Mail" im Insight Panel triggert den Export. i18n-Keys sidebar.exportData und alerts.exportFailed in en.js/de.js. package.json um jszip@3.10.1 erweitert.
+Multi-Game UI Kalibrierung (RimWorld + Songs of Syx)
 
-Weil der User alle Run-Daten (Highscores, Logs, Metriken, Config) per 1-Klick in seinen Mail-Client will, liefert der Server das ZIP base64 und der Browser übernimmt den Rest via mailto:.
-Daher: Config wird vor dem ZIPpen sanitized (alle *_KEY* Felder → [REDACTED]).
-Deshalb: Browser-native Lösung ohne Backend-Abhängigkeit.
+Änderungen:
+- plugin-registry.js: getAvailableGames() liefert [{id, label}] für GUI-Dropdown — RimWorld (🌍) und Songs of Syx (🎵) mit Emojis
+- ui-pages.js: Game Selector lädt verfügbare Spiele via /api/game, rendert Dropdown mit Flags/Icons, onGameChange triggert POST /api/game + refreshMods()
+- server-routes.js: POST /api/game setzt GAME Config, aktualisiert MOD_ROOT via plugin.createPlugin(newGame).getWorkshopContentPath(), ruft registry.setActiveGame() für Hot-Swap der Plugin-Caches
+- server-handlers.js: handleGetMods() scannt Workshop/Local Roots für beide Games (plugin-abhängig), merged DB-Settings (enabled, load_order)
+- RimWorldPlugin.js: getDefaultModRoot() / getWorkshopContentPath() mit GOG + Steam Pfaden, parseMetadata/formatMetadata für About.xml, XML-Validierung (Tag-Balance, Closing-Tags, Line-Count)
+- index.html: Game Selector Card im Mods-Tab mit Dropdown + Restart-Hinweis
+
+Weil: User wechselt zwischen RimWorld und Songs of Syx — bisher nur SoS hardcoded. Jetzt Plugin-System für beide Games mit echten Pfad-Auflösungen (GOG/Steam), About.xml Parsing, XML-Syntax-Validierung.
+Daher: Game Selector im Mods-Tab funktional, RESTART REQUIRED für vollständigen Engine-Swap (LLM Prompts, Parser, File-Ops) — Frontend zeigt restartRequired: true + restartHint.
+
+Doku: PLAN_RIMWORLD.md Adapter-Hooks RW-1..RW-13 implementiert, CHANGELOG-Ref [CL:RIMWORLD-ADAPTER]

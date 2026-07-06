@@ -1,810 +1,5 @@
 [
   {
-    "p_id": "p276",
-    "id": "plot-2026-07-05T21:29:51",
-    "timestamp": "2026-07-05 21:29:51",
-    "summary": "RimWorld Phase 3.3 Integration: RW-17..RW-19 abgeschlossen",
-    "narrator": "Echo",
-    "model_id": "mimo-v2.5-pro",
-    "composite": "c271j49n12a3p14",
-    "ref_to": "plot-2026-07-05T21:08:22",
-    "prev_narrator": "Flux",
-    "data_changes": [
-      {
-        "file": "ARCHITECTURE.md",
-        "insertions": 10,
-        "deletions": 5
-      },
-      {
-        "file": "CHANGELOG.md",
-        "insertions": 4,
-        "deletions": 0
-      },
-      {
-        "file": "PLAN.md",
-        "insertions": 9,
-        "deletions": 5
-      },
-      {
-        "file": "core/Translation/plugins/RimWorldPlugin.js",
-        "insertions": 8,
-        "deletions": 5
-      },
-      {
-        "file": "core/tests/rimworld-plugin.test.js",
-        "insertions": 495,
-        "deletions": 0
-      }
-    ],
-    "recent_commits": [
-      {
-        "hash": "c6d7671",
-        "subject": "Flux — also — Code-Review-Fix: .env.example optional keys ergaenzt",
-        "date": "2026-07-05 23:08:23 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/.env.example",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json"
-        ]
-      },
-      {
-        "hash": "91ab0a8",
-        "subject": "Echo erinnert: Startup-Crash Fix: Runtime-Scripts ins Repo…",
-        "date": "2026-07-05 23:07:19 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          ".gitignore",
-          "CHANGELOG.md",
-          "core/.env.example",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json",
-          "core/scripts/check_argos.js",
-          "core/scripts/cleanup_zombies.js",
-          "core/scripts/start_ollama.js"
-        ]
-      },
-      {
-        "hash": "9b4f555",
-        "subject": "Flux — also — Test-Suite Reparatur: 4 Bugs in…",
-        "date": "2026-07-05 22:54:58 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/Translation/plugins/RimWorldPlugin.js",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json",
-          "core/tests/parser-xml.test.js",
-          "core/tests/v025_gui_polish.test.js"
-        ]
-      },
-      {
-        "hash": "92829c1",
-        "subject": "Ghost verzeichnet: Code-Review-Fix: commit-layer Scripts restored",
-        "date": "2026-07-05 22:37:04 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          ".gitignore",
-          "CHANGELOG.md",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/author_system.js",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json",
-          "core/commit-layer/verify_commit_msg.js"
-        ]
-      },
-      {
-        "hash": "6e7297d",
-        "subject": "Glitch ermittelt: Datenlast-Befreiung: 1868 Dateien aus Tracking entfernt",
-        "date": "2026-07-05 22:33:04 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          ".gitignore",
-          "CHANGELOG.md",
-          "PLAN.md",
-          "README.md",
-          "core/Audio/Beneath_the_Iron_Crown.mp3",
-          "core/Audio/Broken_Minute.mp3",
-          "core/Audio/Dawn_of_the_First_Gate.mp3",
-          "core/Audio/Der_Gipfel_ruft.mp3",
-          "core/Audio/Ewigkeit_brennt.mp3",
-          "core/Audio/Gewitter_und_Stahl.mp3",
-          "core/Audio/Gloria_Victoria.mp3",
-          "core/Audio/High_Score_Secured.mp3",
-          "core/Audio/INDEX.md",
-          "core/Audio/Im_Takt_der_Turbine.mp3",
-          "core/Audio/Iron_Pulse_Requiem.mp3"
-        ]
-      }
-    ],
-    "causal_chain_summary": [
-      "c6d7671: Flux — also — Code-Review-Fix: .env.example optional keys ergaenzt",
-      "91ab0a8: Echo erinnert: Startup-Crash Fix: Runtime-Scripts ins Repo…",
-      "9b4f555: Flux — also — Test-Suite Reparatur: 4 Bugs in…",
-      "92829c1: Ghost verzeichnet: Code-Review-Fix: commit-layer Scripts restored",
-      "6e7297d: Glitch ermittelt: Datenlast-Befreiung: 1868 Dateien aus Tracking entfernt"
-    ]
-  },
-  {
-    "p_id": "p277",
-    "id": "plot-2026-07-05T21:33:16",
-    "timestamp": "2026-07-05 21:33:16",
-    "summary": "Doku-Drift-Drilling: 3 INDEX.md Korrekturen",
-    "narrator": "Vannon",
-    "model_id": "mimo-v2.5-pro",
-    "composite": "c272j93n4a5p18",
-    "ref_to": "plot-2026-07-05T21:29:51",
-    "prev_narrator": "Echo",
-    "data_changes": [
-      {
-        "file": "ARCHITECTURE.md",
-        "insertions": 4,
-        "deletions": 4
-      },
-      {
-        "file": "CHANGELOG.md",
-        "insertions": 4,
-        "deletions": 0
-      },
-      {
-        "file": "core/Translation/adapters/INDEX.md",
-        "insertions": 8,
-        "deletions": 5
-      },
-      {
-        "file": "core/Translation/providers/INDEX.md",
-        "insertions": 18,
-        "deletions": 4
-      }
-    ],
-    "recent_commits": [
-      {
-        "hash": "7de8585",
-        "subject": "Echo erinnert: RimWorld Phase 3.3 Integration: RW-17..RW-19…",
-        "date": "2026-07-05 23:29:52 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "ARCHITECTURE.md",
-          "CHANGELOG.md",
-          "PLAN.md",
-          "core/Translation/plugins/RimWorldPlugin.js",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json",
-          "core/tests/rimworld-plugin.test.js"
-        ]
-      },
-      {
-        "hash": "c6d7671",
-        "subject": "Flux — also — Code-Review-Fix: .env.example optional keys ergaenzt",
-        "date": "2026-07-05 23:08:23 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/.env.example",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json"
-        ]
-      },
-      {
-        "hash": "91ab0a8",
-        "subject": "Echo erinnert: Startup-Crash Fix: Runtime-Scripts ins Repo…",
-        "date": "2026-07-05 23:07:19 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          ".gitignore",
-          "CHANGELOG.md",
-          "core/.env.example",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json",
-          "core/scripts/check_argos.js",
-          "core/scripts/cleanup_zombies.js",
-          "core/scripts/start_ollama.js"
-        ]
-      },
-      {
-        "hash": "9b4f555",
-        "subject": "Flux — also — Test-Suite Reparatur: 4 Bugs in…",
-        "date": "2026-07-05 22:54:58 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/Translation/plugins/RimWorldPlugin.js",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json",
-          "core/tests/parser-xml.test.js",
-          "core/tests/v025_gui_polish.test.js"
-        ]
-      },
-      {
-        "hash": "92829c1",
-        "subject": "Ghost verzeichnet: Code-Review-Fix: commit-layer Scripts restored",
-        "date": "2026-07-05 22:37:04 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          ".gitignore",
-          "CHANGELOG.md",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/author_system.js",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json",
-          "core/commit-layer/verify_commit_msg.js"
-        ]
-      }
-    ],
-    "causal_chain_summary": [
-      "7de8585: Echo erinnert: RimWorld Phase 3.3 Integration: RW-17..RW-19…",
-      "c6d7671: Flux — also — Code-Review-Fix: .env.example optional keys ergaenzt",
-      "91ab0a8: Echo erinnert: Startup-Crash Fix: Runtime-Scripts ins Repo…",
-      "9b4f555: Flux — also — Test-Suite Reparatur: 4 Bugs in…",
-      "92829c1: Ghost verzeichnet: Code-Review-Fix: commit-layer Scripts restored"
-    ]
-  },
-  {
-    "p_id": "p278",
-    "id": "plot-2026-07-06T00:28:58",
-    "timestamp": "2026-07-06 00:28:58",
-    "summary": "HOTFIX 404 Bug beheben hyphen preserve plus gitignore tracked exceptions",
-    "narrator": "Basher",
-    "model_id": "mimo-v2.5-pro",
-    "composite": "c273j16n2a2p2",
-    "ref_to": "plot-2026-07-05T21:33:16",
-    "prev_narrator": "Vannon",
-    "data_changes": [
-      {
-        "file": ".gitignore",
-        "insertions": 4,
-        "deletions": 0
-      },
-      {
-        "file": "AGENTS.md",
-        "insertions": 1,
-        "deletions": 1
-      },
-      {
-        "file": "CHANGELOG.md",
-        "insertions": 40,
-        "deletions": 0
-      },
-      {
-        "file": "PLAN.md",
-        "insertions": 9,
-        "deletions": 9
-      },
-      {
-        "file": "README.md",
-        "insertions": 14,
-        "deletions": 12
-      },
-      {
-        "file": "ROADMAP.md",
-        "insertions": 24,
-        "deletions": 18
-      },
-      {
-        "file": "core/.body_text.txt",
-        "insertions": 1,
-        "deletions": 15
-      },
-      {
-        "file": "core/GUI/public/modules/ui-core.js",
-        "insertions": 3,
-        "deletions": 1
-      },
-      {
-        "file": "core/GUI/server-routes.js",
-        "insertions": 8,
-        "deletions": 1
-      },
-      {
-        "file": "core/Translation/cli-progress.js",
-        "insertions": 5,
-        "deletions": 3
-      },
-      {
-        "file": "core/commit-layer/commit_lore/arcs/a5/frozen_plotchain.json",
-        "insertions": 66,
-        "deletions": 0
-      },
-      {
-        "file": "core/commit-layer/commit_lore/lore_arcs.json",
-        "insertions": 15,
-        "deletions": 5
-      },
-      {
-        "file": "core/commit-layer/verify_commit_msg.js",
-        "insertions": 24,
-        "deletions": 9
-      },
-      {
-        "file": "core/package.json",
-        "insertions": 2,
-        "deletions": 2
-      },
-      {
-        "file": "core/tests/action_routes.test.js",
-        "insertions": 168,
-        "deletions": 0
-      }
-    ],
-    "recent_commits": [
-      {
-        "hash": "514a301",
-        "subject": "Doku-Drift-Drilling: 3 INDEX.md Korrekturen",
-        "date": "2026-07-05 23:33:18 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "ARCHITECTURE.md",
-          "CHANGELOG.md",
-          "core/Translation/adapters/INDEX.md",
-          "core/Translation/providers/INDEX.md",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json"
-        ]
-      },
-      {
-        "hash": "7de8585",
-        "subject": "Echo erinnert: RimWorld Phase 3.3 Integration: RW-17..RW-19…",
-        "date": "2026-07-05 23:29:52 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "ARCHITECTURE.md",
-          "CHANGELOG.md",
-          "PLAN.md",
-          "core/Translation/plugins/RimWorldPlugin.js",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json",
-          "core/tests/rimworld-plugin.test.js"
-        ]
-      },
-      {
-        "hash": "c6d7671",
-        "subject": "Flux — also — Code-Review-Fix: .env.example optional keys ergaenzt",
-        "date": "2026-07-05 23:08:23 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/.env.example",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json"
-        ]
-      },
-      {
-        "hash": "91ab0a8",
-        "subject": "Echo erinnert: Startup-Crash Fix: Runtime-Scripts ins Repo…",
-        "date": "2026-07-05 23:07:19 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          ".gitignore",
-          "CHANGELOG.md",
-          "core/.env.example",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json",
-          "core/scripts/check_argos.js",
-          "core/scripts/cleanup_zombies.js",
-          "core/scripts/start_ollama.js"
-        ]
-      },
-      {
-        "hash": "9b4f555",
-        "subject": "Flux — also — Test-Suite Reparatur: 4 Bugs in…",
-        "date": "2026-07-05 22:54:58 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/Translation/plugins/RimWorldPlugin.js",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json",
-          "core/tests/parser-xml.test.js",
-          "core/tests/v025_gui_polish.test.js"
-        ]
-      }
-    ],
-    "causal_chain_summary": [
-      "514a301: Doku-Drift-Drilling: 3 INDEX.md Korrekturen",
-      "7de8585: Echo erinnert: RimWorld Phase 3.3 Integration: RW-17..RW-19…",
-      "c6d7671: Flux — also — Code-Review-Fix: .env.example optional keys ergaenzt",
-      "91ab0a8: Echo erinnert: Startup-Crash Fix: Runtime-Scripts ins Repo…",
-      "9b4f555: Flux — also — Test-Suite Reparatur: 4 Bugs in…"
-    ]
-  },
-  {
-    "p_id": "p279",
-    "id": "plot-2026-07-06T00:29:53",
-    "timestamp": "2026-07-06 00:29:53",
-    "summary": "Domain Isolation Safeguards Scanner programm plus INDEX utils row ergaenzt",
-    "narrator": "Vannon",
-    "model_id": "mimo-v2.5-pro",
-    "composite": "c274j65n4a4p18",
-    "ref_to": "plot-2026-07-06T00:28:58",
-    "prev_narrator": "Basher",
-    "data_changes": [
-      {
-        "file": "CHANGELOG.md",
-        "insertions": 4,
-        "deletions": 0
-      },
-      {
-        "file": "INDEX.md",
-        "insertions": 1,
-        "deletions": 0
-      },
-      {
-        "file": "core/.body_text.txt",
-        "insertions": 1,
-        "deletions": 1
-      },
-      {
-        "file": "core/scripts/check_domain_isolation.js",
-        "insertions": 188,
-        "deletions": 0
-      },
-      {
-        "file": "core/tests/domain_isolation.test.js",
-        "insertions": 133,
-        "deletions": 0
-      }
-    ],
-    "recent_commits": [
-      {
-        "hash": "a160b3e",
-        "subject": "Basher (15 files): HOTFIX 404 Bug beheben hyphen preserve plus…",
-        "date": "2026-07-06 02:29:00 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          ".gitignore",
-          "AGENTS.md",
-          "CHANGELOG.md",
-          "PLAN.md",
-          "README.md",
-          "ROADMAP.md",
-          "core/.body_text.txt",
-          "core/GUI/public/modules/ui-core.js",
-          "core/GUI/server-routes.js",
-          "core/Translation/cli-progress.js",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/arcs/a5/frozen_plotchain.json",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/lore_arcs.json",
-          "core/commit-layer/commit_lore/plotchain.json"
-        ]
-      },
-      {
-        "hash": "514a301",
-        "subject": "Doku-Drift-Drilling: 3 INDEX.md Korrekturen",
-        "date": "2026-07-05 23:33:18 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "ARCHITECTURE.md",
-          "CHANGELOG.md",
-          "core/Translation/adapters/INDEX.md",
-          "core/Translation/providers/INDEX.md",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json"
-        ]
-      },
-      {
-        "hash": "7de8585",
-        "subject": "Echo erinnert: RimWorld Phase 3.3 Integration: RW-17..RW-19…",
-        "date": "2026-07-05 23:29:52 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "ARCHITECTURE.md",
-          "CHANGELOG.md",
-          "PLAN.md",
-          "core/Translation/plugins/RimWorldPlugin.js",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json",
-          "core/tests/rimworld-plugin.test.js"
-        ]
-      },
-      {
-        "hash": "c6d7671",
-        "subject": "Flux — also — Code-Review-Fix: .env.example optional keys ergaenzt",
-        "date": "2026-07-05 23:08:23 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/.env.example",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json"
-        ]
-      },
-      {
-        "hash": "91ab0a8",
-        "subject": "Echo erinnert: Startup-Crash Fix: Runtime-Scripts ins Repo…",
-        "date": "2026-07-05 23:07:19 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          ".gitignore",
-          "CHANGELOG.md",
-          "core/.env.example",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json",
-          "core/scripts/check_argos.js",
-          "core/scripts/cleanup_zombies.js",
-          "core/scripts/start_ollama.js"
-        ]
-      }
-    ],
-    "causal_chain_summary": [
-      "a160b3e: Basher (15 files): HOTFIX 404 Bug beheben hyphen preserve plus…",
-      "514a301: Doku-Drift-Drilling: 3 INDEX.md Korrekturen",
-      "7de8585: Echo erinnert: RimWorld Phase 3.3 Integration: RW-17..RW-19…",
-      "c6d7671: Flux — also — Code-Review-Fix: .env.example optional keys ergaenzt",
-      "91ab0a8: Echo erinnert: Startup-Crash Fix: Runtime-Scripts ins Repo…"
-    ]
-  },
-  {
-    "p_id": "p280",
-    "id": "plot-2026-07-06T00:29:59",
-    "timestamp": "2026-07-06 00:29:59",
-    "summary": "Commit Layer Overblocking Fix plus Freeze Plotchain Archive Felder",
-    "narrator": "Spark",
-    "model_id": "mimo-v2.5-pro",
-    "composite": "c275j36n9a6p17",
-    "ref_to": "plot-2026-07-06T00:29:53",
-    "prev_narrator": "Vannon",
-    "data_changes": [
-      {
-        "file": "CHANGELOG.md",
-        "insertions": 4,
-        "deletions": 0
-      },
-      {
-        "file": "core/.body_text.txt",
-        "insertions": 1,
-        "deletions": 1
-      },
-      {
-        "file": "core/commit-layer/commit_lore/freeze_plotchain.js",
-        "insertions": 17,
-        "deletions": 2
-      },
-      {
-        "file": "core/commit-layer/commit_lore/writing_rules.json",
-        "insertions": 2,
-        "deletions": 1
-      },
-      {
-        "file": "core/commit-layer/verify_commit_msg.js",
-        "insertions": 15,
-        "deletions": 9
-      }
-    ],
-    "recent_commits": [
-      {
-        "hash": "690dae6",
-        "subject": "Domain Isolation Safeguards Scanner…",
-        "date": "2026-07-06 02:29:55 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "INDEX.md",
-          "core/.body_text.txt",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json",
-          "core/scripts/check_domain_isolation.js",
-          "core/tests/domain_isolation.test.js"
-        ]
-      },
-      {
-        "hash": "a160b3e",
-        "subject": "Basher (15 files): HOTFIX 404 Bug beheben hyphen preserve plus…",
-        "date": "2026-07-06 02:29:00 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          ".gitignore",
-          "AGENTS.md",
-          "CHANGELOG.md",
-          "PLAN.md",
-          "README.md",
-          "ROADMAP.md",
-          "core/.body_text.txt",
-          "core/GUI/public/modules/ui-core.js",
-          "core/GUI/server-routes.js",
-          "core/Translation/cli-progress.js",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/arcs/a5/frozen_plotchain.json",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/lore_arcs.json",
-          "core/commit-layer/commit_lore/plotchain.json"
-        ]
-      },
-      {
-        "hash": "514a301",
-        "subject": "Doku-Drift-Drilling: 3 INDEX.md Korrekturen",
-        "date": "2026-07-05 23:33:18 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "ARCHITECTURE.md",
-          "CHANGELOG.md",
-          "core/Translation/adapters/INDEX.md",
-          "core/Translation/providers/INDEX.md",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json"
-        ]
-      },
-      {
-        "hash": "7de8585",
-        "subject": "Echo erinnert: RimWorld Phase 3.3 Integration: RW-17..RW-19…",
-        "date": "2026-07-05 23:29:52 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "ARCHITECTURE.md",
-          "CHANGELOG.md",
-          "PLAN.md",
-          "core/Translation/plugins/RimWorldPlugin.js",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json",
-          "core/tests/rimworld-plugin.test.js"
-        ]
-      },
-      {
-        "hash": "c6d7671",
-        "subject": "Flux — also — Code-Review-Fix: .env.example optional keys ergaenzt",
-        "date": "2026-07-05 23:08:23 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/.env.example",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json"
-        ]
-      }
-    ],
-    "causal_chain_summary": [
-      "690dae6: Domain Isolation Safeguards Scanner…",
-      "a160b3e: Basher (15 files): HOTFIX 404 Bug beheben hyphen preserve plus…",
-      "514a301: Doku-Drift-Drilling: 3 INDEX.md Korrekturen",
-      "7de8585: Echo erinnert: RimWorld Phase 3.3 Integration: RW-17..RW-19…",
-      "c6d7671: Flux — also — Code-Review-Fix: .env.example optional keys ergaenzt"
-    ]
-  },
-  {
-    "p_id": "p281",
-    "id": "plot-2026-07-06T00:30:04",
-    "timestamp": "2026-07-06 00:30:04",
-    "summary": "ARCHITECTURE Doku Forbidden Edges Domain Isolation Matrix dokumentiert",
-    "narrator": "Devin",
-    "model_id": "mimo-v2.5-pro",
-    "composite": "c276j94n6a6p22",
-    "ref_to": "plot-2026-07-06T00:29:59",
-    "prev_narrator": "Spark",
-    "data_changes": [
-      {
-        "file": "ARCHITECTURE.md",
-        "insertions": 69,
-        "deletions": 1
-      },
-      {
-        "file": "CHANGELOG.md",
-        "insertions": 4,
-        "deletions": 0
-      },
-      {
-        "file": "core/.body_text.txt",
-        "insertions": 1,
-        "deletions": 1
-      }
-    ],
-    "recent_commits": [
-      {
-        "hash": "ba42047",
-        "subject": "Spark entdeckt: Commit Layer Overblocking Fix plus Freeze…",
-        "date": "2026-07-06 02:30:01 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/.body_text.txt",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/freeze_plotchain.js",
-          "core/commit-layer/commit_lore/plotchain.json",
-          "core/commit-layer/commit_lore/writing_rules.json",
-          "core/commit-layer/verify_commit_msg.js"
-        ]
-      },
-      {
-        "hash": "690dae6",
-        "subject": "Domain Isolation Safeguards Scanner…",
-        "date": "2026-07-06 02:29:55 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "INDEX.md",
-          "core/.body_text.txt",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json",
-          "core/scripts/check_domain_isolation.js",
-          "core/tests/domain_isolation.test.js"
-        ]
-      },
-      {
-        "hash": "a160b3e",
-        "subject": "Basher (15 files): HOTFIX 404 Bug beheben hyphen preserve plus…",
-        "date": "2026-07-06 02:29:00 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          ".gitignore",
-          "AGENTS.md",
-          "CHANGELOG.md",
-          "PLAN.md",
-          "README.md",
-          "ROADMAP.md",
-          "core/.body_text.txt",
-          "core/GUI/public/modules/ui-core.js",
-          "core/GUI/server-routes.js",
-          "core/Translation/cli-progress.js",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/arcs/a5/frozen_plotchain.json",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/lore_arcs.json",
-          "core/commit-layer/commit_lore/plotchain.json"
-        ]
-      },
-      {
-        "hash": "514a301",
-        "subject": "Doku-Drift-Drilling: 3 INDEX.md Korrekturen",
-        "date": "2026-07-05 23:33:18 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "ARCHITECTURE.md",
-          "CHANGELOG.md",
-          "core/Translation/adapters/INDEX.md",
-          "core/Translation/providers/INDEX.md",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json"
-        ]
-      },
-      {
-        "hash": "7de8585",
-        "subject": "Echo erinnert: RimWorld Phase 3.3 Integration: RW-17..RW-19…",
-        "date": "2026-07-05 23:29:52 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "ARCHITECTURE.md",
-          "CHANGELOG.md",
-          "PLAN.md",
-          "core/Translation/plugins/RimWorldPlugin.js",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json",
-          "core/tests/rimworld-plugin.test.js"
-        ]
-      }
-    ],
-    "causal_chain_summary": [
-      "ba42047: Spark entdeckt: Commit Layer Overblocking Fix plus Freeze…",
-      "690dae6: Domain Isolation Safeguards Scanner…",
-      "a160b3e: Basher (15 files): HOTFIX 404 Bug beheben hyphen preserve plus…",
-      "514a301: Doku-Drift-Drilling: 3 INDEX.md Korrekturen",
-      "7de8585: Echo erinnert: RimWorld Phase 3.3 Integration: RW-17..RW-19…"
-    ]
-  },
-  {
     "p_id": "p282",
     "id": "plot-2026-07-06T02:45:50",
     "timestamp": "2026-07-06 02:45:50",
@@ -3939,6 +3134,289 @@
       "1761c50: [Buffy] Auto-Update via GitHub Releases mit Changelog-Popup",
       "29cfd5f: [Buffy] Provider Uplink Dashboard + Scoring-System Overhaul",
       "8abb4e6: [Buffy] RULES.md REGEL 15 hinzugefuegt:…"
+    ]
+  },
+  {
+    "p_id": "p301",
+    "id": "plot-2026-07-06T06:17:49",
+    "timestamp": "2026-07-06 06:17:49",
+    "summary": "Multi-Game UI Kalibrierung (RimWorld + Songs of Syx)",
+    "narrator": "Devin",
+    "model_id": "nemotron-3-ultra-free",
+    "composite": "c296j37n6a2p13",
+    "ref_to": "plot-2026-07-06T05:52:18",
+    "prev_narrator": "Sage",
+    "data_changes": [
+      {
+        "file": "CHANGELOG.md",
+        "insertions": 4,
+        "deletions": 0
+      },
+      {
+        "file": "core/.body_text.txt",
+        "insertions": 13,
+        "deletions": 4
+      },
+      {
+        "file": "core/GUI/GAME/minigame.js",
+        "insertions": 5,
+        "deletions": 3
+      }
+    ],
+    "recent_commits": [
+      {
+        "hash": "886741c",
+        "subject": "Sage lehrt: Bugfix: Mod Load Order + Provider User-Priority…",
+        "date": "2026-07-06 07:52:20 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/GUI/public/modules/ui-pages.js",
+          "core/GUI/server-handlers.js",
+          "core/Translation/router.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "12614e7",
+        "subject": "Ghost verzeichnet: Highscores + Logs Export als ZIP + mailto",
+        "date": "2026-07-06 07:20:32 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/GUI/public/index.html",
+          "core/GUI/public/modules/lang/de.js",
+          "core/GUI/public/modules/lang/en.js",
+          "core/GUI/public/modules/leaderboard.js",
+          "core/GUI/server-handlers.js",
+          "core/GUI/server-routes.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/package-lock.json",
+          "core/package.json"
+        ]
+      },
+      {
+        "hash": "f35656d",
+        "subject": "Ghost verzeichnet: SOLL/IST Indikator im Dashboard",
+        "date": "2026-07-06 06:59:08 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/GUI/public/index.html",
+          "core/GUI/public/modules/lang/de.js",
+          "core/GUI/public/modules/lang/en.js",
+          "core/GUI/public/modules/ui-core.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/arcs/a5/frozen_plotchain.json",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "1761c50",
+        "subject": "[Buffy] Auto-Update via GitHub Releases mit Changelog-Popup",
+        "date": "2026-07-06 06:41:38 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/GUI/public/app.js",
+          "core/GUI/public/modules/lang/de.js",
+          "core/GUI/public/modules/lang/en.js",
+          "core/GUI/public/modules/ui-core.js",
+          "core/GUI/server-handlers.js",
+          "core/GUI/server-routes.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "29cfd5f",
+        "subject": "[Buffy] Provider Uplink Dashboard + Scoring-System Overhaul",
+        "date": "2026-07-06 06:31:23 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/DB/db.js",
+          "core/GUI/public/index.html",
+          "core/GUI/public/modules/lang/de.js",
+          "core/GUI/public/modules/lang/en.js",
+          "core/GUI/public/modules/state.js",
+          "core/GUI/public/modules/ui-core.js",
+          "core/GUI/public/modules/ui-data.js",
+          "core/GUI/public/modules/ui-settings.js",
+          "core/GUI/public/styles.css",
+          "core/GUI/server-handlers.js",
+          "core/GUI/server-routes.js",
+          "core/Translation/providers/client-factory.js",
+          "core/Translation/providers/provider-registry.js",
+          "core/Translation/translation-db.js"
+        ]
+      }
+    ],
+    "causal_chain_summary": [
+      "886741c: Sage lehrt: Bugfix: Mod Load Order + Provider User-Priority…",
+      "12614e7: Ghost verzeichnet: Highscores + Logs Export als ZIP + mailto",
+      "f35656d: Ghost verzeichnet: SOLL/IST Indikator im Dashboard",
+      "1761c50: [Buffy] Auto-Update via GitHub Releases mit Changelog-Popup",
+      "29cfd5f: [Buffy] Provider Uplink Dashboard + Scoring-System Overhaul"
+    ]
+  },
+  {
+    "p_id": "p302",
+    "id": "plot-2026-07-06T06:19:10",
+    "timestamp": "2026-07-06 06:19:10",
+    "summary": "Multi-Game UI Kalibrierung (RimWorld + Songs of Syx)",
+    "narrator": "Thinker",
+    "model_id": "nemotron-3-ultra-free",
+    "composite": "c297j89n3a5p9",
+    "ref_to": "plot-2026-07-06T06:17:49",
+    "prev_narrator": "Devin",
+    "data_changes": [
+      {
+        "file": "CHANGELOG.md",
+        "insertions": 8,
+        "deletions": 0
+      },
+      {
+        "file": "core/.body_text.txt",
+        "insertions": 13,
+        "deletions": 4
+      },
+      {
+        "file": "core/GUI/GAME/minigame.js",
+        "insertions": 5,
+        "deletions": 3
+      },
+      {
+        "file": "core/commit-layer/PLOT_LORE.md",
+        "insertions": 5,
+        "deletions": 0
+      },
+      {
+        "file": "core/commit-layer/commit_lore/composite_chain.json",
+        "insertions": 9,
+        "deletions": 0
+      },
+      {
+        "file": "core/commit-layer/commit_lore/plotchain.json",
+        "insertions": 134,
+        "deletions": 805
+      }
+    ],
+    "recent_commits": [
+      {
+        "hash": "886741c",
+        "subject": "Sage lehrt: Bugfix: Mod Load Order + Provider User-Priority…",
+        "date": "2026-07-06 07:52:20 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/GUI/public/modules/ui-pages.js",
+          "core/GUI/server-handlers.js",
+          "core/Translation/router.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "12614e7",
+        "subject": "Ghost verzeichnet: Highscores + Logs Export als ZIP + mailto",
+        "date": "2026-07-06 07:20:32 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/GUI/public/index.html",
+          "core/GUI/public/modules/lang/de.js",
+          "core/GUI/public/modules/lang/en.js",
+          "core/GUI/public/modules/leaderboard.js",
+          "core/GUI/server-handlers.js",
+          "core/GUI/server-routes.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/package-lock.json",
+          "core/package.json"
+        ]
+      },
+      {
+        "hash": "f35656d",
+        "subject": "Ghost verzeichnet: SOLL/IST Indikator im Dashboard",
+        "date": "2026-07-06 06:59:08 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/GUI/public/index.html",
+          "core/GUI/public/modules/lang/de.js",
+          "core/GUI/public/modules/lang/en.js",
+          "core/GUI/public/modules/ui-core.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/arcs/a5/frozen_plotchain.json",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "1761c50",
+        "subject": "[Buffy] Auto-Update via GitHub Releases mit Changelog-Popup",
+        "date": "2026-07-06 06:41:38 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/GUI/public/app.js",
+          "core/GUI/public/modules/lang/de.js",
+          "core/GUI/public/modules/lang/en.js",
+          "core/GUI/public/modules/ui-core.js",
+          "core/GUI/server-handlers.js",
+          "core/GUI/server-routes.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "29cfd5f",
+        "subject": "[Buffy] Provider Uplink Dashboard + Scoring-System Overhaul",
+        "date": "2026-07-06 06:31:23 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/DB/db.js",
+          "core/GUI/public/index.html",
+          "core/GUI/public/modules/lang/de.js",
+          "core/GUI/public/modules/lang/en.js",
+          "core/GUI/public/modules/state.js",
+          "core/GUI/public/modules/ui-core.js",
+          "core/GUI/public/modules/ui-data.js",
+          "core/GUI/public/modules/ui-settings.js",
+          "core/GUI/public/styles.css",
+          "core/GUI/server-handlers.js",
+          "core/GUI/server-routes.js",
+          "core/Translation/providers/client-factory.js",
+          "core/Translation/providers/provider-registry.js",
+          "core/Translation/translation-db.js"
+        ]
+      }
+    ],
+    "causal_chain_summary": [
+      "886741c: Sage lehrt: Bugfix: Mod Load Order + Provider User-Priority…",
+      "12614e7: Ghost verzeichnet: Highscores + Logs Export als ZIP + mailto",
+      "f35656d: Ghost verzeichnet: SOLL/IST Indikator im Dashboard",
+      "1761c50: [Buffy] Auto-Update via GitHub Releases mit Changelog-Popup",
+      "29cfd5f: [Buffy] Provider Uplink Dashboard + Scoring-System Overhaul"
     ]
   }
 ]

@@ -1,5 +1,13 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-06 06:19:10] Multi-Game UI Kalibrierung (RimWorld + Songs of Syx)
+**Narrator:** Thinker | **Model:** nemotron-3-ultra-free | **Composite:** `c297j89n3a5p9`
+- 6 Datei(en) geändert.
+
+### [2026-07-06 06:17:49] Multi-Game UI Kalibrierung (RimWorld + Songs of Syx)
+**Narrator:** Devin | **Model:** nemotron-3-ultra-free | **Composite:** `c296j37n6a2p13`
+- 2 Datei(en) geändert.
+
 ### [2026-07-06 05:52:18] Bugfix: Mod Load Order + Provider User-Priority erzwungen
 **Narrator:** Sage | **Model:** nemotron-3-ultra-free | **Composite:** `c295j72n14a5p7`
 - 4 Datei(en) geändert.

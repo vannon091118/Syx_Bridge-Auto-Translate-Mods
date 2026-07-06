@@ -210,8 +210,9 @@ var MiniGame = (function() {
   }
 
   // ─── Input ────────────────────────────────────────────────────
-  function onKeyDown(e) {
+function onKeyDown(e) {
     if (!_active) return;
+    if (!e.key) return;
     var key = e.key.toLowerCase();
     var index = _laneKeys.indexOf(key);
     if (index === -1) return;
@@ -232,10 +233,11 @@ var MiniGame = (function() {
     }
   }
 
-  function onKeyUp(e) {
+function onKeyUp(e) {
+    if (!e.key) return;
     var key = e.key.toLowerCase();
     _keyStates[key] = false;
-  }
+}
 
   function checkHit(lane) {
     var hitZone = 35; // pixels — slightly more forgiving
