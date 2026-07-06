@@ -12382,5 +12382,134 @@
       "364baa9: Devin sagt: ARCHITECTURE Doku Forbidden Edges Domain…",
       "ba42047: Spark entdeckt: Commit Layer Overblocking Fix plus Freeze…"
     ]
+  },
+  {
+    "p_id": "p290",
+    "id": "plot-2026-07-06T03:23:42",
+    "timestamp": "2026-07-06 03:23:42",
+    "summary": "Chronologischer Batch 4 von 4: logs/log.txt + logs/server_log.txt als historische Pre-Commit-Layer-Belege",
+    "narrator": "Vannon",
+    "model_id": "minimax-m3",
+    "composite": "c285j15n4a5p14",
+    "ref_to": "plot-2026-07-06T03:18:11",
+    "prev_narrator": "Buffy",
+    "data_changes": [
+      {
+        "file": "CHANGELOG.md",
+        "insertions": 4,
+        "deletions": 0
+      },
+      {
+        "file": "core/.body_text_batch4.txt",
+        "insertions": 1,
+        "deletions": 0
+      },
+      {
+        "file": "logs/log.txt",
+        "insertions": 25,
+        "deletions": 0
+      },
+      {
+        "file": "logs/server_log.txt",
+        "insertions": 12,
+        "deletions": 0
+      }
+    ],
+    "recent_commits": [
+      {
+        "hash": "7ecc548",
+        "subject": "[Buffy] Chronologischer Batch 1 von 4: tests/INDEX.md…",
+        "date": "2026-07-06 05:18:13 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "logs/smoke_final.out",
+          "logs/smoke_raw_dump.txt"
+        ]
+      },
+      {
+        "hash": "d0e3987",
+        "subject": "[Buffy] Chronologischer Batch 3 von 4: plotchain-delta…",
+        "date": "2026-07-06 05:16:04 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "logs/_gen_plotchain_delta.mjs",
+          "logs/_gen_plotchain_delta_arcs.mjs",
+          "logs/_gen_progress_a5.mjs",
+          "logs/extract_log_themes.mjs",
+          "logs/extract_themes.mjs",
+          "logs/freebuff-today-2026-07-05.md",
+          "logs/grab_firstprompts.mjs",
+          "logs/plotchain-delta-2026-07-05.md",
+          "logs/plotchain-delta-arcs-2026-07-05.md",
+          "logs/plotchain-delta-full-2026-07-05.md"
+        ]
+      },
+      {
+        "hash": "1d8add4",
+        "subject": "Basher (6 files): Chronologischer Batch 1 von 4: tests/INDEX.md…",
+        "date": "2026-07-06 05:15:49 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "tests/INDEX.md"
+        ]
+      },
+      {
+        "hash": "993b44c",
+        "subject": "v0.26 Release-Prep Konsolidierungs-Bump…",
+        "date": "2026-07-06 04:48:01 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          ".gitignore",
+          "AGENTS.md",
+          "ARCHITECTURE.md",
+          "CHANGELOG.md",
+          "PLAN.md",
+          "core/.body_text.txt",
+          "core/GUI/public/index.html",
+          "core/GUI/public/modules/ui-core.js",
+          "core/GUI/public/modules/ui-sse.js",
+          "core/GUI/server-routes.js",
+          "core/Translation/context-packets.js",
+          "core/Translation/dispatcher.js",
+          "core/Translation/extractor.js",
+          "core/Translation/file-ops.js",
+          "core/Translation/plugin-registry.js"
+        ]
+      },
+      {
+        "hash": "364baa9",
+        "subject": "Devin sagt: ARCHITECTURE Doku Forbidden Edges Domain…",
+        "date": "2026-07-06 02:30:06 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "ARCHITECTURE.md",
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      }
+    ],
+    "causal_chain_summary": [
+      "7ecc548: [Buffy] Chronologischer Batch 1 von 4: tests/INDEX.md…",
+      "d0e3987: [Buffy] Chronologischer Batch 3 von 4: plotchain-delta…",
+      "1d8add4: Basher (6 files): Chronologischer Batch 1 von 4: tests/INDEX.md…",
+      "993b44c: v0.26 Release-Prep Konsolidierungs-Bump…",
+      "364baa9: Devin sagt: ARCHITECTURE Doku Forbidden Edges Domain…"
+    ]
   }
 ]
