@@ -1,5 +1,13 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-06 03:18:11] Chronologischer Batch 1 von 4: tests/INDEX.md Aufnahme weil verwaist seit v0.22
+**Narrator:** Buffy | **Model:** minimax-m3 | **Composite:** `c284j54n1a5p5`
+- 6 Datei(en) geändert.
+
+### [2026-07-06 03:16:12] Chronologischer Batch 4 von 4: v0.26 Smoke-Test-Outputs Aufnahme als Reproduktions-Beleg
+**Narrator:** Spark | **Model:** minimax-m3 | **Composite:** `c283j7n9a5p15`
+- 2 Datei(en) geändert.
+
 ### [2026-07-06 03:16:03] Chronologischer Batch 3 von 4: plotchain-delta und freebuff Audit-Logs Aufnahme als historische Nachweise
 **Narrator:** Buffy | **Model:** minimax-m3 | **Composite:** `c282j77n1a4p13`
 - 14 Datei(en) geändert.

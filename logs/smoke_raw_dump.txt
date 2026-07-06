@@ -1,0 +1,19 @@
+============================================
+  PLAN.md Baseline-Check — Smoke (5 Cases)
+============================================
+
+  ❌ A-K6-EQUALS-HEAD [warn]: expected status=0, stdout ⪡'Kein Drift⟪
+     actual status=0, stdoutHead="============================================================\n  PLAN.md Baseline-Check (K-6 Session-Handoff-Marker)\n============================================================\n  Plan-Datei:           "
+  ❌ B-K6-DRIFT-WARN [warn]: expected status=0, stdout ⪡'Commit(s) vor HEAD zur⟪
+     actual status=0, stdoutHead="============================================================\n  PLAN.md Baseline-Check (K-6 Session-Handoff-Marker)\n============================================================\n  Plan-Datei:           "
+  ❌ C-K6-DRIFT-ENFORCE [enforce]: expected status=1, stdout ⪡'Commit(s) vor HEAD zur⟪
+     actual status=1, stdoutHead="============================================================\n  PLAN.md Baseline-Check (K-6 Session-Handoff-Marker)\n============================================================\n  Plan-Datei:           "
+  ✅ D-NO-K6-ROW [warn]: status=0, stdout matches
+  ❌ E-NON-ANCESTOR [warn]: expected status=0, stdout ⪡'KEIN Vorfahre⟪
+     actual status=0, stdoutHead="============================================================\n  PLAN.md Baseline-Check (K-6 Session-Handoff-Marker)\n============================================================\n  Plan-Datei:           "
+
+────────────────────────────────────────────────────────────
+  1/5 PASS, 4 FAIL
+────────────────────────────────────────────────────────────
+
+❌ Smoke-Test FEHLGESCHLAGEN

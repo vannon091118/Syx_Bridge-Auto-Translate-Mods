@@ -1,0 +1,24 @@
+============================================
+  PLAN.md Baseline-Check — Smoke (4 unit + 5 e2e)
+============================================
+
+────────────────────────────────────────────────────────────
+  9/9 PASS, 0 FAIL
+────────────────────────────────────────────────────────────
+
+✅ Smoke-Test alle Cases PASS
+C:\Users\Vannon\Desktop\SyxBridge_Live\core\tests\check_plan_baseline_smoke.js:68
+    throw new Error('__EXIT_' + code + '__');
+    ^
+
+Error: __EXIT_0__
+    at process.exit (C:\Users\Vannon\Desktop\SyxBridge_Live\core\tests\check_plan_baseline_smoke.js:68:11)
+    at Object.<anonymous> (C:\Users\Vannon\Desktop\SyxBridge_Live\core\tests\check_plan_baseline_smoke.js:172:9)
+    at Module._compile (node:internal/modules/cjs/loader:1469:14)
+    at Module._extensions..js (node:internal/modules/cjs/loader:1548:10)
+    at Module.load (node:internal/modules/cjs/loader:1288:32)
+    at Module._load (node:internal/modules/cjs/loader:1104:12)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:173:12)
+    at node:internal/main/run_main_module:28:49
+
+Node.js v20.18.1

@@ -2810,3 +2810,15 @@ Im Archiv der SyxBridge-Commits verzeichnet sich heute ein chronologisch geordne
 Im Archiv der SyxBridge-Commits verzeichnet sich heute ein chronologisch geordneter Batch, der die Markdown-Audit-Logs aus logs/ ins Repo aufnimmt. Grund: diese Markdown-Dateien wurden waehrend der v0.25- und v0.26-Entwicklungsphase generiert.
 
 ---
+
+### [2026-07-06 03:16:12] [p288] [NARRATOR:Spark] [COMPOSITE:c283j7n9a5p15]
+**Erzähler:** Spark | **Stimme:** Neugierig, fragend, überrascht. Stellt Fragen die Experten nicht mehr stellen. 'Moment — wieso eigentlich?' Naive Fragen die zum Kern führen. Laut denkend, entdeckend.
+**Perspektive:** Monolog — nur Sparks Stimme.
+Im Archiv der SyxBridge-Commits verzeichnet sich heute ein chronologisch geordneter Batch, der die Smoke-Test-Outputs aus logs/ ins Repo aufnimmt. Grund: diese Text- und Out-Dateien sind die finalen Output-Logs der v0.26-Smoke-Tests.
+
+---
+
+### [2026-07-06 03:18:11] [p289] [NARRATOR:Buffy] [COMPOSITE:c284j54n1a5p5]
+**Erzähler:** Buffy | **Stimme:** zynisch, präzise, leicht genervt aber stolz auf die Arbeit. Erzählt in technischen Offenbarungen ("Weisst du was X macht?"). Strukturiert in Problem → Analyse → Fix → Auswirkung.
+**Perspektive:** Monolog — nur Buffys Stimme.
+Im Archiv der SyxBridge-Commits verzeichnet sich heute der erste von vier chronologisch geordneten Batches, der die verwaiste tests/INDEX.md ins Repo aufnimmt. Grund: die Datei war seit dem initialen v0.22-Test-Skelett lokal vorhanden aber nie getrackt, weil der root-level tests/-Pfad keine Whitelist hatte, deshalb liegt sie jetzt als Erstes im Chronologie-Stream vor allen logs-Audit-Daten. Sie beschreibt die Test-Suite-Struktur und dient als Einstiegspunkt fuer neue Maintainer, weil ohne sie der Einstieg in die v0.22-Tests schwer faellt. Die vollstaendige Liste der gestaged files in diesem Commit lautet: tests/INDEX.md, deshalb ist dieser Batch bewusst minimal gehalten weil eine Vermischung mit logs-Auditdaten die chronologische Ordnung verwaescht haette.
