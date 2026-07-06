@@ -1,5 +1,26 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-06 07:03:44] Kilo Bugfix-Review: server-handlers.js Indentation Fix + CHANGELOG/INDEX/PLAN Updates
+**Narrator:** Echo | **Model:** mimo-v2.5 | **Composite:** `c299j57n12a2p5`
+- 9 Datei(en) geändert.
+
+### [2026-07-06 07:02:15] Kilo Bugfix-Review: server-handlers.js Indentation Fix + CHANGELOG/INDEX/PLAN Updates
+**Narrator:** Devin | **Model:** mimo-v2.5 | **Composite:** `c298j95n6a6p2`
+- 6 Datei(en) geändert.
+
+### [2026-07-06 08:35:10] CODE-FIX: Fix auto-update version check in server-handlers.js
+**Narrator:** Kilo | **Model:** nemotron-3-super | **Composite:** `cXjXnXaXpY`
+- Fix auto-update feature always showing "update available" due to incorrect version detection
+- Changed version detection from process.env.npm_package_version (undefined in spawned node processes) to require('../../package.json')
+- Fixes permanent update nag screen that appeared on every startup regardless of actual version
+- Files modified: core/GUI/server-handlers.js
+
+### [2026-07-06 08:16:20] CODE-FIX: Fix TypeError in minigame.js onKeyUp/onDown handlers
+**Narrator:** Kilo | **Model:** nemotron-3-super | **Composite:** `cXjXnXaXpX`
+- Fix TypeError: Cannot read properties of undefined (reading 'toLowerCase') in minigame.js:236
+- Added null checks for e.key in both onKeyDown and onKeyUp handlers to prevent crashes when modifier keys or special keys are pressed without a key property
+- Files modified: core/GUI/GAME/minigame.js
+
 ### [2026-07-06 06:19:10] Multi-Game UI Kalibrierung (RimWorld + Songs of Syx)
 **Narrator:** Thinker | **Model:** nemotron-3-ultra-free | **Composite:** `c297j89n3a5p9`
 - 6 Datei(en) geändert.

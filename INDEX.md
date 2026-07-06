@@ -1,9 +1,9 @@
 # 📖 INDEX — Master-Index
 
-> **Version:** v0.25.0 | **Stand:** 2026-07-05
+> **Version:** v0.26.0 | **Stand:** 2026-07-06
 > **Zweck:** Schnelle Navigation zu allen Domain-INDEX-Dateien. Jeder Agent findet hier die Referenz für seinen Task.
 > **CL-Refs:** Kanonische Quelle ist `CHANGELOG.md` (Root).
-> **Syntax:** 136/136 Dateien projektweit ✅ (inkl. core/utils/)
+> **Syntax:** 137/137 Dateien projektweit ✅ (inkl. core/utils/)
 
 ---
 
@@ -19,7 +19,7 @@
 | GUI/Server | `core/GUI/` (Top-Level) | 3 | ~720 | `server-routes.js` (Routing), `server-handlers.js` (Handler), `server-broadcasts.js` (SSE) |
 | GUI/Frontend | `core/GUI/public/modules/` | 11 | ~4.800 | ui-core, ui-data, ui-sse, ui-settings, ui-pages, pipeline, leaderboard, audio-engine, i18n, state, bootscreen |
 | GUI/i18n | `core/GUI/public/modules/lang/` | 15 | ~3.500 | de, en, es, fr, it, ja, ko, nl, pl, pt, ru, sv, tr, uk, zh |
-| Scripts | `core/scripts/` | 20 | ~5.500 | Release, Vendor, Quality, Operations, Dev-Tools *(gitignored: nur calibrate_*.js getrackt)* |
+| Scripts | `core/scripts/` | 20 | ~5.500 | Release, Vendor, Quality, Operations, Dev-Tools *(gitignored mit Ausnahmen für check_syntax.js, check_ssot_consistency.js, check_argos.js, start_ollama.js, cleanup_zombies.js, check_domain_isolation.js, runtime_score.test.js, string_utils_ssot.test.js, action_routes.test.js, domain_isolation.test.js)* |
 | DB | `core/DB/` | 10 | ~3.060 | SQLite Connection, Init, Migration, Stats, Admin, Repair |
 | Commit-Layer | `core/commit-layer/` | 11 | ~2.880 | Narrative Commit System, Author, RNG, Verify, Lore |
 | Utils *(cross-cutting)* | `core/utils/` | 3 | ~150 | `fs-utils.js` (readFileIfExists, safeJsonParse, safeCall), `string-utils.js` (escHtml/escXml, normalizePath), `uid.js` (deterministic id) — *Importe sind bereits in den LOC-Summen der konsumierenden Domains (Translation/GUI/Commit-Layer) mit-gezaehlt*, hier separat fuer SSOT-Vollstaendigkeit gelistet. |
@@ -47,5 +47,5 @@
 
 ---
 
-*📖 Master-INDEX v0.25.0 — 12 Domains, 136+ Dateien (Hauptdomains), 170+ inkl. Sub-Domains & Audit-Reports.*
-*Syntax: 136/136 ✅ | Letzte SSOT-Sync: 2026-07-05*
+*📖 Master-INDEX v0.26.0 — 12 Domains, 137+ Dateien (Hauptdomains), 170+ inkl. Sub-Domains & Audit-Reports.*
+*Syntax: 137/137 ✅ | Letzte SSOT-Sync: 2026-07-06*

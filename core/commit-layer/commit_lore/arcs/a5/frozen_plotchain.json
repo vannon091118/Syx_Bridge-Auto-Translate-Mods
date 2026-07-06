@@ -988,5 +988,27 @@
     "composite": "c270j87n13a1p20",
     "ref_to": "plot-2026-07-05T21:07:17",
     "prev_narrator": "Echo"
+  },
+  {
+    "p_id": "p276",
+    "id": "plot-2026-07-05T21:29:51",
+    "timestamp": "2026-07-05 21:29:51",
+    "summary": "RimWorld Phase 3.3 Integration: RW-17..RW-19 abgeschlossen",
+    "narrator": "Echo",
+    "model_id": "mimo-v2.5-pro",
+    "composite": "c271j49n12a3p14",
+    "ref_to": "plot-2026-07-05T21:08:22",
+    "prev_narrator": "Flux"
+  },
+  {
+    "p_id": "p277",
+    "id": "plot-2026-07-05T21:33:16",
+    "timestamp": "2026-07-05 21:33:16",
+    "summary": "Doku-Drift-Drilling: 3 INDEX.md Korrekturen",
+    "narrator": "Vannon",
+    "model_id": "mimo-v2.5-pro",
+    "composite": "c272j93n4a5p18",
+    "ref_to": "plot-2026-07-05T21:29:51",
+    "prev_narrator": "Echo"
   }
 ]

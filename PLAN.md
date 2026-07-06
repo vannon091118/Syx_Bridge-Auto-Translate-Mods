@@ -24,10 +24,10 @@
 | 7 | **RW-1..RW-19: RimWorld** | RIMWORLD | ~16h | 🟢 Multi-Game | P3 | ✅ |
 | 8 | P-001: Puter "Free Premium" Provider | SOS-POLISH | 2h | 🟡 Fallback-Qualität | P2 | ✅ |
 | 9 | B-001: Quality Benchmark Script | SOS-POLISH | 1h | 🟢 Monitoring | P2 | ✅ |
-| 10 | **GUI-001: GUI Verbesserungen** | GUI-POLISH | 4h | 🟡 UX/Visuell | P1 | 🟡 |
-| 11 | **GUI-002: Minigame Flow Fix** | GUI-POLISH | 2h | 🟡 UX | P1 | 🟡 |
-| 12 | **GUI-003: Mod Loader Lite** | GUI-POLISH | 4h | 🟢 Funktionalität | P1 | 🟡 |
-| 13 | **GUI-004: Custom Prompter** | GUI-POLISH | 3h | 🟡 UX | P1 | 🟡 |
+| 10 | **GUI-001: GUI Verbesserungen** | GUI-POLISH | 4h | 🟡 UX/Visuell | P1 | ✅ |
+| 11 | **GUI-002: Minigame Flow Fix** | GUI-POLISH | 2h | 🟡 UX | P1 | ✅ |
+| 12 | **GUI-003: Mod Loader Lite** | GUI-POLISH | 4h | 🟢 Funktionalität | P1 | ✅ |
+| 13 | **GUI-004: Custom Prompter** | GUI-POLISH | 3h | 🟡 UX | P1 | ✅ |
 | 14 | **PROMPT-001: LLM Prompt Optimierung** | PROMPT-ENGINEERING | 3h | 🟢 Qualität | P1 | ✅ |
 | 14a | **PROMPT-002: PROMPT_BATCH/PROOFREAD einbinden** | PROMPT-KONSOLIDIERUNG | 1.5h | 🔴 Toter Code | P0 | ✅ |
 | 14b | **PROMPT-003: System-Prompts vereinheitlichen** | PROMPT-KONSOLIDIERUNG | 1.5h | 🔴 Inkonsistenz | P1 | ✅ |
@@ -724,7 +724,7 @@ RW-17..RW-19 — Plugin-Boundary, E2E-Test, Dokumentation
 
 ---
 
-### [ ] F1 — Provider Uplink GUI Enhancement ⏱️ 4h 🟡 P1 ⚪
+### [ ] F1 — Provider Uplink GUI Enhancement ⏱️ 4h 🟡 P1 🔵 (Change Request: User-approved early start)
 
 - **WHY:** Backend hat vollständige Provider-Score-Logik (`getDynamicScore()` in `provider-registry.js:76`, `model_task_metrics` Tabelle mit avg_quality/success_count/fail_count/availability_pct), aber **Frontend zeigt nichts davon**. User hat Black-Box über Provider-Qualität.
 - **WAS FEHLT:**

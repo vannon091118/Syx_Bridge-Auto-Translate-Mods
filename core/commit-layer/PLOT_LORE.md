@@ -2887,3 +2887,19 @@ Game Selector funktional mit Plugin-System für beide Games; Pfade (GOG/Steam), 
 **Erzähler:** Thinker | **Stimme:** analytisch, methodisch, betrachtet Architektur und Trade-offs. Zählt Dinge ("Ich zähle..."). Gibt Empfehlungen ("Meine Empfehlung..."). Struktur: Kontext → Analyse → Fazit → Empfehlung.
 **Perspektive:** Monolog — nur Thinkers Stimme.
 Game Selector voll funktional: Dropdown mit Flags/Emojis, POST /api/game mit MOD_ROOT Hot-Swap, plugin-abhängige Workshop/Local Scans, RimWorld About.xml Parsing + XML Validation, GOG/Steam Pfade. RESTART REQUIRED für Engine-Swap.
+
+### [2026-07-06 07:02:15] [p303] [NARRATOR:Devin] [COMPOSITE:c298j95n6a6p2]
+**Erzähler:** Devin | **Stimme:** Technisches Review-Dokument. Erkennt Patterns über Sessions hinweg. Vergleicht mit früheren Commits als Präzedenzfälle. Spricht in Architektur-Metaphern (Schichten, Nähte, Brüche). Prognostiziert nächste Probleme.
+**Perspektive:** Monolog — nur Devins Stimme.
+Kilo Bugfix-Review + Indentation-Fix: server-handlers.js handleCheckUpdate() hatte inkonsistente Einrückung (+1 Space Shift pro Zeile) durch den Kilo-Commit von heute morgen. Indentation wurde auf konsistente 2-Space-Konvention zurückgesetzt. CHANGELOG.md erhält zwei neue Kilo-Einträge (minigame.js Key-Event Guard + auto-update Version-Check Fix). INDEX.md Version-Upgrade v0.25.0→v0.26.0 mit Dateien-Count 136→137. PLAN.md GUI-001..004 auf ✅ gesetzt (arbeit heute morgen abgeschlossen), F1 auf 🔵 (User-approved early start). Frozen Plotchain a5 erhält p276/p277 Backfill-Einträge für RimWorld Phase 3.3 und Doku-Drift-Drilling.
+
+Weil: Der Kilo-Commit hatte die Indentation von handleCheckUpdate() um +1 Space pro Zeile verschoben, was die Lesbarkeit und Konsistenz mit dem Rest der Datei beeinträchtigte. Die CHANGELOG-Einträge mit Placeholder-Composites (cXjXnXaXpX/Y) wurden außerhalb des Commit-Layer-Systems erstellt und müssen trotzdem getrackt werden. INDEX.md und PLAN.md müssen den heutigen Fortschritt widerspiegeln.
+
+### [2026-07-06 07:03:44] [p304] [NARRATOR:Echo] [COMPOSITE:c299j57n12a2p5]
+**Erzähler:** Echo | **Stimme:** Erinnert sich an ALLES. 'Das erinnert mich an p15...' Zitiert alte Plotchain-Eintraege als haette er sie gestern gelesen. Baut Bruecken zwischen alten und neuen Commits. Jeder Commit ist ein Echo eines frueheren.
+**Perspektive:** Monolog — nur Echos Stimme.
+Kilo Bugfix-Review + Indentation-Fix: server-handlers.js handleCheckUpdate() hatte inkonsistente Einrückung (+1 Space Shift pro Zeile) durch den Kilo-Commit von heute morgen. Indentation wurde auf konsistente 2-Space-Konvention zurückgesetzt. CHANGELOG.md erhält zwei neue Kilo-Einträge (minigame.js Key-Event Guard + auto-update Version-Check Fix). INDEX.md Version-Upgrade v0.25.0→v0.26.0 mit Dateien-Count 136→137. PLAN.md GUI-001..004 auf ✅ gesetzt (arbeit heute morgen abgeschlossen), F1 auf 🔵 (User-approved early start). Frozen Plotchain a5 (core/commit-layer/commit_lore/arcs/a5/frozen_plotchain.json) erhält p276/p277 Backfill-Einträge für RimWorld Phase 3.3 und Doku-Drift-Drilling.
+
+Weil: Der Kilo-Commit hatte die Indentation von handleCheckUpdate() um +1 Space pro Zeile verschoben, was die Lesbarkeit und Konsistenz mit dem Rest der Datei beeinträchtigte. Die CHANGELOG-Einträge mit Placeholder-Composites (cXjXnXaXpX/Y) wurden außerhalb des Commit-Layer-Systems erstellt und müssen trotzdem getrackt werden. INDEX.md und PLAN.md müssen den heutigen Fortschritt widerspiegeln.
+
+Geänderte Dateien: CHANGELOG.md, INDEX.md, PLAN.md, core/.body_text.txt, core/GUI/server-handlers.js, core/commit-layer/commit_lore/arcs/a5/frozen_plotchain.json, core/commit-layer/PLOT_LORE.md, core/commit-layer/commit_lore/composite_chain.json, core/commit-layer/commit_lore/plotchain.json

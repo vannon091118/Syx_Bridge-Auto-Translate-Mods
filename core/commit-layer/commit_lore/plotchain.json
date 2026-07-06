@@ -3418,5 +3418,300 @@
       "1761c50: [Buffy] Auto-Update via GitHub Releases mit Changelog-Popup",
       "29cfd5f: [Buffy] Provider Uplink Dashboard + Scoring-System Overhaul"
     ]
+  },
+  {
+    "p_id": "p303",
+    "id": "plot-2026-07-06T07:02:15",
+    "timestamp": "2026-07-06 07:02:15",
+    "summary": "Kilo Bugfix-Review: server-handlers.js Indentation Fix + CHANGELOG/INDEX/PLAN Updates",
+    "narrator": "Devin",
+    "model_id": "mimo-v2.5",
+    "composite": "c298j95n6a6p2",
+    "ref_to": "plot-2026-07-06T06:19:10",
+    "prev_narrator": "Thinker",
+    "data_changes": [
+      {
+        "file": "CHANGELOG.md",
+        "insertions": 17,
+        "deletions": 0
+      },
+      {
+        "file": "INDEX.md",
+        "insertions": 5,
+        "deletions": 5
+      },
+      {
+        "file": "PLAN.md",
+        "insertions": 5,
+        "deletions": 5
+      },
+      {
+        "file": "core/.body_text.txt",
+        "insertions": 2,
+        "deletions": 13
+      },
+      {
+        "file": "core/GUI/server-handlers.js",
+        "insertions": 2,
+        "deletions": 1
+      },
+      {
+        "file": "core/commit-layer/commit_lore/arcs/a5/frozen_plotchain.json",
+        "insertions": 22,
+        "deletions": 0
+      }
+    ],
+    "recent_commits": [
+      {
+        "hash": "a38e85f",
+        "subject": "Multi-Game UI Kalibrierung (RimWorld + Songs of Syx) [Analyse: Thinker]",
+        "date": "2026-07-06 08:19:13 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/GUI/GAME/minigame.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "886741c",
+        "subject": "Sage lehrt: Bugfix: Mod Load Order + Provider User-Priority…",
+        "date": "2026-07-06 07:52:20 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/GUI/public/modules/ui-pages.js",
+          "core/GUI/server-handlers.js",
+          "core/Translation/router.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "12614e7",
+        "subject": "Ghost verzeichnet: Highscores + Logs Export als ZIP + mailto",
+        "date": "2026-07-06 07:20:32 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/GUI/public/index.html",
+          "core/GUI/public/modules/lang/de.js",
+          "core/GUI/public/modules/lang/en.js",
+          "core/GUI/public/modules/leaderboard.js",
+          "core/GUI/server-handlers.js",
+          "core/GUI/server-routes.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/package-lock.json",
+          "core/package.json"
+        ]
+      },
+      {
+        "hash": "f35656d",
+        "subject": "Ghost verzeichnet: SOLL/IST Indikator im Dashboard",
+        "date": "2026-07-06 06:59:08 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/GUI/public/index.html",
+          "core/GUI/public/modules/lang/de.js",
+          "core/GUI/public/modules/lang/en.js",
+          "core/GUI/public/modules/ui-core.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/arcs/a5/frozen_plotchain.json",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "1761c50",
+        "subject": "[Buffy] Auto-Update via GitHub Releases mit Changelog-Popup",
+        "date": "2026-07-06 06:41:38 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/GUI/public/app.js",
+          "core/GUI/public/modules/lang/de.js",
+          "core/GUI/public/modules/lang/en.js",
+          "core/GUI/public/modules/ui-core.js",
+          "core/GUI/server-handlers.js",
+          "core/GUI/server-routes.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      }
+    ],
+    "causal_chain_summary": [
+      "a38e85f: Multi-Game UI Kalibrierung (RimWorld + Songs of Syx) [Analyse: Thinker]",
+      "886741c: Sage lehrt: Bugfix: Mod Load Order + Provider User-Priority…",
+      "12614e7: Ghost verzeichnet: Highscores + Logs Export als ZIP + mailto",
+      "f35656d: Ghost verzeichnet: SOLL/IST Indikator im Dashboard",
+      "1761c50: [Buffy] Auto-Update via GitHub Releases mit Changelog-Popup"
+    ]
+  },
+  {
+    "p_id": "p304",
+    "id": "plot-2026-07-06T07:03:44",
+    "timestamp": "2026-07-06 07:03:44",
+    "summary": "Kilo Bugfix-Review: server-handlers.js Indentation Fix + CHANGELOG/INDEX/PLAN Updates",
+    "narrator": "Echo",
+    "model_id": "mimo-v2.5",
+    "composite": "c299j57n12a2p5",
+    "ref_to": "plot-2026-07-06T07:02:15",
+    "prev_narrator": "Devin",
+    "data_changes": [
+      {
+        "file": "CHANGELOG.md",
+        "insertions": 21,
+        "deletions": 0
+      },
+      {
+        "file": "INDEX.md",
+        "insertions": 5,
+        "deletions": 5
+      },
+      {
+        "file": "PLAN.md",
+        "insertions": 5,
+        "deletions": 5
+      },
+      {
+        "file": "core/.body_text.txt",
+        "insertions": 3,
+        "deletions": 12
+      },
+      {
+        "file": "core/GUI/server-handlers.js",
+        "insertions": 2,
+        "deletions": 1
+      },
+      {
+        "file": "core/commit-layer/PLOT_LORE.md",
+        "insertions": 7,
+        "deletions": 0
+      },
+      {
+        "file": "core/commit-layer/commit_lore/arcs/a5/frozen_plotchain.json",
+        "insertions": 22,
+        "deletions": 0
+      },
+      {
+        "file": "core/commit-layer/commit_lore/composite_chain.json",
+        "insertions": 9,
+        "deletions": 0
+      },
+      {
+        "file": "core/commit-layer/commit_lore/plotchain.json",
+        "insertions": 140,
+        "deletions": 0
+      }
+    ],
+    "recent_commits": [
+      {
+        "hash": "a38e85f",
+        "subject": "Multi-Game UI Kalibrierung (RimWorld + Songs of Syx) [Analyse: Thinker]",
+        "date": "2026-07-06 08:19:13 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/GUI/GAME/minigame.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "886741c",
+        "subject": "Sage lehrt: Bugfix: Mod Load Order + Provider User-Priority…",
+        "date": "2026-07-06 07:52:20 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/GUI/public/modules/ui-pages.js",
+          "core/GUI/server-handlers.js",
+          "core/Translation/router.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "12614e7",
+        "subject": "Ghost verzeichnet: Highscores + Logs Export als ZIP + mailto",
+        "date": "2026-07-06 07:20:32 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/GUI/public/index.html",
+          "core/GUI/public/modules/lang/de.js",
+          "core/GUI/public/modules/lang/en.js",
+          "core/GUI/public/modules/leaderboard.js",
+          "core/GUI/server-handlers.js",
+          "core/GUI/server-routes.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/package-lock.json",
+          "core/package.json"
+        ]
+      },
+      {
+        "hash": "f35656d",
+        "subject": "Ghost verzeichnet: SOLL/IST Indikator im Dashboard",
+        "date": "2026-07-06 06:59:08 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/GUI/public/index.html",
+          "core/GUI/public/modules/lang/de.js",
+          "core/GUI/public/modules/lang/en.js",
+          "core/GUI/public/modules/ui-core.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/arcs/a5/frozen_plotchain.json",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "1761c50",
+        "subject": "[Buffy] Auto-Update via GitHub Releases mit Changelog-Popup",
+        "date": "2026-07-06 06:41:38 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/GUI/public/app.js",
+          "core/GUI/public/modules/lang/de.js",
+          "core/GUI/public/modules/lang/en.js",
+          "core/GUI/public/modules/ui-core.js",
+          "core/GUI/server-handlers.js",
+          "core/GUI/server-routes.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      }
+    ],
+    "causal_chain_summary": [
+      "a38e85f: Multi-Game UI Kalibrierung (RimWorld + Songs of Syx) [Analyse: Thinker]",
+      "886741c: Sage lehrt: Bugfix: Mod Load Order + Provider User-Priority…",
+      "12614e7: Ghost verzeichnet: Highscores + Logs Export als ZIP + mailto",
+      "f35656d: Ghost verzeichnet: SOLL/IST Indikator im Dashboard",
+      "1761c50: [Buffy] Auto-Update via GitHub Releases mit Changelog-Popup"
+    ]
   }
 ]

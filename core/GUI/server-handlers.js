@@ -173,7 +173,8 @@ function createHandlers(ctx, server) {
             }
             const release = JSON.parse(data);
             const latestVersion = release.tag_name.replace(/^v/, '');
-            const currentVersion = (process.env.npm_package_version || '0.0.0');
+            const pkg = require('../package.json');
+            const currentVersion = pkg.version || '0.0.0';
             
             // Simple version comparison
             const currentParts = currentVersion.split('.').map(Number);
