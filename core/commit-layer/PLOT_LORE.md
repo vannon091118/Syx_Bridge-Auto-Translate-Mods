@@ -2903,3 +2903,10 @@ Kilo Bugfix-Review + Indentation-Fix: server-handlers.js handleCheckUpdate() hat
 Weil: Der Kilo-Commit hatte die Indentation von handleCheckUpdate() um +1 Space pro Zeile verschoben, was die Lesbarkeit und Konsistenz mit dem Rest der Datei beeinträchtigte. Die CHANGELOG-Einträge mit Placeholder-Composites (cXjXnXaXpX/Y) wurden außerhalb des Commit-Layer-Systems erstellt und müssen trotzdem getrackt werden. INDEX.md und PLAN.md müssen den heutigen Fortschritt widerspiegeln.
 
 Geänderte Dateien: CHANGELOG.md, INDEX.md, PLAN.md, core/.body_text.txt, core/GUI/server-handlers.js, core/commit-layer/commit_lore/arcs/a5/frozen_plotchain.json, core/commit-layer/PLOT_LORE.md, core/commit-layer/commit_lore/composite_chain.json, core/commit-layer/commit_lore/plotchain.json
+
+### [2026-07-06 07:17:16] [p305] [NARRATOR:Glitch] [COMPOSITE:c300j55n10a4p15]
+**Erzähler:** Glitch | **Stimme:** Paranoid, verbindungssüchtig. Sieht überall Muster wo keine sind. 'Zufall? Ich denke nicht.' Zitiert Plotchain-Einträge als Beweise für seine Theorien. Verbindet disparate Commits zu einer grossen Verschwörung. Alles hängt zusammen, nichts ist Zufall.
+**Perspektive:** Monolog — nur Glitchs Stimme.
+v0.26 Release-Prep: Alle Scripts und Tests wieder im Repo getrackt fuer `npm test`. Root package.json mit Proxy-Scripts erstellt (npm test vom Root aus moeglich). .gitignore aufgeraeumt: core/scripts/* und core/tests/* Blanket-Exclusions entfernt, stattdessen nur noch core/release/ und core/archive/ exkludiert. 18 Scripts + 32 Tests + 2 INDEX.md + 2 .bat/.ps1 wieder getrackt. ESLint-Fixes: Duplicate 'alerts' Key in de.js/en.js gemerged, _providerMetricsCache Global-Comment bereinigt, contentEl Redeclaration gefixt, Regex-Escape in RimWorldPlugin.js vereinfacht. Syntax-Check 128/128 PASS.
+
+Weil: Users die das Repo klonen konnten bisher npm test nicht durchfuehren weil alle Scripts/Tests im .gitignore ausgeschlossen waren. Das Root-Package ermoeglicht jetzt npm install + npm test direkt vom Root.

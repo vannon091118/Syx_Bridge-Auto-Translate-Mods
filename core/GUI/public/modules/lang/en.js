@@ -26,7 +26,8 @@
       'revisionRestoreError': 'Error during restoration:',
       'revisionRestored': 'Revision restored.',
       'revisionUnknownError': 'Unknown error',
-      'settingsLockedDuringRun': 'Settings cannot be changed during an active run!'
+      'settingsLockedDuringRun': 'Settings cannot be changed during an active run!',
+      'exportFailed': 'Export failed'
     },
     'backups': {
       'createBtn': 'Create backup',
@@ -363,9 +364,6 @@
       'nativeMode': 'Native Mode',
       'enabled': 'Enabled',
       'disabled': 'Disabled'
-    },
-    'alerts': {
-      'exportFailed': 'Export failed'
     }
   };
 

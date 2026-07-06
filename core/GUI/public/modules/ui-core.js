@@ -3,7 +3,7 @@
 // Depends on: state.js
 // =============================================================================
  
-/* global frameCount:writable, lastFrameTime:writable, _fps:writable, uiPhase:writable, liveStats:writable, uiModName:writable, statScanned:writable, statCached:writable, statTranslated:writable, statFailed:writable, uiProgress:writable, displayPercent:writable, lastTickTarget:writable, dbSamplesContainer:writable, lastSampleRotation:writable, lastRunningState:writable, statusTimeout:writable, providerStats:writable, apiProviderStatus:writable, currentConfig:writable, stages:writable, connectors:writable, dotArgos:writable, dotOllama:writable, logContainer:writable, _streamViewIsLLM:writable, tickDomCache:writable, _providerMetricsCache:writable, _providerMetricsInterval:writable */
+/* global frameCount:writable, lastFrameTime:writable, _fps:writable, uiPhase:writable, liveStats:writable, uiModName:writable, statScanned:writable, statCached:writable, statTranslated:writable, statFailed:writable, uiProgress:writable, displayPercent:writable, lastTickTarget:writable, dbSamplesContainer:writable, lastSampleRotation:writable, lastRunningState:writable, statusTimeout:writable, providerStats:writable, apiProviderStatus:writable, currentConfig:writable, stages:writable, connectors:writable, dotArgos:writable, dotOllama:writable, logContainer:writable, _streamViewIsLLM:writable, tickDomCache:writable */
 /* exported tick, setBackgroundState, updatePipeline, renderProviderStats, fetchProviderStatus, triggerAction, fetchHealth, toggleStreamView, updateSyncButtonLabel, fetchProviderMetricsDashboard */
 
 // Status-owner persist window — #bridge-status-badge owns success/error display (GUI Phase 0.3)
@@ -569,7 +569,7 @@ async function fetchProviderMetrics(provider) {
     var res = await apiClient('/api/provider-metrics');
     if (!res) return;
     var data = res[provider] || {};
-    var contentEl = document.getElementById('pm-content');
+    contentEl = document.getElementById('pm-content');
     if (!contentEl) return;
     var tk = window.t || function(k) { return k; };
     var metrics = data.metrics || {};
@@ -633,8 +633,8 @@ async function fetchProviderMetrics(provider) {
     contentEl.innerHTML = html;
   } catch (e) {
     console.error('Failed to fetch provider metrics:', e);
-    var contentEl = document.getElementById('pm-content');
-    if (contentEl) contentEl.innerHTML = '<div style="color:var(--danger);text-align:center;padding:20px;">Fehler beim Laden der Metriken: ' + e.message + '</div>';
+    var errEl = document.getElementById('pm-content');
+    if (errEl) errEl.innerHTML = '<div style="color:var(--danger);text-align:center;padding:20px;">Fehler beim Laden der Metriken: ' + e.message + '</div>';
   }
 }
 

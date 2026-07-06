@@ -1,0 +1,27 @@
+{
+  "name": "syx-bridge-root",
+  "version": "0.26.0",
+  "description": "AI-powered translation bridge for Songs of Syx mods. Run 'cd core && npm install && npm test' or use these proxy scripts.",
+  "private": true,
+  "scripts": {
+    "test": "cd core && npm test",
+    "test:static": "cd core && npm run test:static",
+    "test:unit": "cd core && npm run test:unit",
+    "test:smoke": "cd core && npm run test:smoke",
+    "test:e2e": "cd core && npm run test:e2e",
+    "test:jest": "cd core && npm run test:jest",
+    "test:syntax": "cd core && npm run test:syntax",
+    "lint": "cd core && npm run lint",
+    "install:core": "cd core && npm ci",
+    "prepare": "cd core && npm install --ignore-scripts",
+    "start": "node start.js"
+  },
+  "keywords": [
+    "songs-of-syx",
+    "translation",
+    "ai",
+    "llm"
+  ],
+  "author": "Vannon",
+  "license": "MIT"
+}

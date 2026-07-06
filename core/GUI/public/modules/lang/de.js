@@ -26,7 +26,8 @@
       'revisionRestoreError': 'Fehler bei der Wiederherstellung:',
       'revisionRestored': 'Revision wiederhergestellt.',
       'revisionUnknownError': 'Unbekannter Fehler',
-      'settingsLockedDuringRun': 'Einstellungen können während eines aktiven Laufs nicht geändert werden!'
+      'settingsLockedDuringRun': 'Einstellungen können während eines aktiven Laufs nicht geändert werden!',
+      'exportFailed': 'Export fehlgeschlagen'
     },
     'backups': {
       'createBtn': 'Backup erstellen',
@@ -363,9 +364,6 @@
       'nativeMode': 'Native Mode',
       'enabled': 'Aktiviert',
       'disabled': 'Deaktiviert'
-    },
-    'alerts': {
-      'exportFailed': 'Export fehlgeschlagen'
     }
   };
 

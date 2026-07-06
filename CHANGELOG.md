@@ -1,5 +1,9 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-06 07:17:16] v0.26 Release: Alle Scripts+Tests getrackt, Root-Package fuer npm test, ESLint-Fixes
+**Narrator:** Glitch | **Model:** mimo-v2.5 | **Composite:** `c300j55n10a4p15`
+- 58 Datei(en) geändert.
+
 ### [2026-07-06 07:03:44] Kilo Bugfix-Review: server-handlers.js Indentation Fix + CHANGELOG/INDEX/PLAN Updates
 **Narrator:** Echo | **Model:** mimo-v2.5 | **Composite:** `c299j57n12a2p5`
 - 9 Datei(en) geändert.

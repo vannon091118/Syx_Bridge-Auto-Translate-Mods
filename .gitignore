@@ -35,11 +35,10 @@ core/Translation/.env.backup
 # e2e-Phase-Backups (faengt .env.e2e-live-backup, .env.e2e-p5-backup, weitere Phasen-Backups)
 core/.env.*-backup
 
-# Dev-Tools (internal only, not in user download)
-core/scripts/*
-core/tests/*
+# Internal dev-only (not needed by users)
 core/release/
 core/archive/
+# Commit-Layer (auto-managed, tracked separately)
 core/commit-layer/*
 # Auto-managed by author_system.js (must stay tracked)
 !core/commit-layer/commit_lore/
@@ -50,20 +49,6 @@ core/commit-layer/*
 !core/commit-layer/verify_commit_msg.js
 core/Audio/
 core/screenshots/
-# CI-needed scripts (tracked exceptions — must use /* not / for exceptions to work)
-!core/scripts/check_syntax.js
-!core/scripts/check_ssot_consistency.js
-# Runtime scripts (required by core/index.js at startup — crash without these)
-!core/scripts/check_argos.js
-!core/scripts/start_ollama.js
-!core/scripts/cleanup_zombies.js
-# Runtime-Score-Test (tracked exception)
-!core/tests/runtime_score.test.js
-!core/tests/string_utils_ssot.test.js
-# Regression-Tests + Domain-Isolation Safeguards (tracked exceptions — HOTFIX 404-Bug-Fix + Safeguards v0.26+)
-!core/tests/action_routes.test.js
-!core/tests/domain_isolation.test.js
-!core/scripts/check_domain_isolation.js
 core/archive/plans/
 # V70/ + V71/ — Mod-Asset-Verzeichnisse (release.js, vendor-sync.js, check_vendor_drift.js)
 # Ordnerstruktur wird getrackt (.gitkeep), generierte Runtime-Textdateien NICHT.

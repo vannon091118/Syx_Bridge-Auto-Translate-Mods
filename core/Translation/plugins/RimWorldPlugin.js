@@ -468,7 +468,7 @@ class RimWorldPlugin extends GamePlugin {
 
     // Pure-numeric leaf content (e.g. <MarketValue>15.0</MarketValue>, captured
     // before this point but not caught by INTERNAL_KEYS).
-    if (/^[\d\.\-+eE]+$/.test(value.trim())) return false;
+    if (/^[\d.eE+-]+$/.test(value.trim())) return false;
 
     return true;
   }
