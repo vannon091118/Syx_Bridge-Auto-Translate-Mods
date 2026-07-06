@@ -94,7 +94,7 @@ function buildLines() {
   lines.push(`\u2554${'\u2550'.repeat(WIDTH - 2)}\u2557`);
 
   // Title
-  let titleVersion = 'v0.25.0-alpha';
+  let titleVersion = 'v0.26.0-alpha';
   try { titleVersion = require('../package.json').releaseVersion || require('../package.json').version; } catch (_) {}
   const title = ` SYX BRIDGE CLI — ${titleVersion} `;
   const titlePad = Math.max(0, WIDTH - 2 - title.length);
@@ -117,9 +117,11 @@ function buildLines() {
 
   // Batch progress + Provider
   let batchInfo;
-  if (state.batchTotal > 0) {
+  if (state.provider) {
     const bp = pctStr(state.batchCurrent, state.batchTotal);
-    const providerLabel = state.provider ? `${state.provider}${state.model ? '/' + state.model : ''}` : '\u2014';
+    const providerLabel = state.provider && state.model
+      ? `${state.provider}/${state.model}`
+      : '\u2014';
     batchInfo = `Batch ${state.batchCurrent}/${state.batchTotal} ${bp} | ${providerLabel}`;
   } else {
     batchInfo = 'Batch \u2014 | \u2014';

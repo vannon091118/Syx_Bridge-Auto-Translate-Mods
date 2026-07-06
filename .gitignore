@@ -56,6 +56,10 @@ core/screenshots/
 !core/scripts/cleanup_zombies.js
 # Runtime-Score-Test (tracked exception)
 !core/tests/runtime_score.test.js
+# Regression-Tests + Domain-Isolation Safeguards (tracked exceptions — HOTFIX 404-Bug-Fix + Safeguards v0.26+)
+!core/tests/action_routes.test.js
+!core/tests/domain_isolation.test.js
+!core/scripts/check_domain_isolation.js
 core/archive/plans/
 # V70/ + V71/ — Mod-Asset-Verzeichnisse (release.js, vendor-sync.js, check_vendor_drift.js)
 # Ordnerstruktur wird getrackt (.gitkeep), generierte Runtime-Textdateien NICHT.

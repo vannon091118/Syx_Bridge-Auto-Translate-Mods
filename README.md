@@ -5,9 +5,9 @@
 <br/>
 
 <!-- BADGES — STATUS BOARD -->
-<a href="https://github.com/vannon091118/Syx_Bridge-Auto-Translate-Mods/releases"><img src="https://img.shields.io/badge/version-v0.25.0-10B981?style=for-the-badge&logo=git&logoColor=white" alt="Version"/></a>&nbsp;
+<a href="https://github.com/vannon091118/Syx_Bridge-Auto-Translate-Mods/releases"><img src="https://img.shields.io/badge/version-v0.26.0-10B981?style=for-the-badge&logo=git&logoColor=white" alt="Version"/></a>&nbsp;
 <a href="#"><img src="https://img.shields.io/badge/tests-140%20PASS%20%C2%B7%200%20FAIL-10B981?style=for-the-badge&logo=checkmarx&logoColor=white" alt="Tests"/></a>&nbsp;
-<a href="#-quality-metrics--qualit%C3%A4tsmetriken"><img src="https://img.shields.io/badge/syntax-137%2F137-10B981?style=for-the-badge" alt="Syntax"/></a>&nbsp;
+<a href="#-quality-metrics--qualit%C3%A4tsmetriken"><img src="https://img.shields.io/badge/syntax-127%2F127-10B981?style=for-the-badge" alt="Syntax"/></a>&nbsp;
 <a href="#-quality-metrics--qualit%C3%A4tsmetriken"><img src="https://img.shields.io/badge/runtime%20score-90.1%25-F59E0B?style=for-the-badge" alt="Score"/></a>&nbsp;
 <a href="#"><img src="https://img.shields.io/badge/providers-10-8B5CF6?style=for-the-badge" alt="Providers"/></a>&nbsp;
 <a href="#"><img src="https://img.shields.io/badge/languages-14-3B82F6?style=for-the-badge" alt="Languages"/></a>&nbsp;
@@ -227,12 +227,12 @@ No black box. The dashboard shows live which string is running, which provider i
 <br/>
 
 > [!CAUTION]
-> **Public Release v0.25.0** — Die Zahlen unten sind der reale Stand, nicht was wir gerne hätten. Die 7 Smoke-Skripte laufen noch nicht in Jest (offen für v0.26). Released, aber nicht größenwahnsinnig. Teste auf einem Backup.
+> **Public Release v0.26.0** — Die Zahlen unten sind der reale Stand, nicht was wir gerne hätten. Die 7 Smoke-Skripte laufen noch nicht in Jest (offen für v0.30 Polish). Released, aber nicht größenwahnsinnig. Teste auf einem Backup.
 
 | Metrik | Wert | Status |
 |:---|:---:|:---:|
-| Syntax-Check | **126/126 PASS** | 🟢 |
-| Test-Suite (Jest) | **140 PASS · 0 FAIL · 5 Suites** | 🟢 |
+| Syntax-Check | **127/127 PASS** | 🟢 |
+| Test-Suite (Jest) | **216 PASS · 0 FAIL · 6 Suites** | 🟢 |
 | ESLint | **0 errors · 0 warnings** | 🟢 |
 | Provider | **10 aktiv** | 🟢 |
 | UI-Sprachen | **14** | 🟢 |
@@ -240,6 +240,7 @@ No black box. The dashboard shows live which string is running, which provider i
 | Runtime Score | **90.1%** | 🟢 |
 | Übersetzte Strings im Cache | **2.575** | 🟢 |
 | Watermarks / LLM-Artefakte | **0** | 🟢 |
+| Smoke-Tests separat | **7 Skripte via `npm run test:smoke+test:e2e`** | 🟡 |
 | Plattform | **Windows** *(Linux experimentell)* | 🟡 |
 
 </details>
@@ -249,12 +250,12 @@ No black box. The dashboard shows live which string is running, which provider i
 <br/>
 
 > [!CAUTION]
-> **Public Release v0.25.0** — The numbers below are the real state, not what we'd like them to be. The 7 smoke scripts don't run in Jest yet (open for v0.26). Released, but not megalomaniac. Test on a backup.
+> **Public Release v0.26.0** — The numbers below are the real state, not what we'd like them to be. The 7 smoke scripts don't run in Jest yet (open for v0.30 polish). Released, but not megalomaniac. Test on a backup.
 
 | Metric | Value | Status |
 |:---|:---:|:---:|
-| Syntax-Check | **126/126 PASS** | 🟢 |
-| Test Suite (Jest) | **140 PASS · 0 FAIL · 5 Suites** | 🟢 |
+| Syntax-Check | **127/127 PASS** | 🟢 |
+| Test Suite (Jest) | **216 PASS · 0 FAIL · 6 Suites** | 🟢 |
 | ESLint | **0 errors · 0 warnings** | 🟢 |
 | Providers | **10 active** | 🟢 |
 | UI Languages | **14** | 🟢 |
@@ -262,6 +263,7 @@ No black box. The dashboard shows live which string is running, which provider i
 | Runtime Score | **90.1%** | 🟢 |
 | Cached translations | **2,575** | 🟢 |
 | Watermarks / LLM artifacts | **0** | 🟢 |
+| Smoke tests separate | **7 scripts via `npm run test:smoke+test:e2e`** | 🟡 |
 | Platform | **Windows** *(Linux experimental)* | 🟡 |
 
 </details>
@@ -374,8 +376,8 @@ start.bat
 | Version | Schwerpunkt | Status |
 |:---:|:---|:---:|
 | **v0.25** 🟢 | Dashboard, Prompts, Multi-Game, i18n, DB-Härtung | 🟢 RELEASED |
-| **v0.25.1** 🔧 | Repo-Hygiene: stale Bugs, Syntax-Scan, Dead Exports | 🔧 SOFORT |
-| **v0.26** 🔧 | RimWorld E2E: Boundary-Test, E2E-Test, Doku | 🔧 GEPLANT |
+| **v0.25.1** 🟢 | Repo-Hygiene: stale Bugs, Syntax-Scan, Dead Exports | 🟢 RELEASED |
+| **v0.26** 🟢 | RimWorld E2E + GUI-Refactoring Phase 2.7 + Audit | 🟢 RELEASED |
 | **v0.27** ⚪ | Minigame v2: MP3-Sync, Patterns, Combo, Feedback | ⚪ GEPLANT |
 | **v0.28** ⚪ | Audio-Paket: MP3-Verifikation, BPM, Fallbacks | ⚪ GEPLANT |
 | **v0.29** ⚪ | Doku-Sync: CHANGELOG bereinigen, Archive entrümpeln | ⚪ GEPLANT |
@@ -393,8 +395,8 @@ start.bat
 | Version | Focus | Status |
 |:---:|:---|:---:|
 | **v0.25** 🟢 | Dashboard, Prompts, Multi-Game, i18n, DB Hardening | 🟢 RELEASED |
-| **v0.25.1** 🔧 | Repo Hygiene: stale bugs, syntax scan, dead exports | 🔧 IMMEDIATE |
-| **v0.26** 🔧 | RimWorld E2E: boundary test, E2E test, docs | 🔧 PLANNED |
+| **v0.25.1** 🟢 | Repo Hygiene: stale bugs, syntax scan, dead exports | 🟢 RELEASED |
+| **v0.26** 🟢 | RimWorld E2E + GUI Refactoring Phase 2.7 + Audit | 🟢 RELEASED |
 | **v0.27** ⚪ | Minigame v2: MP3 sync, patterns, combo, feedback | ⚪ PLANNED |
 | **v0.28** ⚪ | Audio package: MP3 verification, BPM, fallbacks | ⚪ PLANNED |
 | **v0.29** ⚪ | Docs sync: CHANGELOG cleanup, archive declutter | ⚪ PLANNED |

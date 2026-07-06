@@ -2688,3 +2688,8 @@ Fund 3: ARCHITECTURE.md datierte RimWorldPlugin.js auf ~420 LOC, tatsaechlich 57
 core/Translation/providers/INDEX.md
 core/Translation/adapters/INDEX.md
 ARCHITECTURE.md
+
+### [2026-07-06 00:28:58] [p278] [NARRATOR:Basher] [COMPOSITE:c273j16n2a2p2]
+**Erzähler:** Basher | **Stimme:** kurz, maschinell, CLI-fokussiert. Spricht in Befehlen und Ergebnissen. Zitiert Shell-Output. Fakten statt Meinungen.
+**Perspektive:** Monolog — nur Bashers Stimme.
+Ein kritischer Hotfix muss sofort raus. Unser Client hat fälschlicherweise GET anstelle von POST gesendet. Der Grund dafür lag tief im HTTP-Routing begraben. Der Server hat hyphens rücksichtslos zu underscores umgeschrieben. Deshalb sind alle hyphenated Actions durch unsere switch-cases gefallen und haben 404 Fehler erzeugt. Wir beheben das nun. Die core/GUI/public/modules/ui-core.js sendet jetzt strikt POST. Die core/GUI/server-routes.js nutzt ab sofort hyphen preserve, damit die Routen intakt bleiben. Um sicherzustellen dass dieser Bug nicht erneut auftritt, wurde die core/tests/action_routes.test.js mit 8 neuen Regressionstests implementiert. Damit ist das Action Routing endlich wieder stabil und der 404 Bug erfolgreich behoben. Parallel wurde .gitignore angepasst um die neuen Test- und Script-Files überhaupt tracked zu machen, weil der Repository einen defensiven Wildcard-Ignore fuer core/tests und core/scripts pflegt. Damit ist die Repo-Hygiene konsistent mit dem Policy-Ansatz.

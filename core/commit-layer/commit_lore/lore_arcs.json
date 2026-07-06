@@ -1,6 +1,6 @@
 {
   "description": "Arcs als abstrakte ID-Map (A1..AN). Jeder Arc repräsentiert eine Projekt-Phase. Der aktive Arc ist über 'active' referenziert.",
-  "active": "a5",
+  "active": "a6",
   "arcs": {
     "a1": {
       "id": "a1",
@@ -41,11 +41,21 @@
     "a5": {
       "id": "a5",
       "name": "v0.22 Stabilisierung",
-      "version": "v0.22",
+      "version": "v0.22-v0.25",
       "theme": "Cleanup, Konsolidierung und Stabilisierung des Systems nach dem massiven v0.21 Audit. Repo aufräumen, Commit-Layer vereinfachen, Doku-Struktur schaffen.",
-      "span": "2026-06-22 → heute",
-      "status": "active",
+      "span": "2026-06-22 → 2026-07-05",
+      "status": "archived",
       "first_p": "p174",
+      "last_p": "p277"
+    },
+    "a6": {
+      "id": "a6",
+      "name": "v0.26 Scope-Finish",
+      "version": "v0.26-v0.30",
+      "theme": "GUI-Refactoring (Phase 2.7) abgeschlossen, RimWorld Phase 3.3 + Post-Phase 4 produktiv, Code-Audit-Wellen konsolidiert. Fokus auf Polish-Pass zur v0.30 — kein neues Spiel vor v0.30.",
+      "span": "2026-07-05 → v0.30",
+      "status": "active",
+      "first_p": "p278",
       "last_p": null
     }
   }

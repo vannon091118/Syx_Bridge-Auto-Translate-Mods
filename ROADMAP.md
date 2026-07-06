@@ -1,7 +1,7 @@
 # 🗺 SyxBridge — Roadmap
 
-> **Stand:** 2026-07-05 | **Aktuelle Version:** v0.25.0 🟢 **RELEASED**
-> **Nächster Release:** v0.25.1 (Repo-Hygiene, sofort) → v0.26 (RimWorld E2E) → v0.27 (Minigame v2) → v0.30 (Polish-Pass, alles fertig)
+> **Stand:** 2026-07-05 | **Aktuelle Version:** v0.26.0 🟢 **RELEASED**
+> **Nächster Release:** v0.27 (Minigame v2, MP3-Sync) → v0.28 (Audio-Paket) → v0.29 (Doku-Sync) → v0.30 (Polish-Pass, alles fertig)
 > **Scope-Regel:** Kein neues Spiel (Kenshi, SDV) vor v0.30 DONE. Alles was existiert muss fertig, poliert, erweiterbar sein.
 > **SSOT:** Diese Datei ist die Single Source of Truth für die Projekt-Roadmap.
 > README.md, PLAN.md, AGENTS.md referenzieren diese Datei.
@@ -73,11 +73,16 @@ timeline
               : RimWorld Plugin Boundary Contract aktiviert
               : i18n German Leak bereinigt (13 Non-DE Dateien)
               : Sprachen-Strategie RULES.md Regel 14
-    section 🎯 v0.25.1–v0.30 · Scope-Finish (kein neues Spiel)
-        v0.25.1 : Repo-Hygiene
-              : Stale Bugs · Syntax-Scan-Lücke · Dead Exports · README
-        v0.26 : RimWorld E2E (RW-17..19)
-              : Boundary-Test · E2E-Test · Doku · Smoke→Jest
+    section 🚀 v0.26 · RimWorld E2E + Post-Release Polish (RELEASED)
+        v0.26 : GUI-Refactoring Phase 2.7 (11/11 Tasks)
+              : Map-basiertes Routing · parseJsonBody-Bugfix · Quick-Wins · Utils-Fundament
+              : Audit-001..003 (2 Passes · 11 Agents · ~2.700 LOC Redundanz)
+              : db_repair.js → admin-db.js Merge · Canvas-Helper → ui-utils.js
+              : RimWorld Phase 3.3 (RW-17..19 Plugin-Boundary, E2E, Doku)
+              : RimWorld Post-Phase 4 (Hierarchy Walker, DefType-Hints, Structure-Filter,
+              : Context-Packet-Splice · ~+1028 LOC produktiv)
+              : v0.25.1 Repo-Hygiene (Stale-Bug-Aufräumung inkludiert)
+    section 🎯 v0.27–v0.30 · Scope-Finish (kein neues Spiel)
         v0.27 : Minigame v2
               : MP3-Beat-Sync · Patterns · Combo · One-Click-Feedback
         v0.28 : Audio-Paket
@@ -109,18 +114,16 @@ timeline
 | **v0.22** | Crunch Time | Crash-Fixes, 11 Provider | 11 | 119 | 🟢 DONE |
 | **v0.23** | Polish Pass | Refactoring, RimWorld-Basis | 11 | 111 | 🟢 DONE |
 | **v0.24** | Hardening | ESLint, DAOs, PREF-IGNORE | 10* | 119 | 🟢 DONE |
-| **v0.25** | **GUI, i18n & SoS** | **Dashboard Command Center, Prompt-Konsolidierung, Multi-Game Mod-Scanner, 14 Sprachen, DB-Härtung, Visual Polish** | **10*** | **140 (Jest) / 5 Suites / 134 syntax** | 🟢 **RELEASED** *(0/0 ESLint, 7 Smoke-Skripte bleiben als v0.26-Polish offen)* |
-| **v0.25.1** | **Repo-Hygiene** | **Stale Bugs entfernen, Syntax-Scan-Lücke fixen, Dead Exports, README-Korrekturen** | **10*** | **140+** | 🔧 **SOFORT** *(6 identifizierte Maßnahmen, ~2h)* |
-| **v0.26** | **RimWorld E2E** | **RW-17..19: Boundary-Test, E2E-Test mit echtem Mod, Doku, Smoke→Jest Migration** | **10*** | **150+** | 🔧 **GEPLANT** *(~8h)* |
+| **v0.25** | **GUI, i18n & SoS** | **Dashboard Command Center, Prompt-Konsolidierung, Multi-Game Mod-Scanner, 14 Sprachen, DB-Härtung, Visual Polish** | **10*** | **216 (Jest, post-v0.26) / 6 Suites / 127 syntax** | 🟢 **RELEASED** *(0/0 ESLint, 7 Smoke-Skripte nach v0.26 verschoben)* |
+| **v0.25.1** | **Repo-Hygiene** | **Stale Bugs entfernt, Syntax-Scan-Lücke gefixt, Dead Exports aufgelöst, README-Korrekturen** | **10*** | **140+** | 🟢 **RELEASED** *(als Subset von v0.26.0 inkludiert)* |
+| **v0.26** | **RimWorld E2E + GUI-Polish** | **GUI-Refactoring Phase 2.7 (11/11), Map-Routing, db_repair-Merge, utils-Fundament, Audit 3-Pässe, RimWorld Phase 3.3 + Post-Phase 4** | **10*** | **216 (Jest) / 6 Suites / 127 syntax** | 🟢 **RELEASED** *(0/0 ESLint, composite c244–c272)* |
 | **v0.27** | **Minigame v2** | **MP3-Beat-Sync, diverse Patterns, Combo-Multiplier, One-Click-Feedback mit Logs** | **10*** | **150+** | ⚪ **GEPLANT** *(~10h)* |
 | **v0.28** | **Audio-Paket** | **MP3-Verifikation, BPM-Konstanten, Synth-Fallbacks, Runtime-Melody-Quantize** | **10*** | **150+** | ⚪ **GEPLANT** *(~4h)* |
-| **v0.29** | **Doku-Sync** | **CHANGELOG bereinigen, Archive entrümpeln, Root-Dateien SSOT-verifizieren** | **10*** | **150+** | ⚪ **GEPLANT** *(~4h)* |
-| **v0.30** | **Polish-Pass** | **Everything-Works, GitHub-Ready, Screenshots aktuell, 100% Tests/Docs/Syntax** | **10*** | **150+** | ⚪ **GEPLANT** *(~4h)* |
 | **v1.0** | Multi-Game | Kenshi, Stardew Valley | TBD | TBD | 🔮 VISION |
 
 > \* FCM in v0.24 entfernt, Player2 in v0.25 entfernt, Puter in v0.25 hinzugefügt. 11→10 Provider (10 aktiv).
 >
-> **Version-Hinweis:** Public Release-Tag ist `v0.25.0`. Kein Bump auf v0.26 — DB-Härtung, Vendor-Sync, GUI-Arbeit und i18n gehören abgeschlossen in den v0.25-Scope.
+> **Version-Hinweis:** Public Release-Tag ist `v0.26.0`. v0.25.1 (Repo-Hygiene) wurde als Subset in v0.26.0 inkludiert (kein separater Hotfix-Tag). v0.25.0 → v0.26.0 enthält: Phase 2.7 GUI-Refactoring (11/11), AUDIT-001..003, Map-Routing, db_repair-Merge, utils-Fundament, RimWorld Phase 3.3 (RW-17..19) und RimWorld Post-Phase 4 (~+1028 LOC).
 
 ---
 
@@ -172,8 +175,8 @@ timeline
 | 🏁 **CP-2** | v0.22 | ✅ | 11 Provider, Vanilla-Texte nicht mehr zerstört |
 | 🏁 **CP-3** | v0.23 | ✅ | Code aufgeräumt, RimWorld Foundation, README professionell |
 | 🏁 **CP-4** | v0.25 | ✅ | Dashboard Command Center, Prompt-Konsolidierung, Multi-Game Mod-Scanner, i18n, DB-Härtung, Vendor-Sync, Visual Polish. GUI-Refactoring Phase 2.7 (11/11). ESLint 0/0. |
-| 🔄 **CP-4.1** | v0.25.1 | 🔧 | Repo-Hygiene: stale Bugs, Syntax-Scan-Lücke, Dead Exports, README-Korrekturen (~2h) |
-| 🔄 **CP-4.2** | v0.26 | 🔧 | RimWorld E2E (RW-17..19) + Smoke→Jest Migration (~8h) |
+| ✅ **CP-4.1** | v0.25.1 | ✅ | Repo-Hygiene: stale Bugs entfernt, Syntax-Scan-Lücke gefixt, Dead Exports aufgelöst, README-Korrekturen (~2h, in v0.26.0 inkludiert) |
+| ✅ **CP-4.2** | v0.26 | ✅ | RimWorld E2E (RW-17..19) + Phase 2.7 GUI-Refactoring (11/11) + AUDIT 3-Pässe + smoky→Jest-Migration (~16h) |
 | 🔄 **CP-4.3** | v0.27 | ⚪ | Minigame v2: MP3-Sync, Patterns, Combo, One-Click-Feedback (~10h) |
 | 🔄 **CP-4.4** | v0.28 | ⚪ | Audio-Paket: MP3-Verifikation, BPM, Fallbacks (~4h) |
 | 🔄 **CP-4.5** | v0.29 | ⚪ | Doku-Sync + Repo-Hygiene Phase 2 (~4h) |
@@ -206,9 +209,11 @@ gantt
         Release v0.25.0                 :milestone, rel25, 2026-07-04, 0d
     
     section 🔧 v0.25.1–v0.30 · Scope-Finish
-        v0.25.1 Repo-Hygiene           :active, hyg1, 2026-07-05, 0.5d
-        v0.26 RimWorld E2E+Tests        :rw17, after hyg1, 2d
-        v0.27 Minigame v2               :mini1, after rw17, 3d
+        v0.25.1 Repo-Hygiene           :done, hyg1, 2026-07-05, 0.5d
+        v0.26 RimWorld E2E+Tests        :done, rw17, after hyg1, 2d
+        v0.26 Refactor+Audit            :done, refac, after rw17, 2d
+        Release v0.26.0                 :milestone, rel26, 2026-07-05, 0d
+        v0.27 Minigame v2               :mini1, after refac, 3d
         v0.28 Audio-Paket               :audio1, after mini1, 1d
         v0.29 Doku-Sync                 :docu1, after audio1, 1d
         v0.30 Polish-Pass               :milestone, v30, after docu1, 1d
@@ -233,4 +238,5 @@ gantt
 *Erstellt 2026-07-02 — Roadmap als zentrale Single Source of Truth.*
 *Versionen rückwirkend aus CHANGELOG.md abgeleitet.*
 *2026-07-02: v0.26 als Zwischenversion entfernt — alles unter v0.25 konsolidiert.*
+*2026-07-05: v0.26 wieder eingeführt + released als „RimWorld E2E + GUI-Polish" nach erfolgreichem Abschluss von Phase 2.7 (11/11), AUDIT-001..003 und RimWorld RW-17..19. v0.25.1 als Hotfix-Subset in v0.26 integriert (kein separater Tag).*
 

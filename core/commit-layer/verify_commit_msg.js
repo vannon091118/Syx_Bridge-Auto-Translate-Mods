@@ -1,20 +1,35 @@
 #!/usr/bin/env node
 /**
- * verify_commit_msg.js — Commit-Layer Enforcer (v0.23a)
- * 
+ * verify_commit_msg.js — SyxBridge Commit-Layer Enforcer (v0.30)
+ *
  * MINIMALE CHECKS, MAXIMALES ERGEBNIS.
  * Jeder Check deckt mehrere Qualitäts-Dimensionen gleichzeitig ab.
  * Keine stufige Abfrage — alle Fehler gesammelt in EINER Ausgabe.
- * 
+ *
+ * VERSION-SYNC mit AGENTS.md (Pflicht): Die unten exportierte Konstante
+ * `VERIFY_COMMIT_MSG_VERSION` MUSS in dem in AGENTS.md-Header genannten
+ * Versions-Range (`v0.25.0 → v0.30`) liegen. Der Drift-Checker
+ * `core/scripts/check_verify_agents_drift.js` liest beide Quellen
+ * und bricht mit Exit 1, wenn die Sync-Bedingung verletzt ist.
+ *
  * CHECKS:
- *   1. TOKENS: [NARRATOR], [MODEL], [IMPULSE], [COMPOSITE] — alle auf einmal
- *   2. IMPULSE-INTEGRATION: Impulse-Text muss im Körper vorkommen (KEIN separates Token-only)
- *   3. STORYTELLING: Keine Bullet-Listen (>50% = BLOCKED), Kausalität (weil/deshalb/Grund)
- *   4. COMPOSITE: Seed-Kette + P/A-Validierung + CHANGELOG-Anker
- *   5. CHARAKTER: Wortzahl + Sprachmuster aus character_sheets.json
- * 
+ *   1. TOKENS:        [NARRATOR], [MODEL], [IMPULSE], [COMPOSITE]
+ *   2. IMPULSE-INTEGRATION: Impulse-Text muss im Körper vorkommen
+ *   3. STORYTELLING:  Kausalität (weil/deshalb/Grund) + Bullet-Limit
+ *   4. NARRATOR:      Composite-N → character_sheets-Zuordnung + Wortzahl/Stimme
+ *   5. COMPOSITE:     P-/A-Validierung + CHANGELOG-Anker + Chain-Integrity-WARN
+ *   6. FILES:         Datei-Referenzen + [FILES:SKIP]-Guard
+ *   7. PLACEHOLDER:   Unaufgelöste {PLACEHOLDER}-Tokens
+ *   8. BUG-CONSIST:   PLAN.md ↔ KNOWN_BUGS_REPORT.md Cross-Check (WARN)
+ *
  * Exit 0 = PASS | Exit 1 = BLOCKED
+ *
+ * @version v0.30
+ * @since   v0.23a (initial)
+ * @see     AGENTS.md §„Verify-Regeln (verify_commit_msg.js)"
  */
+
+const VERIFY_COMMIT_MSG_VERSION = 'v0.30';
 
 const { execSync } = require('child_process');
 const fs = require('fs');

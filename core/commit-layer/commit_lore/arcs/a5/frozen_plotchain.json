@@ -768,5 +768,71 @@
     "composite": "c244j83n11a2p3",
     "ref_to": "plot-2026-07-04T09:09:48",
     "prev_narrator": "Basher"
+  },
+  {
+    "p_id": "p250",
+    "id": "plot-2026-07-04T09:17:41",
+    "timestamp": "2026-07-04 09:17:41",
+    "summary": "Session-Handoff-Marker 2026-07-04: PLAN.md K-6 Baseline-Anker in Bekannte Einschränkungen",
+    "narrator": "Flux",
+    "model_id": "minimax-m3",
+    "composite": "c245j69n13a4p20",
+    "ref_to": "plot-2026-07-04T09:14:21",
+    "prev_narrator": "Null"
+  },
+  {
+    "p_id": "p251",
+    "id": "plot-2026-07-04T09:33:42",
+    "timestamp": "2026-07-04 09:33:42",
+    "summary": "Routine-Baseline-Checker: PLAN.md K-6 Drift-Detection via repo-tracked CLI-Script",
+    "narrator": "Spark",
+    "model_id": "minimax-m3",
+    "composite": "c246j86n9a1p11",
+    "ref_to": "plot-2026-07-04T09:17:41",
+    "prev_narrator": "Flux"
+  },
+  {
+    "p_id": "p252",
+    "id": "plot-2026-07-04T09:34:24",
+    "timestamp": "2026-07-04 09:34:24",
+    "summary": "Routine-Baseline-Checker: PLAN.md K-6 Drift-Detection via repo-tracked CLI-Script",
+    "narrator": "Vannon",
+    "model_id": "minimax-m3",
+    "composite": "c247j17n4a4p11",
+    "ref_to": "plot-2026-07-04T09:33:42",
+    "prev_narrator": "Spark"
+  },
+  {
+    "p_id": "p253",
+    "id": "plot-2026-07-04T09:40:59",
+    "timestamp": "2026-07-04 09:40:59",
+    "summary": "Routine-Baseline-Checker + v0.25.0-final Tag-Vorbereitung: 3 neue Dateien",
+    "narrator": "Glitch",
+    "model_id": "minimax-m3",
+    "composite": "c248j67n10a5p16",
+    "ref_to": "plot-2026-07-04T09:34:24",
+    "prev_narrator": "Vannon"
+  },
+  {
+    "p_id": "p254",
+    "id": "plot-2026-07-04T09:41:56",
+    "timestamp": "2026-07-04 09:41:56",
+    "summary": "K-6 Marker-Bump vor v0.25.0-final Tag-Lock: HEAD bei 496f31f, Tag als kanonischer Anker",
+    "narrator": "Flux",
+    "model_id": "minimax-m3",
+    "composite": "c249j41n13a1p4",
+    "ref_to": "plot-2026-07-04T09:40:59",
+    "prev_narrator": "Glitch"
+  },
+  {
+    "p_id": "p255",
+    "id": "plot-2026-07-05T15:51:29",
+    "timestamp": "2026-07-05 15:51:29",
+    "summary": "Datenstrom-Cleanup: parseJsonBody Fix, apiClient Sichtbarkeit, Config Fire-and-Forget, Bootscreen 2200ms, defer Scripts, inline_2.js geloescht",
+    "narrator": "Echo",
+    "model_id": "deepseek-v4",
+    "composite": "c250j89n12a3p9",
+    "ref_to": "plot-2026-07-04T09:41:56",
+    "prev_narrator": "Flux"
   }
 ]

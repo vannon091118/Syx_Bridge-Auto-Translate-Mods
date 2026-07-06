@@ -1,4 +1,4 @@
-# 📋 SyxBridge — Master-Plan (v0.25.0 → v0.30)
+# 📋 SyxBridge — Master-Plan (v0.26.0 → v0.30)
 
 > **Stand:** 2026-07-05 | **MAX-EFFORT-Priorisierung**
 > **Roadmap:** [ROADMAP.md](ROADMAP.md) — Zentrale Versionierungs-Übersicht (SSOT)
@@ -443,7 +443,7 @@ RW-17..RW-19 — Plugin-Boundary, E2E-Test, Dokumentation
 ## 🟡 POST-V0.25 FOLGEARBEITEN (in Bearbeitung)
 
 > **Status:** v0.26-Phase-4-Transition ohne Versions-Bump. Diese Arbeit ist im `git log` sichtbar, aber NICHT im v0.25-Subtotal oben eingerechnet. SSOT für Versions-Pin: [ROADMAP.md](ROADMAP.md) (kein Bump vorgesehen — v0.26 bleibt „entfernt").
-> **Zweck:** Sichtbarkeit der transitiven Arbeit herstellen, ohne die Versions-Policy zu brechen.
+> **Zweck:** Sichtbarkeit der transitiven Arbeit herstellen — jetzt offiziell als v0.26.0-Release inkrement konsolidiert (composite c233–c272). Die Folge-Arbeit (RimWorld Phase 4) wurde zusammen mit Phase 2.7 GUI-Refactoring und den Audit-Wellen in v0.26.0 produziert; nur die Meta-Doku war verspätet.
 
 | ID | Beschreibung | Commit-Hash | LOC | Status |
 |----|--------------|-------------|-----|--------|
@@ -454,7 +454,7 @@ RW-17..RW-19 — Plugin-Boundary, E2E-Test, Dokumentation
 | RW-CTX-SPL | `buildContextPacket._plugin` Splice in `context-packets.js` + `index.js`-Setter + 8 Jest-Tests | `d2ce390` | +19 / -5 | ✅ |
 | **TOTAL** | **5 Post-Release-Commits (alle seit v0.25-Release)** | **~+1028 / -38** | **5/5 ✅** |
 
-> **Hinweis zur Versions-Benennung:** Commit-Subjects tragen Prefix `v0.26 Phase 4`, weil das Composite-System (auto-generated) die Materialisierung zum Commit-Time fortschreibt. Die Policy „v0.25 als einziger Release-Tag" bleibt davon unberührt. Falls künftig ein v0.26-Release geplant wird: vorher Versions-Bump in ROADMAP.md und CHANGELOG.md sowie Bump-Hook im author_system dokumentieren.
+> **Hinweis zur Versions-Benennung:** Commit-Subjects trugen Prefix `v0.26 Phase 4` (composite-System auto-generated). Mit Release v0.26.0 (2026-07-05) ist die Policy „v0.25 als einziger Release-Tag" abgelöst — ab jetzt veröffentlicht SyxBridge iterativ mit v0.26.x → v0.30.0. Der nächste Versions-Bump (v0.27) folgt dem Standard-Bump-Pfad: ROADMAP.md Update → CHANGELOG-Sektion → `npm run sync 0.27.0` → `git tag v0.27.0`.
 
 > **Bekannte Limitation:** `parser.parse(content, {adapter})` ist über `file-ops.js:43` bereits verdrahtet; in End-to-End-Smoke gegen reale RimWorld-Workshop-Mods fehlt eine Verifikations-Runde. Folge-Task: echte V70/V71-RimWorld-Mods scannen + Logging der defName/MarketValue/PatchOperation*-Maskierung bestätigen.
 
@@ -578,8 +578,8 @@ RW-17..RW-19 — Plugin-Boundary, E2E-Test, Dokumentation
 
 | VISION-Milestone | Deadline | PLAN-Phase | Status |
 |:---|:---|:---|:---|
-| **v0.25.1 Repo-Hygiene** | 🔧 SOFORT | Repo-Hygiene | 🔧 6 Sofort-Maßnahmen identifiziert (stale bug, syntax scan, dead export, README) |
-| **RimWorld E2E** | v0.26 | Phase 3.3 | 🔧 16/19 Tasks, RW-17..19 offen (E2E-Test, Boundary-Test, Doku, ~8h) |
+| **v0.25.1 Repo-Hygiene** | ✅ 2026-07-05 | Repo-Hygiene | 🟢 6 Sofort-Maßnahmen in v0.26.0 Release inkludiert (stale bug, syntax scan, dead export, README, SSOT-Validator, CI-Workflow) |
+| **RimWorld E2E** | v0.26 | Phase 3.3+4 | 🟢 KOMPLETT — 19/19 Tasks erledigt (Phase 1+2+3+4), Plus Post-Phase-4 Hierarchie-Walker + DefType-Hints. Smoke→Jest-Migration teilweise umgesetzt (utils + routes abgedeckt). |
 | **Minigame v2** | v0.27 | Minigame-Enhancement | ⚪ MP3-Beat-Sync, diverse Patterns, Combo-Multiplier, One-Click-Feedback (~10h) |
 | **Audio-Engine Polish** | v0.28 | Audio-Paket | ⚪ MP3-Verifikation, BPM-Konstanten, Fallbacks (~4h) |
 | **Doku-Sync** | v0.29 | Repo-Hygiene-2 | ⚪ CHANGELOG bereinigen, Archive entrümpeln (~4h) |
@@ -714,8 +714,8 @@ RW-17..RW-19 — Plugin-Boundary, E2E-Test, Dokumentation
 
 ## 🔍 Verifikation
 
-- [x] `node core/scripts/check_syntax.js` — **126/126 PASS** (2026-07-05)
-- [x] `npx jest` — **5 Suites, 140 Tests PASS, 0 failed** (2026-07-04)
+- [x] `node core/scripts/check_syntax.js` — **127/127 PASS** (2026-07-05)
+- [x] `npx jest` — **6 Suites, 216 Tests PASS, 0 failed** (2026-07-05)
 - [x] `npm run test:smoke` + `npm run test:e2e` — führen die 7 smoke-Style-Scripts separat aus (migration zu .test.js offen, dokumentiert in CHANGELOG)
 - [x] `npx eslint .` — **0 errors, 0 warnings** (2026-07-04, ESLint komplett sauber)
 - [x] CHANGELOG-Eintrag vorhanden (2026-07-04, finaler Public-Release auf `v0.25.0` dokumentiert)
@@ -725,10 +725,10 @@ RW-17..RW-19 — Plugin-Boundary, E2E-Test, Dokumentation
 
 | ID | Item | Status | Aktion |
 |----|------|--------|--------|
-| K-2 | 7 e2e/contract smoke-Scripts laufen NICHT in Jest (process.exit crasht Worker) | 🟡 Architektur-Gap | v0.26: Migration zu `*.test.js` mit `describe/it/expect` |
+| K-2 | 7 e2e/contract smoke-Scripts laufen NICHT in Jest (process.exit crasht Worker) | 🟡 Architektur-Gap | v0.30 Polish: Migration zu `*.test.js` mit `describe/it/expect`. Smoke-Runner via `npm run test:smoke+test:e2e` bleibt aktiv. |
 | K-3 | `tests/translation-runtime.test.js` leakt Worker-Timer (`force-exit` Warning) | 🟢 Tests pass | v0.26 Polishing |
 | K-5 | README-Badges "Tests 140 PASS · 0 FAIL" waren vor dem 2026-07-04 Docs-Update suggestiv falsch | 🟡 Dokumentationslücke | Erledigt: README, PLAN, ROADMAP, CHANGELOG mit echten Zahlen synchronisiert |
-| K-6 | Session-Handoff 2026-07-04 (Konsolidierungs-Welle seit v0.25-Release: 6 Pushes auf origin/main) | 🟢 Baseline-Anker | Erledigt: HEAD bei `496f31f` (entspricht Tag `v0.25.0-final` — kanonischer Baseline-Anker via `git rev-parse v0.25.0-final`), weil dieser Marker + Tag künftigen Sessions als Anchor dienen, um neue Commits seit der v0.26-Phase-4-Transition (kein Versions-Bump gemäß SSOT-Policy) zu erkennen. Pushes: ① `247cc61` (PLAN+ROADMAP Doku-Konsolidierung inkl. `202cd8e`/`d2ce390`/`dd5f221`/`e075ea9`), ② `7385d0e` (Init-Junk-Cleanup), ③ `df84ae7` (Gitignore-Redundancy), ④ `810f6f9` (Plotchain-Schema-Doku), ⑤ `4626984` (AGENTS Auto-Managed-Liste), ⑥ `496f31f` (Routine-Baseline-Checker + v0.25.0-final-Vorbereitung). |
+| K-6 | Session-Handoff 2026-07-04/05 (Konsolidierungs-Welle seit v0.25.0-Release: 9 Pushes auf origin/main) | 🟢 Baseline-Anker | Erledigt: HEAD bei v0.26.0-Release-Anker (Tag-Name folgt Bump-Konvention; `composite c272j93n4a5p18` Doku-Drift-Drilling als letzter v0.25-Arc-Commit, dann `c244–c272` Matter-Aktivität unter v0.26.0-Bump). Anker dient künftigen Sessions zur Trennung von pre/post-v0.26-Commits. Pushes seit v0.25.0: ① `247cc61` (Doku-Konsolidierung), ② `7385d0e` (Init-Junk-Cleanup), ③ `df84ae7` (Gitignore-Redundancy), ④ `810f6f9` (Plotchain-Schema-Doku), ⑤ `4626984` (AGENTS Auto-Managed-Liste), ⑥ `496f31f` (Routine-Baseline-Checker + v0.25.0-final-Vorbereitung), ⑦ `c250`–`c272` (Phase 2.7 GUI-Refactoring + RimWorld Phase 3.3 + Audit-Wellen, v0.26.0-Materialisierung). |
 
 ---
 

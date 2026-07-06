@@ -1,338 +1,5 @@
 [
   {
-    "p_id": "p256",
-    "id": "plot-2026-07-05T16:28:04",
-    "timestamp": "2026-07-05 16:28:04",
-    "summary": "gui-handlers.js Eliminierung + Monolith-Split server-routes.js + SSE-Polling-Migration",
-    "narrator": "Echo",
-    "model_id": "deepseek-v4-pro",
-    "composite": "c251j25n12a3p18",
-    "ref_to": "plot-2026-07-05T15:51:29",
-    "prev_narrator": "Flux",
-    "data_changes": [
-      {
-        "file": "CHANGELOG.md",
-        "insertions": 4,
-        "deletions": 0
-      },
-      {
-        "file": "core/.body_text.txt",
-        "insertions": 9,
-        "deletions": 0
-      },
-      {
-        "file": "core/GUI/gui-handlers.js",
-        "insertions": 0,
-        "deletions": 672
-      },
-      {
-        "file": "core/GUI/public/app.js",
-        "insertions": 5,
-        "deletions": 15
-      },
-      {
-        "file": "core/GUI/public/modules/ui-core.js",
-        "insertions": 62,
-        "deletions": 43
-      },
-      {
-        "file": "core/GUI/public/modules/ui-data.js",
-        "insertions": 57,
-        "deletions": 27
-      },
-      {
-        "file": "core/GUI/public/modules/ui-sse.js",
-        "insertions": 22,
-        "deletions": 1
-      },
-      {
-        "file": "core/GUI/server-broadcasts.js",
-        "insertions": 205,
-        "deletions": 0
-      },
-      {
-        "file": "core/GUI/server-handlers.js",
-        "insertions": 440,
-        "deletions": 0
-      },
-      {
-        "file": "core/GUI/server-routes.js",
-        "insertions": 110,
-        "deletions": 165
-      },
-      {
-        "file": "core/GUI/server.js",
-        "insertions": 15,
-        "deletions": 5
-      },
-      {
-        "file": "core/archive/docs/CODEBASE_AUDIT_2026-07-05.md",
-        "insertions": 324,
-        "deletions": 0
-      },
-      {
-        "file": "core/index.js",
-        "insertions": 15,
-        "deletions": 5
-      }
-    ],
-    "recent_commits": [
-      {
-        "hash": "d39cff2",
-        "subject": "Echo erinnert: Datenstrom-Cleanup: parseJsonBody Fix, apiClient…",
-        "date": "2026-07-05 17:51:30 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/GUI/public/app.js",
-          "core/GUI/public/index.html",
-          "core/GUI/public/modules/bootscreen.js",
-          "core/GUI/public/modules/state.js",
-          "core/GUI/server-routes.js",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json",
-          "inline_2.js"
-        ]
-      },
-      {
-        "hash": "388812d",
-        "subject": "Flux — also — K-6 Marker-Bump vor v0.25.0-final Tag-Lock:…",
-        "date": "2026-07-04 11:41:58 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "PLAN.md",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json"
-        ]
-      },
-      {
-        "hash": "496f31f",
-        "subject": "Glitch ermittelt: Routine-Baseline-Checker + v0.25.0-final…",
-        "date": "2026-07-04 11:41:01 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json",
-          "core/scripts/INDEX.md",
-          "core/scripts/check_plan_baseline.js",
-          "core/tests/check_plan_baseline_smoke.js"
-        ]
-      },
-      {
-        "hash": "b802c89",
-        "subject": "Flux — also — Session-Handoff-Marker 2026-07-04: PLAN.md K-6…",
-        "date": "2026-07-04 11:17:43 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "PLAN.md",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json"
-        ]
-      },
-      {
-        "hash": "4626984",
-        "subject": "Null: Auto-Managed-Aufnahme: arcs/frozen_plotc…",
-        "date": "2026-07-04 11:14:22 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "AGENTS.md",
-          "CHANGELOG.md",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json"
-        ]
-      }
-    ],
-    "causal_chain_summary": [
-      "d39cff2: Echo erinnert: Datenstrom-Cleanup: parseJsonBody Fix, apiClient…",
-      "388812d: Flux — also — K-6 Marker-Bump vor v0.25.0-final Tag-Lock:…",
-      "496f31f: Glitch ermittelt: Routine-Baseline-Checker + v0.25.0-final…",
-      "b802c89: Flux — also — Session-Handoff-Marker 2026-07-04: PLAN.md K-6…",
-      "4626984: Null: Auto-Managed-Aufnahme: arcs/frozen_plotc…"
-    ]
-  },
-  {
-    "p_id": "p257",
-    "id": "plot-2026-07-05T16:28:42",
-    "timestamp": "2026-07-05 16:28:42",
-    "summary": "gui-handlers.js Eliminierung + Monolith-Split server-routes.js + SSE-Polling-Migration",
-    "narrator": "Echo",
-    "model_id": "deepseek-v4-pro",
-    "composite": "c252j66n12a1p24",
-    "ref_to": "plot-2026-07-05T16:28:04",
-    "prev_narrator": "Flux",
-    "data_changes": [
-      {
-        "file": "CHANGELOG.md",
-        "insertions": 8,
-        "deletions": 0
-      },
-      {
-        "file": "core/.body_text.txt",
-        "insertions": 23,
-        "deletions": 0
-      },
-      {
-        "file": "core/GUI/gui-handlers.js",
-        "insertions": 0,
-        "deletions": 672
-      },
-      {
-        "file": "core/GUI/public/app.js",
-        "insertions": 5,
-        "deletions": 15
-      },
-      {
-        "file": "core/GUI/public/modules/ui-core.js",
-        "insertions": 62,
-        "deletions": 43
-      },
-      {
-        "file": "core/GUI/public/modules/ui-data.js",
-        "insertions": 57,
-        "deletions": 27
-      },
-      {
-        "file": "core/GUI/public/modules/ui-sse.js",
-        "insertions": 22,
-        "deletions": 1
-      },
-      {
-        "file": "core/GUI/server-broadcasts.js",
-        "insertions": 205,
-        "deletions": 0
-      },
-      {
-        "file": "core/GUI/server-handlers.js",
-        "insertions": 440,
-        "deletions": 0
-      },
-      {
-        "file": "core/GUI/server-routes.js",
-        "insertions": 110,
-        "deletions": 165
-      },
-      {
-        "file": "core/GUI/server.js",
-        "insertions": 15,
-        "deletions": 5
-      },
-      {
-        "file": "core/archive/docs/CODEBASE_AUDIT_2026-07-05.md",
-        "insertions": 324,
-        "deletions": 0
-      },
-      {
-        "file": "core/commit-layer/PLOT_LORE.md",
-        "insertions": 13,
-        "deletions": 0
-      },
-      {
-        "file": "core/commit-layer/commit_lore/composite_chain.json",
-        "insertions": 9,
-        "deletions": 0
-      },
-      {
-        "file": "core/commit-layer/commit_lore/plotchain.json",
-        "insertions": 159,
-        "deletions": 0
-      },
-      {
-        "file": "core/index.js",
-        "insertions": 15,
-        "deletions": 5
-      }
-    ],
-    "recent_commits": [
-      {
-        "hash": "d39cff2",
-        "subject": "Echo erinnert: Datenstrom-Cleanup: parseJsonBody Fix, apiClient…",
-        "date": "2026-07-05 17:51:30 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/GUI/public/app.js",
-          "core/GUI/public/index.html",
-          "core/GUI/public/modules/bootscreen.js",
-          "core/GUI/public/modules/state.js",
-          "core/GUI/server-routes.js",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json",
-          "inline_2.js"
-        ]
-      },
-      {
-        "hash": "388812d",
-        "subject": "Flux — also — K-6 Marker-Bump vor v0.25.0-final Tag-Lock:…",
-        "date": "2026-07-04 11:41:58 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "PLAN.md",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json"
-        ]
-      },
-      {
-        "hash": "496f31f",
-        "subject": "Glitch ermittelt: Routine-Baseline-Checker + v0.25.0-final…",
-        "date": "2026-07-04 11:41:01 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json",
-          "core/scripts/INDEX.md",
-          "core/scripts/check_plan_baseline.js",
-          "core/tests/check_plan_baseline_smoke.js"
-        ]
-      },
-      {
-        "hash": "b802c89",
-        "subject": "Flux — also — Session-Handoff-Marker 2026-07-04: PLAN.md K-6…",
-        "date": "2026-07-04 11:17:43 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "PLAN.md",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json"
-        ]
-      },
-      {
-        "hash": "4626984",
-        "subject": "Null: Auto-Managed-Aufnahme: arcs/frozen_plotc…",
-        "date": "2026-07-04 11:14:22 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "AGENTS.md",
-          "CHANGELOG.md",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json"
-        ]
-      }
-    ],
-    "causal_chain_summary": [
-      "d39cff2: Echo erinnert: Datenstrom-Cleanup: parseJsonBody Fix, apiClient…",
-      "388812d: Flux — also — K-6 Marker-Bump vor v0.25.0-final Tag-Lock:…",
-      "496f31f: Glitch ermittelt: Routine-Baseline-Checker + v0.25.0-final…",
-      "b802c89: Flux — also — Session-Handoff-Marker 2026-07-04: PLAN.md K-6…",
-      "4626984: Null: Auto-Managed-Aufnahme: arcs/frozen_plotc…"
-    ]
-  },
-  {
     "p_id": "p258",
     "id": "plot-2026-07-05T16:29:14",
     "timestamp": "2026-07-05 16:29:14",
@@ -22264,6 +21931,179 @@
       "91ab0a8: Echo erinnert: Startup-Crash Fix: Runtime-Scripts ins Repo…",
       "9b4f555: Flux — also — Test-Suite Reparatur: 4 Bugs in…",
       "92829c1: Ghost verzeichnet: Code-Review-Fix: commit-layer Scripts restored"
+    ]
+  },
+  {
+    "p_id": "p278",
+    "id": "plot-2026-07-06T00:28:58",
+    "timestamp": "2026-07-06 00:28:58",
+    "summary": "HOTFIX 404 Bug beheben hyphen preserve plus gitignore tracked exceptions",
+    "narrator": "Basher",
+    "model_id": "mimo-v2.5-pro",
+    "composite": "c273j16n2a2p2",
+    "ref_to": "plot-2026-07-05T21:33:16",
+    "prev_narrator": "Vannon",
+    "data_changes": [
+      {
+        "file": ".gitignore",
+        "insertions": 4,
+        "deletions": 0
+      },
+      {
+        "file": "AGENTS.md",
+        "insertions": 1,
+        "deletions": 1
+      },
+      {
+        "file": "CHANGELOG.md",
+        "insertions": 40,
+        "deletions": 0
+      },
+      {
+        "file": "PLAN.md",
+        "insertions": 9,
+        "deletions": 9
+      },
+      {
+        "file": "README.md",
+        "insertions": 14,
+        "deletions": 12
+      },
+      {
+        "file": "ROADMAP.md",
+        "insertions": 24,
+        "deletions": 18
+      },
+      {
+        "file": "core/.body_text.txt",
+        "insertions": 1,
+        "deletions": 15
+      },
+      {
+        "file": "core/GUI/public/modules/ui-core.js",
+        "insertions": 3,
+        "deletions": 1
+      },
+      {
+        "file": "core/GUI/server-routes.js",
+        "insertions": 8,
+        "deletions": 1
+      },
+      {
+        "file": "core/Translation/cli-progress.js",
+        "insertions": 5,
+        "deletions": 3
+      },
+      {
+        "file": "core/commit-layer/commit_lore/arcs/a5/frozen_plotchain.json",
+        "insertions": 66,
+        "deletions": 0
+      },
+      {
+        "file": "core/commit-layer/commit_lore/lore_arcs.json",
+        "insertions": 15,
+        "deletions": 5
+      },
+      {
+        "file": "core/commit-layer/verify_commit_msg.js",
+        "insertions": 24,
+        "deletions": 9
+      },
+      {
+        "file": "core/package.json",
+        "insertions": 2,
+        "deletions": 2
+      },
+      {
+        "file": "core/tests/action_routes.test.js",
+        "insertions": 168,
+        "deletions": 0
+      }
+    ],
+    "recent_commits": [
+      {
+        "hash": "514a301",
+        "subject": "Doku-Drift-Drilling: 3 INDEX.md Korrekturen",
+        "date": "2026-07-05 23:33:18 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "ARCHITECTURE.md",
+          "CHANGELOG.md",
+          "core/Translation/adapters/INDEX.md",
+          "core/Translation/providers/INDEX.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "7de8585",
+        "subject": "Echo erinnert: RimWorld Phase 3.3 Integration: RW-17..RW-19…",
+        "date": "2026-07-05 23:29:52 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "ARCHITECTURE.md",
+          "CHANGELOG.md",
+          "PLAN.md",
+          "core/Translation/plugins/RimWorldPlugin.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/tests/rimworld-plugin.test.js"
+        ]
+      },
+      {
+        "hash": "c6d7671",
+        "subject": "Flux — also — Code-Review-Fix: .env.example optional keys ergaenzt",
+        "date": "2026-07-05 23:08:23 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.env.example",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "91ab0a8",
+        "subject": "Echo erinnert: Startup-Crash Fix: Runtime-Scripts ins Repo…",
+        "date": "2026-07-05 23:07:19 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          ".gitignore",
+          "CHANGELOG.md",
+          "core/.env.example",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/scripts/check_argos.js",
+          "core/scripts/cleanup_zombies.js",
+          "core/scripts/start_ollama.js"
+        ]
+      },
+      {
+        "hash": "9b4f555",
+        "subject": "Flux — also — Test-Suite Reparatur: 4 Bugs in…",
+        "date": "2026-07-05 22:54:58 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/Translation/plugins/RimWorldPlugin.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/tests/parser-xml.test.js",
+          "core/tests/v025_gui_polish.test.js"
+        ]
+      }
+    ],
+    "causal_chain_summary": [
+      "514a301: Doku-Drift-Drilling: 3 INDEX.md Korrekturen",
+      "7de8585: Echo erinnert: RimWorld Phase 3.3 Integration: RW-17..RW-19…",
+      "c6d7671: Flux — also — Code-Review-Fix: .env.example optional keys ergaenzt",
+      "91ab0a8: Echo erinnert: Startup-Crash Fix: Runtime-Scripts ins Repo…",
+      "9b4f555: Flux — also — Test-Suite Reparatur: 4 Bugs in…"
     ]
   }
 ]

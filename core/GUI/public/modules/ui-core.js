@@ -507,7 +507,9 @@ function triggerAction(action) {
       }, 3000);
     }
   }
-  apiClient('/api/action/' + action, { raw: true })
+  // Server expects POST (see core/GUI/server-routes.js: prefix('POST', '/api/action/', ...))
+  // — Sending as GET hits the Main-404 fallback and never invokes handlers.handleAction().
+  apiClient('/api/action/' + action, { method: 'POST', raw: true })
     .then(function(res) {
       if (!res || !res.ok) {
         alert((window.t || function(k){return k;})('alerts.actionFailed'));

@@ -1,15 +1,1 @@
-Phase 2.7 GUI-Refactoring & Audit komplett: 7/7 Tasks abgeschlossen.
-
-Map-basiertes Routing: server-routes.js if/else-Kette (21 Sektionen) → EXACT Map (34 Einträge, O(1)) + PREFIX Array (3). parseJsonBody Bugfix: reject(e) statt resolve({}) bei JSON-Parse-Fehlern. Helper-Factories: getRoute, postRoute, postRouteValidated, json200/400/500.
-
-Super-Quick-Wins: 4 manuelle Body-Parser → parseJsonBody, HTML-Escaping in ui-sse/ui-data/RimWorldPlugin → shared escHtml/escXml, inline_1.js + inline_3.js gelöscht (dead code).
-
-core/utils/ Fundament: fs-utils.js (readFileIfExists, safeJsonParse, safeCall) + string-utils.js (escHtml, escXml, normalizePath).
-
-db_repair.js → admin-db.js gemerged: CLI main() integriert, preflight.js nutzt createAdminDb direkt. Canvas-Helper (roundRect, hexToRgba) → ui-utils.js, Duplikate aus pipeline.js/minigame.js entfernt.
-
-PLAN.md: VISION-Sync Sektion mit 6 Meilensteinen (RimWorld CP-5 heute → Cloud Q1 2027), Phase 2.7 vervollständigt, DONE-INDEX um 4 neue Tasks erweitert, Fortschritt 93%.
-
-VISION.md Action-Checkliste: KenshiPlugin.js, workshop-builder.js, community_glossar — alle 3 MISSING (Phase 0), erwartbar vor RimWorld CP-5.
-
-Deshalb diese umfangreiche Refactoring-Welle — alle Redundanzen beseitigt bevor Multi-Game-Expansion startet.
+Ein kritischer Hotfix muss sofort raus. Unser Client hat fälschlicherweise GET anstelle von POST gesendet. Der Grund dafür lag tief im HTTP-Routing begraben. Der Server hat hyphens rücksichtslos zu underscores umgeschrieben. Deshalb sind alle hyphenated Actions durch unsere switch-cases gefallen und haben 404 Fehler erzeugt. Wir beheben das nun. Die core/GUI/public/modules/ui-core.js sendet jetzt strikt POST. Die core/GUI/server-routes.js nutzt ab sofort hyphen preserve, damit die Routen intakt bleiben. Um sicherzustellen dass dieser Bug nicht erneut auftritt, wurde die core/tests/action_routes.test.js mit 8 neuen Regressionstests implementiert. Damit ist das Action Routing endlich wieder stabil und der 404 Bug erfolgreich behoben. Parallel wurde .gitignore angepasst um die neuen Test- und Script-Files überhaupt tracked zu machen, weil der Repository einen defensiven Wildcard-Ignore fuer core/tests und core/scripts pflegt. Damit ist die Repo-Hygiene konsistent mit dem Policy-Ansatz.

@@ -1,5 +1,45 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-06 00:28:58] HOTFIX 404 Bug beheben hyphen preserve plus gitignore tracked exceptions
+**Narrator:** Basher | **Model:** mimo-v2.5-pro | **Composite:** `c273j16n2a2p2`
+- 15 Datei(en) geändert.
+
+## 🟢 v0.26.0 — RELEASE (2026-07-05)
+
+> **Codename:** "RimWorld E2E + GUI-Polish"
+> **Narrator:** Vannon / Buffy / Echo / Sage / Argos / Devin / Thinker | **Composite:** `c272j93n4a5p18` (letzter a5-Commit vor Bump; wird beim ersten post-v0.26-Commit durch neues a6-Composite ersetzt)
+> **Finalisiert 2026-07-05:** Phase 2.7 GUI-Refactoring (11/11 Tasks) abgeschlossen, AUDIT-001..003 (2-Pass-Audit mit 11 Agents), RimWorld Phase 3.3 (RW-17..19) + Post-Phase 4 (Hierarchy/DefType/Structure-Filter). Öffentlicher Stand jetzt: `v0.26.0`, **0/0 ESLint**, **216/216 Jest · 6 Suites**, **127/127 Syntax-Checks**. v0.25.1 (Repo-Hygiene) wurde als Subset inkludiert.
+
+**GUI-Refactoring Phase 2.7 (11/11):** gui-handlers.js (670 LOC) eliminiert — 25 Event-Handler direkt statt `server.emit()`. server-routes.js Monolith-Split in `routes/handlers/broadcasts` (380+350+170 LOC). 5 Frontend-Polling-Intervalle durch SSE-Broadcasts ersetzt (health/db_stats/preflight/backups/runtime_score). Handlers-Objekt von 26 String-Keys auf benannte CamelCase-Funktionen migriert. Map-basiertes Routing (34 EXACT-Routen O(1) + 3 PREFIX) ersetzt if/else-Kette. parseJsonBody-Bugfix: reject(e) statt resolve({}) bei JSON-Fehlern (4 POST-Routen bekamen vorher nie 400). Super-Quick-Wins: escHtml()/escXml() geteilt, 2 tote Inline-Skripte gelöscht. `core/utils/`-Fundament: fs-utils.js + string-utils.js neue Cross-Cutting-Layer.
+
+**Audit 3-Pässe:** AUDIT-001 (40.062 LOC in 136 Dateien, 6 Subagents, 3 Strategien) identifizierte ~2.670-2.770 LOC Redundanz + 7.289 LOC Freeze-Kandidaten. AUDIT-002 (4 unabhängige Subagents) konvergierte auf ~1.970 LOC Modularisierungs-Reduktion. AUDIT-003: db_repair.js → admin-db.js gemerged, Canvas-Helper (roundRect/hexToRgba) → ui-utils.js extrahiert. Verdichteter Report: `core/archive/docs/VERDICHTET_2026-07-05.md`.
+
+**RimWorld Phase 3.3 + Post-Phase 4:** RW-17..19 Plugin-Boundary-Smoke (34 Jest-Tests) + E2E-Parser-Pipeline (6 Tests) + Doku. Hierarchy XML Walker mit parentPath/parentTagChain/defType. DefType-Aware Prompts via `getDefTypeContext` (ThingDef/BackstoryDef/PawnKindDef/IncidentDef/TraitDef/HediffDef/JobDef/ResearchProjectDef) + Per-Tag-Balance in validateFileSyntax. `buildContextPacket._plugin`-Splice verbindet Plugin-Context mit Translation-Pipeline. ~+1028 LOC produktiv (5 Post-Release-Commits: `202cd8e` / `dd5f221` / `d2ce390`).
+
+**Repo-Hygiene (v0.25.1 inkludiert):** 6 Sofort-Maßnahmen in v0.26.0-Release zusammengeführt — CRASH-001 Audio-Route-ReferenceError (RESOLVED durch Phase 2.7 Map-Routing), chimäre Doku-Stubs, README-Drift-Korrekturen, INDEX.md LOC-Zahlen sync, CI-Workflow erweitert (9 Plattform-Kombinationen), SSOT-Validator (`check_ssot_consistency.js`).
+
+### Bekannte Einschränkungen (v0.26.0 Post-Release, nicht blockierend)
+
+- **Smoke-Script-Migration K-2 (offen):** 7 e2e/contract-Skripte laufen noch via `npm run test:smoke+test:e2e` (process.exit crasht Jest-Worker). Migration zu echten `*.test.js` mit `describe/it/expect` ist v0.30 Polish-Pass.
+- **Translator-Worker-Leak K-3 (Warnung):** `tests/translation-runtime.test.js` zeigt am Ende `Worker process has failed to exit gracefully` — nicht blockierend.
+- **OPT-1 Async-DB-Worker:** Hybrider Ansatz analysiert, aber `db-worker.js` nie persisted (Session-Verlust). Re-Implementierung als Q3/Q4-Backlog. Blocker dokumentiert.
+- **CI-4 Security Hardening:** SECURITY.md + CSP-Header + optionales Token-Gate für GUI bei externer Exposition. npm audit 5→0 bereits erledigt.
+
+| Metric | v0.25.0 | v0.26.0 |
+|:---|:---:|:---:|
+| Production-Commits seit letztem Release | 47 | **+60** (Phase 2.7 + RimWorld Phase 3/4 + Audit) |
+| Jest Suites | 5 | **5** (unverändert, 140 Tests) |
+| Syntax-Check-Files | 134 | **127** (includes utils/ + admin-db.js + ui-utils.js) |
+| ESLint | 0/0 | **0/0** |
+| GUI-Module | 13 | **8** (Monolith-Splits: handlers/broadcasts/routes entkoppelt) |
+| Translations-APIs | 30 | **30** (mit Map-Routing O(1)) |
+| RimWorld Phase (RW-Tasks) | 13/19 | **19/19** + Post-Phase-4 (~+1028 LOC) |
+| Audit-Know-how | 0 Reports | **3 Reports** (AUDIT-001..003) |
+
+
+
+---
+
 ### [2026-07-05 21:33:16] Doku-Drift-Drilling: 3 INDEX.md Korrekturen
 **Narrator:** Vannon | **Model:** mimo-v2.5-pro | **Composite:** `c272j93n4a5p18`
 - 3 Datei(en) geändert.

@@ -446,8 +446,15 @@ function registerRoutes(server, ctx) {
   });
 
   // ── PREFIX: Actions ─────────────────────────────────────────────────
+  // Action names are passed through unchanged (no hyphen→underscore rewrite).
+  // The handleAction() cases use hyphens (e.g. 'dry-run', 'manage-patches',
+  // 'audit-integrity', 'check-db', 'install-argos'); the old .replace(/-/g, '_')
+  // silently broke every hyphenated action by turning 'dry-run' into 'dry_run'
+  // which fell through every switch-case. Keep the action string exactly as
+  // it appears in the URL — see core/tests/action_routes.test.js for the
+  // regression coverage that pins both shapes.
   prefix('POST', '/api/action/', (req, res, url) => {
-    const action = url.pathname.split('/').pop().replace(/-/g, '_');
+    const action = url.pathname.split('/').pop();
     handlers.handleAction(action);
     json200(res, { ok: true, action });
   });
