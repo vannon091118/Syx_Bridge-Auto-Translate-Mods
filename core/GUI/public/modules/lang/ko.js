@@ -111,7 +111,7 @@
     'footer': {
       'contact': '연락처 및 버그 신고:',
       'untested': '미테스트(Untested)',
-      'versionLabel': 'Syx-Bridge v0.25.0 · V71 Ready · NVIDIA NIM ·'
+      'versionLabel': 'Syx-Bridge v0.26.0 · V71 Ready · NVIDIA NIM ·'
     },
     'header': {
       'brandByline': 'by Vannon',
@@ -121,7 +121,7 @@
       'navNativ': 'NATIVE:',
       'navPatch': 'PATCH:',
       'settingsBtn': '⚙️ API 및 설정',
-      'versionBtn': 'v0.25.0'
+      'versionBtn': 'v0.26.0'
     },
     'health': {
       'idle': '대기 중(Idle)',

@@ -19,6 +19,9 @@ function startStatsBroadcast(server, ctx) {
   const HEARTBEAT_INTERVAL_MS = 2000;
 
   const broadcastStats = () => {
+    // Guard: planner may be null in test mocks — skip entire broadcast
+    if (!ctx.planner || !ctx.planner.stats) return;
+
     let cpuPct = 0;
     try {
       const cpus = os.cpus() || [];

@@ -114,8 +114,7 @@ MOD_ID: 3168285948,
 GAME_VERSION_MAJOR: 70,`;
     const meta = plugin.parseMetadata(content);
     expect(meta.NAME_1).toBe('primary');
-    expect(meta.MOD_ID).toBe(3168285948);  // parseInt('3168285948', 10) — actually not parsed as int (only GAME_VERSION_*)
-    // Wait — MOD_ID is a generic key, NOT GAME_VERSION_*, so it stays as string
+    // MOD_ID is a generic key, NOT GAME_VERSION_*, so it stays as string
     expect(meta.MOD_ID).toBe('3168285948');  // String, since we only coerce GAME_VERSION_*
     expect(meta.GAME_VERSION_MAJOR).toBe(70);
   });

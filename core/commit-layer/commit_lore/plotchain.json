@@ -3282,5 +3282,509 @@
       "886741c: Sage lehrt: Bugfix: Mod Load Order + Provider User-Priority…",
       "12614e7: Ghost verzeichnet: Highscores + Logs Export als ZIP + mailto"
     ]
+  },
+  {
+    "p_id": "p308",
+    "id": "plot-2026-07-06T07:43:26",
+    "timestamp": "2026-07-06 07:43:26",
+    "summary": "v0.26 UI Version-Bump + Audit-Bugfixes (parseMetadata, broadcast-guard, test-cleanups)",
+    "narrator": "Sage",
+    "model_id": "mimo-v2.5",
+    "composite": "c303j50n14a1p15",
+    "ref_to": "plot-2026-07-06T07:21:13",
+    "prev_narrator": "Devin",
+    "data_changes": [
+      {
+        "file": "CHANGELOG.md",
+        "insertions": 4,
+        "deletions": 0
+      },
+      {
+        "file": "README.md",
+        "insertions": 5,
+        "deletions": 5
+      },
+      {
+        "file": "core/.body_text.txt",
+        "insertions": 16,
+        "deletions": 2
+      },
+      {
+        "file": "core/GUI/public/app.js",
+        "insertions": 3,
+        "deletions": 3
+      },
+      {
+        "file": "core/GUI/public/index.html",
+        "insertions": 4,
+        "deletions": 4
+      },
+      {
+        "file": "core/GUI/public/modules/lang/de.js",
+        "insertions": 2,
+        "deletions": 2
+      },
+      {
+        "file": "core/GUI/public/modules/lang/en.js",
+        "insertions": 2,
+        "deletions": 2
+      },
+      {
+        "file": "core/GUI/public/modules/lang/es.js",
+        "insertions": 2,
+        "deletions": 2
+      },
+      {
+        "file": "core/GUI/public/modules/lang/fr.js",
+        "insertions": 2,
+        "deletions": 2
+      },
+      {
+        "file": "core/GUI/public/modules/lang/it.js",
+        "insertions": 2,
+        "deletions": 2
+      },
+      {
+        "file": "core/GUI/public/modules/lang/ja.js",
+        "insertions": 2,
+        "deletions": 2
+      },
+      {
+        "file": "core/GUI/public/modules/lang/ko.js",
+        "insertions": 2,
+        "deletions": 2
+      },
+      {
+        "file": "core/GUI/public/modules/lang/nl.js",
+        "insertions": 2,
+        "deletions": 2
+      },
+      {
+        "file": "core/GUI/public/modules/lang/pl.js",
+        "insertions": 2,
+        "deletions": 2
+      },
+      {
+        "file": "core/GUI/public/modules/lang/pt.js",
+        "insertions": 2,
+        "deletions": 2
+      },
+      {
+        "file": "core/GUI/public/modules/lang/ru.js",
+        "insertions": 2,
+        "deletions": 2
+      },
+      {
+        "file": "core/GUI/public/modules/lang/sv.js",
+        "insertions": 2,
+        "deletions": 2
+      },
+      {
+        "file": "core/GUI/public/modules/lang/tr.js",
+        "insertions": 2,
+        "deletions": 2
+      },
+      {
+        "file": "core/GUI/public/modules/lang/uk.js",
+        "insertions": 2,
+        "deletions": 2
+      },
+      {
+        "file": "core/GUI/public/modules/lang/zh.js",
+        "insertions": 2,
+        "deletions": 2
+      },
+      {
+        "file": "core/GUI/public/modules/leaderboard.js",
+        "insertions": 1,
+        "deletions": 1
+      },
+      {
+        "file": "core/GUI/server-broadcasts.js",
+        "insertions": 3,
+        "deletions": 0
+      },
+      {
+        "file": "core/Translation/plugins/SongsOfSyxPlugin.js",
+        "insertions": 4,
+        "deletions": 2
+      },
+      {
+        "file": "core/commit-layer/author_system.js",
+        "insertions": 1,
+        "deletions": 1
+      },
+      {
+        "file": "core/package.json",
+        "insertions": 1,
+        "deletions": 1
+      },
+      {
+        "file": "core/scripts/check_syntax.js",
+        "insertions": 1,
+        "deletions": 1
+      },
+      {
+        "file": "core/tests/sos_info_parsing.test.js",
+        "insertions": 1,
+        "deletions": 2
+      }
+    ],
+    "recent_commits": [
+      {
+        "hash": "f839170",
+        "subject": "Sage lehrt: Post-Release-Fixes: prepare-Script und smoke-test…",
+        "date": "2026-07-06 09:21:15 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/package.json",
+          "package.json"
+        ]
+      },
+      {
+        "hash": "820067d",
+        "subject": "Glitch ermittelt: v0.26 Release: Alle Scripts+Tests getrackt,…",
+        "date": "2026-07-06 09:17:17 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          ".gitignore",
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/GUI/public/modules/lang/de.js",
+          "core/GUI/public/modules/lang/en.js",
+          "core/GUI/public/modules/ui-core.js",
+          "core/Translation/plugins/RimWorldPlugin.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/scripts/INDEX.md",
+          "core/scripts/build-review-base.js",
+          "core/scripts/check_consistency.js",
+          "core/scripts/check_plan_baseline.js",
+          "core/scripts/check_vendor_drift.js"
+        ]
+      },
+      {
+        "hash": "8161485",
+        "subject": "Echo erinnert: Kilo Bugfix-Review: server-handlers.js…",
+        "date": "2026-07-06 09:03:46 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "INDEX.md",
+          "PLAN.md",
+          "core/.body_text.txt",
+          "core/GUI/server-handlers.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/arcs/a5/frozen_plotchain.json",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "a38e85f",
+        "subject": "Multi-Game UI Kalibrierung (RimWorld + Songs of Syx) [Analyse: Thinker]",
+        "date": "2026-07-06 08:19:13 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/GUI/GAME/minigame.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "886741c",
+        "subject": "Sage lehrt: Bugfix: Mod Load Order + Provider User-Priority…",
+        "date": "2026-07-06 07:52:20 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/GUI/public/modules/ui-pages.js",
+          "core/GUI/server-handlers.js",
+          "core/Translation/router.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      }
+    ],
+    "causal_chain_summary": [
+      "f839170: Sage lehrt: Post-Release-Fixes: prepare-Script und smoke-test…",
+      "820067d: Glitch ermittelt: v0.26 Release: Alle Scripts+Tests getrackt,…",
+      "8161485: Echo erinnert: Kilo Bugfix-Review: server-handlers.js…",
+      "a38e85f: Multi-Game UI Kalibrierung (RimWorld + Songs of Syx) [Analyse: Thinker]",
+      "886741c: Sage lehrt: Bugfix: Mod Load Order + Provider User-Priority…"
+    ]
+  },
+  {
+    "p_id": "p309",
+    "id": "plot-2026-07-06T07:50:27",
+    "timestamp": "2026-07-06 07:50:27",
+    "summary": "v0.26 UI Version-Bump + Version-Modal + Audit-Bugfixes",
+    "narrator": "Flux",
+    "model_id": "mimo-v2.5",
+    "composite": "c304j15n13a5p13",
+    "ref_to": "plot-2026-07-06T07:43:26",
+    "prev_narrator": "Sage",
+    "data_changes": [
+      {
+        "file": "CHANGELOG.md",
+        "insertions": 8,
+        "deletions": 0
+      },
+      {
+        "file": "README.md",
+        "insertions": 5,
+        "deletions": 5
+      },
+      {
+        "file": "core/.body_text.txt",
+        "insertions": 8,
+        "deletions": 2
+      },
+      {
+        "file": "core/GUI/public/app.js",
+        "insertions": 3,
+        "deletions": 3
+      },
+      {
+        "file": "core/GUI/public/index.html",
+        "insertions": 17,
+        "deletions": 5
+      },
+      {
+        "file": "core/GUI/public/modules/lang/de.js",
+        "insertions": 2,
+        "deletions": 2
+      },
+      {
+        "file": "core/GUI/public/modules/lang/en.js",
+        "insertions": 2,
+        "deletions": 2
+      },
+      {
+        "file": "core/GUI/public/modules/lang/es.js",
+        "insertions": 2,
+        "deletions": 2
+      },
+      {
+        "file": "core/GUI/public/modules/lang/fr.js",
+        "insertions": 2,
+        "deletions": 2
+      },
+      {
+        "file": "core/GUI/public/modules/lang/it.js",
+        "insertions": 2,
+        "deletions": 2
+      },
+      {
+        "file": "core/GUI/public/modules/lang/ja.js",
+        "insertions": 2,
+        "deletions": 2
+      },
+      {
+        "file": "core/GUI/public/modules/lang/ko.js",
+        "insertions": 2,
+        "deletions": 2
+      },
+      {
+        "file": "core/GUI/public/modules/lang/nl.js",
+        "insertions": 2,
+        "deletions": 2
+      },
+      {
+        "file": "core/GUI/public/modules/lang/pl.js",
+        "insertions": 2,
+        "deletions": 2
+      },
+      {
+        "file": "core/GUI/public/modules/lang/pt.js",
+        "insertions": 2,
+        "deletions": 2
+      },
+      {
+        "file": "core/GUI/public/modules/lang/ru.js",
+        "insertions": 2,
+        "deletions": 2
+      },
+      {
+        "file": "core/GUI/public/modules/lang/sv.js",
+        "insertions": 2,
+        "deletions": 2
+      },
+      {
+        "file": "core/GUI/public/modules/lang/tr.js",
+        "insertions": 2,
+        "deletions": 2
+      },
+      {
+        "file": "core/GUI/public/modules/lang/uk.js",
+        "insertions": 2,
+        "deletions": 2
+      },
+      {
+        "file": "core/GUI/public/modules/lang/zh.js",
+        "insertions": 2,
+        "deletions": 2
+      },
+      {
+        "file": "core/GUI/public/modules/leaderboard.js",
+        "insertions": 1,
+        "deletions": 1
+      },
+      {
+        "file": "core/GUI/server-broadcasts.js",
+        "insertions": 3,
+        "deletions": 0
+      },
+      {
+        "file": "core/Translation/plugins/SongsOfSyxPlugin.js",
+        "insertions": 4,
+        "deletions": 2
+      },
+      {
+        "file": "core/commit-layer/PLOT_LORE.md",
+        "insertions": 21,
+        "deletions": 0
+      },
+      {
+        "file": "core/commit-layer/author_system.js",
+        "insertions": 1,
+        "deletions": 1
+      },
+      {
+        "file": "core/commit-layer/commit_lore/arcs/a6/frozen_plotchain.json",
+        "insertions": 112,
+        "deletions": 0
+      },
+      {
+        "file": "core/commit-layer/commit_lore/composite_chain.json",
+        "insertions": 9,
+        "deletions": 0
+      },
+      {
+        "file": "core/commit-layer/commit_lore/plotchain.json",
+        "insertions": 242,
+        "deletions": 0
+      },
+      {
+        "file": "core/package.json",
+        "insertions": 1,
+        "deletions": 1
+      },
+      {
+        "file": "core/scripts/check_syntax.js",
+        "insertions": 1,
+        "deletions": 1
+      },
+      {
+        "file": "core/tests/sos_info_parsing.test.js",
+        "insertions": 1,
+        "deletions": 2
+      }
+    ],
+    "recent_commits": [
+      {
+        "hash": "f839170",
+        "subject": "Sage lehrt: Post-Release-Fixes: prepare-Script und smoke-test…",
+        "date": "2026-07-06 09:21:15 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/package.json",
+          "package.json"
+        ]
+      },
+      {
+        "hash": "820067d",
+        "subject": "Glitch ermittelt: v0.26 Release: Alle Scripts+Tests getrackt,…",
+        "date": "2026-07-06 09:17:17 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          ".gitignore",
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/GUI/public/modules/lang/de.js",
+          "core/GUI/public/modules/lang/en.js",
+          "core/GUI/public/modules/ui-core.js",
+          "core/Translation/plugins/RimWorldPlugin.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/scripts/INDEX.md",
+          "core/scripts/build-review-base.js",
+          "core/scripts/check_consistency.js",
+          "core/scripts/check_plan_baseline.js",
+          "core/scripts/check_vendor_drift.js"
+        ]
+      },
+      {
+        "hash": "8161485",
+        "subject": "Echo erinnert: Kilo Bugfix-Review: server-handlers.js…",
+        "date": "2026-07-06 09:03:46 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "INDEX.md",
+          "PLAN.md",
+          "core/.body_text.txt",
+          "core/GUI/server-handlers.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/arcs/a5/frozen_plotchain.json",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "a38e85f",
+        "subject": "Multi-Game UI Kalibrierung (RimWorld + Songs of Syx) [Analyse: Thinker]",
+        "date": "2026-07-06 08:19:13 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/GUI/GAME/minigame.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "886741c",
+        "subject": "Sage lehrt: Bugfix: Mod Load Order + Provider User-Priority…",
+        "date": "2026-07-06 07:52:20 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/GUI/public/modules/ui-pages.js",
+          "core/GUI/server-handlers.js",
+          "core/Translation/router.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      }
+    ],
+    "causal_chain_summary": [
+      "f839170: Sage lehrt: Post-Release-Fixes: prepare-Script und smoke-test…",
+      "820067d: Glitch ermittelt: v0.26 Release: Alle Scripts+Tests getrackt,…",
+      "8161485: Echo erinnert: Kilo Bugfix-Review: server-handlers.js…",
+      "a38e85f: Multi-Game UI Kalibrierung (RimWorld + Songs of Syx) [Analyse: Thinker]",
+      "886741c: Sage lehrt: Bugfix: Mod Load Order + Provider User-Priority…"
+    ]
   }
 ]

@@ -111,7 +111,7 @@
     'footer': {
       'contact': 'Contacto e Relatório de Bugs:',
       'untested': 'Não testado',
-      'versionLabel': 'Syx-Bridge v0.25.0 · Pronto para V71 · NVIDIA NIM ·'
+      'versionLabel': 'Syx-Bridge v0.26.0 · Pronto para V71 · NVIDIA NIM ·'
     },
     'header': {
       'brandByline': 'by Vannon',
@@ -121,7 +121,7 @@
       'navNativ': 'NATIVO:',
       'navPatch': 'PATCH:',
       'settingsBtn': '⚙️ API E CONFIGURAÇÕES',
-      'versionBtn': 'v0.25.0'
+      'versionBtn': 'v0.26.0'
     },
     'health': {
       'idle': 'Inativo',

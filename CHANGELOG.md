@@ -1,5 +1,13 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-06 07:50:27] v0.26 UI Version-Bump + Version-Modal + Audit-Bugfixes
+**Narrator:** Flux | **Model:** mimo-v2.5 | **Composite:** `c304j15n13a5p13`
+- 31 Datei(en) geändert.
+
+### [2026-07-06 07:43:26] v0.26 UI Version-Bump + Audit-Bugfixes (parseMetadata, broadcast-guard, test-cleanups)
+**Narrator:** Sage | **Model:** mimo-v2.5 | **Composite:** `c303j50n14a1p15`
+- 26 Datei(en) geändert.
+
 ### [2026-07-06 07:21:13] Post-Release-Fixes: prepare-Script und smoke-test Pfad korrigiert
 **Narrator:** Sage | **Model:** mimo-v2.5 | **Composite:** `c302j64n14a5p10`
 - 7 Datei(en) geändert.

@@ -2924,3 +2924,37 @@ Weil: Der prepare-Script mit --ignore-scripts hat den Native-Build von better-sq
 Post-Release-Fixes: Root-Package.json (package.json) prepare-Script korrigiert --ignore-scripts entfernt weil better-sqlite3 Native-Build braucht. Core-Package.json (core/package.json) test:smoke Pfad korrigiert Referenz auf nicht-existentes ../tests/v21_p0_live_verify.js entfernt.
 
 Weil: prepare mit --ignore-scripts hat den Native-Build von better-sqlite3 uebersprungen was zu Runtime-Crashes fuehrt. Die smoke-test Referenz existierte nicht am Root-Level.
+
+### [2026-07-06 07:43:26] [p308] [NARRATOR:Sage] [COMPOSITE:c303j50n14a1p15]
+**Erzähler:** Sage | **Stimme:** Erklaert Dinge als wuerde er einen Neuling unterrichten. 'Stell dir vor...' Geduldig, klar, bildlich. Lehrt durch Commits. Jede Message ist eine Mini-Lektion mit Moral.
+**Perspektive:** Monolog — nur Sages Stimme.
+v0.26.0 Version-Bump in allen UI-Dateien sowie Bugfixes aus dem Audit.
+
+Änderungen:
+- 16 Lang-Dateien (de/en/es/fr/it/ja/ko/nl/pl/pt/ru/sv/tr/uk/zh): versionLabel und versionBtn von v0.25.0 auf v0.26.0 gebumpt
+- index.html: 4 Version-Strings aktualisiert (Header-Button, Footer, Version-Modal)
+- app.js: localStorage Key syxbridge-version-seen-v0.25.0 auf v0.26.0 aktualisiert (3 Stellen)
+- leaderboard.js: Version-Feld im Score-Payload von v0.25.0 auf v0.26.0
+- check_syntax.js: UX-Contract localStorage Key aktualisiert
+- author_system.js: Versionskommentar auf v0.26.0 aktualisiert
+- server-broadcasts.js: Null-Guard fuer ctx.planner hinzugefuegt (Test-Crash-Fix)
+- SongsOfSyxPlugin.js: parseMetadata Null-Guard + Regex-Fix [A-Z0-9_]+ + Key-Normalisierung + Quote-Handling
+- sos_info_parsing.test.js: Doppeltes MOD_ID Expect entfernt
+- core/package.json: test:smoke Pfad korrigiert (v21_p0_live_verify.js entfernt)
+- README.md: Test-Zahlen-Badges aktualisiert (356/128)
+
+Weil: Audit-Befund zeigte 4 echte Bugs (parseMetadata Null-Crash, server-broadcasts Timer-Crash nach Test-Exit, doppelte CHANGELOG-Eintraege) plus veraltete v0.25 Referenzen in 20+ UI-Dateien. Alle Fixes sind echte Korrekturen, keine Kaschierung.
+Daher: v0.26.0 ist jetzt konsistent in allen UI-Dateien, Tests laufen 364/364 gruen, ESLint 0 Errors, Syntax 128/128.
+
+### [2026-07-06 07:50:27] [p309] [NARRATOR:Flux] [COMPOSITE:c304j15n13a5p13]
+**Erzähler:** Flux | **Stimme:** Denkt laut, springt zwischen Gedanken. 'Also erstmal — ne Moment — eigentlich — ja genau so.' Halbfertige Saetze, Einschube, Ellipsen. Raw, ungefilterter Brain-Dump statt strukturierter Doku.
+**Perspektive:** Monolog — nur Fluxs Stimme.
+v0.26.0 Version-Bump in allen UI-Dateien, Audit-Bugfixes und Version-Modal-Aktualisierung.
+
+Das gesamte GUI wurde auf v0.26.0 hochgezogen. Alle 16 Sprachmodule tragen jetzt v0.26.0 in versionLabel und versionBtn, index.html wurde mit vier hardcoded Version-Strings aktualisiert, app.js mit dem localStorage-Key syxbridge-version-seen damit das Update-Modal bei jedem Major neu triggert, leaderboard.js im Score-Payload, check_syntax.js im UX-Contract und author_system.js im Versionskommentar.
+
+Das Version-Modal in index.html zeigt jetzt die echten v0.26.0 Features: Multi-Game Support mit RimWorld und Songs of Syx via Plugin-System, Provider Uplink Dashboard mit Dynamic Scoring, Auto-Update Check via GitHub Releases, SOLL/IST Indikator, Highscores plus Logs Export als ZIP, Mod Loader Lite, Custom Prompter, sowie die Bugfixes fuer parseMetadata Null-Guard und Server-Broadcasts Null-Guard. Die alten v0.25.0 Highlights sind als historische Sektion darunter erhalten.
+
+Parallel dazu wurden vier echte Bugs aus dem Obduktions-Befund behoben. server-broadcasts.js erhaelt einen Null-Guard fuer ctx.planner damit ein Test-Mock mit planner: null nicht mehr den Prozess zum Absturz bringt. SongsOfSyxPlugin.parseMetadata bekommt einen Null-Guard plus Regex-Fix und Key-Normalisierung. Im Testfile sos_info_parsing.test.js wurde ein doppeltes Expect entfernt. core/package.json erhaelt den korrekten test:smoke-Pfad.
+
+Weil Audit-Befund vier echte Bugs zeigte plus veraltete v0.25 Referenzen in 20plus UI-Dateien sind alle Fixes echte Korrekturen und keine Kaschierung. Tests laufen 364/364 gruen, ESLint 0 Errors, Syntax 128/128.

@@ -1,0 +1,112 @@
+[
+  {
+    "p_id": "p278",
+    "id": "plot-2026-07-06T00:28:58",
+    "timestamp": "2026-07-06 00:28:58",
+    "summary": "HOTFIX 404 Bug beheben hyphen preserve plus gitignore tracked exceptions",
+    "narrator": "Basher",
+    "model_id": "mimo-v2.5-pro",
+    "composite": "c273j16n2a2p2",
+    "ref_to": "plot-2026-07-05T21:33:16",
+    "prev_narrator": "Vannon"
+  },
+  {
+    "p_id": "p279",
+    "id": "plot-2026-07-06T00:29:53",
+    "timestamp": "2026-07-06 00:29:53",
+    "summary": "Domain Isolation Safeguards Scanner programm plus INDEX utils row ergaenzt",
+    "narrator": "Vannon",
+    "model_id": "mimo-v2.5-pro",
+    "composite": "c274j65n4a4p18",
+    "ref_to": "plot-2026-07-06T00:28:58",
+    "prev_narrator": "Basher"
+  },
+  {
+    "p_id": "p280",
+    "id": "plot-2026-07-06T00:29:59",
+    "timestamp": "2026-07-06 00:29:59",
+    "summary": "Commit Layer Overblocking Fix plus Freeze Plotchain Archive Felder",
+    "narrator": "Spark",
+    "model_id": "mimo-v2.5-pro",
+    "composite": "c275j36n9a6p17",
+    "ref_to": "plot-2026-07-06T00:29:53",
+    "prev_narrator": "Vannon"
+  },
+  {
+    "p_id": "p281",
+    "id": "plot-2026-07-06T00:30:04",
+    "timestamp": "2026-07-06 00:30:04",
+    "summary": "ARCHITECTURE Doku Forbidden Edges Domain Isolation Matrix dokumentiert",
+    "narrator": "Devin",
+    "model_id": "mimo-v2.5-pro",
+    "composite": "c276j94n6a6p22",
+    "ref_to": "plot-2026-07-06T00:29:59",
+    "prev_narrator": "Spark"
+  },
+  {
+    "p_id": "p282",
+    "id": "plot-2026-07-06T02:45:50",
+    "timestamp": "2026-07-06 02:45:50",
+    "summary": "v0.26 Release-Prep Konsolidierungs-Bump Full-Audit AGENTS-Kriterien Safety-gitignore Workshop-Cache",
+    "narrator": "Sage",
+    "model_id": "minimax-m3",
+    "composite": "c277j45n4a5p20",
+    "ref_to": "plot-2026-07-06T00:30:04",
+    "prev_narrator": "Devin"
+  },
+  {
+    "p_id": "p283",
+    "id": "plot-2026-07-06T02:47:59",
+    "timestamp": "2026-07-06 02:47:59",
+    "summary": "v0.26 Release-Prep Konsolidierungs-Bump Full-Audit AGENTS-Kriterien Safety-gitignore Workshop-Cache",
+    "narrator": "Vannon",
+    "model_id": "minimax-m3",
+    "composite": "c278j40n4a1p4",
+    "ref_to": "plot-2026-07-06T02:45:50",
+    "prev_narrator": "Sage"
+  },
+  {
+    "p_id": "p284",
+    "id": "plot-2026-07-06T03:12:25",
+    "timestamp": "2026-07-06 03:12:25",
+    "summary": "Game-Select-Cache-Hotfix v0.26 fuer RimWorld-Slider-Sync-SoS-Bug",
+    "narrator": "Ghost",
+    "model_id": "minimax-m3",
+    "composite": "c279j9n11a1p1",
+    "ref_to": "plot-2026-07-06T02:47:59",
+    "prev_narrator": "Vannon"
+  },
+  {
+    "p_id": "p285",
+    "id": "plot-2026-07-06T03:15:47",
+    "timestamp": "2026-07-06 03:15:47",
+    "summary": "Chronologischer Batch 1 von 4: tests/INDEX.md Aufnahme ins Repo weil verwaist seit v0.22",
+    "narrator": "Basher",
+    "model_id": "minimax-m3",
+    "composite": "c280j6n2a2p16",
+    "ref_to": "plot-2026-07-06T03:12:25",
+    "prev_narrator": "Ghost"
+  },
+  {
+    "p_id": "p286",
+    "id": "plot-2026-07-06T03:15:55",
+    "timestamp": "2026-07-06 03:15:55",
+    "summary": "Chronologischer Batch 2 von 4: plotchain/extract MJS-Skripte Aufnahme ins Repo weil Helper-Tools fuer Narrative-Pipeline",
+    "narrator": "Echo",
+    "model_id": "minimax-m3",
+    "composite": "c281j73n12a4p17",
+    "ref_to": "plot-2026-07-06T03:15:47",
+    "prev_narrator": "Basher"
+  },
+  {
+    "p_id": "p287",
+    "id": "plot-2026-07-06T03:16:03",
+    "timestamp": "2026-07-06 03:16:03",
+    "summary": "Chronologischer Batch 3 von 4: plotchain-delta und freebuff Audit-Logs Aufnahme als historische Nachweise",
+    "narrator": "Buffy",
+    "model_id": "minimax-m3",
+    "composite": "c282j77n1a4p13",
+    "ref_to": "plot-2026-07-06T03:15:55",
+    "prev_narrator": "Echo"
+  }
+]

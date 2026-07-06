@@ -255,7 +255,7 @@ fetch('/api/init-status').then(function(r) { return r.json(); }).then(function(d
 // ── Version Pill: hide if already seen ────────────────────────────────
 (function() {
   try {
-    var seen = localStorage.getItem('syxbridge-version-seen-v0.25.0');
+    var seen = localStorage.getItem('syxbridge-version-seen-v0.26.0');
     var dot = document.querySelector('.new-dot');
     if (seen && dot) dot.style.display = 'none';
   } catch (e) {}
@@ -284,13 +284,13 @@ window.searchDb = searchDb;
 window.updateBatchRecommendation = updateBatchRecommendation;
 window.openVersionHighlights = function() {
   document.getElementById('version-modal').classList.add('open');
-  try { localStorage.setItem('syxbridge-version-seen-v0.25.0', 'true'); } catch (e) {}
+  try { localStorage.setItem('syxbridge-version-seen-v0.26.0', 'true'); } catch (e) {}
   var dot = document.querySelector('.new-dot');
   if (dot) dot.style.display = 'none';
 };
 window.closeVersionHighlights = function() {
   document.getElementById('version-modal').classList.remove('open');
-  try { localStorage.setItem('syxbridge-version-seen-v0.25.0', 'true'); } catch (e) {}
+  try { localStorage.setItem('syxbridge-version-seen-v0.26.0', 'true'); } catch (e) {}
   var dot = document.querySelector('.new-dot');
   if (dot) dot.style.display = 'none';
 };

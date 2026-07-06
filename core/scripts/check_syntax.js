@@ -165,7 +165,7 @@ function checkGuiUXContract(coreDir) {
   const localStorageKeys = [
     'syxbridge-active-tab',
     'syxbridge-insight-open',
-    'syxbridge-version-seen-v0.25.0'
+    'syxbridge-version-seen-v0.26.0'
   ];
   localStorageKeys.forEach(function(key) {
     const inHtml = html.includes(key);

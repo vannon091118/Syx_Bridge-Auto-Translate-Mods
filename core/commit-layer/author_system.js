@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * author_system.js — Unified Narrative Commit Layer (v0.25.0)
+ * author_system.js — Unified Narrative Commit Layer (v0.26.0)
  *
  * Das Autoren-System. Ein Aufruf ersetzt den gesamten manuellen Workflow.
  * Technisch korrekt: Composite-Derivation, Narrator aus Chain, CHANGELOG-Sync, Cross-Narrator, AUTOMATIC PLOT_LORE INTEGRATION!

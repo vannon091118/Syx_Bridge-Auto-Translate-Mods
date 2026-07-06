@@ -111,7 +111,7 @@
     'footer': {
       'contact': '联系方式与 Bug 反馈：',
       'untested': '未经测试',
-      'versionLabel': 'Syx-Bridge v0.25.0 · 适配 V71 · NVIDIA NIM ·'
+      'versionLabel': 'Syx-Bridge v0.26.0 · 适配 V71 · NVIDIA NIM ·'
     },
     'header': {
       'brandByline': 'by Vannon',
@@ -121,7 +121,7 @@
       'navNativ': '原生：',
       'navPatch': '补丁：',
       'settingsBtn': '⚙️ API 与设置',
-      'versionBtn': 'v0.25.0'
+      'versionBtn': 'v0.26.0'
     },
     'health': {
       'idle': '空闲',

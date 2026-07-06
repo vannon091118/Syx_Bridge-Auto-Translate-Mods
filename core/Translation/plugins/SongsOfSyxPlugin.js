@@ -120,11 +120,13 @@ class SongsOfSyxPlugin extends GamePlugin {
 
   parseMetadata(content) {
     const info = {};
+    if (!content || typeof content !== 'string') return info;
     const lines = content.split('\n');
     for (const line of lines) {
-      const match = line.match(/^\s*([A-Z_]+):\s*"?(.*?)",?\s*$/i);
+      const trimmed = line.replace(/\r$/, '');
+      const match = trimmed.match(/^\s*([A-Z0-9_]+):\s*"?(.*?)"?,?\s*$/i);
       if (!match) continue;
-      const key = match[1];
+      const key = match[1].toUpperCase();
       let value = match[2].trim();
       if (key === 'GAME_VERSION_MAJOR' || key === 'GAME_VERSION_MINOR') {
         value = parseInt(value, 10) || 0;

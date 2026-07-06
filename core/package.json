@@ -10,7 +10,7 @@
     "lint:check": "eslint .",
     "test:syntax": "node scripts/check_syntax.js",
     "consistency": "node scripts/check_consistency.js",
-    "test:static": "npm run test:syntax && npm run consistency && node -e \"try{require('child_process').execSync('npm run lint:check',{stdio:'inherit'})}catch(e){}\"",
+    "test:static": "npm run test:syntax && npm run consistency && npm run lint:check",
     "test:unit": "jest",
     "test:jest": "jest",
     "test:jest:watch": "jest --watch",

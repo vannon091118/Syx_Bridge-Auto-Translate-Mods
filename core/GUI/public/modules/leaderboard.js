@@ -43,7 +43,7 @@ var Leaderboard = (function() {
       // Provider mix (no keys, no strings, no paths)
       providerMix: scoreData.providerMix || {},
       // Version
-      version: 'v0.25.0'
+      version: 'v0.26.0'
       // NOTE: No source/target strings. No file paths. Explicit opt-in only.
     };
 

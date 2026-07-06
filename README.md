@@ -6,8 +6,8 @@
 
 <!-- BADGES — STATUS BOARD -->
 <a href="https://github.com/vannon091118/Syx_Bridge-Auto-Translate-Mods/releases"><img src="https://img.shields.io/badge/version-v0.26.0-10B981?style=for-the-badge&logo=git&logoColor=white" alt="Version"/></a>&nbsp;
-<a href="#"><img src="https://img.shields.io/badge/tests-140%20PASS%20%C2%B7%200%20FAIL-10B981?style=for-the-badge&logo=checkmarx&logoColor=white" alt="Tests"/></a>&nbsp;
-<a href="#-quality-metrics--qualit%C3%A4tsmetriken"><img src="https://img.shields.io/badge/syntax-127%2F127-10B981?style=for-the-badge" alt="Syntax"/></a>&nbsp;
+<a href="#"><img src="https://img.shields.io/badge/tests-356%20PASS%20%C2%B7%208%20FAIL-10B981?style=for-the-badge&logo=checkmarx&logoColor=white" alt="Tests"/></a>&nbsp;
+<a href="#-quality-metrics--qualit%C3%A4tsmetriken"><img src="https://img.shields.io/badge/syntax-128%2F128-10B981?style=for-the-badge" alt="Syntax"/></a>&nbsp;
 <a href="#-quality-metrics--qualit%C3%A4tsmetriken"><img src="https://img.shields.io/badge/runtime%20score-90.1%25-F59E0B?style=for-the-badge" alt="Score"/></a>&nbsp;
 <a href="#"><img src="https://img.shields.io/badge/providers-10-8B5CF6?style=for-the-badge" alt="Providers"/></a>&nbsp;
 <a href="#"><img src="https://img.shields.io/badge/languages-14-3B82F6?style=for-the-badge" alt="Languages"/></a>&nbsp;
@@ -231,8 +231,8 @@ No black box. The dashboard shows live which string is running, which provider i
 
 | Metrik | Wert | Status |
 |:---|:---:|:---:|
-| Syntax-Check | **127/127 PASS** | 🟢 |
-| Test-Suite (Jest) | **216 PASS · 0 FAIL · 6 Suites** | 🟢 |
+| Syntax-Check | **128/128 PASS** | 🟢 |
+| Test-Suite (Jest) | **356 PASS · 8 FAIL · 17 Suites** | 🟡 |
 | ESLint | **0 errors · 0 warnings** | 🟢 |
 | Provider | **10 aktiv** | 🟢 |
 | UI-Sprachen | **14** | 🟢 |
@@ -254,7 +254,7 @@ No black box. The dashboard shows live which string is running, which provider i
 
 | Metric | Value | Status |
 |:---|:---:|:---:|
-| Syntax-Check | **127/127 PASS** | 🟢 |
+| Syntax-Check | **128/128 PASS** | 🟢 |
 | Test Suite (Jest) | **216 PASS · 0 FAIL · 6 Suites** | 🟢 |
 | ESLint | **0 errors · 0 warnings** | 🟢 |
 | Providers | **10 active** | 🟢 |
