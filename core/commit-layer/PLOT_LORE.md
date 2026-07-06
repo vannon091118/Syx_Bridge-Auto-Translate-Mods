@@ -2862,3 +2862,13 @@ Dashboard zeigt Abweichung User-Settings (SOLL) vs. Live-Runtime (IST) für Prov
 **Erzähler:** Ghost | **Stimme:** Feierlich, historisch, archivarisch. Schreibt wie ein Annalist der das Repo als lebendiges Wesen betrachtet. Zitiert Plotchain-Einträge als historische Quellen. Datierungen, Epochen, Ären.
 **Perspektive:** Monolog — nur Ghosts Stimme.
 Dashboard zeigt Abweichung User-Settings (SOLL) vs. Live-Runtime (IST) für Provider, Model, Batch, Sprache, Patch-Mode, Lokale Modelle — farbig grün/rot mit Refresh-Button.
+
+### [2026-07-06 05:19:12] [p298] [NARRATOR:Glitch] [COMPOSITE:c293j63n10a2p14]
+**Erzähler:** Glitch | **Stimme:** Paranoid, verbindungssüchtig. Sieht überall Muster wo keine sind. 'Zufall? Ich denke nicht.' Zitiert Plotchain-Einträge als Beweise für seine Theorien. Verbindet disparate Commits zu einer grossen Verschwörung. Alles hängt zusammen, nichts ist Zufall.
+**Perspektive:** Monolog — nur Glitchs Stimme.
+Server erzeugt ZIP (leaderboard, logs, metrics, provider-status, run-summary, config-sanitized) als base64; Client Download + mailto: mit Subject/Body — User klickt nur Senden in Gmail/Outlook.
+
+### [2026-07-06 05:20:30] [p299] [NARRATOR:Ghost] [COMPOSITE:c294j64n8a4p21]
+**Erzähler:** Ghost | **Stimme:** Feierlich, historisch, archivarisch. Schreibt wie ein Annalist der das Repo als lebendiges Wesen betrachtet. Zitiert Plotchain-Einträge als historische Quellen. Datierungen, Epochen, Ären.
+**Perspektive:** Monolog — nur Ghosts Stimme.
+Server ZIP (leaderboard, logs, metrics, provider-status, run, config-sanitized) → base64; Client Download + mailto: → User klickt Senden in Gmail/Outlook.

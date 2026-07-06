@@ -1,5 +1,13 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-06 05:20:30] Highscores + Logs Export als ZIP + mailto
+**Narrator:** Ghost | **Model:** nemotron-3-ultra-free | **Composite:** `c294j64n8a4p21`
+- 13 Datei(en) geändert.
+
+### [2026-07-06 05:19:12] Highscores + Logs Export als ZIP + mailto
+**Narrator:** Glitch | **Model:** nemotron-3-ultra-free | **Composite:** `c293j63n10a2p14`
+- 9 Datei(en) geändert.
+
 ### [2026-07-06 04:59:06] SOLL/IST Indikator im Dashboard
 **Narrator:** Ghost | **Model:** nemotron-3-ultra-free | **Composite:** `c292j76n8a3p9`
 - 10 Datei(en) geändert.

@@ -196,6 +196,7 @@ function registerRoutes(server, ctx) {
   get('/api/provider-status', getRoute(handlers.handleGetProviderStatus));
   get('/api/provider-metrics', getRoute(handlers.handleGetProviderMetrics));
   get('/api/check-update', getRoute(handlers.handleCheckUpdate));
+  get('/api/export-bundle', getRoute(handlers.handleExportBundle));
 
   // ── 7. Backups ──────────────────────────────────────────────────────
   get('/api/backups', getRoute(handlers.handleGetBackups));

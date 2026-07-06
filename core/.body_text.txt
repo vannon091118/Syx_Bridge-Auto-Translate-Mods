@@ -1,11 +1,5 @@
-Auto-Update via GitHub Releases — Popup mit Changelog
+SOLL/IST Indikator im Dashboard — User Settings vs. Actual Runtime. Das neue Panel zwischen System Health und Provider Uplink vergleicht konfigurierte Werte (SOLL) mit der tatsächlichen Laufzeit (IST) für Provider, Model, Batch-Größe, Zielsprache, Patch-Mode und lokale Modelle. Grün (✓) bedeutet Übereinstimmung, Rot (✗) Abweichung — so wird sofort sichtbar wenn z.B. Puter gewählt aber OpenRouter genutzt wird. Die Daten stammen aus currentConfig (SOLL) und liveStats (IST), beide Single-Source-of-Truth via SSE. Ein Refresh-Button im Panel-Header triggert manuelle Aktualisierung, automatisch läuft der Check alle 5 Sekunden gedrosselt im tick()-Loop. i18n-Keys in en.js/de.js für title, userSettings, actualRuntime, provider, model, batchSize, targetLang, patchMode, localModels, match/mismatch/unknown, enabled/disabled.
 
-Änderungen:
-- Server-seitig: Neuer Endpoint /api/check-update in server-routes.js + handleCheckUpdate in server-handlers.js. Prüft GitHub API (releases/latest) gegen aktuelle Version aus package.json. Gibt updateAvailable, currentVersion, latestVersion, releaseNotes, releaseUrl, publishedAt zurück.
-- GUI: ui-core.js mit checkForUpdates(), showUpdateModal(), createUpdateModal(), startUpdateChecks() (alle 6h Polling, Initial-Check mit Modal). Modal zeigt Version-Diff, Release-Name, Veröffentlichungsdatum, Changelog aus Release-Body und "Zur Release-Seite"-Button (öffnet GitHub).
-- i18n-Keys: updateModal.title, updateModal.changelog in en.js/de.js hinzugefügt.
-- Domain-Isolation: 0 Verletzungen. Syntax-Check: OK.
-
-Weil: User möchte Auto-Update-Check nur gegen GitHub Releases (keine Pre-Releases/Commits) mit Changelog-Popup — damit man nicht manuell nachschauen muss.
-Daher: Server nutzt öffentliche GitHub API ohne Auth, GUI pollt 6h und zeigt Modal nur bei neuer Version.
-Deshalb: Version-Vergleich client-seitig (Major.Minor.Patch numerisch), Release-Body als Changelog gerendert.
+Weil der User auf einen Blick sehen will ob die Einstellungen auch wirklich zur Laufzeit greifen, zeigt das Panel Abweichungen farbig an mit SOLL/IST Werten nebeneinander.
+Daher: Live-Daten kommen aus liveStats (SSE-getrieben), Config aus currentConfig — beide Single-Source-of-Truth.
+Deshalb: Gedrosseltes Update alle 5s im tick() verhindert DOM-Overhead.

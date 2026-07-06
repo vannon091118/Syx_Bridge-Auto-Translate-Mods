@@ -210,6 +210,90 @@ function createHandlers(ctx, server) {
     }
   }
 
+  // ── Export Bundle (Highscores + Logs + Metrics as ZIP) ───────────────
+
+  async function handleExportBundle(callback) {
+    try {
+      const JSZip = require('jszip');
+      const zip = new JSZip();
+      const timestamp = new Date().toISOString().slice(0, 19).replace(/:/g, '-');
+      
+      // 1. Leaderboard entries
+      let leaderboardData = '[]';
+      try {
+        const fs = require('fs');
+        const path = require('path');
+        const lbPath = path.join(__dirname, '..', 'data', 'leaderboard.json');
+        if (fs.existsSync(lbPath)) {
+          leaderboardData = fs.readFileSync(lbPath, 'utf-8');
+        }
+      } catch (e) {}
+      zip.file('leaderboard.json', leaderboardData);
+      
+      // 2. Logs (recent)
+      let logsData = '[]';
+      try {
+        const adminDb = require('../DB/admin-db');
+        const logs = await adminDb.getRecentLogs(1000);
+        logsData = JSON.stringify(logs, null, 2);
+      } catch (e) {}
+      zip.file('logs.json', logsData);
+      
+      // 3. Model task metrics
+      let metricsData = '{}';
+      try {
+        const { getMetricsSnapshot } = require('../DB/run-metrics-db');
+        const snapshot = getMetricsSnapshot();
+        metricsData = JSON.stringify(snapshot, null, 2);
+      } catch (e) {}
+      zip.file('model-metrics.json', metricsData);
+      
+      // 4. Provider status
+      let providerData = '{}';
+      try {
+        const configRuntime = require('../Translation/config/config-runtime');
+        const status = configRuntime.getProviderStatus();
+        providerData = JSON.stringify(status, null, 2);
+      } catch (e) {}
+      zip.file('provider-status.json', providerData);
+      
+      // 5. Run summary (latest run)
+      let runSummary = '{}';
+      try {
+        const runMetricsDb = require('../DB/run-metrics-db');
+        const latestRun = runMetricsDb.getLatestRun();
+        if (latestRun) {
+          runSummary = JSON.stringify(latestRun, null, 2);
+        }
+      } catch (e) {}
+      zip.file('latest-run.json', runSummary);
+      
+      // 6. Current config (sanitized - no keys)
+      let configData = '{}';
+      try {
+        const configRuntime = require('../Translation/config/config-runtime');
+        const cfg = configRuntime.config || {};
+        const sanitized = { ...cfg };
+        // Remove all keys
+        Object.keys(sanitized).forEach(k => {
+          if (k.endsWith('_KEY') || k.endsWith('_KEYS') || k.includes('KEY')) {
+            sanitized[k] = '[REDACTED]';
+          }
+        });
+        configData = JSON.stringify(sanitized, null, 2);
+      } catch (e) {}
+      zip.file('config.json', configData);
+      
+      // Generate ZIP as base64
+      const base64 = await zip.generateAsync({ type: 'base64', compression: 'DEFLATE' });
+      
+      callback({ ok: true, bundleBase64: base64, filename: 'syxbridge-export-' + timestamp + '.zip' });
+    } catch (e) {
+      console.error('[Handler] handleExportBundle error:', e);
+      callback({ ok: false, error: e.message });
+    }
+  }
+
   // ── DB Search ───────────────────────────────────────────────────────
 
   async function handleDbSearch(query, callback) {
@@ -605,6 +689,7 @@ function createHandlers(ctx, server) {
     handleRunDbRepair,
     handleUpdateConfig,
     handleAction,
+    handleExportBundle,
   };
 }
 

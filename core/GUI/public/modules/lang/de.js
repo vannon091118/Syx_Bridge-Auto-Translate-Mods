@@ -276,6 +276,7 @@
       'dbQuality': 'Datenbank & Qualitaet',
       'dbRepair': '🔧 DB-REPARATUR',
       'deepPolish': 'TIEFENSCHLIFF (DEEP POLISH)',
+      'exportData': '📤 Highscores + Logs → E-Mail',
       'factoryReset': 'WERKSEINSTELLUNG (RESET)',
       'fullAutoSync': 'VOLL-AUTO SYNC',
       'integrityCheck': 'INTEGRITAETS-CHECK',
@@ -362,6 +363,9 @@
       'nativeMode': 'Native Mode',
       'enabled': 'Aktiviert',
       'disabled': 'Deaktiviert'
+    },
+    'alerts': {
+      'exportFailed': 'Export fehlgeschlagen'
     }
   };
 

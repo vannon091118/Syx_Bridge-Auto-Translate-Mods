@@ -116,7 +116,44 @@ var Leaderboard = (function() {
     html += '</div>';
     html += '</div>';
     return html;
+}
+
+  // ─── Export Highscores + Logs as ZIP + mailto ────────────────────────────
+  async function exportDataForEmail() {
+    try {
+      var res = await apiClient('/api/export-bundle');
+      if (!res || !res.ok) throw new Error(res?.error || 'Export failed');
+      
+      // Create blob from base64
+      var byteChars = atob(res.bundleBase64);
+      var byteNumbers = new Array(byteChars.length);
+      for (var i = 0; i < byteChars.length; i++) byteNumbers[i] = byteChars.charCodeAt(i);
+      var byteArray = new Uint8Array(byteNumbers);
+      var blob = new Blob([byteArray], { type: 'application/zip' });
+      
+      // Create download link
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'syxbridge-export-' + new Date().toISOString().slice(0,10) + '.zip';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      
+      // Prepare mailto with subject/body
+      var subject = encodeURIComponent('SyxBridge Export - ' + new Date().toLocaleDateString('de-DE'));
+      var body = encodeURIComponent('Anhang: syxbridge-export.zip\n\nHighscores, Logs und Metriken aus dem letzten Run.\n\n---\nSyxBridge Auto-Export');
+      window.location.href = 'mailto:?subject=' + subject + '&body=' + body;
+      
+      return { ok: true };
+    } catch (e) {
+      console.error('[Export] Failed:', e);
+      alert((window.t || function(k){return k;})('alerts.exportFailed') + ': ' + e.message);
+      return { ok: false, error: e.message };
+    }
   }
+  window.exportDataForEmail = exportDataForEmail;
 
   // ─── Public API ─────────────────────────────────────────────────────────
   return {
@@ -124,7 +161,8 @@ var Leaderboard = (function() {
     submit: submit,
     getEntries: getEntries,
     renderOverlay: renderOverlay,
-    renderSubmitDialog: renderSubmitDialog
+    renderSubmitDialog: renderSubmitDialog,
+    exportDataForEmail: exportDataForEmail
   };
 })();
 
