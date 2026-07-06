@@ -1,5 +1,13 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-06 03:15:47] Chronologischer Batch 1 von 4: tests/INDEX.md Aufnahme ins Repo weil verwaist seit v0.22
+**Narrator:** Basher | **Model:** minimax-m3 | **Composite:** `c280j6n2a2p16`
+- 6 Datei(en) geändert.
+
+### [2026-07-06 03:12:25] Game-Select-Cache-Hotfix v0.26 fuer RimWorld-Slider-Sync-SoS-Bug
+**Narrator:** Ghost | **Model:** minimax-m3 | **Composite:** `c279j9n11a1p1`
+- 1 Datei(en) geändert.
+
 ### [2026-07-06 02:47:59] v0.26 Release-Prep Konsolidierungs-Bump Full-Audit AGENTS-Kriterien Safety-gitignore Workshop-Cache
 **Narrator:** Vannon | **Model:** minimax-m3 | **Composite:** `c278j40n4a1p4`
 - 32 Datei(en) geändert.

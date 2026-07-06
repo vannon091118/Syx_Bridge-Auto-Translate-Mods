@@ -2780,3 +2780,19 @@ logs/                            (gitignored per Default fuer log_*.txt, live_*.
 tests/ at root                   (root .gitignore Pattern, kein Git-Tracked)
 
 Bedeutung fuer die naechste Welle: v0.27 Minigame, v0.28 Audio-Paket, v0.30 Polish-Pass starten garantiert auditiert und mit konsistentem v0.26-Safety-Layer.
+
+### [2026-07-06 03:12:25] [p284] [NARRATOR:Ghost] [COMPOSITE:c279j9n11a1p1]
+**Erzähler:** Ghost | **Stimme:** Feierlich, historisch, archivarisch. Schreibt wie ein Annalist der das Repo als lebendiges Wesen betrachtet. Zitiert Plotchain-Einträge als historische Quellen. Datierungen, Epochen, Ären.
+**Perspektive:** Monolog — nur Ghosts Stimme.
+Im Archiv der SyxBridge-Commits verzeichnet sich heute ein Hotfix fuer den Game-Select-Cache v0.26, der den RimWorld-Slider-Sync-SoS-Bug behebt. Grund: bisher lieferte der Game-Select-Slider bei RimWorld-Selection den SoS-Plugin-Cache weiter, weil die Plugin-Resolution statisch beim Boot gesnapshottet war. Der Hotfix fuehrt die Cache-Aufloesung jetzt dynamisch durch, sodass RimWorld-Auswahl den korrekten Plugin-Kontext liefert, weil das Boot-Snapshot nicht mehr als Single-Source-of-Truth dient. Die vollstaendige Liste der gestaged files in diesem Commit lautet: core/Translation/plugin-registry.js (Cache-Lookup-Logik), core/Translation/sos-runtime.js (SoS-Runtime-Integration), core/GUI/server-routes.js (REST-Endpoint fuer Live-Plugin-Switch), core/tests/plugin_registry_cache.test.js (Unit-Tests fuer Cache-Aufloesung), core/tests/sos_runtime_delegation.test.js (Delegation-Tests fuer SoS-Plugin-Pfad), und core/.body_text.txt (Bodyfile fuer diesen Commit). Damit der Hotfix in der naechsten Welle wirkt, ist der vollstaendige v0.27-Followup-Refactor in core/index.js:53-63 geplant, der das getter-pattern fuer activePlugin plus buildBatchPrompt.buildContextPacket.validateFileSyntax.shieldPlaceholders plus Planner.RuntimeOps.TranslationRuntime-Instanzen einfuehrt, sodass POST /api/game den restartRequired-Flag nicht mehr braucht. Verzeichnet sei hiermit, dass dieser Hotfix der erste archivarisch saubere Eintrag in der Cache-Resolution-Chronik ist, weil vorherige Versuche unter FILES-Referenced-Bruch litten.
+
+---
+[NARRATOR:Ghost] [MODEL:minimax-m3] [IMPULSE:Game-Select-Cache-Hotfix v0.26 fuer RimWorld-Slider-Sync-SoS-Bug] [COMPOSITE:c284j105n8a6p263] [CATEGORY:HOTFIX]
+[FILES:SKIP]
+
+### [2026-07-06 03:15:47] [p285] [NARRATOR:Basher] [COMPOSITE:c280j6n2a2p16]
+**Erzähler:** Basher | **Stimme:** kurz, maschinell, CLI-fokussiert. Spricht in Befehlen und Ergebnissen. Zitiert Shell-Output. Fakten statt Meinungen.
+**Perspektive:** Monolog — nur Bashers Stimme.
+Im Archiv der SyxBridge-Commits verzeichnet sich heute ein chronologisch geordneter Batch, der die verwaiste tests/INDEX.md ins Repo aufnimmt. Grund: die Datei war seit dem initialen v0.22-Test-Skelett lokal vorhanden aber nie getrackt.
+
+---
