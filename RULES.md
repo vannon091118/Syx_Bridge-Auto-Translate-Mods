@@ -113,3 +113,60 @@ Vor jeder Prompt-Änderung prüfen:
 - [ ] Plugin-Regeln sind auf Englisch
 - [ ] Keine deutsche Hartcodierung ausserhalb des Fallbacks
 - [ ] Keine doppelte System-Message (nur im system-role, nicht im user-prompt)
+
+## REGEL 15 — PHASE-5-REIHENFOLGE (User-Feature-Plan, post-v0.30)
+
+> **Ziel:** Verbindliche Implementierungs-Reihenfolge der 4 Phase-5-Features nach v0.30-Polish-Pass.
+> **Status:** Verbindlich. Abweichung nur via User-Opt-in-Change-Request.
+> **GATE:** Keines der 4 Phase-5-Features wird vor v0.30-DONE angefasst (ROADMAP.md CP-5 = grün).
+> **Quelle:** Handshake 2026-07-06 in PLAN.md §"🔐 Handshake-Protokoll (verbindlich)".
+
+### 15.1 Reihenfolge (F2 → F4 → F1 → F3)
+
+| Slot | Feature | Aufwand | Prio | Begründung |
+|:--:|:---|:--:|:--:|:---|
+| 1 | **F2** — .env-Persistenz Bug-Fix | 1.5h | 🔴 P0 | Kleinster Aufwand + sofortiger UX-Win (User behält API-Keys über Updates hinweg) |
+| 2 | **F4** — 1-Klick Email-Export | 2.5h | 🟢 P2 | Reines Frontend, mailto-Standard, kein SMTP, keine 3rd-Party-Services |
+| 3 | **F1** — Provider Uplink GUI | 4h | 🟡 P1 | Backend-Aggregation (1 SQL-Query) + Modal-DOM-Update, Read-only-UI |
+| 4 | **F3** — GitHub-Auto-Update | 6h | 🟡 P1 | Höchstes Risk (Versions-Drift, Brick-Potential) → staged-rollout A→B→C mit 2 Wochen Beobachtung pro Phase |
+
+### 15.2 GATE & Abweichungs-Regel
+
+- **GATE:** Phase 5 wird NUR nach v0.30-Polish-Pass aktiviert (ROADMAP.md CP-5 = ✅ DONE).
+- **Abweichung:** Nur via expliziten User-Opt-in-Change-Request erlaubt. Begründung dokumentieren in PLAN.md §"🔐 Handshake-Protokoll".
+- **F3 Sonderfall:** Staged-Rollout A (read-only Check) → 2 Wochen Beobachtung → B (opt-in via Settings-Toggle) → 2 Wochen Beobachtung → C (auto-apply mit User-Accept). Phase A ist Pflicht-Bestandteil von CP-5.4.
+
+### 15.3 Handshake-Protokoll (verbindlich)
+
+Verbindlich dokumentiert in [PLAN.md](PLAN.md) §"🔐 Handshake-Protokoll (verbindlich)":
+- **Reviewer-Pflicht:** Jedes Phase-5-Feature MUSS vor Commit die Runde `code-reviewer-minimax-m3` durchlaufen (Defense-in-Depth gegen v0.23 Drama-Recurrence).
+- **Commit-Layer:** 4 separate Commits via `author_system.js`, jeweils mit `--category=FEAT` und eigenem `[IMPULSE]`-String (per AGENTS.md §COMMIT-LAYER).
+- **Status-Update pro Feature:** PLAN.md Status ⚪ → 🔵 (in-progress) → ✅ bei Abschluss, mit Commit-Hash in DONE-INDEX.
+- **PLAN.md ist aktive Phasen-SSOT** für Phase 5 (analog zu RimWorld-Sub-Plan `core/docs/plans/PLAN_RIMWORLD.md`).
+
+### 15.4 Versions-Zuordnung (ROADMAP.md CP-5.1..5.4)
+
+| Feature | Version | DoD (Definition of Done) |
+|:---|:---|:---|
+| **F2** | v0.30.1 | `persistConfigToEnv()` filter-empty-strings + 1 Jest-Test "partial-config-merge-preserves-existing-env-keys" PASS |
+| **F4** | v0.30.2 | `POST /api/export/email` + mailto-URL + 3 Jest-Tests (SOLL/IST, Subject, Body) PASS |
+| **F1** | v0.30.3 | `GET /api/providers/stats` + Dashboard-Modal "Provider Uplink" + 3 Jest-Tests PASS |
+| **F3** | v0.30.4 | Phase A (read-only) + B (opt-in) + C (auto-apply) mit User-Accept, semver-Pin, SHA256-Signatur, Dry-Run-Diff + 3 Jest-Tests PASS |
+
+### 15.5 Versions-Bump-Pfad
+
+- Bump-Script: `npm run sync 0.30.<n>` (analog zum etablierten v0.26.0-Pfad).
+- Tag-Erstellung: `git tag v0.30.<n>` nach Push.
+- CHANGELOG.md bekommt pro Feature eine eigene Sektion (Format: `## [v0.30.<n>] - YYYY-MM-DD`).
+- ROADMAP.md CP-5.<n> wird ⚪ → ✅ mit Datum + Commit-Hash.
+
+### 15.6 Konsistenz-Prüfung
+
+Vor jedem Phase-5-Commit prüfen:
+- [ ] GATE eingehalten (CP-5 in ROADMAP.md = ✅)?
+- [ ] Implementierungs-Reihenfolge F2→F4→F1→F3 eingehalten (kein Sprung)?
+- [ ] Feature-Commit nutzt `--category=FEAT`?
+- [ ] code-reviewer-minimax-m3 hat Issues geprüft + keine Blocking-Issues?
+- [ ] PLAN.md Status aktualisiert (⚪ → 🔵 vor Arbeit, 🔵 → ✅ nach Commit)?
+- [ ] Commit-Hash in PLAN.md DONE-INDEX eingetragen?
+- [ ] ROADMAP.md CP-5.<n> Status + Datum + Commit-Hash synchron?

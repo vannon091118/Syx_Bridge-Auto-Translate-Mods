@@ -1,5 +1,9 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-06 03:28:49] RULES.md REGEL 15 hinzugefuegt: Phase-5-Reihenfolge F2-F4-F1-F3 ist verbindlich nach v0.30-Polish-Pass
+**Narrator:** Buffy | **Model:** minimax-m3 | **Composite:** `c286j63n1a2p11`
+- 2 Datei(en) geändert.
+
 ### [2026-07-06 03:23:42] Chronologischer Batch 4 von 4: logs/log.txt + logs/server_log.txt als historische Pre-Commit-Layer-Belege
 **Narrator:** Vannon | **Model:** minimax-m3 | **Composite:** `c285j15n4a5p14`
 - 3 Datei(en) geändert.
