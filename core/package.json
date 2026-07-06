@@ -31,7 +31,6 @@
     "sync:dry": "node scripts/sync-version.js --dry-run",
     "fresh-readme": "node scripts/fresh-readme.js",
     "fresh-readme:dry": "node scripts/fresh-readme.js --dry-run",
-    "consistency": "node scripts/check_consistency.js",
     "package": "node scripts/package.js",
     "workshop": "node GUI/workshop_export.js",
     "audit:db": "node DB/db_audit.js"

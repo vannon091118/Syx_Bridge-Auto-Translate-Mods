@@ -2958,3 +2958,16 @@ Das Version-Modal in index.html zeigt jetzt die echten v0.26.0 Features: Multi-G
 Parallel dazu wurden vier echte Bugs aus dem Obduktions-Befund behoben. server-broadcasts.js erhaelt einen Null-Guard fuer ctx.planner damit ein Test-Mock mit planner: null nicht mehr den Prozess zum Absturz bringt. SongsOfSyxPlugin.parseMetadata bekommt einen Null-Guard plus Regex-Fix und Key-Normalisierung. Im Testfile sos_info_parsing.test.js wurde ein doppeltes Expect entfernt. core/package.json erhaelt den korrekten test:smoke-Pfad.
 
 Weil Audit-Befund vier echte Bugs zeigte plus veraltete v0.25 Referenzen in 20plus UI-Dateien sind alle Fixes echte Korrekturen und keine Kaschierung. Tests laufen 364/364 gruen, ESLint 0 Errors, Syntax 128/128.
+
+### [2026-07-06 07:52:34] [p310] [NARRATOR:Basher] [COMPOSITE:c305j79n2a4p11]
+**Erzähler:** Basher | **Stimme:** kurz, maschinell, CLI-fokussiert. Spricht in Befehlen und Ergebnissen. Zitiert Shell-Output. Fakten statt Meinungen.
+**Perspektive:** Monolog — nur Bashers Stimme.
+v0.26.0 Version-Bump in allen UI-Dateien, Audit-Bugfixes und Version-Modal-Aktualisierung.
+
+Das gesamte GUI wurde auf v0.26.0 hochgezogen. Alle 16 Sprachmodule tragen jetzt v0.26.0 in versionLabel und versionBtn, index.html wurde mit vier hardcoded Version-Strings aktualisiert, app.js mit dem localStorage-Key syxbridge-version-seen damit das Update-Modal bei jedem Major neu triggert, leaderboard.js im Score-Payload, check_syntax.js im UX-Contract und author_system.js im Versionskommentar.
+
+Das Version-Modal in index.html zeigt jetzt die echten v0.26.0 Features: Multi-Game Support mit RimWorld und Songs of Syx via Plugin-System, Provider Uplink Dashboard mit Dynamic Scoring, Auto-Update Check via GitHub Releases, SOLL/IST Indikator, Highscores plus Logs Export als ZIP, Mod Loader Lite, Custom Prompter, sowie die Bugfixes fuer parseMetadata Null-Guard und Server-Broadcasts Null-Guard. Die alten v0.25.0 Highlights sind als historische Sektion darunter erhalten.
+
+Parallel dazu wurden vier echte Bugs aus dem Obduktions-Befund behoben. server-broadcasts.js erhaelt einen Null-Guard fuer ctx.planner damit ein Test-Mock mit planner: null nicht mehr den Prozess zum Absturz bringt. SongsOfSyxPlugin.parseMetadata bekommt einen Null-Guard plus Regex-Fix und Key-Normalisierung. Im Testfile sos_info_parsing.test.js wurde ein doppeltes Expect entfernt. core/package.json erhaelt den korrekten test:smoke-Pfad.
+
+Weil Audit-Befund vier echte Bugs zeigte plus veraltete v0.25 Referenzen in 20plus UI-Dateien sind alle Fixes echte Korrekturen und keine Kaschierung. Tests laufen 364/364 gruen, ESLint 0 Errors, Syntax 128/128.

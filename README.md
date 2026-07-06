@@ -255,7 +255,7 @@ No black box. The dashboard shows live which string is running, which provider i
 | Metric | Value | Status |
 |:---|:---:|:---:|
 | Syntax-Check | **128/128 PASS** | 🟢 |
-| Test Suite (Jest) | **216 PASS · 0 FAIL · 6 Suites** | 🟢 |
+| Test Suite (Jest) | **364 PASS · 0 FAIL · 17 Suites** | 🟢 |
 | ESLint | **0 errors · 0 warnings** | 🟢 |
 | Providers | **10 active** | 🟢 |
 | UI Languages | **14** | 🟢 |

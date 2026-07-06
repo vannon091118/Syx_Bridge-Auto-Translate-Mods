@@ -1,5 +1,9 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-06 07:52:34] README Badge-Fix 364 Tests + dupliziertes consistency Script entfernt
+**Narrator:** Basher | **Model:** mimo-v2.5 | **Composite:** `c305j79n2a4p11`
+- 2 Datei(en) geändert.
+
 ### [2026-07-06 07:50:27] v0.26 UI Version-Bump + Version-Modal + Audit-Bugfixes
 **Narrator:** Flux | **Model:** mimo-v2.5 | **Composite:** `c304j15n13a5p13`
 - 31 Datei(en) geändert.
