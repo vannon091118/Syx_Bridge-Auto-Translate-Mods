@@ -344,6 +344,24 @@
       'changelog': 'Changelog',
       'btnUpdate': 'Open Release Page',
       'btnLater': 'Remind Me Later'
+    },
+    'sollIst': {
+      'title': 'SOLL / IST',
+      'refresh': 'Refresh',
+      'userSettings': 'User Settings (SOLL)',
+      'actualRuntime': 'Actual Runtime (IST)',
+      'provider': 'Provider',
+      'model': 'Model',
+      'batchSize': 'Batch Size',
+      'targetLang': 'Target Language',
+      'patchMode': 'Patch Mode',
+      'localModels': 'Local Models',
+      'match': 'Match',
+      'mismatch': 'Mismatch',
+      'unknown': 'Unknown',
+      'nativeMode': 'Native Mode',
+      'enabled': 'Enabled',
+      'disabled': 'Disabled'
     }
   };
 

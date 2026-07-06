@@ -330,6 +330,17 @@
                             </div>
                         </div>
 
+                        <!-- SOLL/IST Indikator -->
+                        <div class="dash-panel" style="flex:0 0 auto;border-bottom:1px solid var(--border);" id="soll-ist-panel">
+                            <div class="dash-panel-header clickable" onclick="toggleSettings()" title="Einstellungen öffnen">
+                                <span class="dash-panel-title">⚖️ SOLL / IST</span>
+                                <span class="micro-btn" onclick="refreshSollIst()" title="Aktualisieren">↻</span>
+                            </div>
+                            <div class="dash-panel-body" id="soll-ist-container" style="overflow-y:auto;">
+                                <div class="txt-muted txt-xs" style="text-align:center;padding:16px 0;">Lade Konfiguration...</div>
+                            </div>
+                        </div>
+
                         <!-- Provider Uplink -->
                         <div class="dash-panel" style="flex:1;min-height:0;border-bottom:1px solid var(--border);">
                             <div class="dash-panel-header clickable" onclick="openKeyModal()" title="API Keys verwalten">

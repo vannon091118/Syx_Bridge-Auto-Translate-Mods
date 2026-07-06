@@ -922,5 +922,71 @@
     "composite": "c264j89n9a3p17",
     "ref_to": "plot-2026-07-05T20:12:58",
     "prev_narrator": "Echo"
+  },
+  {
+    "p_id": "p270",
+    "id": "plot-2026-07-05T20:33:01",
+    "timestamp": "2026-07-05 20:33:01",
+    "summary": "Datenlast-Befreiung: 1868 Dateien aus Tracking entfernt",
+    "narrator": "Glitch",
+    "model_id": "mimo-v2.5-pro",
+    "composite": "c265j3n10a1p13",
+    "ref_to": "plot-2026-07-05T20:31:07",
+    "prev_narrator": "Spark"
+  },
+  {
+    "p_id": "p271",
+    "id": "plot-2026-07-05T20:36:16",
+    "timestamp": "2026-07-05 20:36:16",
+    "summary": "Code-Review-Fix: commit-layer Scripts restored",
+    "narrator": "Devin",
+    "model_id": "mimo-v2.5-pro",
+    "composite": "c266j18n6a2p14",
+    "ref_to": "plot-2026-07-05T20:33:01",
+    "prev_narrator": "Glitch"
+  },
+  {
+    "p_id": "p272",
+    "id": "plot-2026-07-05T20:37:02",
+    "timestamp": "2026-07-05 20:37:02",
+    "summary": "Code-Review-Fix: commit-layer Scripts restored",
+    "narrator": "Ghost",
+    "model_id": "mimo-v2.5-pro",
+    "composite": "c267j19n8a3p11",
+    "ref_to": "plot-2026-07-05T20:36:16",
+    "prev_narrator": "Devin"
+  },
+  {
+    "p_id": "p273",
+    "id": "plot-2026-07-05T20:54:56",
+    "timestamp": "2026-07-05 20:54:56",
+    "summary": "Test-Suite Reparatur: 4 Bugs in 3 Dateien gefixt",
+    "narrator": "Flux",
+    "model_id": "mimo-v2.5-pro",
+    "composite": "c268j37n13a2p7",
+    "ref_to": "plot-2026-07-05T20:37:02",
+    "prev_narrator": "Ghost"
+  },
+  {
+    "p_id": "p274",
+    "id": "plot-2026-07-05T21:07:17",
+    "timestamp": "2026-07-05 21:07:17",
+    "summary": "Startup-Crash Fix: Runtime-Scripts ins Repo zurueckgeholt",
+    "narrator": "Echo",
+    "model_id": "mimo-v2.5-pro",
+    "composite": "c269j49n12a5p24",
+    "ref_to": "plot-2026-07-05T20:54:56",
+    "prev_narrator": "Flux"
+  },
+  {
+    "p_id": "p275",
+    "id": "plot-2026-07-05T21:08:22",
+    "timestamp": "2026-07-05 21:08:22",
+    "summary": "Code-Review-Fix: .env.example optional keys ergaenzt",
+    "narrator": "Flux",
+    "model_id": "mimo-v2.5-pro",
+    "composite": "c270j87n13a1p20",
+    "ref_to": "plot-2026-07-05T21:07:17",
+    "prev_narrator": "Echo"
   }
 ]

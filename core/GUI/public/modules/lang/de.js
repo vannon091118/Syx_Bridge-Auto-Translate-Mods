@@ -344,6 +344,24 @@
       'changelog': 'Änderungen',
       'btnUpdate': 'Release-Seite öffnen',
       'btnLater': 'Später erinnern'
+    },
+    'sollIst': {
+      'title': 'SOLL / IST',
+      'refresh': 'Aktualisieren',
+      'userSettings': 'Benutzer-Einstellungen (SOLL)',
+      'actualRuntime': 'Laufzeit-Aktuell (IST)',
+      'provider': 'Provider',
+      'model': 'Modell',
+      'batchSize': 'Batch-Größe',
+      'targetLang': 'Zielsprache',
+      'patchMode': 'Patch-Modus',
+      'localModels': 'Lokale Modelle',
+      'match': 'Übereinstimmung',
+      'mismatch': 'Abweichung',
+      'unknown': 'Unbekannt',
+      'nativeMode': 'Native Mode',
+      'enabled': 'Aktiviert',
+      'disabled': 'Deaktiviert'
     }
   };
 

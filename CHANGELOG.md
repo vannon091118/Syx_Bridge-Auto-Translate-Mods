@@ -1,5 +1,13 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-06 04:59:06] SOLL/IST Indikator im Dashboard
+**Narrator:** Ghost | **Model:** nemotron-3-ultra-free | **Composite:** `c292j76n8a3p9`
+- 10 Datei(en) geändert.
+
+### [2026-07-06 04:57:20] SOLL/IST Indikator im Dashboard
+**Narrator:** Squizzle | **Model:** nemotron-3-ultra-free | **Composite:** `c291j5n5a3p20`
+- 6 Datei(en) geändert.
+
 ### [2026-07-06 04:41:36] Auto-Update via GitHub Releases mit Changelog-Popup
 **Narrator:** Buffy | **Model:** nemotron-3-ultra-free | **Composite:** `c290j27n1a1p4`
 - 7 Datei(en) geändert.

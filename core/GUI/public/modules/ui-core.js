@@ -11,6 +11,7 @@ var _badgePersistState = null;
 var _lastProviderStatsHash = '';
 var _lastNeonOpacity = null;
 var _lastNeonRunning = null;
+var _lastSollIstUpdate = 0;
 
 // i18n contract: idle → sidebar.fullAutoSync, running → sidebar.stopBtn (no data-i18n on #btn-sync)
 function updateSyncButtonLabel() {
@@ -98,6 +99,12 @@ function tick(now) {
     }
   }
   updateSyncButtonLabel();
+
+  // SOLL/IST Indikator (every 5 seconds via throttled tick)
+  if (now - _lastSollIstUpdate > 5000) {
+    if (typeof renderSollIst === 'function') renderSollIst();
+    _lastSollIstUpdate = now;
+  }
 
   // SubPhase indicator
   var subPhaseEl = tickDomCache.subPhase;
@@ -926,3 +933,133 @@ function stopUpdateChecks() {
   }
 }
 window.stopUpdateChecks = stopUpdateChecks;
+
+// ── SOLL/IST Indikator (User Settings vs. Actual Runtime) ─────────────
+// Zeigt Abweichungen zwischen konfigurierten Werten (SOLL) und tatsächlicher
+// Laufzeit (IST). Aktualisiert sich bei Config-Änderungen und Run-State-Changes.
+function renderSollIst() {
+  var container = document.getElementById('soll-ist-container');
+  if (!container) return;
+  var tk = window.t || function(k) { return k; };
+  var cfg = currentConfig || {};
+  
+  // Get actual runtime state from liveStats and router
+  var actualProvider = liveStats?.currentProvider || '—';
+  var actualModel = liveStats?.currentModel || '—';
+  var actualBatchSize = liveStats?.currentBatchSize || '—';
+  var isRunning = liveStats?.isRunning || false;
+  
+  // Determine match/mismatch
+  var providerMatch = (cfg.PRIMARY_PROVIDER && actualProvider && cfg.PRIMARY_PROVIDER === actualProvider) ? 'match' : 'mismatch';
+  var modelMatch = (cfg.PRIMARY_MODEL && actualModel && cfg.PRIMARY_MODEL === actualModel) ? 'match' : 'mismatch';
+  var batchMatch = (cfg.BATCH_SIZE && actualBatchSize && String(cfg.BATCH_SIZE) === String(actualBatchSize)) ? 'match' : 'mismatch';
+  var patchMatch = (cfg.PATCH_MODE_ENABLED && cfg.NATIVE_MODE === false) ? 'match' : 'mismatch'; // Patch mode active = Native=false
+  var localMatch = (cfg.LOCAL_MODELS_ENABLED && actualProvider === 'ollama') ? 'match' : 'mismatch';
+  
+  function statusBadge(type) {
+    if (type === 'match') return '<span style="color:var(--success);font-weight:700;">✓ ' + tk('sollIst.match') + '</span>';
+    if (type === 'mismatch') return '<span style="color:var(--danger);font-weight:font-weight:700;">✗ ' + tk('sollIst.mismatch') + '</span>';
+    return '<span style="color:var(--muted);">' + tk('sollIst.unknown') + '</span>';
+  }
+  
+  function formatVal(val, fallback) {
+    return val && val !== '—' ? val : '<span style="color:var(--muted);">' + (fallback || tk('sollIst.unknown')) + '</span>';
+  }
+  
+  var html = '<div style="font-size:0.65rem;">';
+  
+  // Provider
+  html += '<div style="margin-bottom:8px;padding:8px;background:rgba(255,255,255,0.02);border:1px solid var(--border);border-radius:4px;">' +
+    '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">' +
+    '  <span style="font-weight:600;">' + tk('sollIst.provider') + '</span>' +
+    '  <span>' + statusBadge(providerMatch) + '</span>' +
+    '</div>' +
+    '<div style="display:flex;gap:16px;font-size:0.6rem;color:var(--muted);">' +
+    '  <span>SOLL: <span style="color:var(--text);">' + formatVal(cfg.PRIMARY_PROVIDER) + '</span></span>' +
+    '  <span>IST: <span style="color:var(--accent);">' + formatVal(actualProvider) + '</span></span>' +
+    '</div>' +
+  '</div>';
+  
+  // Model
+  html += '<div style="margin-bottom:8px;padding:8px;background:rgba(255,255,255,0.02);border:1px solid var(--border);border-radius:4px;">' +
+    '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">' +
+    '  <span style="font-weight:600;">' + tk('sollIst.model') + '</span>' +
+    '  <span>' + statusBadge(modelMatch) + '</span>' +
+    '</div>' +
+    '<div style="display:flex;gap:16px;font-size:0.6rem;color:var(--muted);">' +
+    '  <span>SOLL: <span style="color:var(--text);">' + formatVal(cfg.PRIMARY_MODEL) + '</span></span>' +
+    '  <span>IST: <span style="color:var(--accent);">' + formatVal(actualModel) + '</span></span>' +
+    '</div>' +
+  '</div>';
+  
+  // Batch Size
+  html += '<div style="margin-bottom:8px;padding:8px;background:rgba(255,255,255,0.02);border:1px solid var(--border);border-radius:4px;">' +
+    '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">' +
+    '  <span style="font-weight:600;">' + tk('sollIst.batchSize') + '</span>' +
+    '  <span>' + statusBadge(batchMatch) + '</span>' +
+    '</div>' +
+    '<div style="display:flex;gap:16px;font-size:0.6rem;color:var(--muted);">' +
+    '  <span>SOLL: <span style="color:var(--text);">' + formatVal(cfg.BATCH_SIZE) + '</span></span>' +
+    '  <span>IST: <span style="color:var(--accent);">' + formatVal(actualBatchSize) + '</span></span>' +
+    '</div>' +
+  '</div>';
+  
+  // Target Language
+  html += '<div style="margin-bottom:8px;padding:8px;background:rgba(255,255,255,0.02);border:1px solid var(--border);border-radius:4px;">' +
+    '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">' +
+    '  <span style="font-weight:600;">' + tk('sollIst.targetLang') + '</span>' +
+    '  <span>' + (cfg.TARGET_LANG ? '<span style="color:var(--success);">✓ ' + tk('sollIst.match') + '</span>' : '<span style="color:var(--danger);">✗ ' + tk('sollIst.mismatch') + '</span>') + '</span>' +
+    '</div>' +
+    '<div style="display:flex;gap:16px;font-size:0.6rem;color:var(--muted);">' +
+    '  <span>SOLL: <span style="color:var(--text);">' + formatVal(cfg.TARGET_LANG) + '</span></span>' +
+    '  <span>IST: <span style="color:var(--accent);">' + formatVal(liveStats?.currentTargetLang || '—') + '</span></span>' +
+    '</div>' +
+  '</div>';
+  
+  // Patch Mode
+  var patchSoll = cfg.PATCH_MODE_ENABLED && cfg.NATIVE_MODE === false;
+  var patchIst = liveStats?.patchModeActive || false;
+  var patchMatch2 = (patchSoll === patchIst) ? 'match' : 'mismatch';
+  html += '<div style="margin-bottom:8px;padding:8px;background:rgba(255,255,255,0.02);border:1px solid var(--border);border-radius:4px;">' +
+    '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">' +
+    '  <span style="font-weight:600;">' + tk('sollIst.patchMode') + '</span>' +
+    '  <span>' + statusBadge(patchMatch2) + '</span>' +
+    '</div>' +
+    '<div style="display:flex;gap:16px;font-size:0.6rem;color:var(--muted);">' +
+    '  <span>SOLL: <span style="color:var(--text);">' + (patchSoll ? tk('sollIst.enabled') : tk('sollIst.disabled') + ' (Native)') + '</span></span>' +
+    '  <span>IST: <span style="color:var(--accent);">' + (patchIst ? tk('sollIst.enabled') : tk('sollIst.disabled') + ' (Native)') + '</span></span>' +
+    '</div>' +
+  '</div>';
+  
+  // Local Models
+  var localSoll = cfg.LOCAL_MODELS_ENABLED === true;
+  var localIst = actualProvider === 'ollama';
+  var localMatch2 = (localSoll === localIst) ? 'match' : 'mismatch';
+  html += '<div style="margin-bottom:8px;padding:8px;background:rgba(255,255,255,0.02);border:1px solid var(--border);border-radius:4px;">' +
+    '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">' +
+    '  <span style="font-weight:600;">' + tk('sollIst.localModels') + '</span>' +
+    '  <span>' + statusBadge(localMatch2) + '</span>' +
+    '</div>' +
+    '<div style="display:flex;gap:16px;font-size:0.6rem;color:var(--muted);">' +
+    '  <span>SOLL: <span style="color:var(--text);">' + (localSoll ? tk('sollIst.enabled') : tk('sollIst.disabled')) + '</span></span>' +
+    '  <span>IST: <span style="color:var(--accent);">' + (localIst ? tk('sollIst.enabled') + ' (Ollama)' : tk('sollIst.disabled')) + '</span></span>' +
+    '</div>' +
+  '</div>';
+  
+  // Run State indicator
+  html += '<div style="margin-top:8px;padding:8px;background:' + (isRunning ? 'rgba(100,213,196,0.1)' : 'rgba(255,255,255,0.02)') + ';border:1px solid ' + (isRunning ? 'var(--success)' : 'var(--border)') + ';border-radius:4px;">' +
+    '<div style="display:flex;justify-content:space-between;align-items:center;">' +
+    '  <span style="font-weight:600;">Pipeline Status</span>' +
+    '  <span style="color:' + (isRunning ? 'var(--success)' : 'var(--muted)') + ';font-weight:700;">' + (isRunning ? '🟢 ' + tk('health.running') : '⚪ ' + tk('health.idle')) + '</span>' +
+    '</div>' +
+  '</div>';
+  
+  html += '</div>';
+  container.innerHTML = html;
+}
+window.renderSollIst = renderSollIst;
+
+function refreshSollIst() {
+  renderSollIst();
+}
+window.refreshSollIst = refreshSollIst;

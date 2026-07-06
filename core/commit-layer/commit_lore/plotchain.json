@@ -3162,5 +3162,304 @@
       "7ecc548: [Buffy] Chronologischer Batch 1 von 4: tests/INDEX.md…",
       "d0e3987: [Buffy] Chronologischer Batch 3 von 4: plotchain-delta…"
     ]
+  },
+  {
+    "p_id": "p296",
+    "id": "plot-2026-07-06T04:57:20",
+    "timestamp": "2026-07-06 04:57:20",
+    "summary": "SOLL/IST Indikator im Dashboard",
+    "narrator": "Squizzle",
+    "model_id": "nemotron-3-ultra-free",
+    "composite": "c291j5n5a3p20",
+    "ref_to": "plot-2026-07-06T04:41:36",
+    "prev_narrator": "Buffy",
+    "data_changes": [
+      {
+        "file": "CHANGELOG.md",
+        "insertions": 4,
+        "deletions": 0
+      },
+      {
+        "file": "core/.body_text.txt",
+        "insertions": 9,
+        "deletions": 3
+      },
+      {
+        "file": "core/GUI/public/index.html",
+        "insertions": 11,
+        "deletions": 0
+      },
+      {
+        "file": "core/GUI/public/modules/lang/de.js",
+        "insertions": 18,
+        "deletions": 0
+      },
+      {
+        "file": "core/GUI/public/modules/lang/en.js",
+        "insertions": 18,
+        "deletions": 0
+      },
+      {
+        "file": "core/GUI/public/modules/ui-core.js",
+        "insertions": 137,
+        "deletions": 0
+      },
+      {
+        "file": "core/commit-layer/commit_lore/arcs/a5/frozen_plotchain.json",
+        "insertions": 66,
+        "deletions": 0
+      }
+    ],
+    "recent_commits": [
+      {
+        "hash": "1761c50",
+        "subject": "[Buffy] Auto-Update via GitHub Releases mit Changelog-Popup",
+        "date": "2026-07-06 06:41:38 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/GUI/public/app.js",
+          "core/GUI/public/modules/lang/de.js",
+          "core/GUI/public/modules/lang/en.js",
+          "core/GUI/public/modules/ui-core.js",
+          "core/GUI/server-handlers.js",
+          "core/GUI/server-routes.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "29cfd5f",
+        "subject": "[Buffy] Provider Uplink Dashboard + Scoring-System Overhaul",
+        "date": "2026-07-06 06:31:23 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/DB/db.js",
+          "core/GUI/public/index.html",
+          "core/GUI/public/modules/lang/de.js",
+          "core/GUI/public/modules/lang/en.js",
+          "core/GUI/public/modules/state.js",
+          "core/GUI/public/modules/ui-core.js",
+          "core/GUI/public/modules/ui-data.js",
+          "core/GUI/public/modules/ui-settings.js",
+          "core/GUI/public/styles.css",
+          "core/GUI/server-handlers.js",
+          "core/GUI/server-routes.js",
+          "core/Translation/providers/client-factory.js",
+          "core/Translation/providers/provider-registry.js",
+          "core/Translation/translation-db.js"
+        ]
+      },
+      {
+        "hash": "8abb4e6",
+        "subject": "[Buffy] RULES.md REGEL 15 hinzugefuegt:…",
+        "date": "2026-07-06 05:28:50 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "RULES.md",
+          "core/.body_text.txt",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "858cb62",
+        "subject": "Chronologischer Batch 4 von…",
+        "date": "2026-07-06 05:23:44 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.body_text_batch4.txt",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "logs/log.txt",
+          "logs/server_log.txt"
+        ]
+      },
+      {
+        "hash": "7ecc548",
+        "subject": "[Buffy] Chronologischer Batch 1 von 4: tests/INDEX.md…",
+        "date": "2026-07-06 05:18:13 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "logs/smoke_final.out",
+          "logs/smoke_raw_dump.txt"
+        ]
+      }
+    ],
+    "causal_chain_summary": [
+      "1761c50: [Buffy] Auto-Update via GitHub Releases mit Changelog-Popup",
+      "29cfd5f: [Buffy] Provider Uplink Dashboard + Scoring-System Overhaul",
+      "8abb4e6: [Buffy] RULES.md REGEL 15 hinzugefuegt:…",
+      "858cb62: Chronologischer Batch 4 von…",
+      "7ecc548: [Buffy] Chronologischer Batch 1 von 4: tests/INDEX.md…"
+    ]
+  },
+  {
+    "p_id": "p297",
+    "id": "plot-2026-07-06T04:59:06",
+    "timestamp": "2026-07-06 04:59:06",
+    "summary": "SOLL/IST Indikator im Dashboard",
+    "narrator": "Ghost",
+    "model_id": "nemotron-3-ultra-free",
+    "composite": "c292j76n8a3p9",
+    "ref_to": "plot-2026-07-06T04:57:20",
+    "prev_narrator": "Squizzle",
+    "data_changes": [
+      {
+        "file": "CHANGELOG.md",
+        "insertions": 8,
+        "deletions": 0
+      },
+      {
+        "file": "core/.body_text.txt",
+        "insertions": 9,
+        "deletions": 3
+      },
+      {
+        "file": "core/GUI/public/index.html",
+        "insertions": 11,
+        "deletions": 0
+      },
+      {
+        "file": "core/GUI/public/modules/lang/de.js",
+        "insertions": 18,
+        "deletions": 0
+      },
+      {
+        "file": "core/GUI/public/modules/lang/en.js",
+        "insertions": 18,
+        "deletions": 0
+      },
+      {
+        "file": "core/GUI/public/modules/ui-core.js",
+        "insertions": 137,
+        "deletions": 0
+      },
+      {
+        "file": "core/commit-layer/PLOT_LORE.md",
+        "insertions": 5,
+        "deletions": 0
+      },
+      {
+        "file": "core/commit-layer/commit_lore/arcs/a5/frozen_plotchain.json",
+        "insertions": 66,
+        "deletions": 0
+      },
+      {
+        "file": "core/commit-layer/commit_lore/composite_chain.json",
+        "insertions": 9,
+        "deletions": 0
+      },
+      {
+        "file": "core/commit-layer/commit_lore/plotchain.json",
+        "insertions": 142,
+        "deletions": 0
+      }
+    ],
+    "recent_commits": [
+      {
+        "hash": "1761c50",
+        "subject": "[Buffy] Auto-Update via GitHub Releases mit Changelog-Popup",
+        "date": "2026-07-06 06:41:38 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/GUI/public/app.js",
+          "core/GUI/public/modules/lang/de.js",
+          "core/GUI/public/modules/lang/en.js",
+          "core/GUI/public/modules/ui-core.js",
+          "core/GUI/server-handlers.js",
+          "core/GUI/server-routes.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "29cfd5f",
+        "subject": "[Buffy] Provider Uplink Dashboard + Scoring-System Overhaul",
+        "date": "2026-07-06 06:31:23 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/DB/db.js",
+          "core/GUI/public/index.html",
+          "core/GUI/public/modules/lang/de.js",
+          "core/GUI/public/modules/lang/en.js",
+          "core/GUI/public/modules/state.js",
+          "core/GUI/public/modules/ui-core.js",
+          "core/GUI/public/modules/ui-data.js",
+          "core/GUI/public/modules/ui-settings.js",
+          "core/GUI/public/styles.css",
+          "core/GUI/server-handlers.js",
+          "core/GUI/server-routes.js",
+          "core/Translation/providers/client-factory.js",
+          "core/Translation/providers/provider-registry.js",
+          "core/Translation/translation-db.js"
+        ]
+      },
+      {
+        "hash": "8abb4e6",
+        "subject": "[Buffy] RULES.md REGEL 15 hinzugefuegt:…",
+        "date": "2026-07-06 05:28:50 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "RULES.md",
+          "core/.body_text.txt",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "858cb62",
+        "subject": "Chronologischer Batch 4 von…",
+        "date": "2026-07-06 05:23:44 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.body_text_batch4.txt",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "logs/log.txt",
+          "logs/server_log.txt"
+        ]
+      },
+      {
+        "hash": "7ecc548",
+        "subject": "[Buffy] Chronologischer Batch 1 von 4: tests/INDEX.md…",
+        "date": "2026-07-06 05:18:13 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "logs/smoke_final.out",
+          "logs/smoke_raw_dump.txt"
+        ]
+      }
+    ],
+    "causal_chain_summary": [
+      "1761c50: [Buffy] Auto-Update via GitHub Releases mit Changelog-Popup",
+      "29cfd5f: [Buffy] Provider Uplink Dashboard + Scoring-System Overhaul",
+      "8abb4e6: [Buffy] RULES.md REGEL 15 hinzugefuegt:…",
+      "858cb62: Chronologischer Batch 4 von…",
+      "7ecc548: [Buffy] Chronologischer Batch 1 von 4: tests/INDEX.md…"
+    ]
   }
 ]

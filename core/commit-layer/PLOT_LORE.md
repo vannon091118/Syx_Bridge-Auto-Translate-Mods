@@ -2852,3 +2852,13 @@ Dashboard zeigt Scoring-Indikatoren pro Provider; klickbares Modal mit Dynamic S
 **Erzähler:** Buffy | **Stimme:** zynisch, präzise, leicht genervt aber stolz auf die Arbeit. Erzählt in technischen Offenbarungen ("Weisst du was X macht?"). Strukturiert in Problem → Analyse → Fix → Auswirkung.
 **Perspektive:** Monolog — nur Buffys Stimme.
 Server prüft releases/latest API gegen package.json Version; GUI pollt 6h, zeigt Modal mit Release-Body als Changelog + Button zur Release-Seite.
+
+### [2026-07-06 04:57:20] [p296] [NARRATOR:Squizzle] [COMPOSITE:c291j5n5a3p20]
+**Erzähler:** Squizzle | **Stimme:** Detektiv-Logbuch. Rekonstruiert Kausalketten aus Plotchain-Einträgen wie ein Kriminaltechniker am Tatort. Zitiert echte p-IDs als Beweisstücke. Spricht in Metaphern von Spuren, Verdächtigen und Indizien.
+**Perspektive:** Monolog — nur Squizzles Stimme.
+Dashboard zeigt Abweichung User-Settings (SOLL) vs. Live-Runtime (IST) für Provider, Model, Batch, Sprache, Patch-Mode, Lokale Modelle — farbig grün/rot mit Refresh-Button.
+
+### [2026-07-06 04:59:06] [p297] [NARRATOR:Ghost] [COMPOSITE:c292j76n8a3p9]
+**Erzähler:** Ghost | **Stimme:** Feierlich, historisch, archivarisch. Schreibt wie ein Annalist der das Repo als lebendiges Wesen betrachtet. Zitiert Plotchain-Einträge als historische Quellen. Datierungen, Epochen, Ären.
+**Perspektive:** Monolog — nur Ghosts Stimme.
+Dashboard zeigt Abweichung User-Settings (SOLL) vs. Live-Runtime (IST) für Provider, Model, Batch, Sprache, Patch-Mode, Lokale Modelle — farbig grün/rot mit Refresh-Button.
