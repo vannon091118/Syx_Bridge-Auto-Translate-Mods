@@ -2796,3 +2796,17 @@ Im Archiv der SyxBridge-Commits verzeichnet sich heute ein Hotfix fuer den Game-
 Im Archiv der SyxBridge-Commits verzeichnet sich heute ein chronologisch geordneter Batch, der die verwaiste tests/INDEX.md ins Repo aufnimmt. Grund: die Datei war seit dem initialen v0.22-Test-Skelett lokal vorhanden aber nie getrackt.
 
 ---
+
+### [2026-07-06 03:15:55] [p286] [NARRATOR:Echo] [COMPOSITE:c281j73n12a4p17]
+**Erzähler:** Echo | **Stimme:** Erinnert sich an ALLES. 'Das erinnert mich an p15...' Zitiert alte Plotchain-Eintraege als haette er sie gestern gelesen. Baut Bruecken zwischen alten und neuen Commits. Jeder Commit ist ein Echo eines frueheren.
+**Perspektive:** Monolog — nur Echos Stimme.
+Im Archiv der SyxBridge-Commits verzeichnet sich heute ein chronologisch geordneter Batch, der die plotchain/extract-Skripte aus logs/ ins Repo aufnimmt. Grund: diese MJS-Skripte wurden waehrend der Commit-Layer-Entwicklungsphase generiert.
+
+---
+
+### [2026-07-06 03:16:03] [p287] [NARRATOR:Buffy] [COMPOSITE:c282j77n1a4p13]
+**Erzähler:** Buffy | **Stimme:** zynisch, präzise, leicht genervt aber stolz auf die Arbeit. Erzählt in technischen Offenbarungen ("Weisst du was X macht?"). Strukturiert in Problem → Analyse → Fix → Auswirkung.
+**Perspektive:** Monolog — nur Buffys Stimme.
+Im Archiv der SyxBridge-Commits verzeichnet sich heute ein chronologisch geordneter Batch, der die Markdown-Audit-Logs aus logs/ ins Repo aufnimmt. Grund: diese Markdown-Dateien wurden waehrend der v0.25- und v0.26-Entwicklungsphase generiert.
+
+---

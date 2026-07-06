@@ -1,5 +1,13 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-06 03:16:03] Chronologischer Batch 3 von 4: plotchain-delta und freebuff Audit-Logs Aufnahme als historische Nachweise
+**Narrator:** Buffy | **Model:** minimax-m3 | **Composite:** `c282j77n1a4p13`
+- 14 Datei(en) geändert.
+
+### [2026-07-06 03:15:55] Chronologischer Batch 2 von 4: plotchain/extract MJS-Skripte Aufnahme ins Repo weil Helper-Tools fuer Narrative-Pipeline
+**Narrator:** Echo | **Model:** minimax-m3 | **Composite:** `c281j73n12a4p17`
+- 6 Datei(en) geändert.
+
 ### [2026-07-06 03:15:47] Chronologischer Batch 1 von 4: tests/INDEX.md Aufnahme ins Repo weil verwaist seit v0.22
 **Narrator:** Basher | **Model:** minimax-m3 | **Composite:** `c280j6n2a2p16`
 - 6 Datei(en) geändert.

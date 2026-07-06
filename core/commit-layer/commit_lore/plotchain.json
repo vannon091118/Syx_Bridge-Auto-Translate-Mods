@@ -22167,5 +22167,320 @@
       "690dae6: Domain Isolation Safeguards Scanner…",
       "a160b3e: Basher (15 files): HOTFIX 404 Bug beheben hyphen preserve plus…"
     ]
+  },
+  {
+    "p_id": "p286",
+    "id": "plot-2026-07-06T03:15:55",
+    "timestamp": "2026-07-06 03:15:55",
+    "summary": "Chronologischer Batch 2 von 4: plotchain/extract MJS-Skripte Aufnahme ins Repo weil Helper-Tools fuer Narrative-Pipeline",
+    "narrator": "Echo",
+    "model_id": "minimax-m3",
+    "composite": "c281j73n12a4p17",
+    "ref_to": "plot-2026-07-06T03:15:47",
+    "prev_narrator": "Basher",
+    "data_changes": [
+      {
+        "file": "CHANGELOG.md",
+        "insertions": 4,
+        "deletions": 0
+      },
+      {
+        "file": "logs/_gen_plotchain_delta.mjs",
+        "insertions": 178,
+        "deletions": 0
+      },
+      {
+        "file": "logs/_gen_plotchain_delta_arcs.mjs",
+        "insertions": 190,
+        "deletions": 0
+      },
+      {
+        "file": "logs/_gen_progress_a5.mjs",
+        "insertions": 165,
+        "deletions": 0
+      },
+      {
+        "file": "logs/extract_log_themes.mjs",
+        "insertions": 127,
+        "deletions": 0
+      },
+      {
+        "file": "logs/extract_themes.mjs",
+        "insertions": 82,
+        "deletions": 0
+      },
+      {
+        "file": "logs/grab_firstprompts.mjs",
+        "insertions": 46,
+        "deletions": 0
+      }
+    ],
+    "recent_commits": [
+      {
+        "hash": "1d8add4",
+        "subject": "Basher (6 files): Chronologischer Batch 1 von 4: tests/INDEX.md…",
+        "date": "2026-07-06 05:15:49 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "tests/INDEX.md"
+        ]
+      },
+      {
+        "hash": "993b44c",
+        "subject": "v0.26 Release-Prep Konsolidierungs-Bump…",
+        "date": "2026-07-06 04:48:01 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          ".gitignore",
+          "AGENTS.md",
+          "ARCHITECTURE.md",
+          "CHANGELOG.md",
+          "PLAN.md",
+          "core/.body_text.txt",
+          "core/GUI/public/index.html",
+          "core/GUI/public/modules/ui-core.js",
+          "core/GUI/public/modules/ui-sse.js",
+          "core/GUI/server-routes.js",
+          "core/Translation/context-packets.js",
+          "core/Translation/dispatcher.js",
+          "core/Translation/extractor.js",
+          "core/Translation/file-ops.js",
+          "core/Translation/plugin-registry.js"
+        ]
+      },
+      {
+        "hash": "364baa9",
+        "subject": "Devin sagt: ARCHITECTURE Doku Forbidden Edges Domain…",
+        "date": "2026-07-06 02:30:06 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "ARCHITECTURE.md",
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "ba42047",
+        "subject": "Spark entdeckt: Commit Layer Overblocking Fix plus Freeze…",
+        "date": "2026-07-06 02:30:01 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/freeze_plotchain.js",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/commit-layer/commit_lore/writing_rules.json",
+          "core/commit-layer/verify_commit_msg.js"
+        ]
+      },
+      {
+        "hash": "690dae6",
+        "subject": "Domain Isolation Safeguards Scanner…",
+        "date": "2026-07-06 02:29:55 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "INDEX.md",
+          "core/.body_text.txt",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/scripts/check_domain_isolation.js",
+          "core/tests/domain_isolation.test.js"
+        ]
+      }
+    ],
+    "causal_chain_summary": [
+      "1d8add4: Basher (6 files): Chronologischer Batch 1 von 4: tests/INDEX.md…",
+      "993b44c: v0.26 Release-Prep Konsolidierungs-Bump…",
+      "364baa9: Devin sagt: ARCHITECTURE Doku Forbidden Edges Domain…",
+      "ba42047: Spark entdeckt: Commit Layer Overblocking Fix plus Freeze…",
+      "690dae6: Domain Isolation Safeguards Scanner…"
+    ]
+  },
+  {
+    "p_id": "p287",
+    "id": "plot-2026-07-06T03:16:03",
+    "timestamp": "2026-07-06 03:16:03",
+    "summary": "Chronologischer Batch 3 von 4: plotchain-delta und freebuff Audit-Logs Aufnahme als historische Nachweise",
+    "narrator": "Buffy",
+    "model_id": "minimax-m3",
+    "composite": "c282j77n1a4p13",
+    "ref_to": "plot-2026-07-06T03:15:55",
+    "prev_narrator": "Echo",
+    "data_changes": [
+      {
+        "file": "CHANGELOG.md",
+        "insertions": 8,
+        "deletions": 0
+      },
+      {
+        "file": "core/commit-layer/PLOT_LORE.md",
+        "insertions": 7,
+        "deletions": 0
+      },
+      {
+        "file": "core/commit-layer/commit_lore/composite_chain.json",
+        "insertions": 9,
+        "deletions": 0
+      },
+      {
+        "file": "core/commit-layer/commit_lore/plotchain.json",
+        "insertions": 140,
+        "deletions": 0
+      },
+      {
+        "file": "logs/_gen_plotchain_delta.mjs",
+        "insertions": 178,
+        "deletions": 0
+      },
+      {
+        "file": "logs/_gen_plotchain_delta_arcs.mjs",
+        "insertions": 190,
+        "deletions": 0
+      },
+      {
+        "file": "logs/_gen_progress_a5.mjs",
+        "insertions": 165,
+        "deletions": 0
+      },
+      {
+        "file": "logs/extract_log_themes.mjs",
+        "insertions": 127,
+        "deletions": 0
+      },
+      {
+        "file": "logs/extract_themes.mjs",
+        "insertions": 82,
+        "deletions": 0
+      },
+      {
+        "file": "logs/freebuff-today-2026-07-05.md",
+        "insertions": 154,
+        "deletions": 0
+      },
+      {
+        "file": "logs/grab_firstprompts.mjs",
+        "insertions": 46,
+        "deletions": 0
+      },
+      {
+        "file": "logs/plotchain-delta-2026-07-05.md",
+        "insertions": 83,
+        "deletions": 0
+      },
+      {
+        "file": "logs/plotchain-delta-arcs-2026-07-05.md",
+        "insertions": 345,
+        "deletions": 0
+      },
+      {
+        "file": "logs/plotchain-delta-full-2026-07-05.md",
+        "insertions": 152,
+        "deletions": 0
+      }
+    ],
+    "recent_commits": [
+      {
+        "hash": "1d8add4",
+        "subject": "Basher (6 files): Chronologischer Batch 1 von 4: tests/INDEX.md…",
+        "date": "2026-07-06 05:15:49 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "tests/INDEX.md"
+        ]
+      },
+      {
+        "hash": "993b44c",
+        "subject": "v0.26 Release-Prep Konsolidierungs-Bump…",
+        "date": "2026-07-06 04:48:01 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          ".gitignore",
+          "AGENTS.md",
+          "ARCHITECTURE.md",
+          "CHANGELOG.md",
+          "PLAN.md",
+          "core/.body_text.txt",
+          "core/GUI/public/index.html",
+          "core/GUI/public/modules/ui-core.js",
+          "core/GUI/public/modules/ui-sse.js",
+          "core/GUI/server-routes.js",
+          "core/Translation/context-packets.js",
+          "core/Translation/dispatcher.js",
+          "core/Translation/extractor.js",
+          "core/Translation/file-ops.js",
+          "core/Translation/plugin-registry.js"
+        ]
+      },
+      {
+        "hash": "364baa9",
+        "subject": "Devin sagt: ARCHITECTURE Doku Forbidden Edges Domain…",
+        "date": "2026-07-06 02:30:06 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "ARCHITECTURE.md",
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "ba42047",
+        "subject": "Spark entdeckt: Commit Layer Overblocking Fix plus Freeze…",
+        "date": "2026-07-06 02:30:01 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/freeze_plotchain.js",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/commit-layer/commit_lore/writing_rules.json",
+          "core/commit-layer/verify_commit_msg.js"
+        ]
+      },
+      {
+        "hash": "690dae6",
+        "subject": "Domain Isolation Safeguards Scanner…",
+        "date": "2026-07-06 02:29:55 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "INDEX.md",
+          "core/.body_text.txt",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/scripts/check_domain_isolation.js",
+          "core/tests/domain_isolation.test.js"
+        ]
+      }
+    ],
+    "causal_chain_summary": [
+      "1d8add4: Basher (6 files): Chronologischer Batch 1 von 4: tests/INDEX.md…",
+      "993b44c: v0.26 Release-Prep Konsolidierungs-Bump…",
+      "364baa9: Devin sagt: ARCHITECTURE Doku Forbidden Edges Domain…",
+      "ba42047: Spark entdeckt: Commit Layer Overblocking Fix plus Freeze…",
+      "690dae6: Domain Isolation Safeguards Scanner…"
+    ]
   }
 ]
