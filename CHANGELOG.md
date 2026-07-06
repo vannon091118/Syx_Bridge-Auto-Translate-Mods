@@ -1,5 +1,13 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-07-06 07:21:13] Post-Release-Fixes: prepare-Script und smoke-test Pfad korrigiert
+**Narrator:** Sage | **Model:** mimo-v2.5 | **Composite:** `c302j64n14a5p10`
+- 7 Datei(en) geändert.
+
+### [2026-07-06 07:19:56] Post-Release-Fixes: prepare-Script und smoke-test Pfad korrigiert
+**Narrator:** Devin | **Model:** mimo-v2.5 | **Composite:** `c301j35n6a2p14`
+- 3 Datei(en) geändert.
+
 ### [2026-07-06 07:17:16] v0.26 Release: Alle Scripts+Tests getrackt, Root-Package fuer npm test, ESLint-Fixes
 **Narrator:** Glitch | **Model:** mimo-v2.5 | **Composite:** `c300j55n10a4p15`
 - 58 Datei(en) geändert.

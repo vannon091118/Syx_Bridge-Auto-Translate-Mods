@@ -1,1120 +1,5 @@
 [
   {
-    "p_id": "p282",
-    "id": "plot-2026-07-06T02:45:50",
-    "timestamp": "2026-07-06 02:45:50",
-    "summary": "v0.26 Release-Prep Konsolidierungs-Bump Full-Audit AGENTS-Kriterien Safety-gitignore Workshop-Cache",
-    "narrator": "Sage",
-    "model_id": "minimax-m3",
-    "composite": "c277j45n4a5p20",
-    "ref_to": "plot-2026-07-06T00:30:04",
-    "prev_narrator": "Devin",
-    "data_changes": [
-      {
-        "file": ".gitignore",
-        "insertions": 4,
-        "deletions": 0
-      },
-      {
-        "file": "AGENTS.md",
-        "insertions": 2,
-        "deletions": 1
-      },
-      {
-        "file": "ARCHITECTURE.md",
-        "insertions": 13,
-        "deletions": 4
-      },
-      {
-        "file": "CHANGELOG.md",
-        "insertions": 31,
-        "deletions": 0
-      },
-      {
-        "file": "PLAN.md",
-        "insertions": 110,
-        "deletions": 2
-      },
-      {
-        "file": "core/.body_text.txt",
-        "insertions": 32,
-        "deletions": 1
-      },
-      {
-        "file": "core/GUI/public/index.html",
-        "insertions": 5,
-        "deletions": 0
-      },
-      {
-        "file": "core/GUI/public/modules/ui-core.js",
-        "insertions": 30,
-        "deletions": 9
-      },
-      {
-        "file": "core/GUI/public/modules/ui-sse.js",
-        "insertions": 5,
-        "deletions": 21
-      },
-      {
-        "file": "core/GUI/server-routes.js",
-        "insertions": 67,
-        "deletions": 15
-      },
-      {
-        "file": "core/Translation/context-packets.js",
-        "insertions": 8,
-        "deletions": 3
-      },
-      {
-        "file": "core/Translation/dispatcher.js",
-        "insertions": 9,
-        "deletions": 2
-      },
-      {
-        "file": "core/Translation/extractor.js",
-        "insertions": 6,
-        "deletions": 2
-      },
-      {
-        "file": "core/Translation/file-ops.js",
-        "insertions": 4,
-        "deletions": 1
-      },
-      {
-        "file": "core/Translation/plugin-registry.js",
-        "insertions": 64,
-        "deletions": 1
-      },
-      {
-        "file": "core/Translation/runtime-ops.js",
-        "insertions": 16,
-        "deletions": 10
-      },
-      {
-        "file": "core/Translation/scanner.js",
-        "insertions": 64,
-        "deletions": 1
-      },
-      {
-        "file": "core/Translation/sos-runtime.js",
-        "insertions": 61,
-        "deletions": 18
-      },
-      {
-        "file": "core/Translation/text-prompts.js",
-        "insertions": 9,
-        "deletions": 3
-      },
-      {
-        "file": "core/Translation/translation-runtime.js",
-        "insertions": 14,
-        "deletions": 4
-      },
-      {
-        "file": "core/Translation/validator.js",
-        "insertions": 4,
-        "deletions": 2
-      },
-      {
-        "file": "core/commit-layer/commit_lore/arcs/a5/PROGRESS.md",
-        "insertions": 267,
-        "deletions": 0
-      },
-      {
-        "file": "core/commit-layer/commit_lore/arcs/a5/frozen_plotchain.json",
-        "insertions": 22,
-        "deletions": 0
-      },
-      {
-        "file": "core/index.js",
-        "insertions": 39,
-        "deletions": 17
-      },
-      {
-        "file": "core/scripts/check_domain_isolation.js",
-        "insertions": 235,
-        "deletions": 24
-      },
-      {
-        "file": "core/tests/domain_isolation.test.js",
-        "insertions": 380,
-        "deletions": 21
-      },
-      {
-        "file": "core/tests/string_utils_ssot.test.js",
-        "insertions": 190,
-        "deletions": 0
-      },
-      {
-        "file": "core/tests/v025_gui_polish.test.js",
-        "insertions": 14,
-        "deletions": 5
-      },
-      {
-        "file": "core/utils/string-utils.js",
-        "insertions": 45,
-        "deletions": 5
-      },
-      {
-        "file": "hooks/README.md",
-        "insertions": 253,
-        "deletions": 0
-      },
-      {
-        "file": "hooks/commit-msg",
-        "insertions": 83,
-        "deletions": 0
-      },
-      {
-        "file": "hooks/pre-commit",
-        "insertions": 131,
-        "deletions": 0
-      }
-    ],
-    "recent_commits": [
-      {
-        "hash": "364baa9",
-        "subject": "Devin sagt: ARCHITECTURE Doku Forbidden Edges Domain…",
-        "date": "2026-07-06 02:30:06 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "ARCHITECTURE.md",
-          "CHANGELOG.md",
-          "core/.body_text.txt",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json"
-        ]
-      },
-      {
-        "hash": "ba42047",
-        "subject": "Spark entdeckt: Commit Layer Overblocking Fix plus Freeze…",
-        "date": "2026-07-06 02:30:01 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/.body_text.txt",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/freeze_plotchain.js",
-          "core/commit-layer/commit_lore/plotchain.json",
-          "core/commit-layer/commit_lore/writing_rules.json",
-          "core/commit-layer/verify_commit_msg.js"
-        ]
-      },
-      {
-        "hash": "690dae6",
-        "subject": "Domain Isolation Safeguards Scanner…",
-        "date": "2026-07-06 02:29:55 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "INDEX.md",
-          "core/.body_text.txt",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json",
-          "core/scripts/check_domain_isolation.js",
-          "core/tests/domain_isolation.test.js"
-        ]
-      },
-      {
-        "hash": "a160b3e",
-        "subject": "Basher (15 files): HOTFIX 404 Bug beheben hyphen preserve plus…",
-        "date": "2026-07-06 02:29:00 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          ".gitignore",
-          "AGENTS.md",
-          "CHANGELOG.md",
-          "PLAN.md",
-          "README.md",
-          "ROADMAP.md",
-          "core/.body_text.txt",
-          "core/GUI/public/modules/ui-core.js",
-          "core/GUI/server-routes.js",
-          "core/Translation/cli-progress.js",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/arcs/a5/frozen_plotchain.json",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/lore_arcs.json",
-          "core/commit-layer/commit_lore/plotchain.json"
-        ]
-      },
-      {
-        "hash": "514a301",
-        "subject": "Doku-Drift-Drilling: 3 INDEX.md Korrekturen",
-        "date": "2026-07-05 23:33:18 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "ARCHITECTURE.md",
-          "CHANGELOG.md",
-          "core/Translation/adapters/INDEX.md",
-          "core/Translation/providers/INDEX.md",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json"
-        ]
-      }
-    ],
-    "causal_chain_summary": [
-      "364baa9: Devin sagt: ARCHITECTURE Doku Forbidden Edges Domain…",
-      "ba42047: Spark entdeckt: Commit Layer Overblocking Fix plus Freeze…",
-      "690dae6: Domain Isolation Safeguards Scanner…",
-      "a160b3e: Basher (15 files): HOTFIX 404 Bug beheben hyphen preserve plus…",
-      "514a301: Doku-Drift-Drilling: 3 INDEX.md Korrekturen"
-    ]
-  },
-  {
-    "p_id": "p283",
-    "id": "plot-2026-07-06T02:47:59",
-    "timestamp": "2026-07-06 02:47:59",
-    "summary": "v0.26 Release-Prep Konsolidierungs-Bump Full-Audit AGENTS-Kriterien Safety-gitignore Workshop-Cache",
-    "narrator": "Vannon",
-    "model_id": "minimax-m3",
-    "composite": "c278j40n4a1p4",
-    "ref_to": "plot-2026-07-06T02:45:50",
-    "prev_narrator": "Sage",
-    "data_changes": [
-      {
-        "file": ".gitignore",
-        "insertions": 4,
-        "deletions": 0
-      },
-      {
-        "file": "AGENTS.md",
-        "insertions": 2,
-        "deletions": 1
-      },
-      {
-        "file": "ARCHITECTURE.md",
-        "insertions": 13,
-        "deletions": 4
-      },
-      {
-        "file": "CHANGELOG.md",
-        "insertions": 35,
-        "deletions": 0
-      },
-      {
-        "file": "PLAN.md",
-        "insertions": 110,
-        "deletions": 2
-      },
-      {
-        "file": "core/.body_text.txt",
-        "insertions": 32,
-        "deletions": 1
-      },
-      {
-        "file": "core/GUI/public/index.html",
-        "insertions": 5,
-        "deletions": 0
-      },
-      {
-        "file": "core/GUI/public/modules/ui-core.js",
-        "insertions": 30,
-        "deletions": 9
-      },
-      {
-        "file": "core/GUI/public/modules/ui-sse.js",
-        "insertions": 5,
-        "deletions": 21
-      },
-      {
-        "file": "core/GUI/server-routes.js",
-        "insertions": 67,
-        "deletions": 15
-      },
-      {
-        "file": "core/Translation/context-packets.js",
-        "insertions": 8,
-        "deletions": 3
-      },
-      {
-        "file": "core/Translation/dispatcher.js",
-        "insertions": 9,
-        "deletions": 2
-      },
-      {
-        "file": "core/Translation/extractor.js",
-        "insertions": 6,
-        "deletions": 2
-      },
-      {
-        "file": "core/Translation/file-ops.js",
-        "insertions": 4,
-        "deletions": 1
-      },
-      {
-        "file": "core/Translation/plugin-registry.js",
-        "insertions": 64,
-        "deletions": 1
-      },
-      {
-        "file": "core/Translation/runtime-ops.js",
-        "insertions": 16,
-        "deletions": 10
-      },
-      {
-        "file": "core/Translation/scanner.js",
-        "insertions": 64,
-        "deletions": 1
-      },
-      {
-        "file": "core/Translation/sos-runtime.js",
-        "insertions": 61,
-        "deletions": 18
-      },
-      {
-        "file": "core/Translation/text-prompts.js",
-        "insertions": 9,
-        "deletions": 3
-      },
-      {
-        "file": "core/Translation/translation-runtime.js",
-        "insertions": 14,
-        "deletions": 4
-      },
-      {
-        "file": "core/Translation/validator.js",
-        "insertions": 4,
-        "deletions": 2
-      },
-      {
-        "file": "core/commit-layer/commit_lore/arcs/a5/PROGRESS.md",
-        "insertions": 267,
-        "deletions": 0
-      },
-      {
-        "file": "core/commit-layer/commit_lore/arcs/a5/frozen_plotchain.json",
-        "insertions": 22,
-        "deletions": 0
-      },
-      {
-        "file": "core/index.js",
-        "insertions": 39,
-        "deletions": 17
-      },
-      {
-        "file": "core/scripts/check_domain_isolation.js",
-        "insertions": 235,
-        "deletions": 24
-      },
-      {
-        "file": "core/tests/domain_isolation.test.js",
-        "insertions": 380,
-        "deletions": 21
-      },
-      {
-        "file": "core/tests/string_utils_ssot.test.js",
-        "insertions": 190,
-        "deletions": 0
-      },
-      {
-        "file": "core/tests/v025_gui_polish.test.js",
-        "insertions": 14,
-        "deletions": 5
-      },
-      {
-        "file": "core/utils/string-utils.js",
-        "insertions": 45,
-        "deletions": 5
-      },
-      {
-        "file": "hooks/README.md",
-        "insertions": 253,
-        "deletions": 0
-      },
-      {
-        "file": "hooks/commit-msg",
-        "insertions": 83,
-        "deletions": 0
-      },
-      {
-        "file": "hooks/pre-commit",
-        "insertions": 131,
-        "deletions": 0
-      }
-    ],
-    "recent_commits": [
-      {
-        "hash": "364baa9",
-        "subject": "Devin sagt: ARCHITECTURE Doku Forbidden Edges Domain…",
-        "date": "2026-07-06 02:30:06 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "ARCHITECTURE.md",
-          "CHANGELOG.md",
-          "core/.body_text.txt",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json"
-        ]
-      },
-      {
-        "hash": "ba42047",
-        "subject": "Spark entdeckt: Commit Layer Overblocking Fix plus Freeze…",
-        "date": "2026-07-06 02:30:01 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/.body_text.txt",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/freeze_plotchain.js",
-          "core/commit-layer/commit_lore/plotchain.json",
-          "core/commit-layer/commit_lore/writing_rules.json",
-          "core/commit-layer/verify_commit_msg.js"
-        ]
-      },
-      {
-        "hash": "690dae6",
-        "subject": "Domain Isolation Safeguards Scanner…",
-        "date": "2026-07-06 02:29:55 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "INDEX.md",
-          "core/.body_text.txt",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json",
-          "core/scripts/check_domain_isolation.js",
-          "core/tests/domain_isolation.test.js"
-        ]
-      },
-      {
-        "hash": "a160b3e",
-        "subject": "Basher (15 files): HOTFIX 404 Bug beheben hyphen preserve plus…",
-        "date": "2026-07-06 02:29:00 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          ".gitignore",
-          "AGENTS.md",
-          "CHANGELOG.md",
-          "PLAN.md",
-          "README.md",
-          "ROADMAP.md",
-          "core/.body_text.txt",
-          "core/GUI/public/modules/ui-core.js",
-          "core/GUI/server-routes.js",
-          "core/Translation/cli-progress.js",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/arcs/a5/frozen_plotchain.json",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/lore_arcs.json",
-          "core/commit-layer/commit_lore/plotchain.json"
-        ]
-      },
-      {
-        "hash": "514a301",
-        "subject": "Doku-Drift-Drilling: 3 INDEX.md Korrekturen",
-        "date": "2026-07-05 23:33:18 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "ARCHITECTURE.md",
-          "CHANGELOG.md",
-          "core/Translation/adapters/INDEX.md",
-          "core/Translation/providers/INDEX.md",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json"
-        ]
-      }
-    ],
-    "causal_chain_summary": [
-      "364baa9: Devin sagt: ARCHITECTURE Doku Forbidden Edges Domain…",
-      "ba42047: Spark entdeckt: Commit Layer Overblocking Fix plus Freeze…",
-      "690dae6: Domain Isolation Safeguards Scanner…",
-      "a160b3e: Basher (15 files): HOTFIX 404 Bug beheben hyphen preserve plus…",
-      "514a301: Doku-Drift-Drilling: 3 INDEX.md Korrekturen"
-    ]
-  },
-  {
-    "p_id": "p284",
-    "id": "plot-2026-07-06T03:12:25",
-    "timestamp": "2026-07-06 03:12:25",
-    "summary": "Game-Select-Cache-Hotfix v0.26 fuer RimWorld-Slider-Sync-SoS-Bug",
-    "narrator": "Ghost",
-    "model_id": "minimax-m3",
-    "composite": "c279j9n11a1p1",
-    "ref_to": "plot-2026-07-06T02:47:59",
-    "prev_narrator": "Vannon",
-    "data_changes": [
-      {
-        "file": "CHANGELOG.md",
-        "insertions": 4,
-        "deletions": 0
-      },
-      {
-        "file": "core/.body_text.txt",
-        "insertions": 4,
-        "deletions": 31
-      }
-    ],
-    "recent_commits": [
-      {
-        "hash": "993b44c",
-        "subject": "v0.26 Release-Prep Konsolidierungs-Bump…",
-        "date": "2026-07-06 04:48:01 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          ".gitignore",
-          "AGENTS.md",
-          "ARCHITECTURE.md",
-          "CHANGELOG.md",
-          "PLAN.md",
-          "core/.body_text.txt",
-          "core/GUI/public/index.html",
-          "core/GUI/public/modules/ui-core.js",
-          "core/GUI/public/modules/ui-sse.js",
-          "core/GUI/server-routes.js",
-          "core/Translation/context-packets.js",
-          "core/Translation/dispatcher.js",
-          "core/Translation/extractor.js",
-          "core/Translation/file-ops.js",
-          "core/Translation/plugin-registry.js"
-        ]
-      },
-      {
-        "hash": "364baa9",
-        "subject": "Devin sagt: ARCHITECTURE Doku Forbidden Edges Domain…",
-        "date": "2026-07-06 02:30:06 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "ARCHITECTURE.md",
-          "CHANGELOG.md",
-          "core/.body_text.txt",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json"
-        ]
-      },
-      {
-        "hash": "ba42047",
-        "subject": "Spark entdeckt: Commit Layer Overblocking Fix plus Freeze…",
-        "date": "2026-07-06 02:30:01 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/.body_text.txt",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/freeze_plotchain.js",
-          "core/commit-layer/commit_lore/plotchain.json",
-          "core/commit-layer/commit_lore/writing_rules.json",
-          "core/commit-layer/verify_commit_msg.js"
-        ]
-      },
-      {
-        "hash": "690dae6",
-        "subject": "Domain Isolation Safeguards Scanner…",
-        "date": "2026-07-06 02:29:55 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "INDEX.md",
-          "core/.body_text.txt",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json",
-          "core/scripts/check_domain_isolation.js",
-          "core/tests/domain_isolation.test.js"
-        ]
-      },
-      {
-        "hash": "a160b3e",
-        "subject": "Basher (15 files): HOTFIX 404 Bug beheben hyphen preserve plus…",
-        "date": "2026-07-06 02:29:00 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          ".gitignore",
-          "AGENTS.md",
-          "CHANGELOG.md",
-          "PLAN.md",
-          "README.md",
-          "ROADMAP.md",
-          "core/.body_text.txt",
-          "core/GUI/public/modules/ui-core.js",
-          "core/GUI/server-routes.js",
-          "core/Translation/cli-progress.js",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/arcs/a5/frozen_plotchain.json",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/lore_arcs.json",
-          "core/commit-layer/commit_lore/plotchain.json"
-        ]
-      }
-    ],
-    "causal_chain_summary": [
-      "993b44c: v0.26 Release-Prep Konsolidierungs-Bump…",
-      "364baa9: Devin sagt: ARCHITECTURE Doku Forbidden Edges Domain…",
-      "ba42047: Spark entdeckt: Commit Layer Overblocking Fix plus Freeze…",
-      "690dae6: Domain Isolation Safeguards Scanner…",
-      "a160b3e: Basher (15 files): HOTFIX 404 Bug beheben hyphen preserve plus…"
-    ]
-  },
-  {
-    "p_id": "p285",
-    "id": "plot-2026-07-06T03:15:47",
-    "timestamp": "2026-07-06 03:15:47",
-    "summary": "Chronologischer Batch 1 von 4: tests/INDEX.md Aufnahme ins Repo weil verwaist seit v0.22",
-    "narrator": "Basher",
-    "model_id": "minimax-m3",
-    "composite": "c280j6n2a2p16",
-    "ref_to": "plot-2026-07-06T03:12:25",
-    "prev_narrator": "Ghost",
-    "data_changes": [
-      {
-        "file": "CHANGELOG.md",
-        "insertions": 8,
-        "deletions": 0
-      },
-      {
-        "file": "core/.body_text.txt",
-        "insertions": 4,
-        "deletions": 31
-      },
-      {
-        "file": "core/commit-layer/PLOT_LORE.md",
-        "insertions": 9,
-        "deletions": 0
-      },
-      {
-        "file": "core/commit-layer/commit_lore/composite_chain.json",
-        "insertions": 9,
-        "deletions": 0
-      },
-      {
-        "file": "core/commit-layer/commit_lore/plotchain.json",
-        "insertions": 124,
-        "deletions": 0
-      },
-      {
-        "file": "tests/INDEX.md",
-        "insertions": 65,
-        "deletions": 0
-      }
-    ],
-    "recent_commits": [
-      {
-        "hash": "993b44c",
-        "subject": "v0.26 Release-Prep Konsolidierungs-Bump…",
-        "date": "2026-07-06 04:48:01 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          ".gitignore",
-          "AGENTS.md",
-          "ARCHITECTURE.md",
-          "CHANGELOG.md",
-          "PLAN.md",
-          "core/.body_text.txt",
-          "core/GUI/public/index.html",
-          "core/GUI/public/modules/ui-core.js",
-          "core/GUI/public/modules/ui-sse.js",
-          "core/GUI/server-routes.js",
-          "core/Translation/context-packets.js",
-          "core/Translation/dispatcher.js",
-          "core/Translation/extractor.js",
-          "core/Translation/file-ops.js",
-          "core/Translation/plugin-registry.js"
-        ]
-      },
-      {
-        "hash": "364baa9",
-        "subject": "Devin sagt: ARCHITECTURE Doku Forbidden Edges Domain…",
-        "date": "2026-07-06 02:30:06 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "ARCHITECTURE.md",
-          "CHANGELOG.md",
-          "core/.body_text.txt",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json"
-        ]
-      },
-      {
-        "hash": "ba42047",
-        "subject": "Spark entdeckt: Commit Layer Overblocking Fix plus Freeze…",
-        "date": "2026-07-06 02:30:01 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/.body_text.txt",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/freeze_plotchain.js",
-          "core/commit-layer/commit_lore/plotchain.json",
-          "core/commit-layer/commit_lore/writing_rules.json",
-          "core/commit-layer/verify_commit_msg.js"
-        ]
-      },
-      {
-        "hash": "690dae6",
-        "subject": "Domain Isolation Safeguards Scanner…",
-        "date": "2026-07-06 02:29:55 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "INDEX.md",
-          "core/.body_text.txt",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json",
-          "core/scripts/check_domain_isolation.js",
-          "core/tests/domain_isolation.test.js"
-        ]
-      },
-      {
-        "hash": "a160b3e",
-        "subject": "Basher (15 files): HOTFIX 404 Bug beheben hyphen preserve plus…",
-        "date": "2026-07-06 02:29:00 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          ".gitignore",
-          "AGENTS.md",
-          "CHANGELOG.md",
-          "PLAN.md",
-          "README.md",
-          "ROADMAP.md",
-          "core/.body_text.txt",
-          "core/GUI/public/modules/ui-core.js",
-          "core/GUI/server-routes.js",
-          "core/Translation/cli-progress.js",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/arcs/a5/frozen_plotchain.json",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/lore_arcs.json",
-          "core/commit-layer/commit_lore/plotchain.json"
-        ]
-      }
-    ],
-    "causal_chain_summary": [
-      "993b44c: v0.26 Release-Prep Konsolidierungs-Bump…",
-      "364baa9: Devin sagt: ARCHITECTURE Doku Forbidden Edges Domain…",
-      "ba42047: Spark entdeckt: Commit Layer Overblocking Fix plus Freeze…",
-      "690dae6: Domain Isolation Safeguards Scanner…",
-      "a160b3e: Basher (15 files): HOTFIX 404 Bug beheben hyphen preserve plus…"
-    ]
-  },
-  {
-    "p_id": "p286",
-    "id": "plot-2026-07-06T03:15:55",
-    "timestamp": "2026-07-06 03:15:55",
-    "summary": "Chronologischer Batch 2 von 4: plotchain/extract MJS-Skripte Aufnahme ins Repo weil Helper-Tools fuer Narrative-Pipeline",
-    "narrator": "Echo",
-    "model_id": "minimax-m3",
-    "composite": "c281j73n12a4p17",
-    "ref_to": "plot-2026-07-06T03:15:47",
-    "prev_narrator": "Basher",
-    "data_changes": [
-      {
-        "file": "CHANGELOG.md",
-        "insertions": 4,
-        "deletions": 0
-      },
-      {
-        "file": "logs/_gen_plotchain_delta.mjs",
-        "insertions": 178,
-        "deletions": 0
-      },
-      {
-        "file": "logs/_gen_plotchain_delta_arcs.mjs",
-        "insertions": 190,
-        "deletions": 0
-      },
-      {
-        "file": "logs/_gen_progress_a5.mjs",
-        "insertions": 165,
-        "deletions": 0
-      },
-      {
-        "file": "logs/extract_log_themes.mjs",
-        "insertions": 127,
-        "deletions": 0
-      },
-      {
-        "file": "logs/extract_themes.mjs",
-        "insertions": 82,
-        "deletions": 0
-      },
-      {
-        "file": "logs/grab_firstprompts.mjs",
-        "insertions": 46,
-        "deletions": 0
-      }
-    ],
-    "recent_commits": [
-      {
-        "hash": "1d8add4",
-        "subject": "Basher (6 files): Chronologischer Batch 1 von 4: tests/INDEX.md…",
-        "date": "2026-07-06 05:15:49 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/.body_text.txt",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json",
-          "tests/INDEX.md"
-        ]
-      },
-      {
-        "hash": "993b44c",
-        "subject": "v0.26 Release-Prep Konsolidierungs-Bump…",
-        "date": "2026-07-06 04:48:01 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          ".gitignore",
-          "AGENTS.md",
-          "ARCHITECTURE.md",
-          "CHANGELOG.md",
-          "PLAN.md",
-          "core/.body_text.txt",
-          "core/GUI/public/index.html",
-          "core/GUI/public/modules/ui-core.js",
-          "core/GUI/public/modules/ui-sse.js",
-          "core/GUI/server-routes.js",
-          "core/Translation/context-packets.js",
-          "core/Translation/dispatcher.js",
-          "core/Translation/extractor.js",
-          "core/Translation/file-ops.js",
-          "core/Translation/plugin-registry.js"
-        ]
-      },
-      {
-        "hash": "364baa9",
-        "subject": "Devin sagt: ARCHITECTURE Doku Forbidden Edges Domain…",
-        "date": "2026-07-06 02:30:06 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "ARCHITECTURE.md",
-          "CHANGELOG.md",
-          "core/.body_text.txt",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json"
-        ]
-      },
-      {
-        "hash": "ba42047",
-        "subject": "Spark entdeckt: Commit Layer Overblocking Fix plus Freeze…",
-        "date": "2026-07-06 02:30:01 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/.body_text.txt",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/freeze_plotchain.js",
-          "core/commit-layer/commit_lore/plotchain.json",
-          "core/commit-layer/commit_lore/writing_rules.json",
-          "core/commit-layer/verify_commit_msg.js"
-        ]
-      },
-      {
-        "hash": "690dae6",
-        "subject": "Domain Isolation Safeguards Scanner…",
-        "date": "2026-07-06 02:29:55 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "INDEX.md",
-          "core/.body_text.txt",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json",
-          "core/scripts/check_domain_isolation.js",
-          "core/tests/domain_isolation.test.js"
-        ]
-      }
-    ],
-    "causal_chain_summary": [
-      "1d8add4: Basher (6 files): Chronologischer Batch 1 von 4: tests/INDEX.md…",
-      "993b44c: v0.26 Release-Prep Konsolidierungs-Bump…",
-      "364baa9: Devin sagt: ARCHITECTURE Doku Forbidden Edges Domain…",
-      "ba42047: Spark entdeckt: Commit Layer Overblocking Fix plus Freeze…",
-      "690dae6: Domain Isolation Safeguards Scanner…"
-    ]
-  },
-  {
-    "p_id": "p287",
-    "id": "plot-2026-07-06T03:16:03",
-    "timestamp": "2026-07-06 03:16:03",
-    "summary": "Chronologischer Batch 3 von 4: plotchain-delta und freebuff Audit-Logs Aufnahme als historische Nachweise",
-    "narrator": "Buffy",
-    "model_id": "minimax-m3",
-    "composite": "c282j77n1a4p13",
-    "ref_to": "plot-2026-07-06T03:15:55",
-    "prev_narrator": "Echo",
-    "data_changes": [
-      {
-        "file": "CHANGELOG.md",
-        "insertions": 8,
-        "deletions": 0
-      },
-      {
-        "file": "core/commit-layer/PLOT_LORE.md",
-        "insertions": 7,
-        "deletions": 0
-      },
-      {
-        "file": "core/commit-layer/commit_lore/composite_chain.json",
-        "insertions": 9,
-        "deletions": 0
-      },
-      {
-        "file": "core/commit-layer/commit_lore/plotchain.json",
-        "insertions": 140,
-        "deletions": 0
-      },
-      {
-        "file": "logs/_gen_plotchain_delta.mjs",
-        "insertions": 178,
-        "deletions": 0
-      },
-      {
-        "file": "logs/_gen_plotchain_delta_arcs.mjs",
-        "insertions": 190,
-        "deletions": 0
-      },
-      {
-        "file": "logs/_gen_progress_a5.mjs",
-        "insertions": 165,
-        "deletions": 0
-      },
-      {
-        "file": "logs/extract_log_themes.mjs",
-        "insertions": 127,
-        "deletions": 0
-      },
-      {
-        "file": "logs/extract_themes.mjs",
-        "insertions": 82,
-        "deletions": 0
-      },
-      {
-        "file": "logs/freebuff-today-2026-07-05.md",
-        "insertions": 154,
-        "deletions": 0
-      },
-      {
-        "file": "logs/grab_firstprompts.mjs",
-        "insertions": 46,
-        "deletions": 0
-      },
-      {
-        "file": "logs/plotchain-delta-2026-07-05.md",
-        "insertions": 83,
-        "deletions": 0
-      },
-      {
-        "file": "logs/plotchain-delta-arcs-2026-07-05.md",
-        "insertions": 345,
-        "deletions": 0
-      },
-      {
-        "file": "logs/plotchain-delta-full-2026-07-05.md",
-        "insertions": 152,
-        "deletions": 0
-      }
-    ],
-    "recent_commits": [
-      {
-        "hash": "1d8add4",
-        "subject": "Basher (6 files): Chronologischer Batch 1 von 4: tests/INDEX.md…",
-        "date": "2026-07-06 05:15:49 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/.body_text.txt",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json",
-          "tests/INDEX.md"
-        ]
-      },
-      {
-        "hash": "993b44c",
-        "subject": "v0.26 Release-Prep Konsolidierungs-Bump…",
-        "date": "2026-07-06 04:48:01 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          ".gitignore",
-          "AGENTS.md",
-          "ARCHITECTURE.md",
-          "CHANGELOG.md",
-          "PLAN.md",
-          "core/.body_text.txt",
-          "core/GUI/public/index.html",
-          "core/GUI/public/modules/ui-core.js",
-          "core/GUI/public/modules/ui-sse.js",
-          "core/GUI/server-routes.js",
-          "core/Translation/context-packets.js",
-          "core/Translation/dispatcher.js",
-          "core/Translation/extractor.js",
-          "core/Translation/file-ops.js",
-          "core/Translation/plugin-registry.js"
-        ]
-      },
-      {
-        "hash": "364baa9",
-        "subject": "Devin sagt: ARCHITECTURE Doku Forbidden Edges Domain…",
-        "date": "2026-07-06 02:30:06 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "ARCHITECTURE.md",
-          "CHANGELOG.md",
-          "core/.body_text.txt",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json"
-        ]
-      },
-      {
-        "hash": "ba42047",
-        "subject": "Spark entdeckt: Commit Layer Overblocking Fix plus Freeze…",
-        "date": "2026-07-06 02:30:01 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "core/.body_text.txt",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/freeze_plotchain.js",
-          "core/commit-layer/commit_lore/plotchain.json",
-          "core/commit-layer/commit_lore/writing_rules.json",
-          "core/commit-layer/verify_commit_msg.js"
-        ]
-      },
-      {
-        "hash": "690dae6",
-        "subject": "Domain Isolation Safeguards Scanner…",
-        "date": "2026-07-06 02:29:55 +0200",
-        "author": "Felix Schneider",
-        "files_touched": [
-          "CHANGELOG.md",
-          "INDEX.md",
-          "core/.body_text.txt",
-          "core/commit-layer/PLOT_LORE.md",
-          "core/commit-layer/commit_lore/composite_chain.json",
-          "core/commit-layer/commit_lore/plotchain.json",
-          "core/scripts/check_domain_isolation.js",
-          "core/tests/domain_isolation.test.js"
-        ]
-      }
-    ],
-    "causal_chain_summary": [
-      "1d8add4: Basher (6 files): Chronologischer Batch 1 von 4: tests/INDEX.md…",
-      "993b44c: v0.26 Release-Prep Konsolidierungs-Bump…",
-      "364baa9: Devin sagt: ARCHITECTURE Doku Forbidden Edges Domain…",
-      "ba42047: Spark entdeckt: Commit Layer Overblocking Fix plus Freeze…",
-      "690dae6: Domain Isolation Safeguards Scanner…"
-    ]
-  },
-  {
     "p_id": "p288",
     "id": "plot-2026-07-06T03:16:12",
     "timestamp": "2026-07-06 03:16:12",
@@ -4115,6 +3000,287 @@
       "886741c: Sage lehrt: Bugfix: Mod Load Order + Provider User-Priority…",
       "12614e7: Ghost verzeichnet: Highscores + Logs Export als ZIP + mailto",
       "f35656d: Ghost verzeichnet: SOLL/IST Indikator im Dashboard"
+    ]
+  },
+  {
+    "p_id": "p306",
+    "id": "plot-2026-07-06T07:19:56",
+    "timestamp": "2026-07-06 07:19:56",
+    "summary": "Post-Release-Fixes: prepare-Script und smoke-test Pfad korrigiert",
+    "narrator": "Devin",
+    "model_id": "mimo-v2.5",
+    "composite": "c301j35n6a2p14",
+    "ref_to": "plot-2026-07-06T07:17:16",
+    "prev_narrator": "Glitch",
+    "data_changes": [
+      {
+        "file": "CHANGELOG.md",
+        "insertions": 4,
+        "deletions": 0
+      },
+      {
+        "file": "core/.body_text.txt",
+        "insertions": 2,
+        "deletions": 2
+      },
+      {
+        "file": "core/package.json",
+        "insertions": 1,
+        "deletions": 1
+      },
+      {
+        "file": "package.json",
+        "insertions": 1,
+        "deletions": 1
+      }
+    ],
+    "recent_commits": [
+      {
+        "hash": "820067d",
+        "subject": "Glitch ermittelt: v0.26 Release: Alle Scripts+Tests getrackt,…",
+        "date": "2026-07-06 09:17:17 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          ".gitignore",
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/GUI/public/modules/lang/de.js",
+          "core/GUI/public/modules/lang/en.js",
+          "core/GUI/public/modules/ui-core.js",
+          "core/Translation/plugins/RimWorldPlugin.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/scripts/INDEX.md",
+          "core/scripts/build-review-base.js",
+          "core/scripts/check_consistency.js",
+          "core/scripts/check_plan_baseline.js",
+          "core/scripts/check_vendor_drift.js"
+        ]
+      },
+      {
+        "hash": "8161485",
+        "subject": "Echo erinnert: Kilo Bugfix-Review: server-handlers.js…",
+        "date": "2026-07-06 09:03:46 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "INDEX.md",
+          "PLAN.md",
+          "core/.body_text.txt",
+          "core/GUI/server-handlers.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/arcs/a5/frozen_plotchain.json",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "a38e85f",
+        "subject": "Multi-Game UI Kalibrierung (RimWorld + Songs of Syx) [Analyse: Thinker]",
+        "date": "2026-07-06 08:19:13 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/GUI/GAME/minigame.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "886741c",
+        "subject": "Sage lehrt: Bugfix: Mod Load Order + Provider User-Priority…",
+        "date": "2026-07-06 07:52:20 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/GUI/public/modules/ui-pages.js",
+          "core/GUI/server-handlers.js",
+          "core/Translation/router.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "12614e7",
+        "subject": "Ghost verzeichnet: Highscores + Logs Export als ZIP + mailto",
+        "date": "2026-07-06 07:20:32 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/GUI/public/index.html",
+          "core/GUI/public/modules/lang/de.js",
+          "core/GUI/public/modules/lang/en.js",
+          "core/GUI/public/modules/leaderboard.js",
+          "core/GUI/server-handlers.js",
+          "core/GUI/server-routes.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/package-lock.json",
+          "core/package.json"
+        ]
+      }
+    ],
+    "causal_chain_summary": [
+      "820067d: Glitch ermittelt: v0.26 Release: Alle Scripts+Tests getrackt,…",
+      "8161485: Echo erinnert: Kilo Bugfix-Review: server-handlers.js…",
+      "a38e85f: Multi-Game UI Kalibrierung (RimWorld + Songs of Syx) [Analyse: Thinker]",
+      "886741c: Sage lehrt: Bugfix: Mod Load Order + Provider User-Priority…",
+      "12614e7: Ghost verzeichnet: Highscores + Logs Export als ZIP + mailto"
+    ]
+  },
+  {
+    "p_id": "p307",
+    "id": "plot-2026-07-06T07:21:13",
+    "timestamp": "2026-07-06 07:21:13",
+    "summary": "Post-Release-Fixes: prepare-Script und smoke-test Pfad korrigiert",
+    "narrator": "Sage",
+    "model_id": "mimo-v2.5",
+    "composite": "c302j64n14a5p10",
+    "ref_to": "plot-2026-07-06T07:19:56",
+    "prev_narrator": "Devin",
+    "data_changes": [
+      {
+        "file": "CHANGELOG.md",
+        "insertions": 8,
+        "deletions": 0
+      },
+      {
+        "file": "core/.body_text.txt",
+        "insertions": 2,
+        "deletions": 2
+      },
+      {
+        "file": "core/commit-layer/PLOT_LORE.md",
+        "insertions": 7,
+        "deletions": 0
+      },
+      {
+        "file": "core/commit-layer/commit_lore/composite_chain.json",
+        "insertions": 9,
+        "deletions": 0
+      },
+      {
+        "file": "core/commit-layer/commit_lore/plotchain.json",
+        "insertions": 133,
+        "deletions": 0
+      },
+      {
+        "file": "core/package.json",
+        "insertions": 1,
+        "deletions": 1
+      },
+      {
+        "file": "package.json",
+        "insertions": 1,
+        "deletions": 1
+      }
+    ],
+    "recent_commits": [
+      {
+        "hash": "820067d",
+        "subject": "Glitch ermittelt: v0.26 Release: Alle Scripts+Tests getrackt,…",
+        "date": "2026-07-06 09:17:17 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          ".gitignore",
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/GUI/public/modules/lang/de.js",
+          "core/GUI/public/modules/lang/en.js",
+          "core/GUI/public/modules/ui-core.js",
+          "core/Translation/plugins/RimWorldPlugin.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/scripts/INDEX.md",
+          "core/scripts/build-review-base.js",
+          "core/scripts/check_consistency.js",
+          "core/scripts/check_plan_baseline.js",
+          "core/scripts/check_vendor_drift.js"
+        ]
+      },
+      {
+        "hash": "8161485",
+        "subject": "Echo erinnert: Kilo Bugfix-Review: server-handlers.js…",
+        "date": "2026-07-06 09:03:46 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "INDEX.md",
+          "PLAN.md",
+          "core/.body_text.txt",
+          "core/GUI/server-handlers.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/arcs/a5/frozen_plotchain.json",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "a38e85f",
+        "subject": "Multi-Game UI Kalibrierung (RimWorld + Songs of Syx) [Analyse: Thinker]",
+        "date": "2026-07-06 08:19:13 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/GUI/GAME/minigame.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "886741c",
+        "subject": "Sage lehrt: Bugfix: Mod Load Order + Provider User-Priority…",
+        "date": "2026-07-06 07:52:20 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/GUI/public/modules/ui-pages.js",
+          "core/GUI/server-handlers.js",
+          "core/Translation/router.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      },
+      {
+        "hash": "12614e7",
+        "subject": "Ghost verzeichnet: Highscores + Logs Export als ZIP + mailto",
+        "date": "2026-07-06 07:20:32 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/GUI/public/index.html",
+          "core/GUI/public/modules/lang/de.js",
+          "core/GUI/public/modules/lang/en.js",
+          "core/GUI/public/modules/leaderboard.js",
+          "core/GUI/server-handlers.js",
+          "core/GUI/server-routes.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/package-lock.json",
+          "core/package.json"
+        ]
+      }
+    ],
+    "causal_chain_summary": [
+      "820067d: Glitch ermittelt: v0.26 Release: Alle Scripts+Tests getrackt,…",
+      "8161485: Echo erinnert: Kilo Bugfix-Review: server-handlers.js…",
+      "a38e85f: Multi-Game UI Kalibrierung (RimWorld + Songs of Syx) [Analyse: Thinker]",
+      "886741c: Sage lehrt: Bugfix: Mod Load Order + Provider User-Priority…",
+      "12614e7: Ghost verzeichnet: Highscores + Logs Export als ZIP + mailto"
     ]
   }
 ]

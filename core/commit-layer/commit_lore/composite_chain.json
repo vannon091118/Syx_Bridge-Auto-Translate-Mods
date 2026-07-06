@@ -2659,6 +2659,24 @@
       "narrator": "Glitch",
       "model_id": "mimo-v2.5",
       "date": "2026-07-06 07:17:16"
+    },
+    {
+      "seq": 301,
+      "hash": "820067d",
+      "composite": "c301j35n6a2p14",
+      "mood": "müde-zufrieden",
+      "narrator": "Devin",
+      "model_id": "mimo-v2.5",
+      "date": "2026-07-06 07:19:56"
+    },
+    {
+      "seq": 302,
+      "hash": "820067d",
+      "composite": "c302j64n14a5p10",
+      "mood": "selbstironisch",
+      "narrator": "Sage",
+      "model_id": "mimo-v2.5",
+      "date": "2026-07-06 07:21:13"
     }
   ]
 }

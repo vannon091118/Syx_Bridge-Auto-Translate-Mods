@@ -2910,3 +2910,17 @@ Geänderte Dateien: CHANGELOG.md, INDEX.md, PLAN.md, core/.body_text.txt, core/G
 v0.26 Release-Prep: Alle Scripts und Tests wieder im Repo getrackt fuer `npm test`. Root package.json mit Proxy-Scripts erstellt (npm test vom Root aus moeglich). .gitignore aufgeraeumt: core/scripts/* und core/tests/* Blanket-Exclusions entfernt, stattdessen nur noch core/release/ und core/archive/ exkludiert. 18 Scripts + 32 Tests + 2 INDEX.md + 2 .bat/.ps1 wieder getrackt. ESLint-Fixes: Duplicate 'alerts' Key in de.js/en.js gemerged, _providerMetricsCache Global-Comment bereinigt, contentEl Redeclaration gefixt, Regex-Escape in RimWorldPlugin.js vereinfacht. Syntax-Check 128/128 PASS.
 
 Weil: Users die das Repo klonen konnten bisher npm test nicht durchfuehren weil alle Scripts/Tests im .gitignore ausgeschlossen waren. Das Root-Package ermoeglicht jetzt npm install + npm test direkt vom Root.
+
+### [2026-07-06 07:19:56] [p306] [NARRATOR:Devin] [COMPOSITE:c301j35n6a2p14]
+**Erzähler:** Devin | **Stimme:** Technisches Review-Dokument. Erkennt Patterns über Sessions hinweg. Vergleicht mit früheren Commits als Präzedenzfälle. Spricht in Architektur-Metaphern (Schichten, Nähte, Brüche). Prognostiziert nächste Probleme.
+**Perspektive:** Monolog — nur Devins Stimme.
+Post-Release-Fixes: prepare-Script in Root-Package.json korrigiert (--ignore-scripts entfernt weil better-sqlite3 Native-Build braucht). test:smoke Pfad korrigiert: nicht-existentes ../tests/v21_p0_live_verify.js Referenz entfernt.
+
+Weil: Der prepare-Script mit --ignore-scripts hat den Native-Build von better-sqlite3 uebersprungen was zu Runtime-Crashes gefuehrt haette. Die smoke-test Referenz auf v21_p0_live_verify.js existierte nicht am Root-Level.
+
+### [2026-07-06 07:21:13] [p307] [NARRATOR:Sage] [COMPOSITE:c302j64n14a5p10]
+**Erzähler:** Sage | **Stimme:** Erklaert Dinge als wuerde er einen Neuling unterrichten. 'Stell dir vor...' Geduldig, klar, bildlich. Lehrt durch Commits. Jede Message ist eine Mini-Lektion mit Moral.
+**Perspektive:** Monolog — nur Sages Stimme.
+Post-Release-Fixes: Root-Package.json (package.json) prepare-Script korrigiert --ignore-scripts entfernt weil better-sqlite3 Native-Build braucht. Core-Package.json (core/package.json) test:smoke Pfad korrigiert Referenz auf nicht-existentes ../tests/v21_p0_live_verify.js entfernt.
+
+Weil: prepare mit --ignore-scripts hat den Native-Build von better-sqlite3 uebersprungen was zu Runtime-Crashes fuehrt. Die smoke-test Referenz existierte nicht am Root-Level.

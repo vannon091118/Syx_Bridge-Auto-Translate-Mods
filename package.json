@@ -13,7 +13,7 @@
     "test:syntax": "cd core && npm run test:syntax",
     "lint": "cd core && npm run lint",
     "install:core": "cd core && npm ci",
-    "prepare": "cd core && npm install --ignore-scripts",
+    "prepare": "cd core && npm install",
     "start": "node start.js"
   },
   "keywords": [
