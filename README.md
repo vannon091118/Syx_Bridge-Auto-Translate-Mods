@@ -128,7 +128,7 @@ No black box. The dashboard shows live which string is running, which provider i
 
 | Situation | Was SyxBridge tut |
 |:---|:---|
-| 50 Mods, alle EN, Familie will mitspielen | `start.bat` → Kaffee → Mods auf DE |
+| 50 Mods, alle EN, Familie will mitspielen | `npm start` → Kaffee → Mods auf DE |
 | Du willst deinen Mod übersetzt im Workshop hochladen | Patch-Mode: separater Übersetzungsmod, Original unangetastet |
 | Google Translate zerstört deinen Lore | Glossar-System + Placeholder-Schutz + Audit-Pass |
 
@@ -140,7 +140,7 @@ No black box. The dashboard shows live which string is running, which provider i
 
 | Situation | What SyxBridge does |
 |:---|:---|
-| 50 mods, all EN, family wants to play | `start.bat` → get coffee → mods in DE |
+| 50 mods, all EN, family wants to play | `npm start` → get coffee → mods in DE |
 | You want to upload your translated mod to Workshop | Patch Mode: separate translation mod, original untouched |
 | Google Translate destroys your lore | Glossary system + placeholder protection + audit pass |
 
@@ -316,8 +316,20 @@ The system has an internal capability matrix. Feed it strings, it automatically 
 ## ▶ Schnellstart / Quickstart
 
 <details open>
-<summary><b>🇩🇪 In 4 Schritten loslegen</b></summary>
+<summary><b>🇩🇪 In 4 Schritten loslegen — oder Ein-Befehl-Setup</b></summary>
 <br/>
+
+**⚡ Ein-Befehl-Setup (empfohlen):** Clone + Dependencies + erster Start in einem Befehl:
+
+```bash
+# Windows (PowerShell):
+powershell -ExecutionPolicy Bypass -File install.ps1
+
+# Linux/macOS:
+./install.sh
+```
+
+**Oder manuell in 4 Schritten:**
 
 ```bash
 # 1. Node.js v18+ von nodejs.org installieren
@@ -330,8 +342,8 @@ cd Syx_Bridge-Auto-Translate-Mods
 cp .env.example .env
 # .env öffnen, gewünschten Key eintragen — läuft auch komplett ohne!
 
-# 4. Starten
-start.bat
+# 4. Starten (Windows: start.bat, Linux/macOS: ./start.sh — oder überall:)
+npm start
 # → Installiert Dependencies, startet Server, öffnet Browser automatisch
 ```
 
@@ -339,9 +351,21 @@ start.bat
 
 </details>
 
-<details>
-<summary><b>🇬🇧 Get started in 4 steps</b></summary>
+<details open>
+<summary><b>🇬🇧 Get started in 4 steps — or one-command setup</b></summary>
 <br/>
+
+**⚡ One-command setup (recommended):** Clone + dependencies + first launch in a single command:
+
+```bash
+# Windows (PowerShell):
+powershell -ExecutionPolicy Bypass -File install.ps1
+
+# Linux/macOS:
+./install.sh
+```
+
+**Or manually in 4 steps:**
 
 ```bash
 # 1. Install Node.js v18+ from nodejs.org
@@ -354,8 +378,8 @@ cd Syx_Bridge-Auto-Translate-Mods
 cp .env.example .env
 # Open .env, add your key — works without one too!
 
-# 4. Launch
-start.bat
+# 4. Launch (Windows: start.bat, Linux/macOS: ./start.sh — or everywhere:)
+npm start
 # → Installs dependencies, starts server, opens browser automatically
 ```
 

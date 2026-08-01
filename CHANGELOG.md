@@ -1,5 +1,9 @@
 # 📋 SyxBridge — Changelog
 
+### [2026-08-01 00:27:19] Vereinheitlichtes Onboarding: First-Run-Wizard, Platform-Defaults und Ein-Befehl-Setup
+**Narrator:** Basher | **Model:** deepseek-v4-flash | **Composite:** `c306j57n2a4p23`
+- 13 Datei(en) geändert.
+
 ### [2026-07-06 07:52:34] README Badge-Fix 364 Tests + dupliziertes consistency Script entfernt
 **Narrator:** Basher | **Model:** mimo-v2.5 | **Composite:** `c305j79n2a4p11`
 - 2 Datei(en) geändert.

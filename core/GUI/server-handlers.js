@@ -89,28 +89,25 @@ function createHandlers(ctx, server) {
 
   async function handleGetProviderMetrics(callback) {
     try {
-      const { getMetricsSnapshot } = require('../DB/run-metrics-db');
-      const metricsSnapshot = getMetricsSnapshot();
+      const metricsSnapshot = dbManager.getMetricsSnapshot();
       const providerStatus = configRuntime.getProviderStatus();
       const router = configRuntime.router;
-      
-      // Get dynamic scores for all provider+model combinations
+      const modelNames = (map, provider) =>
+        Object.keys(map).filter(k => k.startsWith(provider + ':')).map(k => k.split(':')[1]);
+
+      // Dynamic scores for all provider+model combinations
       const dynamicScores = {};
       if (router && router._metricsSnapshot) {
         const { getDynamicScore } = require('../Translation/providers/provider-registry');
-        const providers = Object.keys(providerStatus);
-        for (const provider of providers) {
-          const models = Object.keys(metricsSnapshot).filter(k => k.startsWith(provider + ':')).map(k => k.split(':')[1]);
+        for (const provider of Object.keys(providerStatus)) {
+          const models = modelNames(metricsSnapshot, provider);
           if (models.length === 0) {
             // Fallback: use configured default model
-            const defaultModel = configRuntime.config[`${provider.toUpperCase()}_MODEL`] || 'auto';
-            models.push(defaultModel);
+            models.push(configRuntime.config[`${provider.toUpperCase()}_MODEL`] || 'auto');
           }
+          dynamicScores[provider] = {};
           for (const model of models) {
-            const key = `${provider}:${model}:translate`;
-            const score = getDynamicScore(provider, model, 'translate', router._metricsSnapshot);
-            if (!dynamicScores[provider]) dynamicScores[provider] = {};
-            dynamicScores[provider][model] = score;
+            dynamicScores[provider][model] = getDynamicScore(provider, model, 'translate', router._metricsSnapshot);
           }
         }
       }
@@ -119,32 +116,32 @@ function createHandlers(ctx, server) {
       const enriched = {};
       for (const [provider, status] of Object.entries(providerStatus)) {
         const metrics = metricsSnapshot[provider] || {};
-        const models = Object.keys(metrics).filter(k => k.startsWith(provider + ':')).map(k => k.split(':')[1]);
-        
+        const models = modelNames(metrics, provider);
         let bestModel = null, bestScore = -1;
         for (const model of models) {
           const score = dynamicScores[provider]?.[model];
-           if (score > bestScore) { bestScore = score; bestModel = model; }
+          if (score > bestScore) { bestScore = score; bestModel = model; }
         }
-
+        const metricValues = Object.values(metrics);
         enriched[provider] = {
           ...status,
           metrics: {
-            totalCalls: Object.values(metrics).reduce((sum, m) => sum + (m.total_calls || 0), 0),
-            avgQuality: Object.values(metrics).length > 0 
-              ? Object.values(metrics).reduce((sum, m) => sum + (m.avg_quality || 0), 0) / Object.values(metrics).length
+            totalCalls: metricValues.reduce((sum, m) => sum + (m.total_calls || 0), 0),
+            avgQuality: metricValues.length > 0
+              ? metricValues.reduce((sum, m) => sum + (m.avg_quality || 0), 0) / metricValues.length
               : null,
-            bestModel: bestModel,
+            bestModel,
             bestScore: bestScore > 0 ? bestScore : null,
-            models: models.map(m => ({
-              name: m,
-              avgQuality: metrics[`${provider}:${m}:translate`]?.avg_quality || null,
-              totalCalls: metrics[`${provider}:${m}:translate`]?.total_calls || 0,
-              successRate: metrics[`${provider}:${m}:translate`]?.total_calls > 0
-                ? metrics[`${provider}:${m}:translate`].success_count / metrics[`${provider}:${m}:translate`].total_calls
-                : null,
-              dynamicScore: dynamicScores[provider]?.[m] || null
-            }))
+            models: models.map(m => {
+              const entry = metrics[`${provider}:${m}:translate`];
+              return {
+                name: m,
+                avgQuality: entry?.avg_quality || null,
+                totalCalls: entry?.total_calls || 0,
+                successRate: entry?.total_calls > 0 ? entry.success_count / entry.total_calls : null,
+                dynamicScore: dynamicScores[provider]?.[m] || null
+              };
+            })
           }
         };
       }
@@ -243,9 +240,7 @@ function createHandlers(ctx, server) {
       // 3. Model task metrics
       let metricsData = '{}';
       try {
-        const { getMetricsSnapshot } = require('../DB/run-metrics-db');
-        const snapshot = getMetricsSnapshot();
-        metricsData = JSON.stringify(snapshot, null, 2);
+        metricsData = JSON.stringify(dbManager.getMetricsSnapshot(), null, 2);
       } catch (e) {}
       zip.file('model-metrics.json', metricsData);
       
@@ -261,11 +256,9 @@ function createHandlers(ctx, server) {
       // 5. Run summary (latest run)
       let runSummary = '{}';
       try {
-        const runMetricsDb = require('../DB/run-metrics-db');
-        const latestRun = runMetricsDb.getLatestRun();
-        if (latestRun) {
-          runSummary = JSON.stringify(latestRun, null, 2);
-        }
+        const runMetricsDb = global._runMetricsDb || require('../DB/run-metrics-db').createRunMetricsDb(dbManager);
+        const latestRun = await runMetricsDb.getLatestRun();
+        if (latestRun) runSummary = JSON.stringify(latestRun, null, 2);
       } catch (e) {}
       zip.file('latest-run.json', runSummary);
       

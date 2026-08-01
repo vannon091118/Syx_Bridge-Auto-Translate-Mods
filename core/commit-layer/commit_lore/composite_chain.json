@@ -2704,6 +2704,15 @@
       "narrator": "Basher",
       "model_id": "mimo-v2.5",
       "date": "2026-07-06 07:52:34"
+    },
+    {
+      "seq": 306,
+      "hash": "da909ce",
+      "composite": "c306j57n2a4p23",
+      "mood": "alarmiert",
+      "narrator": "Basher",
+      "model_id": "deepseek-v4-flash",
+      "date": "2026-08-01 00:27:19"
     }
   ]
 }

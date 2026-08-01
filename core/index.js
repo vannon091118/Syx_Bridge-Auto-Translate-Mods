@@ -398,8 +398,16 @@ async function main() {
     process.exit(0);
   }
 
-  // P2: Startup-Wizard nur in interaktivem CLI-Mode (nicht GUI, nicht Auto)
-  if (!isGui) {
+  // P2: Startup-Wizard nur in interaktivem CLI-Mode (nicht GUI, nicht Auto).
+  // First-Run: Bei fehlender .env läuft zuerst der Config-Wizard, dann der
+  // Startup-Wizard — identischer Flow wie start.js → core/scripts/first-run.js.
+  // Wird SyxBridge über den Launcher gestartet, setzt dieser SYXBRIDGE_ONBOARDED=1
+  // und beide Wizards liefen bereits im Launcher-Kontext (kein Doppel-Prompt).
+  if (!isGui && process.env.SYXBRIDGE_ONBOARDED !== '1') {
+    if (!fs.existsSync(path.join(__dirname, '.env'))) {
+      console.log('\n[FIRST-RUN] Keine .env gefunden — starte Konfigurations-Assistenten...');
+      await configRuntime.configure();
+    }
     await runStartupWizard({ CONFIG, LANG_CODES, ensureArgos, startOllama });
   }
 

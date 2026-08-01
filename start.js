@@ -202,11 +202,36 @@ async function ensureDependencies() {
 }
 
 /**
- * Create core/.env from .env.example or sensible defaults if missing.
+ * Ensure core/.env exists. On first run (no .env) run the interactive
+ * cross-platform first-run wizard (config-wizard + startup-wizard chained)
+ * so Windows and Linux users get an identical onboarding flow.
+ * Falls back to .env.example / defaults if the wizard is skipped or fails.
+ * @returns {boolean} true if the first-run wizard completed and wrote .env
  */
 function ensureEnvFile() {
   const envPath = path.join(CORE, '.env');
-  if (fs.existsSync(envPath)) return;
+  if (fs.existsSync(envPath)) return false;
+
+  // First run → interactive onboarding wizard (config + startup chain)
+  const firstRunScript = path.join(CORE, 'scripts', 'first-run.js');
+  if (fs.existsSync(firstRunScript)) {
+    log('INFO', 'Erststart erkannt — starte Einrichtungs-Assistenten...');
+    try {
+      const result = spawnSync('node', [firstRunScript], {
+        cwd: CORE,
+        stdio: 'inherit',
+        // Kein Timeout: wie der CLI-Spawn unten kann die Interaktion (z.B. Argos pip install) lange dauern.
+        ...WIN_HIDE,
+      });
+      if (result.status === 0 && fs.existsSync(envPath)) {
+        log('OK', 'Einrichtung abgeschlossen.');
+        return true;
+      }
+      log('WARN', 'Assistent wurde abgebrochen — verwende Fallback-Konfiguration.');
+    } catch (e) {
+      warn('WARN', `First-Run-Assistent fehlgeschlagen: ${e.message}`);
+    }
+  }
 
   const examplePath = path.join(CORE, '.env.example');
   if (fs.existsSync(examplePath)) {
@@ -214,7 +239,9 @@ function ensureEnvFile() {
     fs.copyFileSync(examplePath, envPath);
   } else {
     log('WARN', 'Keine .env Datei gefunden. Erstelle Standard-Konfiguration...');
-    const appData = process.env.APPDATA || path.join(os.homedir(), 'AppData', 'Roaming');
+    // Plattform-bewusste Defaults (SteamRoot/AppData per OS, XDG-konform auf Linux)
+    const { getPlatformDefaults } = require('./core/utils/platform-defaults');
+    const pd = getPlatformDefaults(process.env.GAME || 'songs_of_syx');
     const defaultEnv = [
       'PRIMARY_PROVIDER="openrouter"',
       'PRIMARY_MODEL="openrouter/free"',
@@ -227,13 +254,28 @@ function ensureEnvFile() {
       'TARGET_LANG="German"',
       'NATIVE_MODE="true"',
       'GRAMMAR_CHECK="true"',
-      `MOD_PATH="C:\\Program Files (x86)\\Steam\\steamapps\\workshop\\content\\1162750"`,
-      `OUTPUT_PATH="${path.join(appData, 'songsofsyx', 'mods')}"`,
+      `MOD_PATH="${pd.modPath}"`,
+      `OUTPUT_PATH="${pd.outputPath}"`,
       '',
     ].join('\n');
     fs.writeFileSync(envPath, defaultEnv, 'utf-8');
   }
   log('INFO', 'Bitte trage deine Konfiguration in core\\.env ein.');
+  return false;
+}
+
+/**
+ * Verify the Node.js version (v18+). Cross-platform: the wrappers (start.bat /
+ * start.sh) only check that node EXISTS — this version gate lives here so the
+ * exact same message appears on Windows, Linux and macOS.
+ */
+function checkNodeVersion() {
+  const major = parseInt(process.versions.node.split('.')[0], 10);
+  if (Number.isNaN(major) || major < 18) {
+    fail('FEHLER', `Node.js v18+ wird benötigt — gefunden: ${process.versions.node}`);
+    fail('FEHLER', 'Bitte aktualisiere Node.js von https://nodejs.org/');
+    process.exit(1);
+  }
 }
 
 // ─── Main ─────────────────────────────────────────────────────────────────────
@@ -242,6 +284,8 @@ async function main() {
   console.log('========================================');
   console.log('  SyxBridge — AI Translation');
   console.log('========================================\n');
+
+  checkNodeVersion();
 
   const { killOld, isGui, passthroughArgs, game: cliGame } = parseArgs();
 
@@ -290,8 +334,10 @@ async function main() {
   // 2. Ensure dependencies
   await ensureDependencies();
 
-  // 3. Ensure .env
-  ensureEnvFile();
+  // 3. Ensure .env (first run runs the interactive onboarding wizard)
+  //    Signal the spawned backend that onboarding already completed so the
+  //    CLI startup-wizard does not prompt twice on the very first launch.
+  if (ensureEnvFile()) process.env.SYXBRIDGE_ONBOARDED = '1';
 
   // 3b. Backup config guard — warn if BACKUP_ROOT overlaps GAME_MOD_ROOT
   try {

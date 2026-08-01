@@ -86,7 +86,11 @@ async function configureWizard(cr, persistConfigToEnv) {
       }
     }
   }
-  cr.config.PRIMARY_PROVIDER = providerSetup.primary_provider;
+  // BUGFIX (First-Run): Bei Modus 'local' (Offline/Argos) bleibt providerSetup leer —
+  // eine ungeschuetzte Zuweisung wuerde PRIMARY_PROVIDER auf undefined setzen und
+  // PRIMARY_PROVIDER="" in die frische .env persistieren. Nur ueberschreiben wenn
+  // wirklich ein Provider gewaehlt wurde (buildConfig-Default bleibt sonst erhalten).
+  if (providerSetup.primary_provider) cr.config.PRIMARY_PROVIDER = providerSetup.primary_provider;
   if (providerSetup.gemini_key) cr.config.GEMINI_KEYS = parseKeys(providerSetup.gemini_key);
   if (providerSetup.groq_key) cr.config.GROQ_KEYS = parseKeys(providerSetup.groq_key);
   if (providerSetup.nvidia_key) cr.config.NVIDIA_KEYS = parseKeys(providerSetup.nvidia_key);

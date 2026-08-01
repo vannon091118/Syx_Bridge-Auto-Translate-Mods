@@ -3915,5 +3915,189 @@
       "8161485: Echo erinnert: Kilo Bugfix-Review: server-handlers.js…",
       "a38e85f: Multi-Game UI Kalibrierung (RimWorld + Songs of Syx) [Analyse: Thinker]"
     ]
+  },
+  {
+    "p_id": "p311",
+    "id": "plot-2026-08-01T00:27:19",
+    "timestamp": "2026-08-01 00:27:19",
+    "summary": "Vereinheitlichtes Onboarding: First-Run-Wizard, Platform-Defaults und Ein-Befehl-Setup",
+    "narrator": "Basher",
+    "model_id": "deepseek-v4-flash",
+    "composite": "c306j57n2a4p23",
+    "ref_to": "plot-2026-07-06T07:52:34",
+    "prev_narrator": "Flux",
+    "data_changes": [
+      {
+        "file": "CHANGELOG.md",
+        "insertions": 4,
+        "deletions": 0
+      },
+      {
+        "file": "README.md",
+        "insertions": 33,
+        "deletions": 9
+      },
+      {
+        "file": "core/.body_text.txt",
+        "insertions": 3,
+        "deletions": 7
+      },
+      {
+        "file": "core/GUI/server-handlers.js",
+        "insertions": 31,
+        "deletions": 38
+      },
+      {
+        "file": "core/Translation/config/config-wizard.js",
+        "insertions": 5,
+        "deletions": 1
+      },
+      {
+        "file": "core/index.js",
+        "insertions": 10,
+        "deletions": 2
+      },
+      {
+        "file": "core/package-lock.json",
+        "insertions": 0,
+        "deletions": 30
+      },
+      {
+        "file": "core/scripts/first-run.js",
+        "insertions": 69,
+        "deletions": 0
+      },
+      {
+        "file": "core/tests/platform-defaults.test.js",
+        "insertions": 181,
+        "deletions": 0
+      },
+      {
+        "file": "core/utils/platform-defaults.js",
+        "insertions": 160,
+        "deletions": 0
+      },
+      {
+        "file": "install.ps1",
+        "insertions": 73,
+        "deletions": 0
+      },
+      {
+        "file": "install.sh",
+        "insertions": 68,
+        "deletions": 0
+      },
+      {
+        "file": "start.js",
+        "insertions": 53,
+        "deletions": 7
+      },
+      {
+        "file": "start.sh",
+        "insertions": 26,
+        "deletions": 0
+      }
+    ],
+    "recent_commits": [
+      {
+        "hash": "da909ce",
+        "subject": "Basher (2 files): README Badge-Fix 364 Tests + dupliziertes…",
+        "date": "2026-07-06 09:52:37 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "README.md",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/package.json"
+        ]
+      },
+      {
+        "hash": "f524de2",
+        "subject": "Flux — also — v0.26 UI Version-Bump + Version-Modal…",
+        "date": "2026-07-06 09:50:29 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "README.md",
+          "core/.body_text.txt",
+          "core/GUI/public/app.js",
+          "core/GUI/public/index.html",
+          "core/GUI/public/modules/lang/de.js",
+          "core/GUI/public/modules/lang/en.js",
+          "core/GUI/public/modules/lang/es.js",
+          "core/GUI/public/modules/lang/fr.js",
+          "core/GUI/public/modules/lang/it.js",
+          "core/GUI/public/modules/lang/ja.js",
+          "core/GUI/public/modules/lang/ko.js",
+          "core/GUI/public/modules/lang/nl.js",
+          "core/GUI/public/modules/lang/pl.js",
+          "core/GUI/public/modules/lang/pt.js"
+        ]
+      },
+      {
+        "hash": "f839170",
+        "subject": "Sage lehrt: Post-Release-Fixes: prepare-Script und smoke-test…",
+        "date": "2026-07-06 09:21:15 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/package.json",
+          "package.json"
+        ]
+      },
+      {
+        "hash": "820067d",
+        "subject": "Glitch ermittelt: v0.26 Release: Alle Scripts+Tests getrackt,…",
+        "date": "2026-07-06 09:17:17 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          ".gitignore",
+          "CHANGELOG.md",
+          "core/.body_text.txt",
+          "core/GUI/public/modules/lang/de.js",
+          "core/GUI/public/modules/lang/en.js",
+          "core/GUI/public/modules/ui-core.js",
+          "core/Translation/plugins/RimWorldPlugin.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json",
+          "core/scripts/INDEX.md",
+          "core/scripts/build-review-base.js",
+          "core/scripts/check_consistency.js",
+          "core/scripts/check_plan_baseline.js",
+          "core/scripts/check_vendor_drift.js"
+        ]
+      },
+      {
+        "hash": "8161485",
+        "subject": "Echo erinnert: Kilo Bugfix-Review: server-handlers.js…",
+        "date": "2026-07-06 09:03:46 +0200",
+        "author": "Felix Schneider",
+        "files_touched": [
+          "CHANGELOG.md",
+          "INDEX.md",
+          "PLAN.md",
+          "core/.body_text.txt",
+          "core/GUI/server-handlers.js",
+          "core/commit-layer/PLOT_LORE.md",
+          "core/commit-layer/commit_lore/arcs/a5/frozen_plotchain.json",
+          "core/commit-layer/commit_lore/composite_chain.json",
+          "core/commit-layer/commit_lore/plotchain.json"
+        ]
+      }
+    ],
+    "causal_chain_summary": [
+      "da909ce: Basher (2 files): README Badge-Fix 364 Tests + dupliziertes…",
+      "f524de2: Flux — also — v0.26 UI Version-Bump + Version-Modal…",
+      "f839170: Sage lehrt: Post-Release-Fixes: prepare-Script und smoke-test…",
+      "820067d: Glitch ermittelt: v0.26 Release: Alle Scripts+Tests getrackt,…",
+      "8161485: Echo erinnert: Kilo Bugfix-Review: server-handlers.js…"
+    ]
   }
 ]
